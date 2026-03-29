@@ -1,8 +1,8 @@
-# Regular Expressions
+# Expressões Regulares
 
 {{quote {author: "Jamie Zawinski", chapter: true}
 
-Some people, when confronted with a problem, think 'I know, I'll use regular expressions.' Now they have two problems.
+Algumas pessoas, quando confrontadas com um problema, pensam 'Eu sei, vou usar expressões regulares.' Agora elas têm dois problemas.
 
 quote}}
 
@@ -12,56 +12,56 @@ quote}}
 
 {{quote {author: "Master Yuan-Ma", title: "The Book of Programming", chapter: true}
 
-When you cut against the grain of the wood, much strength is needed. When you program against the grain of the problem, much code is needed.
+Quando você corta contra as fibras da madeira, é necessária muita força. Quando você programa contra a natureza do problema, é necessário muito código.
 
 quote}}
 
 if}}
 
-{{figure {url: "img/chapter_picture_9.jpg", alt: "Illustration of a railroad system representing the syntactic structure of regular expressions", chapter: "square-framed"}}}
+{{figure {url: "img/chapter_picture_9.jpg", alt: "Ilustração de um sistema ferroviário representando a estrutura sintática de expressões regulares", chapter: "square-framed"}}}
 
 {{index evolution, adoption, integration}}
 
-Programming ((tool))s and techniques survive and spread in a chaotic, evolutionary way. It's not always the best or most brilliant ones that win, but rather the ones that function well enough within the right niche or that happen to be integrated with another successful piece of technology.
+Ferramentas e técnicas de programação ((tool))s sobrevivem e se espalham de forma caótica e evolutiva. Nem sempre são as melhores ou mais brilhantes que vencem, mas sim aquelas que funcionam bem o suficiente dentro do nicho certo ou que acabam sendo integradas a outra tecnologia bem-sucedida.
 
 {{index "domain-specific language"}}
 
-In this chapter, I will discuss one such tool, _((regular expression))s_. Regular expressions are a way to describe ((pattern))s in string data. They form a small, separate language that is part of JavaScript and many other languages and systems.
+Neste capítulo, vou discutir uma dessas ferramentas, _((expressão regular))s_. Expressões regulares são uma forma de descrever ((padrão))s em dados de string. Elas formam uma pequena linguagem separada que faz parte do JavaScript e de muitas outras linguagens e sistemas.
 
 {{index [interface, design]}}
 
-Regular expressions are both terribly awkward and extremely useful. Their syntax is cryptic and the programming interface JavaScript provides for them is clumsy. But they are a powerful ((tool)) for inspecting and processing strings. Properly understanding regular expressions will make you a more effective programmer.
+Expressões regulares são ao mesmo tempo terrivelmente desajeitadas e extremamente úteis. Sua sintaxe é críptica e a interface de programação que o JavaScript fornece para elas é desajeitada. Mas elas são uma poderosa ((tool)) para inspecionar e processar strings. Compreender corretamente expressões regulares fará de você um programador mais eficaz.
 
-## Creating a regular expression
+## Criando uma expressão regular
 
 {{index ["regular expression", creation], "RegExp class", "literal expression", "slash character"}}
 
-A regular expression is a type of object. It can be either constructed with the `RegExp` constructor or written as a literal value by enclosing a pattern in forward slash (`/`) characters.
+Uma expressão regular é um tipo de objeto. Ela pode ser construída com o construtor `RegExp` ou escrita como um valor literal envolvendo um padrão entre barras (`/`).
 
 ```
 let re1 = new RegExp("abc");
 let re2 = /abc/;
 ```
 
-Both of those regular expression objects represent the same ((pattern)): an _a_ character followed by a _b_ followed by a _c_.
+Ambos esses objetos de expressão regular representam o mesmo ((padrão)): um caractere _a_ seguido por um _b_ seguido por um _c_.
 
 {{index ["backslash character", "in regular expressions"], "RegExp class"}}
 
-When using the `RegExp` constructor, the pattern is written as a normal string, so the usual rules apply for backslashes.
+Ao usar o construtor `RegExp`, o padrão é escrito como uma string normal, então as regras usuais se aplicam às barras invertidas.
 
 {{index ["regular expression", escaping], [escaping, "in regexps"], "slash character"}}
 
-The second notation, where the pattern appears between slash characters, treats backslashes somewhat differently. First, since a forward slash ends the pattern, we need to put a backslash before any forward slash that we want to be _part_ of the pattern. In addition, backslashes that aren't part of special character codes (like `\n`) will be _preserved_, rather than ignored as they are in strings, and change the meaning of the pattern. Some characters, such as question marks and plus signs, have special meanings in regular expressions and must be preceded by a backslash if they are meant to represent the character itself.
+A segunda notação, onde o padrão aparece entre barras, trata as barras invertidas de forma um pouco diferente. Primeiro, como uma barra encerra o padrão, precisamos colocar uma barra invertida antes de qualquer barra que quisermos que faça _parte_ do padrão. Além disso, barras invertidas que não fazem parte de códigos de caracteres especiais (como `\n`) serão _preservadas_, em vez de ignoradas como em strings, e alteram o significado do padrão. Alguns caracteres, como pontos de interrogação e sinais de mais, têm significados especiais em expressões regulares e devem ser precedidos por uma barra invertida se a intenção for representar o próprio caractere.
 
 ```
 let aPlus = /A\+/;
 ```
 
-## Testing for matches
+## Testando correspondências
 
 {{index matching, "test method", ["regular expression", methods]}}
 
-Regular expression objects have a number of methods. The simplest one is `test`. If you pass it a string, it will return a ((Boolean)) telling you whether the string contains a match of the pattern in the expression.
+Objetos de expressão regular possuem vários métodos. O mais simples é `test`. Se você passar uma string para ele, ele retornará um ((Boolean)) dizendo se a string contém uma correspondência do padrão na expressão.
 
 ```
 console.log(/abc/.test("abcde"));
@@ -72,17 +72,16 @@ console.log(/abc/.test("abxde"));
 
 {{index pattern}}
 
-A ((regular expression)) consisting of only nonspecial characters simply represents that sequence of characters. If _abc_ occurs anywhere in the string we are testing against (not just at the start), `test` will return `true`.
+Uma ((expressão regular)) composta apenas por caracteres não especiais simplesmente representa essa sequência de caracteres. Se _abc_ ocorrer em qualquer lugar na string que estamos testando (não apenas no início), `test` retornará `true`.
 
-## Sets of characters
+## Conjuntos de caracteres
 
 {{index "regular expression", "indexOf method"}}
+Descobrir se uma string contém _abc_ poderia igualmente ser feito com uma chamada a `indexOf`. Expressões regulares são úteis porque nos permitem descrever ((padrão))s mais complicados.
 
-Finding out whether a string contains _abc_ could just as well be done with a call to `indexOf`. Regular expressions are useful because they allow us to describe more complicated ((pattern))s.
+Digamos que queremos corresponder a qualquer ((número)). Em uma expressão regular, colocar um ((conjunto)) de caracteres entre colchetes faz com que essa parte da expressão corresponda a qualquer um dos caracteres entre os colchetes.
 
-Say we want to match any ((number)). In a regular expression, putting a ((set)) of characters between square brackets makes that part of the expression match any of the characters between the brackets.
-
-Both of the following expressions match all strings that contain a ((digit)):
+Ambas as expressões a seguir correspondem a todas as strings que contêm um ((dígito)):
 
 ```
 console.log(/[0123456789]/.test("in 1992"));
@@ -93,25 +92,25 @@ console.log(/[0-9]/.test("in 1992"));
 
 {{index "hyphen character"}}
 
-Within square brackets, a hyphen (`-`) between two characters can be used to indicate a ((range)) of characters, where the ordering is determined by the character's ((Unicode)) number. Characters 0 to 9 sit right next to each other in this ordering (codes 48 to 57), so `[0-9]` covers all of them and matches any ((digit)).
+Dentro de colchetes, um hífen (`-`) entre dois caracteres pode ser usado para indicar um ((intervalo)) de caracteres, onde a ordenação é determinada pelo número ((Unicode)) do caractere. Os caracteres de 0 a 9 ficam lado a lado nessa ordenação (códigos 48 a 57), então `[0-9]` cobre todos eles e corresponde a qualquer ((dígito)).
 
 {{index [whitespace, matching], "alphanumeric character", "period character"}}
 
-A number of common character groups have their own built-in shortcuts. Digits are one of them: `\d` means the same thing as `[0-9]`.
+Vários grupos de caracteres comuns têm seus próprios atalhos embutidos. Dígitos são um deles: `\d` significa a mesma coisa que `[0-9]`.
 
 {{index "newline character", [whitespace, matching]}}
 
 {{table {cols: [1, 5]}}}
 
-| `\d`    | Any ((digit)) character
-| `\w`    | An alphanumeric character ("((word character))")
-| `\s`    | Any whitespace character (space, tab, newline, and similar)
-| `\D`    | A character that is _not_ a digit
-| `\W`    | A nonalphanumeric character
-| `\S`    | A nonwhitespace character
-| `.`     | Any character except for newline
+| `\d`    | Qualquer caractere de ((dígito))
+| `\w`    | Um caractere alfanumérico ("((caractere de palavra))")
+| `\s`    | Qualquer caractere de espaço em branco (espaço, tab, quebra de linha e similares)
+| `\D`    | Um caractere que _não_ é um dígito
+| `\W`    | Um caractere não alfanumérico
+| `\S`    | Um caractere que não é espaço em branco
+| `.`     | Qualquer caractere exceto quebra de linha
 
-You could match a ((date)) and ((time)) format like 01-30-2003 15:20 with the following expression:
+Você poderia corresponder a um formato de ((data)) e ((hora)) como 01-30-2003 15:20 com a seguinte expressão:
 
 ```
 let dateTime = /\d\d-\d\d-\d\d\d\d \d\d:\d\d/;
@@ -123,15 +122,15 @@ console.log(dateTime.test("30-jan-2003 15:20"));
 
 {{index ["backslash character", "in regular expressions"]}}
 
-That regular expression looks completely awful, doesn't it? Half of it is backslashes, producing a background noise that makes it hard to spot the actual ((pattern)) expressed. We'll see a slightly improved version of this expression [later](regexp#date_regexp_counted).
+Essa expressão regular parece completamente horrível, não parece? Metade dela são barras invertidas, produzindo um ruído de fundo que dificulta enxergar o ((padrão)) real expresso. Veremos uma versão um pouco melhor dessa expressão [mais tarde](regexp#date_regexp_counted).
 
 {{index [escaping, "in regexps"], "regular expression", set}}
 
-These backslash codes can also be used inside ((square brackets)). For example, `[\d.]` means any digit or a period character. The period itself, between square brackets, loses its special meaning. The same goes for other special characters, such as the plus sign (`+`).
+Esses códigos com barra invertida também podem ser usados dentro de ((colchetes)). Por exemplo, `[\d.]` significa qualquer dígito ou um caractere de ponto. O próprio ponto, entre colchetes, perde seu significado especial. O mesmo vale para outros caracteres especiais, como o sinal de mais (`+`).
 
 {{index "square brackets", inversion, "caret character"}}
 
-To _invert_ a set of characters—that is, to express that you want to match any character _except_ the ones in the set—you can write a caret (`^`) character after the opening bracket.
+Para _inverter_ um conjunto de caracteres—ou seja, para expressar que você quer corresponder a qualquer caractere _exceto_ os do conjunto—você pode escrever um acento circunflexo (`^`) após o colchete de abertura.
 
 ```
 let nonBinary = /[^01]/;
@@ -141,29 +140,28 @@ console.log(nonBinary.test("0111010112101001"));
 // → true
 ```
 
-## International characters
+## Caracteres internacionais
 
 {{index internationalization, Unicode, ["regular expression", internationalization]}}
 
-Because of JavaScript's initial simplistic implementation and the fact that this simplistic approach was later set in stone as ((standard)) behavior, JavaScript's regular expressions are rather dumb about characters that do not appear in the English language. For example, as far as JavaScript's regular expressions are concerned, a "((word character))" is only one of the 26 characters in the Latin alphabet (uppercase or lowercase), decimal digits, and, for some reason, the underscore character. Things like _é_ or _β_, which most definitely are word characters, will not match `\w` (and _will_ match uppercase `\W`, the nonword category).
+Por causa da implementação inicial simplista do JavaScript e do fato de que essa abordagem simplista foi posteriormente consolidada como comportamento ((padrão)), as expressões regulares do JavaScript são bastante limitadas em relação a caracteres que não aparecem na língua inglesa. Por exemplo, no que diz respeito às expressões regulares do JavaScript, um "((caractere de palavra))" é apenas um dos 26 caracteres do alfabeto latino (maiúsculo ou minúsculo), dígitos decimais e, por algum motivo, o caractere de sublinhado. Coisas como _é_ ou _β_, que definitivamente são caracteres de palavra, não corresponderão a `\w` (e _irão_ corresponder a `\W` maiúsculo, a categoria de não palavra).
 
 {{index [whitespace, matching]}}
 
-By a strange historical accident, `\s` (whitespace) does not have this problem and matches all characters that the Unicode standard considers whitespace, including things like the ((nonbreaking space)) and the ((Mongolian vowel separator)).
+Por um estranho acidente histórico, `\s` (espaço em branco) não tem esse problema e corresponde a todos os caracteres que o padrão Unicode considera como espaço em branco, incluindo coisas como o ((espaço inquebrável)) e o ((separador de vogal mongol)).
 
 {{index "character category", [Unicode, property]}}
 
-It is possible to use `\p` in a regular expression to match all characters to which the Unicode standard assigns a given property. This allows us to match things like letters in a more cosmopolitan way. However, again due to compatibility with the original language standards, those are recognized only when you put a `u` character (for ((Unicode))) after the regular expression.
+É possível usar `\p` em uma expressão regular para corresponder a todos os caracteres aos quais o padrão Unicode atribui uma determinada propriedade. Isso nos permite corresponder a coisas como letras de uma forma mais cosmopolita. No entanto, novamente devido à compatibilidade com os padrões originais da linguagem, eles só são reconhecidos quando você coloca um caractere `u` (para ((Unicode))) após a expressão regular.
 
 {{table {cols: [1, 5]}}}
+| `\p{L}`             | Qualquer letra
+| `\p{N}`             | Qualquer caractere numérico
+| `\p{P}`             | Qualquer caractere de pontuação
+| `\P{L}`             | Qualquer não letra (P maiúsculo inverte)
+| `\p{Script=Hangul}` | Qualquer caractere do script fornecido (veja [Capítulo ?](higher_order#scripts))
 
-| `\p{L}`             | Any letter
-| `\p{N}`             | Any numeric character
-| `\p{P}`             | Any punctuation character
-| `\P{L}`             | Any nonletter (uppercase P inverts)
-| `\p{Script=Hangul}` | Any character from the given script (see [Chapter ?](higher_order#scripts))
-
-Using `\w` for text processing that may need to handle non-English text (or even English text with borrowed words like “cliché”) is a liability, since it won't treat characters like “é” as letters. Though they tend to be a bit more verbose, `\p` property groups are more robust.
+Usar `\w` para processamento de texto que pode precisar lidar com texto não inglês (ou até mesmo texto em inglês com palavras emprestadas como “cliché”) é problemático, já que ele não tratará caracteres como “é” como letras. Embora tendam a ser um pouco mais verbosos, os grupos de propriedades `\p` são mais robustos.
 
 ```{test: never}
 console.log(/\p{L}/u.test("α"));
@@ -178,17 +176,17 @@ console.log(/\p{Script=Arabic}/u.test("α"));
 
 {{index "Number function"}}
 
-On the other hand, if you are matching numbers in order to do something with them, you often do want `\d` for digits, since converting arbitrary numeric characters into a JavaScript number is not something that a function like `Number` can do for you.
+Por outro lado, se você estiver correspondendo números para fazer algo com eles, frequentemente você vai querer `\d` para dígitos, já que converter caracteres numéricos arbitrários em um número JavaScript não é algo que uma função como `Number` pode fazer por você.
 
-## Repeating parts of a pattern
+## Repetindo partes de um padrão
 
 {{index ["regular expression", repetition]}}
 
-We now know how to match a single digit. What if we want to match a whole number—a ((sequence)) of one or more ((digit))s?
+Agora sabemos como corresponder um único dígito. E se quisermos corresponder um número inteiro—uma ((sequência)) de um ou mais ((dígito))s?
 
 {{index "plus character", repetition, "+ operator"}}
 
-When you put a plus sign (`+`) after something in a regular expression, it indicates that the element may be repeated more than once. Thus, `/\d+/` matches one or more digit characters.
+Quando você coloca um sinal de mais (`+`) após algo em uma expressão regular, isso indica que o elemento pode ser repetido mais de uma vez. Assim, `/\d+/` corresponde a um ou mais caracteres de dígito.
 
 ```
 console.log(/'\d+'/.test("'123'"));
@@ -203,11 +201,11 @@ console.log(/'\d*'/.test("''"));
 
 {{index "* operator", asterisk}}
 
-The star (`*`) has a similar meaning but also allows the pattern to match zero times. Something with a star after it never prevents a pattern from matching—it'll just match zero instances if it can't find any suitable text to match.
+O asterisco (`*`) tem um significado semelhante, mas também permite que o padrão corresponda zero vezes. Algo com um asterisco depois nunca impede que um padrão corresponda—ele simplesmente corresponderá a zero ocorrências se não encontrar nenhum texto adequado.
 
 {{index "British English", "American English", "question mark"}}
 
-A question mark (`?`) makes a part of a pattern _((optional))_, meaning it may occur zero times or one time. In the following example, the _u_ character is allowed to occur, but the pattern also matches when it is missing:
+Um ponto de interrogação (`?`) torna uma parte de um padrão _((opcional))_, o que significa que ela pode ocorrer zero ou uma vez. No exemplo a seguir, o caractere _u_ pode aparecer, mas o padrão também corresponde quando ele está ausente:
 
 ```
 let neighbor = /neighbou?r/;
@@ -219,11 +217,11 @@ console.log(neighbor.test("neighbor"));
 
 {{index repetition, [braces, "in regular expression"]}}
 
-To indicate that a pattern should occur a precise number of times, use braces. Putting `{4}` after an element, for example, requires it to occur exactly four times. It is also possible to specify a ((range)) this way: `{2,4}` means the element must occur at least twice and at most four times.
+Para indicar que um padrão deve ocorrer um número preciso de vezes, use chaves. Colocar `{4}` após um elemento, por exemplo, exige que ele ocorra exatamente quatro vezes. Também é possível especificar um ((intervalo)) dessa forma: `{2,4}` significa que o elemento deve ocorrer pelo menos duas vezes e no máximo quatro vezes.
 
 {{id date_regexp_counted}}
 
-Here is another version of the ((date)) and ((time)) pattern that allows both single- and double-((digit)) days, months, and hours. It is also slightly easier to decipher.
+Aqui está outra versão do padrão de ((data)) e ((hora)) que permite dias, meses e horas com um ou dois ((dígito))s. Também é um pouco mais fácil de entender.
 
 ```
 let dateTime = /\d{1,2}-\d{1,2}-\d{4} \d{1,2}:\d{2}/;
@@ -231,13 +229,12 @@ console.log(dateTime.test("1-30-2003 8:45"));
 // → true
 ```
 
-You can also specify open-ended ((range))s when using braces by omitting the number after the comma. For example, `{5,}` means five or more times.
+Você também pode especificar ((intervalo))s abertos ao usar chaves omitindo o número após a vírgula. Por exemplo, `{5,}` significa cinco ou mais vezes.
 
-## Grouping subexpressions
+## Agrupando subexpressões
 
 {{index ["regular expression", grouping], grouping, [parentheses, "in regular expressions"]}}
-
-To use an operator like `*` or `+` on more than one element at a time, you must use parentheses. A part of a regular expression that is enclosed in parentheses counts as a single element as far as the operators following it are concerned.
+Para usar um operador como `*` ou `+` em mais de um elemento ao mesmo tempo, você deve usar parênteses. Uma parte de uma expressão regular que está entre parênteses conta como um único elemento no que diz respeito aos operadores que vêm depois dela.
 
 ```
 let cartoonCrying = /boo+(hoo+)+/i;
@@ -247,17 +244,17 @@ console.log(cartoonCrying.test("Boohoooohoohooo"));
 
 {{index crying}}
 
-The first and second `+` characters apply only to the second `o` in `boo` and `hoo`, respectively. The third `+` applies to the whole group `(hoo+)`, matching one or more sequences like that.
+O primeiro e o segundo caracteres `+` aplicam-se apenas ao segundo `o` em `boo` e `hoo`, respectivamente. O terceiro `+` aplica-se ao grupo inteiro `(hoo+)`, correspondendo a uma ou mais sequências desse tipo.
 
 {{index "case sensitivity", capitalization, ["regular expression", flags]}}
 
-The `i` at the end of the expression in the example makes this regular expression case insensitive, allowing it to match the uppercase _B_ in the input string, even though the pattern is itself all lowercase.
+O `i` no final da expressão no exemplo torna essa expressão regular insensível a maiúsculas e minúsculas, permitindo que ela corresponda ao _B_ maiúsculo na string de entrada, mesmo que o padrão esteja todo em minúsculas.
 
-## Matches and groups
+## Correspondências e grupos
 
 {{index ["regular expression", grouping], "exec method", [array, "RegExp match"]}}
 
-The `test` method is the absolute simplest way to match a regular expression. It tells you only whether it matched and nothing else. Regular expressions also have an `exec` (execute) method that will return `null` if no match was found and return an object with information about the match otherwise.
+O método `test` é a maneira mais simples possível de verificar uma correspondência com uma expressão regular. Ele informa apenas se houve correspondência e nada mais. Expressões regulares também possuem um método `exec` (execute) que retornará `null` se nenhuma correspondência for encontrada e retornará um objeto com informações sobre a correspondência caso contrário.
 
 ```
 let match = /\d+/.exec("one two 100");
@@ -269,11 +266,11 @@ console.log(match.index);
 
 {{index "index property", [string, indexing]}}
 
-An object returned from `exec` has an `index` property that tells us _where_ in the string the successful match begins. Other than that, the object looks like (and in fact is) an array of strings, whose first element is the string that was matched. In the previous example, this is the sequence of ((digit))s that we were looking for.
+Um objeto retornado por `exec` possui uma propriedade `index` que nos diz _onde_ na string a correspondência bem-sucedida começa. Fora isso, o objeto se parece (e na verdade é) um array de strings, cujo primeiro elemento é a string que foi correspondida. No exemplo anterior, esta é a sequência de ((dígito))s que estávamos procurando.
 
 {{index [string, methods], "match method"}}
 
-String values have a `match` method that behaves similarly.
+Valores de string possuem um método `match` que se comporta de forma semelhante.
 
 ```
 console.log("one two 100".match(/\d+/));
@@ -282,7 +279,7 @@ console.log("one two 100".match(/\d+/));
 
 {{index grouping, "capture group", "exec method"}}
 
-When the regular expression contains subexpressions grouped with parentheses, the text that matched those groups will also show up in the array. The whole match is always the first element. The next element is the part matched by the first group (the one whose opening parenthesis comes first in the expression), then the second group, and so on.
+Quando a expressão regular contém subexpressões agrupadas com parênteses, o texto que corresponde a esses grupos também aparecerá no array. A correspondência completa é sempre o primeiro elemento. O próximo elemento é a parte correspondida pelo primeiro grupo (aquele cujo parêntese de abertura aparece primeiro na expressão), depois o segundo grupo, e assim por diante.
 
 ```
 let quotedText = /'([^']*)'/;
@@ -292,7 +289,7 @@ console.log(quotedText.exec("she said 'hello'"));
 
 {{index "capture group"}}
 
-When a group does not end up being matched at all (for example, when followed by a question mark), its position in the output array will hold `undefined`. When a group is matched multiple times (for example, when followed by a `+`), only the last match ends up in the array.
+Quando um grupo não chega a ser correspondido (por exemplo, quando é seguido por um ponto de interrogação), sua posição no array de saída conterá `undefined`. Quando um grupo é correspondido várias vezes (por exemplo, quando é seguido por um `+`), apenas a última correspondência aparece no array.
 
 ```
 console.log(/bad(ly)?/.exec("bad"));
@@ -301,7 +298,7 @@ console.log(/(\d)+/.exec("123"));
 // → ["123", "3"]
 ```
 
-If you want to use parentheses purely for grouping, without having them show up in the array of matches, you can put `?:` after the opening parenthesis.
+Se você quiser usar parênteses apenas para agrupamento, sem que eles apareçam no array de correspondências, você pode colocar `?:` após o parêntese de abertura.
 
 ```
 console.log(/(?:na)+/.exec("banana"));
@@ -310,15 +307,14 @@ console.log(/(?:na)+/.exec("banana"));
 
 {{index "exec method", ["regular expression", methods], extraction}}
 
-Groups can be useful for extracting parts of a string. If we don't just want to verify whether a string contains a ((date)) but also extract it and construct an object that represents it, we can wrap parentheses around the digit patterns and directly pick the date out of the result of `exec`.
+Grupos podem ser úteis para extrair partes de uma string. Se não quisermos apenas verificar se uma string contém uma ((data)), mas também extraí-la e construir um objeto que a represente, podemos colocar parênteses em torno dos padrões de dígitos e selecionar diretamente a data a partir do resultado de `exec`.
 
-But first we'll take a brief detour to discuss the built-in way to represent date and ((time)) values in JavaScript.
+Mas primeiro faremos um breve desvio para discutir a forma integrada de representar valores de data e ((tempo)) em JavaScript.
 
-## The Date class
-
+## A classe Date
 {{index constructor, "Date class"}}
 
-JavaScript has a standard `Date` class for representing ((date))s, or rather, points in ((time)). If you simply create a date object using `new`, you get the current date and time.
+JavaScript tem uma classe padrão `Date` para representar ((data))s, ou melhor, pontos no ((tempo)). Se você simplesmente criar um objeto de data usando `new`, você obtém a data e hora atuais.
 
 ```{test: no}
 console.log(new Date());
@@ -327,7 +323,7 @@ console.log(new Date());
 
 {{index "Date class"}}
 
-You can also create an object for a specific time.
+Você também pode criar um objeto para um momento específico.
 
 ```
 console.log(new Date(2009, 11, 9));
@@ -338,13 +334,13 @@ console.log(new Date(2009, 11, 9, 12, 59, 59, 999));
 
 {{index "zero-based counting", [interface, design]}}
 
-JavaScript uses a convention where month numbers start at zero (so December is 11), yet day numbers start at one. This is confusing and silly. Be careful.
+JavaScript usa uma convenção onde os números dos meses começam em zero (então dezembro é 11), enquanto os números dos dias começam em um. Isso é confuso e bobo. Tenha cuidado.
 
-The last four arguments (hours, minutes, seconds, and milliseconds) are optional and taken to be zero when not given.
+Os últimos quatro argumentos (horas, minutos, segundos e milissegundos) são opcionais e assumem zero quando não são fornecidos.
 
 {{index "getTime method", timestamp}}
 
-Timestamps are stored as the number of milliseconds since the start of 1970, in the UTC ((time zone)). This follows a convention set by "((Unix time))", which was invented around that time. You can use negative numbers for times before 1970. The `getTime` method on a date object returns this number. It is big, as you can imagine.
+Timestamps são armazenados como o número de milissegundos desde o início de 1970, no ((fuso horário)) UTC. Isso segue uma convenção definida pelo "((tempo Unix))", que foi inventado por volta dessa época. Você pode usar números negativos para tempos anteriores a 1970. O método `getTime` em um objeto de data retorna esse número. Ele é grande, como você pode imaginar.
 
 ```
 console.log(new Date(2013, 11, 19).getTime());
@@ -355,15 +351,15 @@ console.log(new Date(1387407600000));
 
 {{index "Date.now function", "Date class"}}
 
-If you give the `Date` constructor a single argument, that argument is treated as such a millisecond count. You can get the current millisecond count by creating a new `Date` object and calling `getTime` on it or by calling the `Date.now` function.
+Se você fornecer um único argumento ao construtor `Date`, esse argumento é tratado como essa contagem de milissegundos. Você pode obter a contagem atual de milissegundos criando um novo objeto `Date` e chamando `getTime` nele ou chamando a função `Date.now`.
 
 {{index "getFullYear method", "getMonth method", "getDate method", "getHours method", "getMinutes method", "getSeconds method", "getYear method"}}
 
-Date objects provide methods such as `getFullYear`, `getMonth`, `getDate`, `getHours`, `getMinutes`, and `getSeconds` to extract their components. Besides `getFullYear` there's also `getYear`, which gives you the year minus 1900 (such as `98` or `125`) and is mostly useless.
+Objetos Date fornecem métodos como `getFullYear`, `getMonth`, `getDate`, `getHours`, `getMinutes` e `getSeconds` para extrair seus componentes. Além de `getFullYear` também existe `getYear`, que fornece o ano menos 1900 (como `98` ou `125`) e é em grande parte inútil.
 
 {{index "capture group", "getDate method", [parentheses, "in regular expressions"]}}
 
-Putting parentheses around the parts of the expression that we are interested in, we can now create a date object from a string.
+Colocando parênteses ao redor das partes da expressão que nos interessam, agora podemos criar um objeto de data a partir de uma string.
 
 ```
 function getDate(string) {
@@ -377,27 +373,26 @@ console.log(getDate("1-30-2003"));
 
 {{index destructuring, "underscore character"}}
 
-The underscore (`_`) binding is ignored and used only to skip the full match element in the array returned by `exec`.
+A associação de underscore (`_`) é ignorada e usada apenas para pular o elemento de correspondência completa no array retornado por `exec`.
 
-## Boundaries and look-ahead
+## Limites e look-ahead
 
 {{index matching, ["regular expression", boundary]}}
 
-Unfortunately, `getDate` will also happily extract a date from the string `"100-1-30000"`. A match may happen anywhere in the string, so in this case, it'll just start at the second character and end at the second-to-last character.
+Infelizmente, `getDate` também extrairá alegremente uma data da string `"100-1-30000"`. Uma correspondência pode acontecer em qualquer lugar da string, então nesse caso ela simplesmente começará no segundo caractere e terminará no penúltimo caractere.
 
 {{index boundary, "caret character", "dollar sign"}}
 
-If we want to enforce that the match must span the whole string, we can add the markers `^` and `$`. The caret matches the start of the input string, whereas the dollar sign matches the end. Thus `/^\d+$/` matches a string consisting entirely of one or more digits, `/^!/` matches any string that starts with an exclamation mark, and `/x^/` does not match any string (there cannot be an `x` before the start of the string).
+Se quisermos impor que a correspondência cubra toda a string, podemos adicionar os marcadores `^` e `$`. O acento circunflexo corresponde ao início da string de entrada, enquanto o cifrão corresponde ao final. Assim, `/^\d+$/` corresponde a uma string composta inteiramente por um ou mais dígitos, `/^!/` corresponde a qualquer string que comece com um ponto de exclamação, e `/x^/` não corresponde a nenhuma string (não pode haver um `x` antes do início da string).
 
 {{index "word boundary", "word character"}}
 
-There is also a `\b` marker that matches _word boundaries_, positions that have a word character on one side, and a nonword character on the other. Unfortunately, these use the same simplistic concept of word characters as `\w` and are therefore not very reliable.
+Também existe um marcador `\b` que corresponde a _limites de palavra_, posições que têm um caractere de palavra de um lado e um caractere que não é de palavra do outro. Infelizmente, eles usam o mesmo conceito simplista de caracteres de palavra que `\w` e, portanto, não são muito confiáveis.
 
-Note that these boundary markers don't match any actual characters. They just enforce that a given condition holds at the place where it appears in the pattern.
-
+Observe que esses marcadores de limite não correspondem a nenhum caractere real. Eles apenas garantem que uma determinada condição seja satisfeita no local onde aparecem no padrão.
 {{index "look-ahead"}}
 
-_Look-ahead_ tests do something similar. They provide a pattern and will make the match fail if the input doesn't match that pattern, but don't actually move the match position forward. They are written between `(?=` and `)`.
+_Testes de look-ahead_ fazem algo semelhante. Eles fornecem um padrão e fazem a correspondência falhar se a entrada não corresponder a esse padrão, mas não avançam de fato a posição da correspondência. Eles são escritos entre `(?=` e `)`.
 
 ```
 console.log(/a(?=e)/.exec("braeburn"));
@@ -406,15 +401,15 @@ console.log(/a(?! )/.exec("a b"));
 // → null
 ```
 
-The `e` in the first example is necessary to match, but is not part of the matched string. The `(?! )` notation expresses a _negative_ look-ahead. This matches only if the pattern in the parentheses _doesn't_ match, causing the second example to match only `a` characters that don't have a space after them.
+O `e` no primeiro exemplo é necessário para corresponder, mas não faz parte da string correspondida. A notação `(?! )` expressa um look-ahead _negativo_. Isso corresponde apenas se o padrão entre parênteses _não_ corresponder, fazendo com que o segundo exemplo corresponda apenas a caracteres `a` que não têm um espaço depois deles.
 
-## Choice patterns
+## Padrões de escolha
 
 {{index branching, ["regular expression", alternatives], "farm example"}}
 
-Say we want to know whether a piece of text contains not only a number but a number followed by one of the words _pig_, _cow_, or _chicken_, or any of their plural forms.
+Digamos que queremos saber se um trecho de texto contém não apenas um número, mas um número seguido por uma das palavras _pig_, _cow_ ou _chicken_, ou qualquer uma de suas formas no plural.
 
-We could write three regular expressions and test them in turn, but there is a nicer way. The ((pipe character)) (`|`) denotes a ((choice)) between the pattern to its left and the pattern to its right. We can use it in expressions like this:
+Poderíamos escrever três expressões regulares e testá-las em sequência, mas há uma maneira mais elegante. O ((caractere pipe)) (`|`) denota uma ((escolha)) entre o padrão à sua esquerda e o padrão à sua direita. Podemos usá-lo em expressões como esta:
 
 ```
 let animalCount = /\d+ (pig|cow|chicken)s?/;
@@ -426,23 +421,23 @@ console.log(animalCount.test("15 pugs"));
 
 {{index [parentheses, "in regular expressions"]}}
 
-Parentheses can be used to limit the part of the pattern to which the pipe operator applies, and you can put multiple such operators next to each other to express a choice between more than two alternatives.
+Parênteses podem ser usados para limitar a parte do padrão à qual o operador pipe se aplica, e você pode colocar vários desses operadores lado a lado para expressar uma escolha entre mais de duas alternativas.
 
-## The mechanics of matching
+## A mecânica da correspondência
 
 {{index ["regular expression", matching], [matching, algorithm], "search problem"}}
 
-Conceptually, when you use `exec` or `test`, the regular expression engine looks for a match in your string by trying to match the expression first from the start of the string, then from the second character, and so on until it finds a match or reaches the end of the string. It'll either return the first match that can be found or fail to find any match at all.
+Conceitualmente, quando você usa `exec` ou `test`, o mecanismo de expressões regulares procura uma correspondência na sua string tentando casar a expressão primeiro a partir do início da string, depois a partir do segundo caractere, e assim por diante até encontrar uma correspondência ou alcançar o fim da string. Ele retornará a primeira correspondência que puder ser encontrada ou falhará em encontrar qualquer correspondência.
 
 {{index ["regular expression", matching], [matching, algorithm]}}
 
-To do the actual matching, the engine treats a regular expression something like a ((flow diagram)). This is the diagram for the livestock expression in the previous example:
+Para fazer a correspondência de fato, o mecanismo trata uma expressão regular como algo semelhante a um ((diagrama de fluxo)). Este é o diagrama para a expressão de animais do exemplo anterior:
 
-{{figure {url: "img/re_pigchickens.svg", alt: "Railroad diagram that first passes through a box labeled 'digit', which has a loop going back from after it to before it, and then a box for a space character. After that, the railroad splits in three, going through boxes for 'pig', 'cow', and 'chicken'. After those it rejoins, and goes through a box labeled 's', which, being optional, also has a railroad that passes it by. Finally, the line reaches the accepting state."}}}
+{{figure {url: "img/re_pigchickens.svg", alt: "Diagrama de trilhos que primeiro passa por uma caixa rotulada 'digit', que tem um loop voltando de depois dela para antes dela, e depois uma caixa para um caractere de espaço. Depois disso, o trilho se divide em três, passando por caixas para 'pig', 'cow' e 'chicken'. Depois disso ele se junta novamente e passa por uma caixa rotulada 's', que, por ser opcional, também tem um trilho que a ignora. Finalmente, a linha alcança o estado de aceitação."}}}
 
 {{index traversal}}
 
-If we can find a path from the left side of the diagram to the right side, our expression matches. We keep a current position in the string, and every time we move through a box, we verify that the part of the string after our current position matches that box.
+Se conseguirmos encontrar um caminho do lado esquerdo do diagrama até o lado direito, nossa expressão corresponde. Mantemos uma posição atual na string, e cada vez que passamos por uma caixa, verificamos se a parte da string após nossa posição atual corresponde àquela caixa.
 
 {{id backtracking}}
 
@@ -450,48 +445,47 @@ If we can find a path from the left side of the diagram to the right side, our e
 
 {{index ["regular expression", backtracking], "binary number", "decimal number", "hexadecimal number", "flow diagram", [matching, algorithm], backtracking}}
 
-The regular expression `/^([01]+b|[\da-f]+h|\d+)$/` matches either a binary number followed by a `b`, a hexadecimal number (that is, base 16, with the letters `a` to `f` standing for the digits 10 to 15) followed by an `h`, or a regular decimal number with no suffix character. This is the corresponding diagram:
+A expressão regular `/^([01]+b|[\da-f]+h|\d+)$/` corresponde a um número binário seguido de um `b`, a um número hexadecimal (ou seja, base 16, com as letras `a` a `f` representando os dígitos 10 a 15) seguido de um `h`, ou a um número decimal comum sem caractere de sufixo. Este é o diagrama correspondente:
 
-{{figure {url: "img/re_number.svg", alt: "Railroad diagram for the regular expression '^([01]+b|\\d+|[\\da-f]+h)$'"}}}
+{{figure {url: "img/re_number.svg", alt: "Diagrama de trilhos para a expressão regular '^([01]+b|\\d+|[\\da-f]+h)$'"}}}
 
 {{index branching}}
 
-When matching this expression, the top (binary) branch will often be entered even though the input does not actually contain a binary number. When matching the string `"103"`, for example, it becomes clear only at the `3` that we are in the wrong branch. The string _does_ match the expression, just not the branch we are currently in.
+Ao corresponder essa expressão, o ramo superior (binário) frequentemente será seguido mesmo quando a entrada na verdade não contém um número binário. Ao corresponder a string `"103"`, por exemplo, só fica claro no `3` que estamos no ramo errado. A string _de fato_ corresponde à expressão, só não ao ramo em que estamos no momento.
 
 {{index backtracking, "search problem"}}
 
-So the matcher _backtracks_. When entering a branch, it remembers its current position (in this case, at the start of the string, just past the first boundary box in the diagram) so that it can go back and try another branch if the current one does not work out. For the string `"103"`, after encountering the `3` character, the matcher starts trying the branch for hexadecimal numbers, which fails again because there is no `h` after the number. It then tries the decimal number branch. This one fits, and a match is reported after all.
+Então o mecanismo faz _backtracking_. Ao entrar em um ramo, ele lembra sua posição atual (neste caso, no início da string, logo após a primeira caixa de limite no diagrama) para poder voltar e tentar outro ramo se o atual não funcionar. Para a string `"103"`, depois de encontrar o caractere `3`, o mecanismo começa a tentar o ramo para números hexadecimais, que falha novamente porque não há um `h` após o número. Em seguida, ele tenta o ramo de número decimal. Este funciona, e uma correspondência é reportada ao final.
 
 {{index [matching, algorithm]}}
 
-The matcher stops as soon as it finds a full match. This means that if multiple branches could potentially match a string, only the first one (ordered by where the branches appear in the regular expression) is used.
+O mecanismo para assim que encontra uma correspondência completa. Isso significa que, se vários ramos puderem potencialmente corresponder a uma string, apenas o primeiro deles (ordenado pela posição em que os ramos aparecem na expressão regular) será usado.
 
-Backtracking also happens for ((repetition)) operators like + and `*`. If you match `/^.*x/` against `"abcxe"`, the `.*` part will first try to consume the whole string. The engine will then realize that it needs an `x` to match the pattern. Since there is no `x` past the end of the string, the star operator tries to match one character less. But the matcher doesn't find an `x` after `abcx` either, so it backtracks again, matching the star operator to just `abc`. _Now_ it finds an `x` where it needs it and reports a successful match from positions 0 to 4.
+O backtracking também acontece para operadores de ((repetição)) como + e `*`. Se você corresponder `/^.*x/` com `"abcxe"`, a parte `.*` primeiro tentará consumir a string inteira. O mecanismo então perceberá que precisa de um `x` para corresponder ao padrão. Como não há um `x` após o fim da string, o operador estrela tenta corresponder um caractere a menos. Mas o mecanismo também não encontra um `x` após `abcx`, então ele faz backtracking novamente, fazendo o operador estrela corresponder apenas a `abc`. _Agora_ ele encontra um `x` onde precisa e reporta uma correspondência bem-sucedida das posições 0 a 4.
 
 {{index performance, complexity}}
 
-It is possible to write regular expressions that will do a _lot_ of backtracking. This problem occurs when a pattern can match a piece of input in many different ways. For example, if we get confused while writing a binary-number regular expression, we might accidentally write something like `/([01]+)+b/`.
+É possível escrever expressões regulares que fazem _muito_ backtracking. Esse problema ocorre quando um padrão pode corresponder a um trecho de entrada de muitas maneiras diferentes. Por exemplo, se nos confundirmos ao escrever uma expressão regular para números binários, podemos acidentalmente escrever algo como `/([01]+)+b/`.
 
-{{figure {url: "img/re_slow.svg", alt: "Railroad diagram for the regular expression '([01]+)+b'",width: "6cm"}}}
+{{figure {url: "img/re_slow.svg", alt: "Diagrama de trilhos para a expressão regular '([01]+)+b'",width: "6cm"}}}
+{{index "laço interno", [aninhamento, "em regexps"]}}
 
-{{index "inner loop", [nesting, "in regexps"]}}
+Se isso tentar corresponder a alguma longa sequência de zeros e uns sem um caractere _b_ no final, o mecanismo primeiro percorre o laço interno até ficar sem dígitos. Então percebe que não há _b_, então retrocede uma posição, passa pelo laço externo uma vez e desiste novamente, tentando retroceder para fora do laço interno mais uma vez. Ele continuará tentando todas as rotas possíveis através desses dois laços. Isso significa que a quantidade de trabalho _dobra_ a cada caractere adicional. Mesmo com apenas algumas dezenas de caracteres, a correspondência resultante levará praticamente uma eternidade.
 
-If that tries to match some long series of zeros and ones with no trailing _b_ character, the matcher first goes through the inner loop until it runs out of digits. Then it notices there is no _b_, so it backtracks one position, goes through the outer loop once, and gives up again, trying to backtrack out of the inner loop once more. It will continue to try every possible route through these two loops. This means the amount of work _doubles_ with each additional character. For even just a few dozen characters, the resulting match will take practically forever.
+## O método replace
 
-## The replace method
+{{index "método replace", "expressão regular"}}
 
-{{index "replace method", "regular expression"}}
-
-String values have a `replace` method that can be used to replace part of the string with another string.
+Valores do tipo String têm um método `replace` que pode ser usado para substituir parte da string por outra string.
 
 ```
 console.log("papa".replace("p", "m"));
 // → mapa
 ```
 
-{{index ["regular expression", flags], ["regular expression", global]}}
+{{index ["expressão regular", flags], ["expressão regular", global]}}
 
-The first argument can also be a regular expression, in which case the first match of the regular expression is replaced. When a `g` option (for _global_) is added after the regular expression, _all_ matches in the string will be replaced, not just the first.
+O primeiro argumento também pode ser uma expressão regular, caso em que a primeira correspondência da expressão regular é substituída. Quando uma opção `g` (de _global_) é adicionada após a expressão regular, _todas_ as correspondências na string serão substituídas, não apenas a primeira.
 
 ```
 console.log("Borobudur".replace(/[ou]/, "a"));
@@ -500,9 +494,9 @@ console.log("Borobudur".replace(/[ou]/g, "a"));
 // → Barabadar
 ```
 
-{{index grouping, "capture group", "dollar sign", "replace method", ["regular expression", grouping]}}
+{{index agrupamento, "grupo de captura", "sinal de dólar", "método replace", ["expressão regular", agrupamento]}}
 
-The real power of using regular expressions with `replace` comes from the fact that we can refer to matched groups in the replacement string. For example, say we have a big string containing the names of people, one name per line, in the format `Lastname, Firstname`. If we want to swap these names and remove the comma to get a `Firstname Lastname` format, we can use the following code:
+O verdadeiro poder de usar expressões regulares com `replace` vem do fato de que podemos nos referir a grupos correspondentes na string de substituição. Por exemplo, digamos que temos uma grande string contendo os nomes de pessoas, um nome por linha, no formato `Lastname, Firstname`. Se quisermos inverter esses nomes e remover a vírgula para obter um formato `Firstname Lastname`, podemos usar o seguinte código:
 
 ```
 console.log(
@@ -513,19 +507,19 @@ console.log(
 //   Robin Milner
 ```
 
-The `$1` and `$2` in the replacement string refer to the parenthesized groups in the pattern. `$1` is replaced by the text that matched against the first group, `$2` by the second, and so on, up to `$9`. The whole match can be referred to with `$&`.
+O `$1` e `$2` na string de substituição referem-se aos grupos entre parênteses no padrão. `$1` é substituído pelo texto que correspondeu ao primeiro grupo, `$2` pelo segundo, e assim por diante, até `$9`. A correspondência completa pode ser referida com `$&`.
 
-{{index [function, "higher-order"], grouping, "capture group"}}
+{{index [função, "ordem superior"], agrupamento, "grupo de captura"}}
 
-It is possible to pass a function—rather than a string—as the second argument to `replace`. For each replacement, the function will be called with the matched groups (as well as the whole match) as arguments, and its return value will be inserted into the new string.
+É possível passar uma função—em vez de uma string—como o segundo argumento para `replace`. Para cada substituição, a função será chamada com os grupos correspondentes (bem como a correspondência completa) como argumentos, e seu valor de retorno será inserido na nova string.
 
-Here's an example:
+Aqui está um exemplo:
 
 ```
 let stock = "1 lemon, 2 cabbages, and 101 eggs";
 function minusOne(match, amount, unit) {
   amount = Number(amount) - 1;
-  if (amount == 1) { // only one left, remove the 's'
+  if (amount == 1) { // apenas um restante, remover o 's'
     unit = unit.slice(0, unit.length - 1);
   } else if (amount == 0) {
     amount = "no";
@@ -536,16 +530,15 @@ console.log(stock.replace(/(\d+) (\p{L}+)/gu, minusOne));
 // → no lemon, 1 cabbage, and 100 eggs
 ```
 
-This code takes a string, finds all occurrences of a number followed by an alphanumeric word, and returns a string that has one less of every such quantity.
+Este código pega uma string, encontra todas as ocorrências de um número seguido por uma palavra alfanumérica e retorna uma string que tem uma unidade a menos de cada quantidade desse tipo.
 
-The `(\d+)` group ends up as the `amount` argument to the function, and the `(\p{L}+)` group gets bound to `unit`. The function converts `amount` to a number—which always works, since it matched `\d+` earlier—and makes some adjustments in case there is only one or zero left.
+O grupo `(\d+)` acaba sendo passado como o argumento `amount` para a função, e o grupo `(\p{L}+)` é associado a `unit`. A função converte `amount` em número—o que sempre funciona, já que ele correspondeu a `\d+` anteriormente—e faz alguns ajustes caso reste apenas um ou zero.
 
-## Greed
+## Ganância
 
-{{index greed, "regular expression"}}
+{{index ganância, "expressão regular"}}
 
-We can use `replace` to write a function that removes all ((comment))s from a piece of JavaScript ((code)). Here is a first attempt:
-
+Podemos usar `replace` para escrever uma função que remove todos os ((comentário))s de um trecho de ((código)) JavaScript. Aqui está uma primeira tentativa:
 ```{test: wrap}
 function stripComments(code) {
   return code.replace(/\/\/.*|\/\*[^]*\*\//g, "");
@@ -560,17 +553,17 @@ console.log(stripComments("1 /* a */+/* b */ 1"));
 
 {{index "period character", "slash character", "newline character", "empty set", "block comment", "line comment"}}
 
-The part before the `|` operator matches two slash characters followed by any number of non-newline characters. The part for multiline comments is more involved. We use `[^]` (any character that is not in the empty set of characters) as a way to match any character. We cannot just use a period here because block comments can continue on a new line, and the period character does not match newline characters.
+A parte antes do operador `|` corresponde a dois caracteres de barra seguidos por qualquer número de caracteres que não sejam de nova linha. A parte para comentários multilinha é mais complexa. Usamos `[^]` (qualquer caractere que não está no conjunto vazio de caracteres) como uma forma de corresponder a qualquer caractere. Não podemos simplesmente usar um ponto aqui porque comentários de bloco podem continuar em uma nova linha, e o caractere ponto não corresponde a caracteres de nova linha.
 
-But the output for the last line appears to have gone wrong. Why?
+Mas a saída da última linha parece ter dado errado. Por quê?
 
 {{index backtracking, greed, "regular expression"}}
 
-The `[^]*` part of the expression, as I described in the section on backtracking, will first match as much as it can. If that causes the next part of the pattern to fail, the matcher moves back one character and tries again from there. In the example, the matcher first tries to match the whole rest of the string and then moves back from there. It will find an occurrence of `*/` after going back four characters and match that. This is not what we wanted—the intention was to match a single comment, not to go all the way to the end of the code and find the end of the last block comment.
+A parte `[^]*` da expressão, como descrevi na seção sobre backtracking, primeiro vai corresponder ao máximo que puder. Se isso fizer com que a próxima parte do padrão falhe, o mecanismo de correspondência volta um caractere e tenta novamente a partir daí. No exemplo, o mecanismo primeiro tenta corresponder a todo o restante da string e então começa a voltar. Ele encontrará uma ocorrência de `*/` depois de voltar quatro caracteres e fará a correspondência ali. Isso não é o que queríamos—a intenção era corresponder a um único comentário, não ir até o final do código e encontrar o fim do último comentário de bloco.
 
-Because of this behavior, we say the repetition operators (`+`, `*`, `?`, and `{}`) are _((greed))y_, meaning they match as much as they can and backtrack from there. If you put a ((question mark)) after them (`+?`, `*?`, `??`, `{}?`), they become nongreedy and start by matching as little as possible, matching more only when the remaining pattern does not fit the smaller match.
+Por causa desse comportamento, dizemos que os operadores de repetição (`+`, `*`, `?` e `{}`) são _((ganancios))os_, o que significa que eles correspondem ao máximo que puderem e depois fazem backtracking. Se você colocar um ((ponto de interrogação)) depois deles (`+?`, `*?`, `??`, `{}?`), eles se tornam não gananciosos e começam correspondendo ao mínimo possível, correspondendo mais apenas quando o restante do padrão não se encaixa na correspondência menor.
 
-And that is exactly what we want in this case. By having the star match the smallest stretch of characters that brings us to a `*/`, we consume one block comment and nothing more.
+E é exatamente isso que queremos neste caso. Fazendo o asterisco corresponder ao menor trecho de caracteres que nos leve a um `*/`, consumimos um comentário de bloco e nada mais.
 
 ```{test: wrap}
 function stripComments(code) {
@@ -580,13 +573,13 @@ console.log(stripComments("1 /* a */+/* b */ 1"));
 // → 1 + 1
 ```
 
-A lot of ((bug))s in ((regular expression)) programs can be traced to unintentionally using a greedy operator where a nongreedy one would work better. When using a ((repetition)) operator, prefer the nongreedy variant.
+Muitos ((bug))s em programas com ((regular expression)) podem ser rastreados até o uso não intencional de um operador ganancioso onde um não ganancioso funcionaria melhor. Ao usar um operador de ((repetição)), prefira a variante não gananciosa.
 
-## Dynamically creating RegExp objects
+## Criando objetos RegExp dinamicamente
 
 {{index ["regular expression", creation], "underscore character", "RegExp class"}}
 
-In some cases you may not know the exact ((pattern)) you need to match against when you are writing your code. Say you want to test for the user's name in a piece of text. You can build up a string and use the `RegExp` ((constructor)) on that.
+Em alguns casos, você pode não saber o ((padrão)) exato contra o qual precisa corresponder quando está escrevendo seu código. Digamos que você queira testar o nome do usuário em um trecho de texto. Você pode montar uma string e usar o ((construtor)) `RegExp` nela.
 
 ```
 let name = "harry";
@@ -597,13 +590,13 @@ console.log(regexp.test("Harry is a dodgy character."));
 
 {{index ["regular expression", flags], ["backslash character", "in regular expressions"]}}
 
-When creating the `\s` part of the string, we have to use two backslashes because we are writing them in a normal string, not a slash-enclosed regular expression. The second argument to the `RegExp` constructor contains the options for the regular expression—in this case, `"gi"` for global and case insensitive.
+Ao criar a parte `\s` da string, precisamos usar duas barras invertidas porque estamos escrevendo em uma string normal, não em uma expressão regular delimitada por barras. O segundo argumento do construtor `RegExp` contém as opções para a expressão regular—neste caso, `"gi"` para global e insensível a maiúsculas e minúsculas.
 
-But what if the name is `"dea+hl[]rd"` because our user is a ((nerd))y teenager? That would result in a nonsensical regular expression that won't actually match the user's name.
+Mas e se o nome for `"dea+hl[]rd"` porque nosso usuário é um adolescente ((nerd))? Isso resultaria em uma expressão regular sem sentido que não corresponderia de fato ao nome do usuário.
 
 {{index ["backslash character", "in regular expressions"], [escaping, "in regexps"], ["regular expression", escaping]}}
 
-To work around this, we can add backslashes before any character that has a special meaning.
+Para contornar isso, podemos adicionar barras invertidas antes de qualquer caractere que tenha um significado especial.
 
 ```
 let name = "dea+hl[]rd";
@@ -615,12 +608,11 @@ console.log(regexp.test(text));
 // → true
 ```
 
-## The search method
+## O método search
 
 {{index ["regular expression", methods], "indexOf method", "search method"}}
 
-While the `indexOf` method on strings cannot be called with a regular expression, there is another method, `search`, that does expect a regular expression. Like `indexOf`, it returns the first index on which the expression was found, or -1 when it wasn't found.
-
+Enquanto o método `indexOf` em strings não pode ser chamado com uma expressão regular, existe outro método, `search`, que espera uma expressão regular. Assim como `indexOf`, ele retorna o primeiro índice em que a expressão foi encontrada, ou -1 quando não foi encontrada.
 ```
 console.log("  word".search(/\S/));
 // → 2
@@ -628,21 +620,21 @@ console.log("    ".search(/\S/));
 // → -1
 ```
 
-Unfortunately, there is no way to indicate that the match should start at a given offset (like we can with the second argument to `indexOf`), which would often be useful.
+Infelizmente, não há uma maneira de indicar que a correspondência deve começar em um deslocamento específico (como podemos com o segundo argumento de `indexOf`), o que frequentemente seria útil.
 
-## The lastIndex property
+## A propriedade lastIndex
 
 {{index "exec method", "regular expression"}}
 
-The `exec` method similarly does not provide a convenient way to start searching from a given position in the string. But it does provide an *in*convenient way.
+O método `exec` de forma semelhante não fornece uma maneira conveniente de iniciar a busca a partir de uma posição específica na string. Mas ele fornece uma maneira *in*conveniente.
 
 {{index ["regular expression", matching], matching, "source property", "lastIndex property"}}
 
-Regular expression objects have properties. One such property is `source`, which contains the string that expression was created from. Another property is `lastIndex`, which controls, in some limited circumstances, where the next match will start.
+Objetos de expressão regular possuem propriedades. Uma dessas propriedades é `source`, que contém a string a partir da qual a expressão foi criada. Outra propriedade é `lastIndex`, que controla, em algumas circunstâncias limitadas, onde a próxima correspondência começará.
 
 {{index [interface, design], "exec method", ["regular expression", global]}}
 
-Those circumstances are that the regular expression must have the global (`g`) or sticky (`y`) option enabled, and the match must happen through the `exec` method. Again, a less confusing solution would have been to just allow an extra argument to be passed to `exec`, but confusion is an essential feature of JavaScript's regular expression interface.
+Essas circunstâncias são que a expressão regular deve ter a opção global (`g`) ou sticky (`y`) habilitada, e a correspondência deve acontecer através do método `exec`. Novamente, uma solução menos confusa teria sido simplesmente permitir um argumento extra para ser passado ao `exec`, mas a confusão é uma característica essencial da interface de expressões regulares do JavaScript.
 
 ```
 let pattern = /y/g;
@@ -656,9 +648,9 @@ console.log(pattern.lastIndex);
 
 {{index "side effect", "lastIndex property"}}
 
-If the match was successful, the call to `exec` automatically updates the `lastIndex` property to point after the match. If no match was found, `lastIndex` is set back to 0, which is also the value it has in a newly constructed regular expression object.
+Se a correspondência for bem-sucedida, a chamada a `exec` atualiza automaticamente a propriedade `lastIndex` para apontar para depois da correspondência. Se nenhuma correspondência for encontrada, `lastIndex` é redefinido para 0, que também é o valor que ela tem em um objeto de expressão regular recém-construído.
 
-The difference between the global and the sticky options is that when sticky is enabled, the match will succeed only if it starts directly at `lastIndex`, whereas with global, it will search ahead for a position where a match can start.
+A diferença entre as opções global e sticky é que, quando sticky está habilitada, a correspondência só terá sucesso se começar diretamente em `lastIndex`, enquanto com global, ela irá procurar adiante por uma posição onde uma correspondência possa começar.
 
 ```
 let global = /abc/g;
@@ -671,7 +663,7 @@ console.log(sticky.exec("xyz abc"));
 
 {{index bug}}
 
-When using a shared regular expression value for multiple `exec` calls, these automatic updates to the `lastIndex` property can cause problems. Your regular expression might be accidentally starting at an index left over from a previous call.
+Ao usar um valor de expressão regular compartilhado para múltiplas chamadas de `exec`, essas atualizações automáticas na propriedade `lastIndex` podem causar problemas. Sua expressão regular pode estar começando acidentalmente em um índice deixado por uma chamada anterior.
 
 ```
 let digit = /\d/g;
@@ -683,19 +675,19 @@ console.log(digit.exec("and now: 1"));
 
 {{index ["regular expression", global], "match method"}}
 
-Another interesting effect of the global option is that it changes the way the `match` method on strings works. When called with a global expression, instead of returning an array similar to that returned by `exec`, `match` will find _all_ matches of the pattern in the string and return an array containing the matched strings.
+Outro efeito interessante da opção global é que ela altera a forma como o método `match` em strings funciona. Quando chamado com uma expressão global, em vez de retornar um array semelhante ao retornado por `exec`, `match` irá encontrar _todas_ as correspondências do padrão na string e retornar um array contendo as strings correspondentes.
 
 ```
 console.log("Banana".match(/an/g));
 // → ["an", "an"]
 ```
 
-So be cautious with global regular expressions. The cases where they are necessary—calls to `replace` and places where you want to explicitly use `lastIndex`—are typically the situations where you want to use them.
+Portanto, tenha cuidado com expressões regulares globais. Os casos em que elas são necessárias—chamadas a `replace` e situações em que você quer usar explicitamente `lastIndex`—geralmente são exatamente os casos em que você vai querer usá-las.
 
 {{index "lastIndex property", "exec method", loop}}
 
-A common thing to do is to find all the matches of a regular expression in a string. We can do this by using the `matchAll` method.
-
+Uma coisa comum a fazer é encontrar todas as correspondências de uma expressão regular em uma string. Podemos fazer isso usando o método `matchAll`.
+```
 ```
 let input = "A string with 3 numbers in it... 42 and 88.";
 let matches = input.matchAll(/\d+/g);
@@ -709,14 +701,14 @@ for (let match of matches) {
 
 {{index ["regular expression", global]}}
 
-This method returns an array of match arrays. The regular expression given to `matchAll` _must_ have `g` enabled.
+Este método retorna um array de arrays de correspondência. A expressão regular fornecida para `matchAll` _deve_ ter `g` habilitado.
 
 {{id ini}}
-## Parsing an INI file
+## Fazendo parsing de um arquivo INI
 
 {{index comment, "file format", "enemies example", "INI file"}}
 
-To conclude the chapter, we'll look at a problem that calls for ((regular expression))s. Imagine we are writing a program to automatically collect information about our enemies from the ((internet)). (We will not actually write that program here, just the part that reads the ((configuration)) file. Sorry.) The configuration file looks like this:
+Para concluir o capítulo, vamos analisar um problema que exige ((expressões regulares)). Imagine que estamos escrevendo um programa para coletar automaticamente informações sobre nossos inimigos da ((internet)). (Na verdade não vamos escrever esse programa aqui, apenas a parte que lê o arquivo de ((configuração)). Desculpe.) O arquivo de configuração se parece com isto:
 
 ```{lang: "null"}
 searchengine=https://duckduckgo.com/?q=$1
@@ -737,21 +729,21 @@ outputdir=/home/marijn/enemies/davaeorn
 
 {{index grammar}}
 
-The exact rules for this format—which is a widely used file format, usually called an _INI_ file—are as follows:
+As regras exatas para esse formato—que é um formato de arquivo amplamente utilizado, geralmente chamado de arquivo _INI_—são as seguintes:
 
-- Blank lines and lines starting with semicolons are ignored.
+- Linhas em branco e linhas que começam com ponto e vírgula são ignoradas.
 
-- Lines wrapped in `[` and `]` start a new ((section)).
+- Linhas envolvidas por `[` e `]` iniciam uma nova ((seção)).
 
-- Lines containing an alphanumeric identifier followed by an `=`   character add a setting to the current section.
+- Linhas contendo um identificador alfanumérico seguido por um caractere `=` adicionam uma configuração à seção atual.
 
-- Anything else is invalid.
+- Qualquer outra coisa é inválida.
 
-Our task is to convert a string like this into an object whose properties hold strings for settings written before the first section header and subobjects for sections, with those subobjects holding the section's settings.
+Nossa tarefa é converter uma string como essa em um objeto cujas propriedades contenham strings para configurações escritas antes do primeiro cabeçalho de seção e subobjetos para seções, com esses subobjetos contendo as configurações da seção.
 
 {{index "carriage return", "line break", "newline character"}}
 
-Since the format has to be processed ((line)) by line, splitting up the file into separate lines is a good start. We saw the `split` method in [Chapter ?](data#split). Some operating systems, however, use not just a newline character to separate lines but a carriage return character followed by a newline (`"\r\n"`). Given that the `split` method also allows a regular expression as its argument, we can use a regular expression like `/\r?\n/` to split in a way that allows both `"\n"` and `"\r\n"` between lines.
+Como o formato precisa ser processado ((linha)) por linha, dividir o arquivo em linhas separadas é um bom começo. Vimos o método `split` no [Capítulo ?](data#split). Alguns sistemas operacionais, no entanto, usam não apenas um caractere de nova linha para separar linhas, mas um caractere de retorno de carro seguido por uma nova linha (`"\r\n"`). Considerando que o método `split` também permite uma expressão regular como argumento, podemos usar uma expressão regular como `/\r?\n/` para dividir de uma forma que aceite tanto `"\n"` quanto `"\r\n"` entre linhas.
 
 ```{startCode: true}
 function parseINI(string) {
@@ -770,7 +762,7 @@ function parseINI(string) {
   };
   return result;
 }
-
+```
 console.log(parseINI(`
 name=Vasilis
 [address]
@@ -780,25 +772,25 @@ city=Tessaloniki`));
 
 {{index "parseINI function", parsing}}
 
-The code goes over the file's lines and builds up an object. Properties at the top are stored directly into that object, whereas properties found in sections are stored in a separate section object. The `section` binding points at the object for the current section.
+O código percorre as linhas do arquivo e constrói um objeto. Propriedades no topo são armazenadas diretamente nesse objeto, enquanto propriedades encontradas em seções são armazenadas em um objeto de seção separado. A variável `section` aponta para o objeto da seção atual.
 
-There are two kinds of significant lines—section headers or property lines. When a line is a regular property, it is stored in the current section. When it is a section header, a new section object is created, and `section` is set to point at it.
+Existem dois tipos de linhas significativas—cabeçalhos de seção ou linhas de propriedade. Quando uma linha é uma propriedade comum, ela é armazenada na seção atual. Quando é um cabeçalho de seção, um novo objeto de seção é criado, e `section` passa a apontar para ele.
 
 {{index "caret character", "dollar sign", boundary}}
 
-Note the recurring use of `^` and `$` to make sure the expression matches the whole line, not just part of it. Leaving these out results in code that mostly works but behaves strangely for some input, which can be a difficult bug to track down.
+Observe o uso recorrente de `^` e `$` para garantir que a expressão corresponda à linha inteira, não apenas a parte dela. Deixar esses elementos de fora resulta em código que na maior parte funciona, mas se comporta de forma estranha para algumas entradas, o que pode ser um bug difícil de rastrear.
 
 {{index "if keyword", assignment, ["= operator", "as expression"]}}
 
-The pattern `if (match = string.match(...))` makes use of the fact that the value of an ((assignment)) expression (`=`) is the assigned value. You often aren't sure that your call to `match` will succeed, so you can access the resulting object only inside an `if` statement that tests for this. To not break the pleasant chain of `else if` forms, we assign the result of the match to a binding and immediately use that assignment as the test for the `if` statement.
+O padrão `if (match = string.match(...))` faz uso do fato de que o valor de uma expressão de ((atribuição)) (`=`) é o valor atribuído. Muitas vezes você não tem certeza de que sua chamada a `match` terá sucesso, então só pode acessar o objeto resultante dentro de uma instrução `if` que testa isso. Para não quebrar a cadeia agradável de formas `else if`, atribuímos o resultado da correspondência a uma variável e imediatamente usamos essa atribuição como o teste da instrução `if`.
 
 {{index [parentheses, "in regular expressions"]}}
 
-If a line is not a section header or a property, the function checks whether it is a comment or an empty line using the expression `/^\s*(;|$)/` to match lines that either contain only whitespace, or whitespace followed by a semicolon (making the rest of the line a comment). When a line doesn't match any of the expected forms, the function throws an exception.
+Se uma linha não for um cabeçalho de seção nem uma propriedade, a função verifica se ela é um comentário ou uma linha vazia usando a expressão `/^\s*(;|$)/` para corresponder linhas que contêm apenas espaços em branco, ou espaços em branco seguidos de um ponto e vírgula (tornando o restante da linha um comentário). Quando uma linha não corresponde a nenhuma das formas esperadas, a função lança uma exceção.
 
-## Code units and characters
+## Unidades de código e caracteres
 
-Another design mistake that's been standardized in JavaScript regular expressions is that by default, operators like `.` or `?` work on code units (as discussed in [Chapter ?](higher_order#code_units)), not actual characters. This means characters that are composed of two code units behave strangely.
+Outro erro de design que foi padronizado nas expressões regulares do JavaScript é que, por padrão, operadores como `.` ou `?` funcionam sobre unidades de código (como discutido no [Capítulo ?](higher_order#code_units)), não caracteres reais. Isso significa que caracteres compostos por duas unidades de código se comportam de forma estranha.
 
 ```
 console.log(/🍎{3}/.test("🍎🍎🍎"));
@@ -809,9 +801,9 @@ console.log(/<.>/u.test("<🌹>"));
 // → true
 ```
 
-The problem is that the 🍎 in the first line is treated as two code units, and `{3}` is applied only to the second unit. Similarly, the dot matches a single code unit, not the two that make up the rose ((emoji)).
+O problema é que o 🍎 na primeira linha é tratado como duas unidades de código, e `{3}` é aplicado apenas à segunda unidade. Da mesma forma, o ponto corresponde a uma única unidade de código, não às duas que formam o ((emoji)) de rosa.
 
-You must add the `u` (Unicode) option to your regular expression to make it treat such characters properly.
+Você deve adicionar a opção `u` (Unicode) à sua expressão regular para que ela trate esses caracteres corretamente.
 
 ```
 console.log(/🍎{3}/u.test("🍎🍎🍎"));
@@ -820,65 +812,64 @@ console.log(/🍎{3}/u.test("🍎🍎🍎"));
 
 {{id summary_regexp}}
 
-## Summary
+## Resumo
 
-Regular expressions are objects that represent patterns in strings. They use their own language to express these patterns.
+Expressões regulares são objetos que representam padrões em strings. Elas usam sua própria linguagem para expressar esses padrões.
 
 {{table {cols: [1, 5]}}}
 
-| `/abc/`     | A sequence of characters
-| `/[abc]/`   | Any character from a set of characters
-| `/[^abc]/`  | Any character _not_ in a set of characters
-| `/[0-9]/`   | Any character in a range of characters
-| `/x+/`      | One or more occurrences of the pattern `x`
-| `/x+?/`     | One or more occurrences, nongreedy
-| `/x*/`      | Zero or more occurrences
-| `/x?/`      | Zero or one occurrence
-| `/x{2,4}/`  | Two to four occurrences
-| `/(abc)/`   | A group
-| `/a|b|c/`   | Any one of several patterns
-| `/\d/`      | Any digit character
-| `/\w/`      | An alphanumeric character ("word character")
-| `/\s/`      | Any whitespace character
-| `/./`       | Any character except newlines
-| `/\p{L}/u`  | Any letter character
-| `/^/`       | Start of input
-| `/$/`       | End of input
-| `/(?=a)/`   | A look-ahead test
+| `/abc/`     | Uma sequência de caracteres
+| `/[abc]/`   | Qualquer caractere de um conjunto de caracteres
+| `/[^abc]/`  | Qualquer caractere _não_ presente em um conjunto de caracteres
+| `/[0-9]/`   | Qualquer caractere em um intervalo de caracteres
+| `/x+/`      | Uma ou mais ocorrências do padrão `x`
+| `/x+?/`     | Uma ou mais ocorrências, não guloso
+| `/x*/`      | Zero ou mais ocorrências
+| `/x?/`      | Zero ou uma ocorrência
+| `/x{2,4}/`  | De duas a quatro ocorrências
+| `/(abc)/`   | Um grupo
+| `/a|b|c/`   | Qualquer um entre vários padrões
+| `/\d/`      | Qualquer dígito
+| `/\w/`      | Um caractere alfanumérico ("caractere de palavra")
+| `/\s/`      | Qualquer caractere de espaço em branco
+| `/./`       | Qualquer caractere exceto quebras de linha
+| `/\p{L}/u`  | Qualquer letra
+| `/^/`       | Início da entrada
+| `/$/`       | Fim da entrada
+| `/(?=a)/`   | Um teste de antecipação (look-ahead)
 
-A regular expression has a method `test` to test whether a given string matches it. It also has a method `exec` that, when a match is found, returns an array containing all matched groups. Such an array has an `index` property that indicates where the match started.
+Uma expressão regular possui um método `test` para verificar se uma determinada string corresponde a ela. Ela também possui um método `exec` que, quando uma correspondência é encontrada, retorna um array contendo todos os grupos correspondentes. Esse array possui uma propriedade `index` que indica onde a correspondência começou.
 
-Strings have a `match` method to match them against a regular expression and a `search` method to search for one, returning only the starting position of the match. Their `replace` method can replace matches of a pattern with a replacement string or function.
+Strings possuem um método `match` para compará-las com uma expressão regular e um método `search` para procurar por uma, retornando apenas a posição inicial da correspondência. O método `replace` delas pode substituir correspondências de um padrão por uma string ou função de substituição.
+Expressões regulares podem ter opções, que são escritas após a barra de fechamento. A opção `i` torna a correspondência insensível a maiúsculas e minúsculas. A opção `g` torna a expressão _global_, o que, entre outras coisas, faz com que o método `replace` substitua todas as ocorrências em vez de apenas a primeira. A opção `y` torna a expressão aderente, o que significa que ela não irá procurar adiante e pular parte da string ao buscar uma correspondência. A opção `u` ativa o modo Unicode, que habilita a sintaxe `\p` e corrige vários problemas relacionados ao tratamento de caracteres que ocupam duas unidades de código.
 
-Regular expressions can have options, which are written after the closing slash. The `i` option makes the match case insensitive. The `g` option makes the expression _global_, which, among other things, causes the `replace` method to replace all instances instead of just the first. The `y` option makes and expression sticky, which means that it will not search ahead and skip part of the string when looking for a match. The `u` option turns on Unicode mode, which enables `\p` syntax and fixes a number of problems around the handling of characters that take up two code units.
+Expressões regulares são uma ((ferramenta)) poderosa com um cabo estranho. Elas simplificam enormemente algumas tarefas, mas podem rapidamente se tornar incontroláveis quando aplicadas a problemas complexos. Parte de saber usá-las é resistir à tentação de forçar coisas nelas que elas não conseguem expressar de forma clara.
 
-Regular expressions are a sharp ((tool)) with an awkward handle. They simplify some tasks tremendously but can quickly become unmanageable when applied to complex problems. Part of knowing how to use them is resisting the urge to try to shoehorn things into them that they cannot cleanly express.
-
-## Exercises
+## Exercícios
 
 {{index debugging, bug}}
 
-It is almost unavoidable that, in the course of working on these exercises, you will get confused and frustrated by some regular expression's inexplicable ((behavior)). Sometimes it helps to enter your expression into an online tool like [_debuggex.com_](https://www.debuggex.com) to see whether its visualization corresponds to what you intended and to ((experiment)) with the way it responds to various input strings.
+É quase inevitável que, no decorrer do trabalho nestes exercícios, você fique confuso e frustrado com algum ((comportamento)) inexplicável de uma expressão regular. Às vezes ajuda inserir sua expressão em uma ferramenta online como [_debuggex.com_](https://www.debuggex.com) para ver se a visualização corresponde ao que você pretendia e para ((experimentar)) a forma como ela responde a várias strings de entrada.
 
-### Regexp golf
+### Golfe de regexp
 
 {{index "program size", "code golf", "regexp golf (exercise)"}}
 
-_Code golf_ is a term used for the game of trying to express a particular program in as few characters as possible. Similarly, _regexp golf_ is the practice of writing as tiny a regular expression as possible to match a given pattern and _only_ that pattern.
+_Code golf_ é um termo usado para o jogo de tentar expressar um programa específico com o menor número possível de caracteres. Da mesma forma, _regexp golf_ é a prática de escrever a menor expressão regular possível para corresponder a um padrão dado e _apenas_ a esse padrão.
 
 {{index boundary, matching}}
 
-For each of the following items, write a ((regular expression)) to test whether the given pattern occurs in a string. The regular expression should match only strings containing the pattern. When your expression works, see whether you can make it any smaller.
+Para cada um dos itens a seguir, escreva uma ((expressão regular)) para testar se o padrão fornecido ocorre em uma string. A expressão regular deve corresponder apenas a strings que contenham o padrão. Quando sua expressão funcionar, veja se você consegue deixá-la ainda menor.
 
- 1. _car_ and _cat_
- 2. _pop_ and _prop_
- 3. _ferret_, _ferry_, and _ferrari_
- 4. Any word ending in _ious_
- 5. A whitespace character followed by a period, comma, colon, or semicolon
- 6. A word longer than six letters
- 7. A word without the letter _e_ (or _E_)
+ 1. _car_ e _cat_
+ 2. _pop_ e _prop_
+ 3. _ferret_, _ferry_ e _ferrari_
+ 4. Qualquer palavra terminando em _ious_
+ 5. Um caractere de espaço em branco seguido por um ponto, vírgula, dois-pontos ou ponto e vírgula
+ 6. Uma palavra com mais de seis letras
+ 7. Uma palavra sem a letra _e_ (ou _E_)
 
-Refer to the table in the [chapter summary](regexp#summary_regexp) for help. Test each solution with a few test strings.
+Consulte a tabela no [resumo do capítulo](regexp#summary_regexp) para ajuda. Teste cada solução com algumas strings de teste.
 
 {{if interactive
 ```
@@ -927,15 +918,14 @@ function verify(regexp, yes, no) {
 
 if}}
 
-### Quoting style
+### Estilo de citação
+{{index "estilo de citação (exercício)", "caractere de aspas simples", "caractere de aspas duplas"}}
 
-{{index "quoting style (exercise)", "single-quote character", "double-quote character"}}
+Imagine que você escreveu uma história e usou ((aspas)) simples ao longo de todo o texto para marcar trechos de diálogo. Agora você quer substituir todas as aspas de diálogo por aspas duplas, mantendo as aspas simples usadas em contrações como _aren't_.
 
-Imagine you have written a story and used single ((quotation mark))s throughout to mark pieces of dialogue. Now you want to replace all the dialogue quotes with double quotes, while keeping the single quotes used in contractions like _aren't_.
+{{index "método replace"}}
 
-{{index "replace method"}}
-
-Think of a pattern that distinguishes these two kinds of quote usage and craft a call to the `replace` method that does the proper replacement.
+Pense em um padrão que diferencie esses dois tipos de uso de aspas e construa uma chamada ao método `replace` que faça a substituição correta.
 
 {{if interactive
 ```{test: no}
@@ -948,21 +938,21 @@ if}}
 
 {{hint
 
-{{index "quoting style (exercise)", boundary}}
+{{index "estilo de citação (exercício)", limite}}
 
-The most obvious solution is to replace only quotes with a nonletter character on at least one side—something like `/\P{L}'|'\P{L}/u`. But you also have to take the start and end of the line into account.
+A solução mais óbvia é substituir apenas aspas com um caractere não alfabético em pelo menos um dos lados—algo como `/\P{L}'|'\P{L}/u`. Mas você também precisa levar em conta o início e o fim da linha.
 
-{{index grouping, "replace method", [parentheses, "in regular expressions"]}}
+{{index agrupamento, "método replace", [parênteses, "em expressões regulares"]}}
 
-In addition, you must ensure that the replacement also includes the characters that were matched by the `\P{L}` pattern so that those are not dropped. This can be done by wrapping them in parentheses and including their groups in the replacement string (`$1`, `$2`). Groups that are not matched will be replaced by nothing.
+Além disso, você deve garantir que a substituição também inclua os caracteres que foram correspondidos pelo padrão `\P{L}`, para que eles não sejam removidos. Isso pode ser feito envolvendo-os em parênteses e incluindo seus grupos na string de substituição (`$1`, `$2`). Grupos que não forem correspondidos serão substituídos por nada.
 
 hint}}
 
-### Numbers again
+### Números novamente
 
-{{index sign, "fractional number", [syntax, number], minus, "plus character", exponent, "scientific notation", "period character"}}
+{{index sinal, "número fracionário", [sintaxe, número], menos, "caractere de mais", expoente, "notação científica", "caractere de ponto"}}
 
-Write an expression that matches only JavaScript-style ((number))s. It must support an optional minus _or_ plus sign in front of the number, the decimal dot, and exponent notation—`5e-3` or `1E10`—again with an optional sign in front of the exponent. Also note that it is not necessary for there to be digits in front of or after the dot, but the number cannot be a dot alone. That is, `.5` and `5.` are valid JavaScript numbers, but a lone dot isn't.
+Escreva uma expressão que corresponda apenas a ((número))s no estilo JavaScript. Ela deve suportar um sinal de menos _ou_ mais opcional na frente do número, o ponto decimal e a notação de expoente—`5e-3` ou `1E10`—novamente com um sinal opcional na frente do expoente. Observe também que não é necessário haver dígitos antes ou depois do ponto, mas o número não pode ser apenas um ponto. Ou seja, `.5` e `5.` são números JavaScript válidos, mas um ponto isolado não é.
 
 {{if interactive
 ```{test: no}
@@ -988,18 +978,18 @@ if}}
 
 {{hint
 
-{{index ["regular expression", escaping], ["backslash character", "in regular expressions"]}}
+{{index ["expressão regular", escape], ["caractere de barra invertida", "em expressões regulares"]}}
 
-First, do not forget the backslash in front of the period.
+Primeiro, não se esqueça da barra invertida na frente do ponto.
 
-Matching the optional ((sign)) in front of the ((number)), as well as in front of the ((exponent)), can be done with `[+\-]?` or `(\+|-|)` (plus, minus, or nothing).
+Fazer a correspondência do ((sinal)) opcional na frente do ((número)), assim como na frente do ((expoente)), pode ser feito com `[+\-]?` ou `(\+|-|)` (mais, menos ou nada).
 
-{{index "pipe character"}}
+{{index "caractere pipe"}}
 
-The more complicated part of the exercise is the problem of matching both `"5."` and `".5"` without also matching `"."`. For this, a good solution is to use the `|` operator to separate the two cases—either one or more digits optionally followed by a dot and zero or more digits _or_ a dot followed by one or more digits.
+A parte mais complicada do exercício é o problema de corresponder tanto `"5."` quanto `".5"` sem também corresponder `"."`. Para isso, uma boa solução é usar o operador `|` para separar os dois casos—ou um ou mais dígitos opcionalmente seguidos por um ponto e zero ou mais dígitos _ou_ um ponto seguido por um ou mais dígitos.
 
-{{index exponent, "case sensitivity", ["regular expression", flags]}}
+{{index expoente, "sensibilidade a maiúsculas", ["expressão regular", flags]}}
 
-Finally, to make the _e_ case insensitive, either add an `i` option to the regular expression or use `[eE]`.
+Por fim, para tornar o _e_ insensível a maiúsculas e minúsculas, adicione uma opção `i` à expressão regular ou use `[eE]`.
 
 hint}}

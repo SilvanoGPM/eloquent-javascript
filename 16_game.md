@@ -1,75 +1,74 @@
 {{meta {load_files: ["code/chapter/16_game.js", "code/levels.js", "code/_stop_keys.js"], zip: "html include=[\"css/game.css\"]"}}}
 
-# Project: A Platform Game
+# Projeto: Um Jogo de Plataforma
 
 {{quote {author: "Iain Banks", title: "The Player of Games", chapter: true}
 
-All reality is a game.
+Toda a realidade é um jogo.
 
 quote}}
 
-{{index "Banks, Iain", "project chapter", simulation}}
+{{index "Banks, Iain", "projeto capítulo", simulação}}
 
-{{figure {url: "img/chapter_picture_16.jpg", alt: "Illustration showing a computer game character jumping over lava in a two dimensional world", chapter: "framed"}}}
+{{figure {url: "img/chapter_picture_16.jpg", alt: "Ilustração mostrando um personagem de jogo de computador pulando sobre lava em um mundo bidimensional", chapter: "framed"}}}
 
-Much of my initial fascination with computers, like that of many nerdy kids, had to do with computer ((game))s. I was drawn into the tiny simulated ((world))s that I could manipulate and in which stories (sort of) unfolded—more, I suppose, because of the way I projected my ((imagination)) into them than because of the possibilities they actually offered.
+Grande parte da minha fascinação inicial com computadores, como a de muitas crianças nerds, tinha a ver com ((jogos)) de computador. Eu era atraído pelos pequenos ((mundos)) simulados que eu podia manipular e nos quais histórias (de certa forma) se desenrolavam — mais, suponho, por causa da forma como eu projetava minha ((imaginação)) neles do que pelas possibilidades que eles realmente ofereciam.
 
-I don't wish a ((career)) in game programming on anyone. As with the ((music)) industry, the discrepancy between the number of eager young people wanting to work in it and the actual demand for such people creates a rather unhealthy environment. But writing games for fun is amusing.
+Eu não desejo uma ((carreira)) em programação de jogos para ninguém. Assim como na indústria da ((música)), a discrepância entre o número de jovens entusiasmados querendo trabalhar nela e a demanda real por essas pessoas cria um ambiente bastante pouco saudável. Mas escrever jogos para diversão é divertido.
 
-{{index "jump-and-run game", dimensions}}
+{{index "jogo de plataforma", dimensões}}
 
-This chapter will walk through the implementation of a small ((platform game)). Platform games (or "jump and run" games) are games that expect the ((player)) to move a figure through a ((world)), which is usually two-dimensional and viewed from the side, while jumping over and onto things.
+Este capítulo irá guiar pela implementação de um pequeno ((jogo de plataforma)). Jogos de plataforma (ou "jump and run") são jogos que esperam que o ((jogador)) mova uma figura através de um ((mundo)), que geralmente é bidimensional e visto de lado, pulando sobre e em cima das coisas.
 
-## The game
+## O jogo
 
-{{index minimalism, "Palef, Thomas", "Dark Blue (game)"}}
+{{index minimalismo, "Palef, Thomas", "Dark Blue (game)"}}
 
-Our ((game)) will be roughly based on [Dark Blue](http://www.lessmilk.com/games/10)[ (_www.lessmilk.com/games/10_)]{if book} by Thomas Palef. I chose that game because it is both entertaining and minimalist and because it can be built without too much ((code)). It looks like this:
+Nosso ((jogo)) será baseado aproximadamente em [Dark Blue](http://www.lessmilk.com/games/10)[ (_www.lessmilk.com/games/10_)]{if book} por Thomas Palef. Eu escolhi esse jogo porque é divertido e minimalista e porque pode ser construído sem muito ((código)). Ele é assim:
 
-{{figure {url: "img/darkblue.png", alt: "Screenshot of the 'Dark Blue' game, showing a world made out of colored boxes. There's a black box representing the player, standing on lines of white against a blue background. Small yellow coins float in the air, and some parts of the background are red, representing lava."}}}
+{{figure {url: "img/darkblue.png", alt: "Screenshot do jogo 'Dark Blue', mostrando um mundo feito de caixas coloridas. Há uma caixa preta representando o jogador, parado em linhas brancas contra um fundo azul. Pequenas moedas amarelas flutuam no ar, e algumas partes do fundo são vermelhas, representando lava."}}}
 
-{{index coin, lava}}
+{{index moeda, lava}}
 
-The dark ((box)) represents the ((player)), whose task is to collect the yellow boxes (coins) while avoiding the red stuff (lava). A ((level)) is completed when all coins have been collected.
+A caixa escura representa o ((jogador)), cuja tarefa é coletar as caixas amarelas (moedas) enquanto evita o material vermelho (lava). Um ((nível)) é completado quando todas as moedas são coletadas.
 
-{{index keyboard, jumping}}
+{{index teclado, pulando}}
 
-The player can walk around with the left and right arrow keys and can jump with the up arrow. Jumping is this game character's specialty. It can reach several times its own height and can change direction in midair. This may not be entirely realistic, but it helps give the player the feeling of being in direct control of the on-screen ((avatar)).
+O jogador pode andar com as setas esquerda e direita e pode pular com a seta para cima. Pular é a especialidade deste personagem de jogo. Ele pode alcançar várias vezes sua própria altura e pode mudar de direção no ar. Isso pode não ser totalmente realista, mas ajuda a dar ao jogador a sensação de estar no controle direto do ((avatar)) na tela.
 
-{{index "fractional number", discretization, "artificial life", "electronic life"}}
+{{index "número fracionário", discretização, "vida artificial", "vida eletrônica"}}
 
-The ((game)) consists of a static ((background)), laid out like a ((grid)), with the moving elements overlaid on that background. Each field on the grid is either empty, solid, or ((lava)). The moving elements are the player, coins, and certain pieces of lava. The positions of these elements are not constrained to the grid—their coordinates may be fractional, allowing smooth ((motion)).
+O ((jogo)) consiste de um ((fundo)) estático, organizado como uma ((grade)), com os elementos móveis sobrepostos a esse fundo. Cada campo na grade é vazio, sólido ou ((lava)). Os elementos móveis são o jogador, moedas e certas partes de lava. As posições desses elementos não estão restritas à grade — suas coordenadas podem ser fracionárias, permitindo um ((movimento)) suave.
 
-## The technology
+## A tecnologia
 
-{{index "event handling", keyboard, [DOM, graphics]}}
+{{index "tratamento de eventos", teclado, [DOM, gráficos]}}
 
-We will use the ((browser)) DOM to display the game, and we'll read user input by handling key events.
+Usaremos o DOM do ((browser)) para exibir o jogo, e leremos a entrada do usuário tratando os eventos de tecla.
 
-{{index rectangle, "background (CSS)", "position (CSS)", graphics}}
+{{index retângulo, "fundo (CSS)", "posição (CSS)", gráficos}}
 
-The screen- and keyboard-related code is only a small part of the work we need to do to build this ((game)). Since everything looks like colored ((box))es, drawing is uncomplicated: we create DOM elements and use styling to give them a background color, size, and position.
+O código relacionado à tela e ao teclado é apenas uma pequena parte do trabalho que precisamos fazer para construir este ((jogo)). Como tudo parece caixas coloridas, desenhar é simples: criamos elementos DOM e usamos estilo para dar a eles cor de fundo, tamanho e posição.
 
-{{index "table (HTML tag)"}}
+{{index "tabela (tag HTML)"}}
 
-We can represent the background as a table, since it is an unchanging ((grid)) of squares. The free-moving elements can be overlaid using absolutely positioned elements.
+Podemos representar o fundo como uma tabela, já que é uma ((grade)) inalterada de quadrados. Os elementos livres para movimentar podem ser sobrepostos usando elementos posicionados absolutamente.
 
-{{index performance, [DOM, graphics]}}
+{{index desempenho, [DOM, gráficos]}}
 
-In games and other programs that should animate ((graphics)) and respond to user ((input)) without noticeable delay, ((efficiency)) is important. Although the DOM was not originally designed for high-performance graphics, it is actually better at this than you would expect. You saw some ((animation))s in [Chapter ?](dom#animation). On a modern machine, a simple game like this performs well, even if we don't worry about ((optimization)) very much.
+Em jogos e outros programas que devem animar ((gráficos)) e responder à ((entrada)) do usuário sem atraso perceptível, a ((eficiência)) é importante. Embora o DOM não tenha sido originalmente projetado para gráficos de alto desempenho, ele é na verdade melhor nisso do que você imagina. Você viu algumas ((animações)) no [Capítulo ?](dom#animation). Em uma máquina moderna, um jogo simples assim funciona bem, mesmo se não nos preocuparmos demais com ((otimização)).
 
-{{index canvas, [DOM, graphics]}}
+{{index canvas, [DOM, gráficos]}}
 
-In the [next chapter](canvas), we will explore another ((browser)) technology, the `<canvas>` tag, which provides a more traditional way to draw graphics, working in terms of shapes and ((pixel))s rather than DOM elements.
+No [próximo capítulo](canvas), exploraremos outra tecnologia do ((browser)), a tag `<canvas>`, que fornece uma forma mais tradicional de desenhar gráficos, trabalhando em termos de formas e ((pixels)) em vez de elementos DOM.
 
-## Levels
+## Níveis
 
-{{index dimensions}}
+{{index dimensões}}
 
-We'll want a human-readable, human-editable way to specify levels. Since it is okay for everything to start out on a grid, we could use big strings in which each character represents an element—either a part of the background grid or a moving element.
+Queremos uma forma legível para humanos, editável por humanos, para especificar níveis. Como tudo pode começar em uma grade, poderíamos usar grandes strings nas quais cada caractere representa um elemento — seja uma parte da grade de fundo ou um elemento móvel.
 
-The plan for a small level might look like this:
-
+O plano para um pequeno nível poderia ser assim:
 ```{includeCode: true}
 let simpleLevelPlan = `
 ......................
@@ -85,21 +84,21 @@ let simpleLevelPlan = `
 
 {{index level}}
 
-Periods are empty space, hash (`#`) characters are walls, and plus signs are lava. The ((player))'s starting position is the ((at sign)) (`@`). Every O character is a coin, and the equal sign (`=`) at the top is a block of lava that moves back and forth horizontally.
+Pontos representam espaço vazio, caracteres de cerquilha (`#`) são paredes, e sinais de mais representam lava. A posição inicial do ((player)) é o ((sinal de arroba)) (`@`). Cada caractere O é uma moeda, e o sinal de igual (`=`) no topo é um bloco de lava que se move para frente e para trás horizontalmente.
 
 {{index bouncing}}
 
-We'll support two additional kinds of moving ((lava)): the pipe character (`|`) creates vertically moving blobs, and `v` indicates _dripping_ lava—vertically moving lava that doesn't bounce back and forth but only moves down, jumping back to its start position when it hits the floor.
+Suportaremos dois tipos adicionais de ((lava)) móvel: o caractere pipe (`|`) cria blobs que se movem verticalmente, e `v` indica lava _pingando_—lava que se move verticalmente sem quicar para trás, apenas descendo e voltando à posição inicial quando atinge o chão.
 
-A whole ((game)) consists of multiple ((level))s that the ((player)) must complete. A level is completed when all ((coin))s have been collected. If the player touches ((lava)), the current level is restored to its starting position, and the player may try again.
+Um ((game)) completo consiste em múltiplos ((level))s que o ((player)) deve terminar. Um nível é concluído quando todas as ((coin))s são coletadas. Se o jogador tocar na ((lava)), o nível atual é restaurado para sua posição inicial, e o jogador pode tentar novamente.
 
 {{id level}}
 
-## Reading a level
+## Lendo um nível
 
 {{index "Level class"}}
 
-The following ((class)) stores a ((level)) object. Its argument should be the string that defines the level.
+A ((class)) a seguir armazena um objeto de ((level)). Seu argumento deve ser a string que define o nível.
 
 ```{includeCode: true}
 class Level {
@@ -126,27 +125,27 @@ class Level {
 
 {{index "trim method", "split method", [whitespace, trimming]}}
 
-The `trim` method is used to remove whitespace at the start and end of the plan string. This allows our example plan to start with a newline so that all lines are directly below each other. The remaining string is split on ((newline character))s, and each line is spread into an array, producing arrays of characters.
+O método `trim` é usado para remover espaços em branco do início e do fim da string do plano. Isso permite que nosso plano exemplo comece com uma quebra de linha para que todas as linhas fiquem diretamente uma abaixo da outra. A string restante é dividida em ((caractere de nova linha))s, e cada linha é distribuída em um array, produzindo arrays de caracteres.
 
 {{index [array, "as matrix"]}}
 
-So `rows` holds an array of arrays of characters, the rows of the plan. We can derive the level's width and height from these. But we must still separate the moving elements from the background grid. We'll call moving elements _actors_. They'll be stored in an array of objects. The background will be an array of arrays of strings, holding field types such as `"empty"`, `"wall"`, or `"lava"`.
+Assim, `rows` contém um array de arrays de caracteres, as linhas do plano. Podemos derivar a largura e a altura do nível a partir deles. Mas ainda precisamos separar os elementos móveis do grid de fundo. Chamaremos os elementos móveis de _actors_. Eles serão armazenados em um array de objetos. O fundo será um array de arrays de strings, contendo tipos de campo como `"empty"`, `"wall"` ou `"lava"`.
 
 {{index "map method"}}
 
-To create these arrays, we map over the rows and then over their content. Remember that `map` passes the array index as a second argument to the mapping function, which tells us the x- and y-coordinates of a given character. Positions in the game will be stored as pairs of coordinates, with the upper left being 0,0 and each background square being 1 unit high and wide.
+Para criar esses arrays, mapeamos sobre as linhas e depois sobre seu conteúdo. Lembre-se que `map` passa o índice do array como segundo argumento para a função de mapeamento, que nos informa as coordenadas x e y de um dado caractere. As posições no jogo serão armazenadas como pares de coordenadas, com o canto superior esquerdo sendo 0,0 e cada quadrado do fundo com 1 unidade de altura e largura.
 
 {{index "static method"}}
 
-To interpret the characters in the plan, the `Level` constructor uses the `levelChars` object, which, for each character used in the level descriptions, holds a string if it is a background type, and a class if it produces an actor. When `type` is an actor class, its static `create` method is used to create an object, which is added to `startActors`, and the mapping function returns `"empty"` for this background square.
+Para interpretar os caracteres no plano, o construtor `Level` usa o objeto `levelChars`, que, para cada caractere usado nas descrições do nível, contém uma string se for um tipo de fundo, e uma classe se for para produzir um actor. Quando `type` é uma classe de actor, seu método estático `create` é usado para criar um objeto, que é adicionado a `startActors`, e a função de mapeamento retorna `"empty"` para esse quadrado do fundo.
 
 {{index "Vec class"}}
 
-The position of the actor is stored as a `Vec` object. This is a two-dimensional vector, an object with `x` and `y` properties, as seen in the exercises of [Chapter ?](object#exercise_vector).
+A posição do actor é armazenada como um objeto `Vec`. Esse é um vetor bidimensional, um objeto com propriedades `x` e `y`, como visto nos exercícios do [Capítulo ?](object#exercise_vector).
 
 {{index [state, in objects]}}
 
-As the game runs, actors will end up in different places or even disappear entirely (as coins do when collected). We'll use a `State` class to track the state of a running game.
+À medida que o jogo roda, os actors acabam em lugares diferentes ou até desaparecem totalmente (como as moedas quando coletadas). Usaremos uma classe `State` para acompanhar o estado de um jogo em execução.
 
 ```{includeCode: true}
 class State {
@@ -166,25 +165,25 @@ class State {
 }
 ```
 
-The `status` property will switch to `"lost"` or `"won"` when the game has ended.
+A propriedade `status` mudará para `"lost"` ou `"won"` quando o jogo terminar.
 
-This is again a persistent data structure—updating the game state creates a new state and leaves the old one intact.
+Esta é novamente uma estrutura de dados persistente—atualizar o estado do jogo cria um novo estado e mantém o antigo intacto.
 
 ## Actors
 
 {{index actor, "Vec class", [interface, object]}}
 
-Actor objects represent the current position and state of a given moving element (player, coin, or mobile lava) in our game. All actor objects conform to the same interface. They have `size` and `pos` properties holding the size and the coordinates of the upper-left corner of the rectangle representing this actor, and an `update` method.
+Objetos do tipo actor representam a posição atual e o estado de um dado elemento móvel (player, coin ou lava móvel) no nosso jogo. Todos os objetos actor seguem a mesma interface. Eles têm propriedades `size` e `pos` que guardam o tamanho e as coordenadas do canto superior-esquerdo do retângulo que representa esse actor, e um método `update`.
 
-This `update` method is used to compute their new state and position after a given time step. It simulates the thing the actor does—moving in response to the arrow keys for the player and bouncing back and forth for the lava—and returns a new, updated actor object.
+Este método `update` é usado para calcular seu novo estado e posição após um determinado intervalo de tempo. Ele simula o que o actor faz—movendo-se em resposta às setas direcionais para o player e indo e voltando para a lava—e retorna um novo objeto actor atualizado.
 
-A `type` property contains a string that identifies the type of the actor—`"player"`, `"coin"`, or `"lava"`. This is useful when drawing the game—the look of the rectangle drawn for an actor is based on its type.
+Uma propriedade `type` contém uma string que identifica o tipo do actor—`"player"`, `"coin"` ou `"lava"`. Isso é útil ao desenhar o jogo—a aparência do retângulo desenhado para um actor é baseada em seu tipo.
 
-Actor classes have a static `create` method that is used by the `Level` constructor to create an actor from a character in the level plan. It is given the coordinates of the character and the character itself, which is necessary because the `Lava` class handles several different characters.
+As classes de actor têm um método estático `create` que é usado pelo construtor `Level` para criar um actor a partir de um caractere no plano do nível. Ele recebe as coordenadas do caractere e o próprio caractere, que é necessário porque a classe `Lava` trata vários caracteres diferentes.
 
 {{id vector}}
 
-This is the `Vec` class that we'll use for our two-dimensional values, such as the position and size of actors.
+Esta é a classe `Vec` que usaremos para nossos valores bidimensionais, como a posição e o tamanho dos actors.
 
 ```{includeCode: true}
 class Vec {
@@ -202,13 +201,13 @@ class Vec {
 
 {{index "times method", multiplication}}
 
-The `times` method scales a vector by a given number. It will be useful when we need to multiply a speed vector by a time interval to get the distance traveled during that time.
+O método `times` escala um vetor por um número dado. Será útil quando precisarmos multiplicar um vetor de velocidade por um intervalo de tempo para obter a distância percorrida durante esse tempo.
 
-The different types of actors get their own classes, since their behavior is very different. Let's define these classes. We'll get to their `update` methods later.
+Os diferentes tipos de actors recebem suas próprias classes, pois seus comportamentos são muito diferentes. Vamos definir essas classes. Veremos seus métodos `update` mais adiante.
 
 {{index simulation, "Player class"}}
 
-The player class has a `speed` property that stores its current speed to simulate momentum and gravity.
+A classe player tem uma propriedade `speed` que armazena sua velocidade atual para simular momento e gravidade.
 
 ```{includeCode: true}
 class Player {
@@ -227,16 +226,15 @@ class Player {
 
 Player.prototype.size = new Vec(0.8, 1.5);
 ```
+Como um jogador tem um metro e meio de altura, sua posição inicial é definida para estar meio quadrado acima da posição onde o caractere `@` apareceu. Dessa forma, sua parte inferior fica alinhada com o fundo do quadrado onde apareceu.
 
-Because a player is one-and-a-half squares high, its initial position is set to be half a square above the position where the `@` character appeared. This way, its bottom aligns with the bottom of the square where it appeared.
-
-The `size` property is the same for all instances of `Player`, so we store it on the prototype rather than on the instances themselves. We could have used a ((getter)) like `type`, but that would create and return a new `Vec` object every time the property is read, which would be wasteful. (Strings, being ((immutable)), don't have to be re-created every time they are evaluated.)
+A propriedade `size` é a mesma para todas as instâncias de `Player`, então a armazenamos no protótipo em vez de nas próprias instâncias. Poderíamos ter usado um ((getter)) como `type`, mas isso criaria e retornaria um novo objeto `Vec` toda vez que a propriedade fosse lida, o que seria um desperdício. (Strings, por serem ((imutáveis)), não precisam ser recriadas toda vez que são avaliadas.)
 
 {{index "Lava class", bouncing}}
 
-When constructing a `Lava` actor, we need to initialize the object differently depending on the character it is based on. Dynamic lava moves along at its current speed until it hits an obstacle. At that point, if it has a `reset` property, it will jump back to its start position (dripping). If it does not, it will invert its speed and continue in the other direction (bouncing).
+Ao construir um ator `Lava`, precisamos inicializar o objeto de forma diferente dependendo do caractere em que ele se baseia. Lava dinâmica se move com sua velocidade atual até bater em um obstáculo. Nesse ponto, se ela tiver uma propriedade `reset`, voltará para sua posição inicial (gotejando). Se não tiver, ela inverterá sua velocidade e continuará na direção oposta (quicando).
 
-The `create` method looks at the character that the `Level` constructor passes and creates the appropriate lava actor.
+O método `create` analisa o caractere que o construtor `Level` passa e cria o ator de lava apropriado.
 
 ```{includeCode: true}
 class Lava {
@@ -264,7 +262,7 @@ Lava.prototype.size = new Vec(1, 1);
 
 {{index "Coin class", animation}}
 
-`Coin` actors are relatively simple. They mostly just sit in their place. But to liven up the game a little, they are given a "wobble", a slight vertical back-and-forth motion. To track this, a coin object stores a base position as well as a `wobble` property that tracks the ((phase)) of the bouncing motion. Together, these determine the coin's actual position (stored in the `pos` property).
+Atores `Coin` são relativamente simples. Eles ficam basicamente parados em seu lugar. Mas, para animar um pouco o jogo, eles recebem um "balanço", um leve movimento vertical de vai e vem. Para controlar isso, um objeto coin armazena uma posição base, bem como uma propriedade `wobble` que acompanha a ((fase)) do movimento oscilante. Juntos, esses determinam a posição real da moeda (armazenada na propriedade `pos`).
 
 ```{includeCode: true}
 class Coin {
@@ -288,15 +286,15 @@ Coin.prototype.size = new Vec(0.6, 0.6);
 
 {{index "Math.random function", "random number", "Math.sin function", sine, wave}}
 
-In [Chapter ?](dom#sin_cos), we saw that `Math.sin` gives us the y-coordinate of a point on a circle. That coordinate goes back and forth in a smooth waveform as we move along the circle, which makes the sine function useful for modeling a wavy motion.
+No [Capítulo ?](dom#sin_cos), vimos que `Math.sin` nos dá a coordenada y de um ponto em um círculo. Essa coordenada vai e volta num formato suave enquanto nos movemos ao redor do círculo, o que torna a função seno útil para modelar um movimento ondulante.
 
 {{index pi}}
 
-To avoid a situation where all coins move up and down synchronously, the starting phase of each coin is randomized. The period of `Math.sin`'s wave, the width of a wave it produces, is 2π. We multiply the value returned by `Math.random` by that number to give the coin a random starting position on the wave.
+Para evitar uma situação onde todas as moedas se movem para cima e para baixo sincronizadas, a fase inicial de cada moeda é randomizada. O período da onda produzida por `Math.sin`, a largura de uma onda gerada, é 2π. Multiplicamos o valor retornado por `Math.random` por esse número para dar à moeda uma posição inicial aleatória na onda.
 
 {{index map, [object, "as map"]}}
 
-We can now define the `levelChars` object that maps plan characters to either background grid types or actor classes.
+Agora podemos definir o objeto `levelChars` que mapeia os caracteres do plano para tipos de grade de fundo ou classes de atores.
 
 ```{includeCode: true}
 const levelChars = {
@@ -306,33 +304,32 @@ const levelChars = {
 };
 ```
 
-That gives us all the parts needed to create a `Level` instance.
-
+Isso nos fornece todas as partes necessárias para criar uma instância de `Level`.
 ```{includeCode: strip_log}
 let simpleLevel = new Level(simpleLevelPlan);
-console.log(`${simpleLevel.width} by ${simpleLevel.height}`);
+console.log(`${simpleLevel.width} por ${simpleLevel.height}`);
 // → 22 by 9
 ```
 
-The task ahead is to display such levels on the screen and to model time and motion inside them.
+A tarefa à frente é exibir esses níveis na tela e modelar o tempo e o movimento dentro deles.
 
 {{id domdisplay}}
 
-## Drawing
+## Desenho
 
-{{index graphics, encapsulation, "DOMDisplay class", [DOM, graphics]}}
+{{index gráficos, encapsulação, "classe DOMDisplay", [DOM, gráficos]}}
 
-In the [next chapter](canvas#canvasdisplay), we'll ((display)) the same game in a different way. To make that possible, we put the drawing logic behind an interface and pass it to the game as an argument. That way, we can use the same game program with different new display ((module))s.
+No [próximo capítulo](canvas#canvasdisplay), vamos ((exibir)) o mesmo jogo de uma forma diferente. Para possibilitar isso, colocamos a lógica de desenho atrás de uma interface e a passamos para o jogo como um argumento. Dessa forma, podemos usar o mesmo programa do jogo com diferentes novos ((módulos)) de exibição.
 
-A game display object draws a given ((level)) and state. We pass its constructor to the game to allow it to be replaced. The display class we define in this chapter is called `DOMDisplay` because it uses DOM elements to show the level.
+Um objeto de exibição de jogo desenha um dado ((nível)) e estado. Passamos seu construtor para o jogo para permitir que ele seja substituído. A classe de exibição que definimos neste capítulo é chamada `DOMDisplay` porque usa elementos DOM para mostrar o nível.
 
-{{index "style attribute", CSS}}
+{{index "atributo style", CSS}}
 
-We'll be using a style sheet to set the actual colors and other fixed properties of the elements that make up the game. It would also be possible to directly assign to the elements' `style` property when we create them, but that would produce more verbose programs.
+Usaremos uma folha de estilo para definir as cores reais e outras propriedades fixas dos elementos que compõem o jogo. Também seria possível atribuir diretamente à propriedade `style` dos elementos quando os criamos, mas isso produziria programas mais verbosos.
 
-{{index "class attribute"}}
+{{index "atributo class"}}
 
-The following helper function provides a succinct way to create an element and give it some attributes and child nodes:
+A função auxiliar a seguir fornece uma maneira sucinta de criar um elemento e dar a ele alguns atributos e nós filhos:
 
 ```{includeCode: true}
 function elt(name, attrs, ...children) {
@@ -347,7 +344,7 @@ function elt(name, attrs, ...children) {
 }
 ```
 
-A display is created by giving it a parent element to which it should append itself and a ((level)) object.
+Uma exibição é criada dando a ela um elemento pai ao qual deve se anexar e um objeto ((nível)).
 
 ```{includeCode: true}
 class DOMDisplay {
@@ -363,11 +360,11 @@ class DOMDisplay {
 
 {{index level}}
 
-The level's ((background)) grid, which never changes, is drawn once. Actors are redrawn every time the display is updated with a given state. The `actorLayer` property will be used to track the element that holds the actors so that they can be easily removed and replaced.
+A grade ((background)) do nível, que nunca muda, é desenhada uma vez. Os atores são redesenhados toda vez que a exibição é atualizada com um dado estado. A propriedade `actorLayer` será usada para controlar o elemento que contém os atores, para que possam ser facilmente removidos e substituídos.
 
-{{index scaling, "DOMDisplay class"}}
+{{index escala, "classe DOMDisplay"}}
 
-Our ((coordinates)) and sizes are tracked in ((grid)) units, where a size or distance of 1 means one grid block. When setting ((pixel)) sizes, we will have to scale these coordinates up—everything in the game would be ridiculously small at a single pixel per square. The `scale` constant gives the number of pixels that a single unit takes up on the screen.
+Nossas ((coordenadas)) e tamanhos são controlados em unidades da ((grade)), onde um tamanho ou distância de 1 significa um bloco da grade. Ao definir tamanhos em ((pixel))s, teremos que escalar essas coordenadas — tudo no jogo seria ridiculamente pequeno com um pixel por quadrado. A constante `scale` indica o número de pixels que uma única unidade ocupa na tela.
 
 ```{includeCode: true}
 const scale = 20;
@@ -383,13 +380,13 @@ function drawGrid(level) {
 }
 ```
 
-{{index "table (HTML tag)", "tr (HTML tag)", "td (HTML tag)", "spread operator"}}
+{{index "tag table (HTML)", "tag tr (HTML)", "tag td (HTML)", "operador spread"}}
 
-The `<table>` element's form nicely corresponds to the structure of the `rows` property of the level—each row of the grid is turned into a table row (`<tr>` element). The strings in the grid are used as class names for the table cell (`<td>`) elements. The code uses the spread (triple dot) operator to pass arrays of child nodes to `elt` as separate arguments.
+A forma do elemento `<table>` corresponde bem à estrutura da propriedade `rows` do nível — cada linha da grade é transformada em uma linha da tabela (elemento `<tr>`). As strings na grade são usadas como nomes de classe para os elementos das células da tabela (`<td>`). O código usa o operador spread (três pontos) para passar arrays de nós filhos para `elt` como argumentos separados.
 
 {{id game_css}}
 
-The following ((CSS)) makes the table look like the background we want:
+O seguinte ((CSS)) faz a tabela parecer com o fundo que queremos:
 
 ```{lang: "css"}
 .background    { background: rgb(52, 166, 251);
@@ -402,15 +399,15 @@ The following ((CSS)) makes the table look like the background we want:
 
 {{index "padding (CSS)"}}
 
-Some of these (`table-layout`, `border-spacing`, and `padding`) are used to suppress unwanted default behavior. We don't want the layout of the ((table)) to depend upon the contents of its cells, and we don't want space between the ((table)) cells or padding inside them.
+Alguns destes (`table-layout`, `border-spacing` e `padding`) são usados para suprimir comportamentos padrão indesejados. Não queremos que o layout da ((tabela)) dependa do conteúdo de suas células, e não queremos espaço entre as células da ((tabela)) nem padding dentro delas.
 
 {{index "background (CSS)", "rgb (CSS)", CSS}}
 
-The `background` rule sets the background color. CSS allows colors to be specified both as words (`white`) or with a format such as `rgb(R, G, B)`, where the red, green, and blue components of the color are separated into three numbers from 0 to 255. In `rgb(52, 166, 251)`, the red component is 52, green is 166, and blue is 251. Since the blue component is the largest, the resulting color will be bluish. In the `.lava` rule, the first number (red) is the largest.
+A regra `background` define a cor de fundo. CSS permite que cores sejam especificadas tanto como palavras (`white`) quanto com um formato como `rgb(R, G, B)`, onde os componentes vermelho, verde e azul da cor são separados em três números de 0 a 255. Em `rgb(52, 166, 251)`, o componente vermelho é 52, verde é 166 e azul é 251. Como o componente azul é o maior, a cor resultante será azulada. Na regra `.lava`, o primeiro número (vermelho) é o maior.
 
 {{index [DOM, graphics]}}
 
-We draw each ((actor)) by creating a DOM element for it and setting that element's position and size based on the actor's properties. The values must be multiplied by `scale` to go from game units to pixels.
+Desenhamos cada ((ator)) criando um elemento DOM para ele e definindo sua posição e tamanho baseados nas propriedades do ator. Os valores devem ser multiplicados por `scale` para converter unidades do jogo em pixels.
 
 ```{includeCode: true}
 function drawActors(actors) {
@@ -427,7 +424,7 @@ function drawActors(actors) {
 
 {{index "position (CSS)", "class attribute"}}
 
-To give an element more than one class, we separate the class names by spaces. In the following ((CSS)) code, the `actor` class gives the actors their absolute position. Their type name is used as an extra class to give them a color. We don't have to define the `lava` class again because we're reusing the class for the lava grid squares we defined earlier.
+Para dar a um elemento mais de uma classe, separamos os nomes das classes por espaços. No código ((CSS)) a seguir, a classe `actor` dá aos atores sua posição absoluta. O nome do tipo deles é usado como uma classe extra para dar uma cor. Não precisamos definir a classe `lava` novamente porque estamos reutilizando a classe para as células de lava que definimos antes.
 
 ```{lang: "css"}
 .actor  { position: absolute;            }
@@ -437,7 +434,7 @@ To give an element more than one class, we separate the class names by spaces. I
 
 {{index graphics, optimization, efficiency, [state, "of application"], [DOM, graphics]}}
 
-The `syncState` method is used to make the display show a given state. It first removes the old actor graphics, if any, and then redraws the actors in their new positions. It may be tempting to try to reuse the DOM elements for actors, but to make that work, we would need a lot of additional bookkeeping to associate actors with DOM elements and to make sure we remove elements when their actors vanish. Since there will typically be only a handful of actors in the game, redrawing all of them is not expensive.
+O método `syncState` é usado para fazer a exibição mostrar um dado estado. Ele primeiro remove os gráficos antigos dos atores, se houver, e então redesenha os atores em suas novas posições. Pode ser tentador tentar reutilizar os elementos DOM para os atores, mas para fazer isso funcionar, precisaríamos de muito controle adicional para associar atores aos elementos DOM e garantir que removamos elementos quando seus atores desaparecem. Como normalmente haverá apenas alguns atores no jogo, redesenhar todos eles não é custoso.
 
 ```{includeCode: true}
 DOMDisplay.prototype.syncState = function(state) {
@@ -451,7 +448,7 @@ DOMDisplay.prototype.syncState = function(state) {
 
 {{index level, "class attribute"}}
 
-By adding the level's current status as a class name to the wrapper, we can style the player actor slightly differently when the game is won or lost by adding a ((CSS)) rule that takes effect only when the player has an ((ancestor element)) with a given class.
+Adicionando o status atual do nível como nome de classe ao container, podemos estilizar o ator jogador de forma ligeiramente diferente quando o jogo é ganho ou perdido adicionando uma regra ((CSS)) que só tem efeito quando o jogador tem um ((elemento ancestral)) com uma classe específica.
 
 ```{lang: "css"}
 .lost .player {
@@ -464,13 +461,12 @@ By adding the level's current status as a class name to the wrapper, we can styl
 
 {{index player, "box shadow (CSS)"}}
 
-After touching ((lava)), the player turns dark red, suggesting scorching. When the last coin has been collected, we add two blurred white shadows—one to the upper left and one to the upper right—to create a white halo effect.
-
+Depois de tocar na ((lava)), o jogador fica vermelho escuro, sugerindo queimadura. Quando a última moeda é coletada, adicionamos duas sombras brancas esmaecidas — uma no canto superior esquerdo e outra no canto superior direito — para criar um efeito de halo branco.
 {{id viewport}}
 
 {{index "position (CSS)", "max-width (CSS)", "overflow (CSS)", "max-height (CSS)", viewport, scrolling, [DOM, graphics]}}
 
-We can't assume that the level always fits in the _viewport_, the element into which we draw the game. That is why we need the `scrollPlayerIntoView` call: it ensures that if the level is protruding outside the viewport, we scroll that viewport to make sure the player is near its center. The following ((CSS)) gives the game's wrapping DOM element a maximum size and ensures that anything that sticks out of the element's box is not visible. We also give it a relative position so that the actors inside it are positioned relative to the level's upper-left corner.
+Não podemos assumir que o nível sempre cabe no _viewport_, o elemento onde desenhamos o jogo. É por isso que precisamos da chamada `scrollPlayerIntoView`: ela garante que, se o nível estiver saindo do viewport, rolamos esse viewport para garantir que o jogador fique próximo do seu centro. O seguinte ((CSS)) dá ao elemento DOM que envolve o jogo um tamanho máximo e garante que qualquer coisa que ultrapasse a caixa do elemento não fique visível. Também damos a ele uma posição relativa para que os atores dentro dele sejam posicionados em relação ao canto superior esquerdo do nível.
 
 ```{lang: css}
 .game {
@@ -483,7 +479,7 @@ We can't assume that the level always fits in the _viewport_, the element into w
 
 {{index scrolling}}
 
-In the `scrollPlayerIntoView` method, we find the player's position and update the wrapping element's scroll position. We change the scroll position by manipulating that element's `scrollLeft` and `scrollTop` properties when the player is too close to the edge.
+No método `scrollPlayerIntoView`, encontramos a posição do jogador e atualizamos a posição de scroll do elemento que envolve o jogo. Mudamos a posição do scroll manipulando as propriedades `scrollLeft` e `scrollTop` desse elemento quando o jogador está muito próximo da borda.
 
 ```{includeCode: true}
 DOMDisplay.prototype.scrollPlayerIntoView = function(state) {
@@ -514,17 +510,17 @@ DOMDisplay.prototype.scrollPlayerIntoView = function(state) {
 
 {{index center, coordinates, readability}}
 
-The way the player's center is found shows how the methods on our `Vec` type allow computations with objects to be written in a relatively readable way. To find the actor's center, we add its position (its upper-left corner) and half its size. That is the center in level coordinates, but we need it in pixel coordinates, so we then multiply the resulting vector by our display scale.
+A forma como o centro do jogador é encontrado mostra como os métodos no nosso tipo `Vec` permitem que cálculos com objetos sejam escritos de uma maneira relativamente legível. Para encontrar o centro do ator, somamos sua posição (seu canto superior esquerdo) e metade do seu tamanho. Esse é o centro em coordenadas do nível, mas precisamos dele em coordenadas de pixel, então multiplicamos o vetor resultante pela escala da nossa display.
 
 {{index validation}}
 
-Next, a series of checks verifies that the player position isn't outside of the allowed range. Note that sometimes this will set nonsense scroll coordinates that are below zero or beyond the element's scrollable area. This is okay—the DOM will constrain them to acceptable values. Setting `scrollLeft` to `-10` will cause it to become `0`.
+Em seguida, uma série de verificações garante que a posição do jogador não esteja fora do intervalo permitido. Note que às vezes isso vai definir coordenadas de scroll sem sentido, abaixo de zero ou além da área rolável do elemento. Isso é aceitável — o DOM vai restringi-las a valores aceitáveis. Definir `scrollLeft` para `-10` fará com que ela se torne `0`.
 
-While it would have been slightly simpler to always try to scroll the player to the center of the ((viewport)), this creates a rather jarring effect. As you are jumping, the view will constantly shift up and down. It's more pleasant to have a "neutral" area in the middle of the screen where you can move around without causing any scrolling.
+Embora fosse um pouco mais simples tentar sempre rolar o jogador para o centro do ((viewport)), isso cria um efeito bastante incômodo. Enquanto você está pulando, a visão estará constantemente se movendo para cima e para baixo. É mais agradável ter uma área "neutra" no meio da tela onde você pode se mover sem causar nenhum scroll.
 
 {{index [game, screenshot]}}
 
-We are now able to display our tiny level.
+Agora somos capazes de exibir nosso pequeno nível.
 
 ```{lang: html}
 <link rel="stylesheet" href="css/game.css">
@@ -538,39 +534,38 @@ We are now able to display our tiny level.
 
 {{if book
 
-{{figure {url: "img/game_simpleLevel.png", alt: "Screenshot of the rendered level", width: "7cm"}}}
+{{figure {url: "img/game_simpleLevel.png", alt: "Captura de tela do nível renderizado", width: "7cm"}}}
 
 if}}
 
 {{index "link (HTML tag)", CSS}}
 
-The `<link>` tag, when used with `rel="stylesheet"`, is a way to load a CSS file into a page. The file `game.css` contains the styles necessary for our game.
+A tag `<link>`, quando usada com `rel="stylesheet"`, é uma forma de carregar um arquivo CSS em uma página. O arquivo `game.css` contém os estilos necessários para o nosso jogo.
+## Movimento e colisão
 
-## Motion and collision
+{{index physics, [animation, "jogo de plataforma"]}}
 
-{{index physics, [animation, "platform game"]}}
+Agora chegamos ao ponto onde podemos começar a adicionar movimento. A abordagem básica adotada pela maioria dos jogos assim é dividir o ((tempo)) em pequenos passos e, para cada passo, mover os atores por uma distância correspondente à sua velocidade multiplicada pelo tamanho do passo de tempo. Mediremos o tempo em segundos, então as velocidades são expressas em unidades por segundo.
 
-Now we're at the point where we can start adding motion. The basic approach taken by most games like this is to split ((time)) into small steps and, for each step, move the actors by a distance corresponding to their speed multiplied by the size of the time step. We'll measure time in seconds, so speeds are expressed in units per second.
+{{index obstacle, "detecção de colisão"}}
 
-{{index obstacle, "collision detection"}}
+Mover coisas é fácil. A parte difícil é lidar com as interações entre os elementos. Quando o jogador bate em uma parede ou no chão, ele não deve simplesmente atravessá-los. O jogo deve perceber quando um determinado movimento faz um objeto bater em outro e responder adequadamente. Para paredes, o movimento deve ser interrompido. Ao bater em uma moeda, essa moeda deve ser coletada. Ao tocar lava, o jogo deve ser perdido.
 
-Moving things is easy. The difficult part is dealing with the interactions between the elements. When the player hits a wall or floor, they should not simply move through it. The game must notice when a given motion causes an object to hit another object and respond accordingly. For walls, the motion must be stopped. When hitting a coin, that coin must be collected. When touching lava, the game should be lost.
+Resolver isso para o caso geral é uma tarefa enorme. Você pode encontrar bibliotecas, geralmente chamadas de _((mecanismos de física))_, que simulam a interação entre objetos físicos em duas ou três ((dimensões)). Adotaremos uma abordagem mais modesta neste capítulo, lidando apenas com colisões entre objetos retangulares e de uma forma bastante simplista.
 
-Solving this for the general case is a major task. You can find libraries, usually called _((physics engine))s_, that simulate interaction between physical objects in two or three ((dimensions)). We'll take a more modest approach in this chapter, handling only collisions between rectangular objects and handling them in a rather simplistic way.
+{{index bouncing, "detecção de colisão", [animation, "jogo de plataforma"]}}
 
-{{index bouncing, "collision detection", [animation, "platform game"]}}
-
-Before moving the ((player)) or a block of ((lava)), we test whether the motion would take it inside of a wall. If it does, we simply cancel the motion altogether. The response to such a collision depends on the type of actor—the player will stop, whereas a lava block will bounce back.
+Antes de mover o ((jogador)) ou um bloco de ((lava)), testamos se o movimento o levaria para dentro de uma parede. Se levar, simplesmente cancelamos o movimento por completo. A resposta a tal colisão depende do tipo de ator—o jogador vai parar, enquanto um bloco de lava vai ricochetear para trás.
 
 {{index discretization}}
 
-This approach requires our ((time)) steps to be rather small, since it will cause motion to stop before the objects actually touch. If the time steps (and thus the motion steps) are too big, the player would end up hovering a noticeable distance above the ground. Another approach, arguably better but more complicated, would be to find the exact collision spot and move there. We will take the simple approach and hide its problems by ensuring the animation proceeds in small steps.
+Essa abordagem requer que nossos passos de ((tempo)) sejam bem pequenos, pois isso fará com que o movimento pare antes que os objetos realmente se toquem. Se os passos de tempo (e, portanto, os passos de movimento) forem muito grandes, o jogador acabaria flutuando a uma distância perceptível do chão. Outra abordagem, possivelmente melhor mas mais complicada, seria encontrar o ponto exato da colisão e mover até lá. Trabalharemos com a abordagem simples e esconderemos seus problemas garantindo que a animação prossiga em pequenos passos.
 
-{{index obstacle, "touches method", "collision detection"}}
+{{index obstacle, "método touches", "detecção de colisão"}}
 
 {{id touches}}
 
-This method tells us whether a ((rectangle)) (specified by a position and a size) touches a grid element of the given type.
+Esse método nos diz se um ((retângulo)) (especificado por uma posição e um tamanho) toca um elemento da grade do tipo dado.
 
 ```{includeCode: true}
 Level.prototype.touches = function(pos, size, type) {
@@ -593,13 +588,13 @@ Level.prototype.touches = function(pos, size, type) {
 
 {{index "Math.floor function", "Math.ceil function"}}
 
-The method computes the set of grid squares that the body ((overlap))s with by using `Math.floor` and `Math.ceil` on its ((coordinates)). Remember that ((grid)) squares are 1 by 1 units in size. By ((rounding)) the sides of a box up and down, we get the range of ((background)) squares that the box touches.
+O método calcula o conjunto de quadrados da grade com os quais o corpo ((se sobrepõe)) usando `Math.floor` e `Math.ceil` em suas ((coordenadas)). Lembre-se que os quadrados da ((grade)) têm tamanho 1 por 1 unidade. Ao ((arredondar)) os lados de uma caixa para cima e para baixo, obtemos o intervalo de quadrados de ((fundo)) que a caixa toca.
 
-{{figure {url: "img/game-grid.svg", alt: "Diagram showing a grid with a black box overlaid on it. All of the grid squares that are partially covered by the block are marked.", width: "3cm"}}}
+{{figure {url: "img/game-grid.svg", alt: "Diagrama mostrando uma grade com um bloco preto sobreposto. Todos os quadrados da grade parcialmente cobertos pelo bloco estão marcados.", width: "3cm"}}}
 
-We loop over the block of ((grid)) squares found by ((rounding)) the ((coordinates)) and return `true` when a matching square is found. Squares outside of the level are always treated as `"wall"` to ensure that the player can't leave the world and that we won't accidentally try to read outside of the bounds of our `rows` array.
+Percorremos o bloco de quadrados da ((grade)) encontrado por ((arredondar)) as ((coordenadas)) e retornamos `true` quando um quadrado correspondente é encontrado. Quadrados fora do nível são sempre tratados como `"wall"` para garantir que o jogador não possa sair do mundo e que não tentemos acidentalmente ler fora dos limites do nosso array `rows`.
 
-The state `update` method uses `touches` to figure out whether the player is touching lava.
+O método `update` do estado usa `touches` para descobrir se o jogador está tocando lava.
 
 ```{includeCode: true}
 State.prototype.update = function(time, keys) {
@@ -623,11 +618,10 @@ State.prototype.update = function(time, keys) {
 };
 ```
 
-The method is passed a time step and a data structure that tells it which keys are being held down. The first thing it does is call the `update` method on all actors, producing an array of updated actors. The actors also get the time step, the keys, and the state so that they can base their update on those. Only the player will actually read keys, since that's the only actor that's controlled by the keyboard.
+O método recebe um passo de tempo e uma estrutura de dados que informa quais teclas estão pressionadas. A primeira coisa que ele faz é chamar o método `update` em todos os atores, produzindo um array de atores atualizados. Os atores também recebem o passo de tempo, as teclas e o estado para que possam basear sua atualização nisso. Apenas o jogador realmente lerá as teclas, já que é o único ator controlado pelo teclado.
+Se o jogo já acabou, nenhum processamento adicional precisa ser feito (o jogo não pode ser ganho depois de perdido, ou vice-versa). Caso contrário, o método verifica se o jogador está tocando lava do fundo. Se estiver, o jogo é perdido e terminamos. Finalmente, se o jogo realmente ainda estiver em andamento, ele verifica se algum outro ator está sobreposto ao jogador.
 
-If the game is already over, no further processing has to be done (the game can't be won after being lost, or vice versa). Otherwise, the method tests whether the player is touching background lava. If so, the game is lost and we're done. Finally, if the game really is still going on, it sees whether any other actors overlap the player.
-
-Overlap between actors is detected with the `overlap` function. It takes two actor objects and returns `true` when they touch—which is the case when they overlap both along the x-axis and along the y-axis.
+A sobreposição entre atores é detectada pela função `overlap`. Ela recebe dois objetos ator e retorna `true` quando eles se tocam — o que acontece quando eles se sobrepõem tanto no eixo x quanto no eixo y.
 
 ```{includeCode: true}
 function overlap(actor1, actor2) {
@@ -638,7 +632,7 @@ function overlap(actor1, actor2) {
 }
 ```
 
-If any actor does overlap, its `collide` method gets a chance to update the state. Touching a lava actor sets the game status to `"lost"`. Coins vanish when you touch them and set the status to `"won"` when they are the last coin of the level.
+Se algum ator se sobrepuser, seu método `collide` tem a chance de atualizar o estado. Tocar em um ator de lava define o status do jogo para `"lost"`. Moedas desaparecem quando são tocadas e definem o status para `"won"` quando são a última moeda do nível.
 
 ```{includeCode: true}
 Lava.prototype.collide = function(state) {
@@ -655,11 +649,11 @@ Coin.prototype.collide = function(state) {
 
 {{id actors}}
 
-## Actor updates
+## Atualizações de ator
 
 {{index actor, "Lava class", lava}}
 
-Actor objects' `update` methods take as arguments the time step, the state object, and a `keys` object. The one for the `Lava` actor type ignores the `keys` object.
+Os métodos `update` dos objetos ator recebem como argumentos o passo de tempo, o objeto estado e um objeto `keys`. O método para o tipo de ator `Lava` ignora o objeto `keys`.
 
 ```{includeCode: true}
 Lava.prototype.update = function(time, state) {
@@ -676,11 +670,11 @@ Lava.prototype.update = function(time, state) {
 
 {{index bouncing, multiplication, "Vec class", "collision detection"}}
 
-This `update` method computes a new position by adding the product of the ((time)) step and the current speed to its old position. If no obstacle blocks that new position, it moves there. If there is an obstacle, the behavior depends on the type of the ((lava)) block—dripping lava has a `reset` position, to which it jumps back when it hits something. Bouncing lava inverts its speed by multiplying it by `-1` so that it starts moving in the opposite direction.
+Esse método `update` calcula uma nova posição somando o produto do passo de ((tempo)) pela velocidade atual à sua posição anterior. Se nenhum obstáculo bloquear essa nova posição, ele se move para lá. Se houver um obstáculo, o comportamento depende do tipo do bloco de ((lava)) — a lava pingando tem uma posição `reset`, para a qual ela salta de volta ao bater em algo. A lava quicando inverte sua velocidade multiplicando-a por `-1`, assim ela começa a se mover para a direção oposta.
 
 {{index "Coin class", coin, wave}}
 
-Coins use their `update` method to wobble. They ignore collisions with the grid, since they are simply wobbling around inside of their own square.
+Moedas usam seu método `update` para oscilar. Elas ignoram colisões com a grade, já que estão simplesmente oscilando dentro de sua própria área.
 
 ```{includeCode: true}
 const wobbleSpeed = 8, wobbleDist = 0.07;
@@ -695,12 +689,11 @@ Coin.prototype.update = function(time) {
 
 {{index "Math.sin function", sine, phase}}
 
-The `wobble` property is incremented to track time and then used as an argument to `Math.sin` to find the new position on the ((wave)). The coin's current position is then computed from its base position and an offset based on this wave.
+A propriedade `wobble` é incrementada para acompanhar o tempo e depois usada como argumento para `Math.sin` para encontrar a nova posição na ((onda)). A posição atual da moeda é então calculada a partir da sua posição base e um deslocamento baseado nessa onda.
 
 {{index "collision detection", "Player class"}}
 
-That leaves the ((player)) itself. Player motion is handled separately per ((axis)) because hitting the floor should not prevent horizontal motion, and hitting a wall should not stop falling or jumping motion.
-
+Isso deixa o próprio ((jogador)). O movimento do jogador é tratado separadamente por ((eixo)) porque bater no chão não deveria impedir o movimento horizontal, e bater em uma parede não deveria parar o movimento de cair ou pular.
 ```{includeCode: true}
 const playerXSpeed = 7;
 const gravity = 30;
@@ -731,31 +724,31 @@ Player.prototype.update = function(time, state, keys) {
 
 {{index [animation, "platform game"], keyboard}}
 
-The horizontal motion is computed based on the state of the left and right arrow keys. When there's no wall blocking the new position created by this motion, it is used. Otherwise, the old position is kept.
+O movimento horizontal é calculado com base no estado das setas esquerda e direita. Quando não há uma parede bloqueando a nova posição criada por esse movimento, ela é usada. Caso contrário, a posição antiga é mantida.
 
 {{index acceleration, physics}}
 
-Vertical motion works in a similar way but has to simulate ((jumping)) and ((gravity)). The player's vertical speed (`ySpeed`) is first accelerated to account for ((gravity)).
+O movimento vertical funciona de forma semelhante, mas precisa simular ((pulo)) e ((gravidade)). A velocidade vertical do jogador (`ySpeed`) é primeiro acelerada para considerar a ((gravidade)).
 
 {{index "collision detection", keyboard, jumping}}
 
-We check for walls again. If we don't hit any, the new position is used. If there _is_ a wall, there are two possible outcomes. When the up arrow is pressed _and_ we are moving down (meaning the thing we hit is below us), the speed is set to a relatively large, negative value. This causes the player to jump. If that is not the case, the player simply bumped into something, and the speed is set to zero.
+Verificamos as paredes novamente. Se não batermos em nenhuma, a nova posição é usada. Se houver uma parede, há dois resultados possíveis. Quando a seta para cima está pressionada _e_ estamos nos movendo para baixo (ou seja, o que atingimos está abaixo de nós), a velocidade é definida para um valor negativo relativamente alto. Isso faz o jogador pular. Se esse não for o caso, o jogador simplesmente bateu em algo, e a velocidade é zerada.
 
-The gravity strength, ((jumping)) speed, and other ((constant))s in the game were determined by simply trying out some numbers and seeing which ones felt right. You can try experimenting with them.
+A força da gravidade, a velocidade do ((pulo)) e outras ((constantes)) no jogo foram determinadas simplesmente testando alguns números e vendo quais soavam melhor. Você pode experimentar com eles.
 
-## Tracking keys
+## Rastreando teclas
 
 {{index keyboard}}
 
-For a ((game)) like this, we do not want keys to take effect once per keypress. Rather, we want their effect (moving the player figure) to stay active as long as they are held.
+Para um ((game)) como este, não queremos que as teclas tenham efeito apenas uma vez por pressionamento. Queremos que o efeito delas (mover a figura do jogador) permaneça ativo enquanto estiverem seguradas.
 
 {{index "preventDefault method"}}
 
-We need to set up a key handler that stores the current state of the left, right, and up arrow keys. We will also want to call `preventDefault` for those keys so that they don't end up ((scrolling)) the page.
+Precisamos configurar um manipulador de teclas que armazene o estado atual das setas esquerda, direita e para cima. Também queremos chamar `preventDefault` para essas teclas para que elas não acabem ((rolando)) a página.
 
 {{index "trackKeys function", "key code", "event handling", "addEventListener method"}}
 
-The following function, when given an array of key names, will return an object that tracks the current position of those keys. It registers event handlers for `"keydown"` and `"keyup"` events and, when the key code in the event is present in the set of codes that it is tracking, updates the object.
+A seguinte função, quando recebe um array de nomes de teclas, retorna um objeto que rastreia o estado atual dessas teclas. Ela registra manipuladores para os eventos `"keydown"` e `"keyup"` e, quando o código da tecla no evento está presente no conjunto de códigos que está rastreando, atualiza o objeto.
 
 ```{includeCode: true}
 function trackKeys(keys) {
@@ -777,19 +770,19 @@ const arrowKeys =
 
 {{index "keydown event", "keyup event"}}
 
-The same handler function is used for both event types. It looks at the event object's `type` property to determine whether the key state should be updated to true (`"keydown"`) or false (`"keyup"`).
+A mesma função manipuladora é usada para ambos os tipos de evento. Ela verifica a propriedade `type` do objeto evento para determinar se o estado da tecla deve ser atualizado para verdadeiro (`"keydown"`) ou falso (`"keyup"`).
 
 {{id runAnimation}}
 
-## Running the game
+## Executando o jogo
 
 {{index "requestAnimationFrame function", [animation, "platform game"]}}
 
-The `requestAnimationFrame` function, which we saw in [Chapter ?](dom#animationFrame), provides a good way to animate a game. But its interface is quite primitive—using it requires us to track the time at which our function was called the last time around and call `requestAnimationFrame` again after every frame.
+A função `requestAnimationFrame`, que vimos no [Capítulo ?](dom#animationFrame), oferece uma boa maneira de animar um jogo. Mas sua interface é bem primitiva — usar essa função exige que acompanhemos o momento em que nossa função foi chamada na última vez e chamemos `requestAnimationFrame` novamente após cada frame.
 
 {{index "runAnimation function", "callback function", [function, "as value"], [function, "higher-order"], [animation, "platform game"]}}
 
-Let's define a helper function that wraps all that in a convenient interface and allows us to simply call `runAnimation`, giving it a function that expects a time difference as an argument and draws a single frame. When the frame function returns the value `false`, the animation stops.
+Vamos definir uma função auxiliar que abstrai tudo isso em uma interface conveniente e nos permite simplesmente chamar `runAnimation`, dando a ela uma função que espera uma diferença de tempo como argumento e desenha um único frame. Quando a função do frame retorna o valor `false`, a animação para.
 
 ```{includeCode: true}
 function runAnimation(frameFunc) {
@@ -808,13 +801,13 @@ function runAnimation(frameFunc) {
 
 {{index time, discretization}}
 
-I have set a maximum frame step of 100 milliseconds (one-tenth of a second). When the browser tab or window with our page is hidden, `requestAnimationFrame` calls will be suspended until the tab or window is shown again. In this case, the difference between `lastTime` and `time` will be the entire time in which the page was hidden. Advancing the game by that much in a single step would look silly and might cause weird side effects, such as the player falling through the floor.
+Eu defini um passo máximo do frame de 100 milissegundos (um décimo de segundo). Quando a aba ou janela do browser com nossa página está oculta, as chamadas de `requestAnimationFrame` são suspensas até que a aba ou janela sejam mostradas novamente. Nesse caso, a diferença entre `lastTime` e `time` será todo o tempo em que a página ficou oculta. Avançar o jogo tanto em um único passo pareceria estranho e poderia causar efeitos colaterais esquisitos, como o jogador atravessar o chão.
 
-The function also converts the time steps to seconds, which are an easier quantity to think about than milliseconds.
+A função também converte os passos de tempo em segundos, que são uma quantidade mais fácil de pensar do que milissegundos.
 
 {{index "callback function", "runLevel function", [animation, "platform game"]}}
 
-The `runLevel` function takes a `Level` object and a ((display)) constructor and returns a promise. It displays the level (in `document.body`) and lets the user play through it. When the level is finished (lost or won), `runLevel` waits one more second (to let the user see what happens) and then clears the display, stops the animation, and resolves the promise to the game's end status.
+A função `runLevel` recebe um objeto `Level` e um construtor ((display)) e retorna uma promise. Ela exibe o nível (em `document.body`) e permite que o usuário jogue. Quando o nível termina (perdido ou ganho), `runLevel` espera mais um segundo (para que o usuário veja o que aconteceu), depois limpa o display, para a animação e resolve a promise com o status final do jogo.
 
 ```{includeCode: true}
 function runLevel(level, Display) {
@@ -842,7 +835,7 @@ function runLevel(level, Display) {
 
 {{index "runGame function"}}
 
-A game is a sequence of ((level))s. Whenever the ((player)) dies, the current level is restarted. When a level is completed, we move on to the next level. This can be expressed by the following function, which takes an array of level plans (strings) and a ((display)) constructor:
+Um jogo é uma sequência de ((níveis)). Sempre que o ((jogador)) morre, o nível atual é reiniciado. Quando um nível é completado, avançamos para o próximo nível. Isso pode ser expresso pela função abaixo, que recebe um array de planos de níveis (strings) e um construtor ((display)):
 
 ```{includeCode: true}
 async function runGame(plans, Display) {
@@ -851,17 +844,16 @@ async function runGame(plans, Display) {
                                 Display);
     if (status == "won") level++;
   }
-  console.log("You've won!");
+  console.log("Você venceu!");
 }
 ```
 
 {{index "asynchronous programming", "event handling"}}
 
-Because we made `runLevel` return a promise, `runGame` can be written using an `async` function, as shown in [Chapter ?](async). It returns another promise, which resolves when the player finishes the game.
+Como fizemos `runLevel` retornar uma promise, `runGame` pode ser escrita usando uma função `async`, como mostrado no [Capítulo ?](async). Ela retorna outra promise, que é resolvida quando o jogador termina o jogo.
 
 {{index game, "GAME_LEVELS dataset"}}
-
-There is a set of ((level)) plans available in the `GAME_LEVELS` binding in [this chapter's sandbox](https://eloquentjavascript.net/code#16)[ ([_https://eloquentjavascript.net/code#16_](https://eloquentjavascript.net/code#16))]{if book}. This page feeds them to `runGame`, starting an actual game.
+Existe um conjunto de planos de ((level)) disponíveis na variável `GAME_LEVELS` no [sandbox deste capítulo](https://eloquentjavascript.net/code#16)[ ([_https://eloquentjavascript.net/code#16_](https://eloquentjavascript.net/code#16))]{if book}. Esta página os envia para `runGame`, iniciando um jogo real.
 
 ```{sandbox: null, focus: yes, lang: html, startCode: true}
 <link rel="stylesheet" href="css/game.css">
@@ -875,21 +867,21 @@ There is a set of ((level)) plans available in the `GAME_LEVELS` binding in [thi
 
 {{if interactive
 
-See if you can beat those. I had fun building them.
+Veja se você consegue vencê-los. Eu me diverti criando-os.
 
 if}}
 
-## Exercises
+## Exercícios
 
-### Game over
+### Fim de jogo
 
 {{index "lives (exercise)", game}}
 
-It's traditional for ((platform game))s to have the player start with a limited number of _lives_ and subtract one life each time they die. When the player is out of lives, the game restarts from the beginning.
+É tradicional que ((platform game))s comecem com um número limitado de _vidas_ e que se subtraia uma vida a cada morte. Quando o jogador ficar sem vidas, o jogo reinicia desde o começo.
 
 {{index "runGame function"}}
 
-Adjust `runGame` to implement lives. Have the player start with three. Output the current number of lives (using `console.log`) every time a level starts.
+Ajuste `runGame` para implementar vidas. Faça o jogador começar com três. Exiba o número atual de vidas (usando `console.log`) toda vez que um nível começar.
 
 {{if interactive
 
@@ -898,14 +890,14 @@ Adjust `runGame` to implement lives. Have the player start with three. Output th
 
 <body>
 <script>
-  // The old runGame function. Modify it...
+  // A antiga função runGame. Modifique-a...
   async function runGame(plans, Display) {
     for (let level = 0; level < plans.length;) {
       let status = await runLevel(new Level(plans[level]),
                                   Display);
       if (status == "won") level++;
     }
-    console.log("You've won!");
+    console.log("Você venceu!");
   }
   runGame(GAME_LEVELS, DOMDisplay);
 </script>
@@ -914,19 +906,19 @@ Adjust `runGame` to implement lives. Have the player start with three. Output th
 
 if}}
 
-### Pausing the game
+### Pausando o jogo
 
 {{index "pausing (exercise)", "escape key", keyboard, "runLevel function", "event handling"}}
 
-Make it possible to pause (suspend) and unpause the game by pressing [esc]{keyname}. You can do this by changing the `runLevel` function to set up a keyboard event handler that interrupts or resumes the animation whenever [esc]{keyname} is hit.
+Faça com que seja possível pausar (suspender) e despausar o jogo ao pressionar [esc]{keyname}. Você pode fazer isso mudando a função `runLevel` para configurar um manipulador de eventos de teclado que interrompa ou retome a animação sempre que a tecla [esc]{keyname} for pressionada.
 
 {{index "runAnimation function"}}
 
-The `runAnimation` interface may not look like it is suitable for this at first glance, but it is if you rearrange the way `runLevel` calls it.
+A interface `runAnimation` pode não parecer adequada para isso à primeira vista, mas é, se você rearranjar a forma como `runLevel` a chama.
 
 {{index [binding, global], "trackKeys function"}}
 
-When you have that working, there's something else you can try. The way we've been registering keyboard event handlers is somewhat problematic. The `arrowKeys` object is currently a global binding, and its event handlers are kept around even when no game is running. You could say they _((leak))_ out of our system. Extend `trackKeys` to provide a way to unregister its handlers, then change `runLevel` to register its handlers when it starts and unregister them again when it is finished.
+Quando isso estiver funcionando, há outra coisa que você pode tentar. A forma como temos registrado os manipuladores de eventos de teclado é um pouco problemática. O objeto `arrowKeys` atualmente é uma variável global, e seus manipuladores de eventos permanecem ativos mesmo quando nenhum jogo está rodando. Você poderia dizer que eles _((vazam))_ do nosso sistema. Estenda `trackKeys` para fornecer uma forma de cancelar o registro dos seus manipuladores, depois mude `runLevel` para registrar seus manipuladores quando começar e para cancelar o registro quando terminar.
 
 {{if interactive
 
@@ -935,7 +927,7 @@ When you have that working, there's something else you can try. The way we've be
 
 <body>
 <script>
-  // The old runLevel function. Modify this...
+  // A antiga função runLevel. Modifique isto...
   function runLevel(level, Display) {
     let display = new Display(document.body, level);
     let state = State.start(level);
@@ -968,29 +960,29 @@ if}}
 
 {{index "pausing (exercise)", [animation, "platform game"]}}
 
-An animation can be interrupted by returning `false` from the function given to `runAnimation`. It can be continued by calling `runAnimation` again.
+Uma animação pode ser interrompida retornando `false` da função dada para `runAnimation`. Ela pode continuar sendo executada chamando `runAnimation` novamente.
 
 {{index closure}}
 
-So we need to communicate the fact that we are pausing the game to the function given to `runAnimation`. For that, you can use a binding that both the event handler and that function have access to.
+Então precisamos comunicar o fato de que estamos pausando o jogo para a função dada a `runAnimation`. Para isso, você pode usar um binding ao qual tanto o handler de evento quanto essa função tenham acesso.
 
 {{index "event handling", "removeEventListener method", [function, "as value"]}}
 
-When finding a way to unregister the handlers registered by `trackKeys`, remember that the _exact_ same function value that was passed to `addEventListener` must be passed to `removeEventListener` to successfully remove a handler. Thus, the `handler` function value created in `trackKeys` must be available to the code that unregisters the handlers.
+Ao encontrar uma forma de desregistrar os handlers registrados por `trackKeys`, lembre-se que a mesma _exata_ função que foi passada para `addEventListener` deve ser passada para `removeEventListener` para remover com sucesso um handler. Portanto, o valor da função `handler` criado em `trackKeys` deve estar disponível para o código que desregistra os handlers.
 
-You can add a property to the object returned by `trackKeys`, containing either that function value or a method that handles the unregistering directly.
+Você pode adicionar uma propriedade ao objeto retornado por `trackKeys`, contendo ou esse valor de função ou um método que lide diretamente com o desregistro.
 
 hint}}
 
-### A monster
+### Um monstro
 
 {{index "monster (exercise)"}}
 
-It is traditional for platform games to have enemies that you can defeat by jumping on top of them. This exercise asks you to add such an actor type to the game.
+É tradicional que games de plataforma tenham inimigos que você pode derrotar pulando em cima deles. Este exercício te pede para adicionar esse tipo de ator ao jogo.
 
-We'll call this actor a monster. Monsters move only horizontally. You can make them move in the direction of the player, bounce back and forth like horizontal lava, or have any other movement pattern you want. The class doesn't have to handle falling, but it should make sure the monster doesn't walk through walls.
+Chamaremos esse ator de monstro. Monstros se movem apenas horizontalmente. Você pode fazê-los se mover na direção do jogador, quicar para frente e para trás como lava horizontal, ou qualquer outro padrão de movimento que você quiser. A classe não precisa lidar com quedas, mas deve garantir que o monstro não caminhe através de paredes.
 
-When a monster touches the player, the effect depends on whether the player is jumping on top of them or not. You can approximate this by checking whether the player's bottom is near the monster's top. If this is the case, the monster disappears. If not, the game is lost.
+Quando um monstro toca o jogador, o efeito depende de o jogador estar pulando em cima dele ou não. Você pode aproximar isso verificando se a parte de baixo do jogador está perto do topo do monstro. Se esse for o caso, o monstro desaparece. Se não, o jogo é perdido.
 
 {{if interactive
 
@@ -1000,7 +992,7 @@ When a monster touches the player, the effect depends on whether the player is j
 
 <body>
   <script>
-    // Complete the constructor, update, and collide methods
+    // Complete o construtor, update e os métodos collide
     class Monster {
       constructor(pos, /* ... */) {}
 
@@ -1041,14 +1033,14 @@ if}}
 
 {{hint
 
-{{index "monster (exercise)", "persistent data structure"}}
+{{index "monstro (exercício)", "estrutura de dados persistente"}}
 
-If you want to implement a type of motion that is stateful, such as bouncing, make sure you store the necessary state in the actor object—include it as a constructor argument and add it as a property.
+Se você quiser implementar um tipo de movimento que tenha estado, como quicar, certifique-se de armazenar o estado necessário no objeto ator—inclua-o como argumento do construtor e adicione-o como propriedade.
 
-Remember that `update` returns a _new_ object rather than changing the old one.
+Lembre-se de que `update` retorna um objeto _novo_ em vez de alterar o antigo.
 
-{{index "collision detection"}}
+{{index "detecção de colisão"}}
 
-When handling collision, find the player in `state.actors` and compare its position to the monster's position. To get the _bottom_ of the player, you have to add its vertical size to its vertical position. The creation of an updated state will resemble either `Coin`'s `collide` method (removing the actor) or `Lava`'s (changing the status to `"lost"`), depending on the player position.
+Ao lidar com colisão, encontre o jogador em `state.actors` e compare sua posição com a do monstro. Para obter o _fundo_ do jogador, você precisa somar seu tamanho vertical à sua posição vertical. A criação de um estado atualizado se parecerá com o método `collide` do `Coin` (removendo o ator) ou do `Lava` (alterando o status para `"lost"`), dependendo da posição do jogador.
 
 hint}}

@@ -1,78 +1,78 @@
 {{meta {load_files: ["code/intro.js"]}}}
 
-# Introduction
+# Introdução
 
 {{quote {author: "Ellen Ullman", title: "Close to the Machine: Technophilia and Its Discontents", chapter: true}
 
-We think we are creating the system for our own purposes. We believe we are making it in our own image... But the computer is not really like us. It is a projection of a very slim part of ourselves: that portion devoted to logic, order, rule, and clarity.
+Achamos que estamos criando o sistema para nossos próprios propósitos. Acreditamos que o estamos fazendo à nossa própria imagem... Mas o computador não é realmente como nós. Ele é uma projeção de uma parte muito pequena de nós mesmos: aquela porção dedicada à lógica, ordem, regra e clareza.
 
 quote}}
 
-{{figure {url: "img/chapter_picture_00.jpg", alt: "Illustration of a screwdriver next to a circuit board of about the same size", chapter: "framed"}}}
+{{figure {url: "img/chapter_picture_00.jpg", alt: "Ilustração de uma chave de fenda ao lado de uma placa de circuito de tamanho semelhante", chapter: "framed"}}}
 
-This is a book about instructing ((computer))s. Computers are about as common as screwdrivers today, but they are quite a bit more complex, and making them do what you want them to do isn't always easy.
+Este é um livro sobre instruir ((computador))es. Computadores são quase tão comuns quanto chaves de fenda hoje em dia, mas são consideravelmente mais complexos, e fazê-los executar o que você quer nem sempre é fácil.
 
-If the task you have for your computer is a common, well-understood one, such as showing you your email or acting like a calculator, you can open the appropriate ((application)) and get to work. But for unique or open-ended tasks, there often is no appropriate application.
+Se a tarefa que você tem para o seu computador for comum e bem compreendida, como mostrar seu e-mail ou funcionar como uma calculadora, você pode abrir o ((aplicativo)) apropriado e começar a trabalhar. Mas, para tarefas únicas ou abertas, muitas vezes não há um aplicativo adequado.
 
-That is where ((programming)) may come in. _Programming_ is the act of constructing a _program_—a set of precise instructions telling a computer what to do. Because computers are dumb, pedantic beasts, programming is fundamentally tedious and frustrating.
+É aí que a ((programação)) entra. _Programação_ é o ato de construir um _programa_—um conjunto de instruções precisas dizendo a um computador o que fazer. Como computadores são criaturas burras e pedantes, programar é fundamentalmente tedioso e frustrante.
 
 {{index [programming, "joy of"], speed}}
 
-Fortunately, if you can get over that fact—and maybe even enjoy the rigor of thinking in terms that dumb machines can deal with—programming can be rewarding. It allows you to do things in seconds that would take _forever_ by hand. It is a way to make your computer tool do things that it couldn't do before. On top of that, it makes for a wonderful game of puzzle solving and abstract thinking.
+Felizmente, se você conseguir superar esse fato—e talvez até apreciar o rigor de pensar em termos que máquinas burras conseguem lidar—programar pode ser recompensador. Isso permite que você faça em segundos coisas que levariam uma _eternidade_ manualmente. É uma forma de fazer sua ferramenta computacional realizar tarefas que antes não conseguia. Além disso, é um excelente jogo de resolução de problemas e pensamento abstrato.
 
-Most programming is done with ((programming language))s. A _programming language_ is an artificially constructed language used to instruct computers. It is interesting that the most effective way we've found to communicate with a computer borrows so heavily from the way we communicate with each other. Like human languages, computer languages allow words and phrases to be combined in new ways, making it possible to express ever new concepts.
+A maior parte da programação é feita com ((linguagem de programação))s. Uma _linguagem de programação_ é uma linguagem artificialmente construída usada para instruir computadores. É interessante que a forma mais eficaz que encontramos de nos comunicar com um computador toma tanto emprestado da maneira como nos comunicamos entre nós. Assim como as línguas humanas, linguagens de computador permitem combinar palavras e frases de novas maneiras, tornando possível expressar conceitos sempre novos.
 
 {{index [JavaScript, "availability of"], "casual computing"}}
 
-At one point, language-based interfaces, such as the BASIC and DOS prompts of the 1980s and 1990s, were the main method of interacting with computers. For routine computer use, these have largely been replaced with visual interfaces, which are easier to learn but offer less freedom. But if you know where to look, the languages are still there. One of them, _JavaScript_, is built into every modern web ((browser))—and is thus available on almost every device.
+Em certo momento, interfaces baseadas em linguagem, como os prompts do BASIC e do DOS das décadas de 1980 e 1990, eram o principal meio de interação com computadores. Para o uso cotidiano, elas foram em grande parte substituídas por interfaces visuais, que são mais fáceis de aprender, mas oferecem menos liberdade. Ainda assim, se você souber onde procurar, as linguagens continuam lá. Uma delas, _JavaScript_, está embutida em todo ((browser)) moderno—e, portanto, disponível em praticamente qualquer dispositivo.
 
 {{indexsee "web browser", browser}}
 
-This book will try to make you familiar enough with this language to do useful and amusing things with it.
+Este livro tentará torná-lo familiar o suficiente com essa linguagem para fazer coisas úteis e divertidas com ela.
 
-## On programming
+## Sobre programação
 
 {{index [programming, "difficulty of"]}}
 
-Besides explaining JavaScript, I will introduce the basic principles of programming. Programming, it turns out, is hard. The fundamental rules are simple and clear, but programs built on top of these rules tend to become complex enough to introduce their own rules and complexity. You're building your own maze, in a way, and you can easily get lost in it.
+Além de explicar JavaScript, vou introduzir os princípios básicos da programação. Programar, ao que parece, é difícil. As regras fundamentais são simples e claras, mas programas construídos sobre essas regras tendem a se tornar complexos o suficiente para introduzir suas próprias regras e complexidades. Você está construindo seu próprio labirinto, de certa forma, e pode facilmente se perder nele.
 
 {{index learning}}
 
-There will be times when reading this book feels terribly frustrating. If you are new to programming, there will be a lot of new material to digest. Much of this material will then be _combined_ in ways that require you to make additional connections.
+Haverá momentos em que ler este livro parecerá terrivelmente frustrante. Se você é novo em programação, haverá muito material novo para absorver. Grande parte desse material será então _combinada_ de maneiras que exigem que você faça conexões adicionais.
 
-It is up to you to make the necessary effort. When you are struggling to follow the book, do not jump to any conclusions about your own capabilities. You are fine—you just need to keep at it. Take a break, reread some material, and make sure you read and understand the example programs and ((exercises)). Learning is hard work, but everything you learn is yours and will make further learning easier.
+Cabe a você fazer o esforço necessário. Quando estiver com dificuldade para acompanhar o livro, não tire conclusões precipitadas sobre suas próprias capacidades. Você está bem—apenas precisa continuar. Faça uma pausa, releia partes do material e certifique-se de ler e entender os programas de exemplo e os ((exercícios)). Aprender dá trabalho, mas tudo o que você aprende é seu e tornará o aprendizado futuro mais fácil.
 
 {{quote {author: "Ursula K. Le Guin", title: "The Left Hand of Darkness"}
 
 {{index "Le Guin, Ursula K."}}
 
-When action grows unprofitable, gather information; when information grows unprofitable, sleep.
+Quando a ação se torna improdutiva, reúna informação; quando a informação se torna improdutiva, durma.
 
 quote}}
 
 {{index [program, "nature of"], data}}
 
-A program is many things. It is a piece of text typed by a programmer, it is the directing force that makes the computer do what it does, it is data in the computer's memory, and, at the same time, it controls the actions performed on this memory. Analogies that try to compare programs to familiar objects tend to fall short. A superficially fitting one is to compare a program to a machine—lots of separate parts tend to be involved, and to make the whole thing tick, we have to consider the ways in which these parts interconnect and contribute to the operation of the whole.
+Um programa é muitas coisas. É um pedaço de texto digitado por um programador, é a força diretora que faz o computador fazer o que faz, é dado na memória do computador e, ao mesmo tempo, controla as ações realizadas nessa memória. Analogias que tentam comparar programas a objetos familiares tendem a ser insuficientes. Uma que superficialmente funciona é comparar um programa a uma máquina—muitas partes separadas estão envolvidas, e, para fazer tudo funcionar, precisamos considerar como essas partes se conectam e contribuem para o funcionamento do todo.
 
-A ((computer)) is a physical machine that acts as a host for these immaterial machines. Computers themselves can do only stupidly straightforward things. The reason they are so useful is that they do these things at an incredibly high ((speed)). A program can ingeniously combine an enormous number of these simple actions to do very complicated things.
+Um ((computador)) é uma máquina física que atua como hospedeira dessas máquinas imateriais. Computadores em si só conseguem fazer coisas estupidamente simples. A razão de serem tão úteis é que fazem essas coisas com uma ((velocidade)) incrivelmente alta. Um programa pode combinar engenhosamente um número enorme dessas ações simples para realizar tarefas muito complicadas.
 
 {{index [programming, "joy of"]}}
 
-A program is a building of thought. It is costless to build, it is weightless, and it grows easily under our typing hands. But as a program grows, so does its ((complexity)). The skill of programming is the skill of building programs that don't confuse the programmer. The best programs are those that manage to do something interesting while still being easy to understand.
+Um programa é uma construção de pensamento. Não custa nada para construir, não tem peso e cresce facilmente sob nossas mãos ao digitar. Mas, à medida que um programa cresce, cresce também sua ((complexidade)). A habilidade de programar é a habilidade de construir programas que não confundem o programador. Os melhores programas são aqueles que conseguem fazer algo interessante e ainda assim permanecem fáceis de entender.
 
 {{index "programming style", "best practices"}}
 
-Some programmers believe that this complexity is best managed by using only a small set of well-understood techniques in their programs. They have composed strict rules ("best practices") prescribing the form programs should have and carefully stay within their safe little zone.
+Alguns programadores acreditam que essa complexidade é melhor administrada usando apenas um pequeno conjunto de técnicas bem compreendidas em seus programas. Eles criaram regras rígidas ("best practices") que prescrevem a forma que os programas devem ter e permanecem cuidadosamente dentro dessa pequena zona segura.
 
 {{index experiment}}
 
-This is not only boring—it is ineffective. New problems often require new solutions. The field of programming is young and still developing rapidly, and it is varied enough to have room for wildly different approaches. There are many terrible mistakes to make in program design, and you should go ahead and make them at least once so that you understand them. A sense of what a good program looks like is developed with practice, not learned from a list of rules.
+Isso não é apenas entediante—é ineficaz. Novos problemas frequentemente exigem novas soluções. A área da programação é jovem e ainda está se desenvolvendo rapidamente, além de ser variada o suficiente para comportar abordagens muito diferentes. Há muitos erros terríveis a cometer no design de programas, e você deve ir em frente e cometê-los pelo menos uma vez para entendê-los. A noção de como é um bom programa é desenvolvida com prática, não aprendida a partir de uma lista de regras.
 
-## Why language matters
+## Por que a linguagem importa
 
 {{index "programming language", "machine code", "binary data"}}
 
-In the beginning, at the birth of computing, there were no programming languages. Programs looked something like this:
+No início, no nascimento da computação, não havia linguagens de programação. Os programas eram algo assim:
 
 ```{lang: null}
 00110001 00000000 00000000
@@ -88,29 +88,29 @@ In the beginning, at the birth of computing, there were no programming languages
 
 {{index [programming, "history of"], "punch card", complexity}}
 
-This is a program to add the numbers from 1 to 10 together and print the result: `1 + 2 + ... + 10 = 55`. It could run on a simple hypothetical machine. To program early computers, it was necessary to set large arrays of switches in the right position or punch holes in strips of cardboard and feed them to the computer. You can imagine how tedious and error prone this procedure was. Even writing simple programs required much cleverness and discipline. Complex ones were nearly inconceivable.
+Este é um programa para somar os números de 1 a 10 e imprimir o resultado: `1 + 2 + ... + 10 = 55`. Ele poderia rodar em uma máquina hipotética simples. Para programar os primeiros computadores, era necessário ajustar grandes conjuntos de chaves na posição correta ou perfurar cartões de papelão e alimentá-los no computador. Dá para imaginar como esse procedimento era tedioso e propenso a erros. Mesmo escrever programas simples exigia muita engenhosidade e disciplina. Programas complexos eram quase inconcebíveis.
 
 {{index bit, "wizard (mighty)"}}
 
-Of course, manually entering these arcane patterns of bits (the ones and zeros) did give the programmer a profound sense of being a mighty wizard. And that has to be worth something in terms of job satisfaction.
+Claro, inserir manualmente esses padrões arcanos de bits (uns e zeros) dava ao programador uma profunda sensação de ser um poderoso mago. E isso deve valer alguma coisa em termos de satisfação no trabalho.
 
 {{index memory, instruction}}
 
-Each line of the previous program contains a single instruction. It could be written in English like this:
+Cada linha do programa anterior contém uma única instrução. Poderia ser escrito em inglês assim:
 
- 1. Store the number 0 in memory location 0.
- 2. Store the number 1 in memory location 1.
- 3. Store the value of memory location 1 in memory location 2.
- 4. Subtract the number 11 from the value in memory location 2.
- 5. If the value in memory location 2 is the number 0, continue with instruction 9.
- 6. Add the value of memory location 1 to memory location 0.
- 7. Add the number 1 to the value of memory location 1.
- 8. Continue with instruction 3.
- 9. Output the value of memory location 0.
+ 1. Armazene o número 0 na posição de memória 0.
+ 2. Armazene o número 1 na posição de memória 1.
+ 3. Armazene o valor da posição de memória 1 na posição de memória 2.
+ 4. Subtraia o número 11 do valor na posição de memória 2.
+ 5. Se o valor na posição de memória 2 for 0, continue na instrução 9.
+ 6. Some o valor da posição de memória 1 à posição de memória 0.
+ 7. Some o número 1 ao valor da posição de memória 1.
+ 8. Continue na instrução 3.
+ 9. Exiba o valor da posição de memória 0.
 
 {{index readability, naming, binding}}
 
-Although that is already more readable than the soup of bits, it is still rather obscure. Using names instead of numbers for the instructions and memory locations helps.
+Embora isso já seja mais legível do que a sopa de bits, ainda é bastante obscuro. Usar nomes em vez de números para as instruções e posições de memória ajuda.
 
 ```{lang: "null"}
   Set “total” to 0.
@@ -128,9 +128,9 @@ Although that is already more readable than the soup of bits, it is still rather
 
 {{index loop, jump, "summing example"}}
 
-Can you see how the program works at this point? The first two lines give two memory locations their starting values: `total` will be used to build up the result of the computation, and `count` will keep track of the number that we are currently looking at. The lines using `compare` are probably the most confusing ones. The program wants to see whether `count` is equal to 11 to decide whether it can stop running. Because our hypothetical machine is rather primitive, it can test only whether a number is zero and make a decision based on that. It therefore uses the memory location labeled `compare` to compute the value of `count - 11` and makes a decision based on that value. The next two lines add the value of `count` to the result and increment `count` by 1 every time the program decides that `count` is not 11 yet.
+Você consegue ver como o programa funciona neste ponto? As duas primeiras linhas dão valores iniciais a duas posições de memória: `total` será usado para acumular o resultado do cálculo, e `count` acompanhará o número que estamos analisando no momento. As linhas que usam `compare` provavelmente são as mais confusas. O programa quer verificar se `count` é igual a 11 para decidir se pode parar. Como nossa máquina hipotética é bastante primitiva, ela só consegue testar se um número é zero e tomar decisões com base nisso. Por isso, usa a posição de memória chamada `compare` para calcular o valor de `count - 11` e toma a decisão com base nesse valor. As duas linhas seguintes somam o valor de `count` ao resultado e incrementam `count` em 1 toda vez que o programa decide que `count` ainda não é 11.
 
-Here is the same program in JavaScript:
+Aqui está o mesmo programa em JavaScript:
 
 ```
 let total = 0, count = 1;
@@ -144,15 +144,15 @@ console.log(total);
 
 {{index "while loop", loop, [braces, block]}}
 
-This version gives us a few more improvements. Most importantly, there is no need to specify the way we want the program to jump back and forth anymore—the `while` construct takes care of that. It continues executing the block (wrapped in braces) below it as long as the condition it was given holds. That condition is `count <= 10`, which means “the count is less than or equal to 10”. We no longer have to create a temporary value and compare that to zero, which was just an uninteresting detail. Part of the power of programming languages is that they can take care of uninteresting details for us.
+Esta versão nos dá algumas melhorias. Mais importante, não há mais necessidade de especificar como queremos que o programa salte de um ponto a outro—o `while` cuida disso. Ele continua executando o bloco (delimitado por chaves) abaixo dele enquanto a condição fornecida for verdadeira. Essa condição é `count <= 10`, que significa “count é menor ou igual a 10”. Não precisamos mais criar um valor temporário e compará-lo com zero, que era apenas um detalhe sem importância. Parte do poder das linguagens de programação é cuidar desses detalhes desinteressantes por nós.
 
 {{index "console.log"}}
 
-At the end of the program, after the `while` construct has finished, the `console.log` operation is used to write out the result.
+No final do programa, depois que o `while` termina, a operação `console.log` é usada para exibir o resultado.
 
 {{index "sum function", "range function", abstraction, function}}
 
-Finally, here is what the program could look like if we happened to have the convenient operations `range` and `sum` available, which respectively create a ((collection)) of numbers within a range and compute the sum of a collection of numbers:
+Por fim, aqui está como o programa poderia ser se tivéssemos disponíveis as operações convenientes `range` e `sum`, que respectivamente criam uma ((coleção)) de números dentro de um intervalo e calculam a soma de uma coleção de números:
 
 ```{startCode: true}
 console.log(sum(range(1, 10)));
@@ -161,13 +161,13 @@ console.log(sum(range(1, 10)));
 
 {{index readability}}
 
-The moral of this story is that the same program can be expressed in both long and short, unreadable and readable ways. The first version of the program was extremely obscure, whereas this last one is almost English: `log` the `sum` of the `range` of numbers from 1 to 10. (We will see in [later chapters](data) how to define operations like `sum` and `range`.)
+A moral da história é que o mesmo programa pode ser expresso de formas longas e curtas, ilegíveis e legíveis. A primeira versão do programa era extremamente obscura, enquanto esta última é quase inglês: registrar (`log`) a `sum` da `range` de números de 1 a 10. (Veremos em [capítulos posteriores](data) como definir operações como `sum` e `range`.)
 
 {{index ["programming language", "power of"], composability}}
 
-A good programming language helps the programmer by allowing them to talk about the actions that the computer has to perform on a higher level. It helps omit details, provides convenient building blocks (such as `while` and `console.log`), allows you to define your own building blocks (such as `sum` and `range`), and makes those blocks easy to compose.
+Uma boa linguagem de programação ajuda o programador permitindo que ele fale sobre as ações que o computador deve realizar em um nível mais alto. Ela ajuda a omitir detalhes, fornece blocos de construção convenientes (como `while` e `console.log`), permite que você defina seus próprios blocos (como `sum` e `range`) e torna fácil compor esses blocos.
 
-## What is JavaScript?
+## O que é JavaScript?
 
 {{index history, Netscape, browser, "web application", JavaScript, [JavaScript, "history of"], "World Wide Web"}}
 
@@ -175,47 +175,47 @@ A good programming language helps the programmer by allowing them to talk about 
 
 {{indexsee Web, "World Wide Web"}}
 
-JavaScript was introduced in 1995 as a way to add programs to web pages in the Netscape Navigator browser. The language has since been adopted by all other major graphical web browsers. It has made modern web applications possible—that is, applications with which you can interact directly without doing a page reload for every action. JavaScript is also used in more traditional websites to provide various forms of interactivity and cleverness.
+JavaScript foi introduzido em 1995 como uma forma de adicionar programas a páginas web no navegador Netscape Navigator. Desde então, a linguagem foi adotada por todos os principais navegadores gráficos. Ela tornou possíveis as aplicações web modernas—ou seja, aplicações com as quais você pode interagir diretamente sem recarregar a página a cada ação. JavaScript também é usado em sites mais tradicionais para fornecer diversas formas de interatividade e funcionalidades inteligentes.
 
 {{index Java, naming}}
 
-It is important to note that JavaScript has almost nothing to do with the programming language named Java. The similar name was inspired by marketing considerations rather than good judgment. When JavaScript was being introduced, the Java language was being heavily marketed and was gaining popularity. Someone thought it was a good idea to try to ride along on this success. Now we are stuck with the name.
+É importante notar que JavaScript quase não tem nada a ver com a linguagem de programação Java. O nome semelhante foi inspirado por motivos de marketing, e não por bom senso. Quando JavaScript foi lançado, a linguagem Java estava sendo fortemente promovida e ganhando popularidade. Alguém achou que seria uma boa ideia aproveitar esse sucesso. Agora ficamos presos ao nome.
 
 {{index ECMAScript, compatibility}}
 
-After its adoption outside of Netscape, a ((standard)) document was written to describe the way the JavaScript language should work so that the various pieces of software that claimed to support JavaScript could make sure they actually provided the same language. This is called the ECMAScript standard, after the Ecma International organization that conducted the standardization. In practice, the terms ECMAScript and JavaScript can be used interchangeably—they are two names for the same language.
+Após sua adoção fora da Netscape, um documento de ((padrão)) foi escrito para descrever como a linguagem JavaScript deveria funcionar, de modo que os diversos softwares que afirmavam suportá-la realmente fornecessem a mesma linguagem. Isso é chamado de padrão ECMAScript, em referência à organização Ecma International que conduziu a padronização. Na prática, os termos ECMAScript e JavaScript podem ser usados de forma intercambiável—são dois nomes para a mesma linguagem.
 
 {{index [JavaScript, "weaknesses of"], debugging}}
 
-There are those who will say _terrible_ things about JavaScript. Many of these things are true. When I was required to write something in JavaScript for the first time, I quickly came to despise it. It would accept almost anything I typed but interpret it in a way that was completely different from what I meant. This had a lot to do with the fact that I did not have a clue what I was doing, of course, but there is a real issue here: JavaScript is ridiculously liberal in what it allows. The idea behind this design was that it would make programming in JavaScript easier for beginners. In actuality, it mostly makes finding problems in your programs harder because the system will not point them out to you.
+Há quem diga coisas _terríveis_ sobre JavaScript. Muitas delas são verdadeiras. Quando fui obrigado a escrever algo em JavaScript pela primeira vez, rapidamente passei a detestá-lo. Ele aceitava quase tudo o que eu digitava, mas interpretava de uma forma completamente diferente do que eu queria dizer. Isso tinha muito a ver com o fato de eu não ter a menor ideia do que estava fazendo, claro, mas há um problema real aqui: JavaScript é ridiculamente permissivo no que aceita. A ideia por trás desse design era facilitar a programação para iniciantes. Na prática, isso torna mais difícil encontrar problemas nos seus programas, porque o sistema não os aponta para você.
 
 {{index [JavaScript, "flexibility of"], flexibility}}
 
-This flexibility also has its advantages, though. It leaves room for techniques that are impossible in more rigid languages and makes for a pleasant, informal style of programming. After ((learning)) the language properly and working with it for a while, I have come to actually _like_ JavaScript.
+Essa flexibilidade também tem suas vantagens. Ela abre espaço para técnicas impossíveis em linguagens mais rígidas e permite um estilo de programação mais agradável e informal. Depois de ((aprender)) a linguagem corretamente e trabalhar com ela por um tempo, passei a realmente _gostar_ de JavaScript.
 
 {{index future, [JavaScript, "versions of"], ECMAScript, "ECMAScript 6"}}
 
-There have been several versions of JavaScript. ECMAScript version 3 was the widely supported version during JavaScript's ascent to dominance, roughly between 2000 and 2010. During this time, work was underway on an ambitious version 4, which planned a number of radical improvements and extensions to the language. Changing a living, widely used language in such a radical way turned out to be politically difficult, and work on version 4 was abandoned in 2008. A much less ambitious version 5, which made only some uncontroversial improvements, came out in 2009. In 2015, version 6 came out, a major update that included some of the ideas planned for version 4. Since then we've had new, small updates every year.
+Houve várias versões do JavaScript. ECMAScript versão 3 foi a versão amplamente suportada durante a ascensão da linguagem, aproximadamente entre 2000 e 2010. Durante esse período, trabalhava-se em uma ambiciosa versão 4, que planejava várias melhorias e extensões radicais. Mudar uma linguagem viva e amplamente utilizada de forma tão radical revelou-se politicamente difícil, e o trabalho na versão 4 foi abandonado em 2008. Uma versão 5 bem menos ambiciosa, com apenas algumas melhorias não controversas, foi lançada em 2009. Em 2015, saiu a versão 6, uma grande atualização que incluiu algumas ideias planejadas para a versão 4. Desde então, temos pequenas atualizações anuais.
 
-The fact that JavaScript is evolving means that browsers have to constantly keep up. If you're using an older browser, it may not support every feature. The language designers are careful to not make any changes that could break existing programs, so new browsers can still run old programs. In this book, I'm using the 2024 version of JavaScript.
+O fato de JavaScript estar evoluindo significa que os navegadores precisam acompanhar constantemente. Se você estiver usando um navegador antigo, ele pode não suportar todos os recursos. Os projetistas da linguagem são cuidadosos para não fazer mudanças que quebrem programas existentes, então navegadores novos ainda conseguem executar programas antigos. Neste livro, estou usando a versão de 2024 do JavaScript.
 
 {{index [JavaScript, "uses of"]}}
 
-Web browsers are not the only platforms on which JavaScript is used. Some databases, such as MongoDB and CouchDB, use JavaScript as their scripting and query language. Several platforms for desktop and server programming, most notably the ((Node.js)) project (the subject of [Chapter ?](node)), provide an environment for programming JavaScript outside of the browser.
+Os navegadores web não são as únicas plataformas em que JavaScript é usado. Alguns bancos de dados, como MongoDB e CouchDB, usam JavaScript como linguagem de script e consulta. Diversas plataformas para programação desktop e de servidor, especialmente o projeto ((Node.js)) (tema do [Capítulo ?](node)), fornecem um ambiente para programar JavaScript fora do browser.
 
-## Code, and what to do with it
+## Código, e o que fazer com ele
 
 {{index "reading code", "writing code"}}
 
-_Code_ is the text that makes up programs. Most chapters in this book contain quite a lot of code. I believe reading code and writing ((code)) are indispensable parts of ((learning)) to program. Try to not just glance over the examples—read them attentively and understand them. This may be slow and confusing at first, but I promise that you'll quickly get the hang of it. The same goes for the ((exercises)). Don't assume you understand them until you've actually written a working solution.
+_Código_ é o texto que compõe os programas. A maioria dos capítulos deste livro contém bastante código. Acredito que ler código e escrever ((código)) são partes indispensáveis do ((aprendizado)) de programação. Tente não apenas passar os olhos pelos exemplos—leia-os com atenção e entenda-os. No começo pode ser lento e confuso, mas prometo que você logo pega o jeito. O mesmo vale para os ((exercícios)). Não presuma que entendeu até realmente escrever uma solução funcional.
 
 {{index interpretation}}
 
-I recommend you try your solutions to exercises in an actual JavaScript interpreter. That way, you'll get immediate feedback on whether what you are doing is working, and, I hope, you'll be tempted to ((experiment)) and go beyond the exercises.
+Recomendo que você teste suas soluções em um interpretador JavaScript de verdade. Assim, você terá feedback imediato sobre se o que está fazendo funciona e, espero, ficará tentado a ((experimentar)) e ir além dos exercícios.
 
 {{if interactive
 
-When reading this book in your browser, you can edit (and run) all example programs by clicking them.
+Ao ler este livro no seu navegador, você pode editar (e executar) todos os programas de exemplo clicando neles.
 
 if}}
 
@@ -223,37 +223,37 @@ if}}
 
 {{index download, sandbox, "running code"}}
 
-The easiest way to run the example code in the book—and to experiment with it—is to look it up in the online version of the book at [_https://eloquentjavascript.net_](https://eloquentjavascript.net/). There, you can click any code example to edit and run it and to see the output it produces. To work on the exercises, go to [_https://eloquentjavascript.net/code_](https://eloquentjavascript.net/code), which provides starting code for each coding exercise and allows you to look at the solutions.
+A maneira mais fácil de executar o código de exemplo do livro—e de experimentar com ele—é acessá-lo na versão online em [_https://eloquentjavascript.net_](https://eloquentjavascript.net/). Lá, você pode clicar em qualquer exemplo de código para editá-lo, executá-lo e ver a saída produzida. Para trabalhar nos exercícios, vá para [_https://eloquentjavascript.net/code_](https://eloquentjavascript.net/code), que fornece código inicial para cada exercício e permite ver as soluções.
 
 if}}
 
 {{index "developer tools", "JavaScript console"}}
 
-Running the programs defined in this book outside of the book's website requires some care. Many examples stand on their own and should work in any JavaScript environment. But code in later chapters is often written for a specific environment (the browser or Node.js) and can run only there. In addition, many chapters define bigger programs, and the pieces of code that appear in them depend on each other or on external files. The [sandbox](https://eloquentjavascript.net/code) on the website provides links to ZIP files containing all the scripts and data files necessary to run the code for a given chapter.
+Executar os programas definidos neste livro fora do site requer algum cuidado. Muitos exemplos são independentes e devem funcionar em qualquer ambiente JavaScript. Mas o código em capítulos posteriores frequentemente é escrito para um ambiente específico (o browser ou Node.js) e só pode ser executado ali. Além disso, muitos capítulos definem programas maiores, e os trechos de código neles dependem uns dos outros ou de arquivos externos. O [sandbox](https://eloquentjavascript.net/code) no site fornece links para arquivos ZIP contendo todos os scripts e dados necessários para executar o código de um determinado capítulo.
 
-## Overview of this book
+## Visão geral deste livro
 
-This book contains roughly three parts. The first 12 chapters discuss the JavaScript language. The next seven chapters are about web ((browsers)) and the way JavaScript is used to program them. Finally, two chapters are devoted to ((Node.js)), another environment to program JavaScript in. There are five _project chapters_ in the book that describe larger example programs to give you a taste of actual programming.
+Este livro contém aproximadamente três partes. Os primeiros 12 capítulos discutem a linguagem JavaScript. Os sete capítulos seguintes tratam de ((browser))s e de como JavaScript é usado para programá-los. Por fim, dois capítulos são dedicados ao ((Node.js)), outro ambiente para programar em JavaScript. Há cinco _capítulos de projeto_ no livro que descrevem programas maiores de exemplo para dar uma ideia de programação real.
 
-The language part of the book starts with four chapters that introduce the basic structure of the JavaScript language. They discuss [control structures](program_structure) (such as the `while` word you saw in this introduction), [functions](functions) (writing your own building blocks), and [data structures](data). After these, you will be able to write basic programs. Next, Chapters [?](higher_order) and [?](object) introduce techniques to use functions and objects to write more _abstract_ code and keep complexity under control.
+A parte da linguagem começa com quatro capítulos que introduzem a estrutura básica do JavaScript. Eles discutem [estruturas de controle](program_structure) (como o `while` que você viu nesta introdução), [funções](functions) (escrever seus próprios blocos de construção) e [estruturas de dados](data). Depois disso, você será capaz de escrever programas básicos. Em seguida, os Capítulos [?](higher_order) e [?](object) introduzem técnicas para usar funções e objetos para escrever código mais _abstrato_ e manter a complexidade sob controle.
 
-After a [first project chapter](robot) that builds a crude delivery robot, the language part of the book continues with chapters on [error handling and bug fixing](error), [regular expressions](regexp) (an important tool for working with text), [modularity](modules) (another defense against complexity), and [asynchronous programming](async) (dealing with events that take time). The [second project chapter](language), where we implement a programming language, concludes the first part of the book.
+Após um [primeiro capítulo de projeto](robot), que constrói um robô de entrega simples, a parte da linguagem continua com capítulos sobre [tratamento de erros e correção de bugs](error), [expressões regulares](regexp) (uma ferramenta importante para trabalhar com texto), [modularidade](modules) (outra defesa contra a complexidade) e [programação assíncrona](async) (lidar com eventos que levam tempo). O [segundo capítulo de projeto](language), no qual implementamos uma linguagem de programação, conclui a primeira parte do livro.
 
-The second part of the book, Chapters [?](browser) to [?](paint), describes the tools that browser JavaScript has access to. You'll learn to display things on the screen (Chapters [?](dom) and [?](canvas)), respond to user input ([Chapter ?](event)), and communicate over the network ([Chapter ?](http)). There are again two project chapters in this part: building a [platform game](game) and a [pixel paint program](paint).
+A segunda parte do livro, Capítulos [?](browser) até [?](paint), descreve as ferramentas às quais o JavaScript no browser tem acesso. Você aprenderá a exibir coisas na tela (Capítulos [?](dom) e [?](canvas)), responder à entrada do usuário ([Capítulo ?](event)) e se comunicar pela rede ([Capítulo ?](http)). Há novamente dois capítulos de projeto nessa parte: construir um [jogo de plataforma](game) e um [programa de pintura em pixels](paint).
 
-[Chapter ?](node) describes Node.js, and [Chapter ?](skillsharing) builds a small website using that tool.
+[Capítulo ?](node) descreve o Node.js, e [Capítulo ?](skillsharing) constrói um pequeno site usando essa ferramenta.
 
 {{if commercial
 
-Finally, [Chapter ?](fast) describes some of the considerations that come up when optimizing JavaScript programs for speed.
+Por fim, o [Capítulo ?](fast) descreve algumas considerações que surgem ao otimizar programas JavaScript para velocidade.
 
 if}}
 
-## Typographic conventions
+## Convenções tipográficas
 
 {{index "factorial function"}}
 
-In this book, text written in a `monospaced` font will represent elements of programs. Sometimes these are self-sufficient fragments, and sometimes they just refer to part of a nearby program. Programs (of which you have already seen a few) are written as follows:
+Neste livro, texto escrito em fonte `monospaced` representa elementos de programas. Às vezes são fragmentos independentes, e às vezes apenas se referem a parte de um programa próximo. Programas (dos quais você já viu alguns) são escritos assim:
 
 ```
 function factorial(n) {
@@ -267,11 +267,11 @@ function factorial(n) {
 
 {{index "console.log"}}
 
-Sometimes, to show the output that a program produces, the expected output is written after it, with two slashes and an arrow in front.
+Às vezes, para mostrar a saída que um programa produz, o resultado esperado é escrito depois dele, com duas barras e uma seta na frente.
 
 ```
 console.log(factorial(8));
 // → 40320
 ```
 
-Good luck!
+Boa sorte!

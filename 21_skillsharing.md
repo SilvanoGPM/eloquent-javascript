@@ -1,80 +1,78 @@
-{{meta {code_links: ["code/skillsharing.zip"]}}}
-
-# Project: Skill-Sharing Website
+# Projeto: Site de Compartilhamento de Habilidades
 
 {{quote {author: "Margaret Fuller", chapter: true}
 
-If you have knowledge, let others light their candles at it.
+Se você tem conhecimento, deixe que outros acendam suas velas nele.
 
 quote}}
 
-{{index "skill-sharing project", meetup, "project chapter"}}
+{{index "projeto de compartilhamento de habilidades", meetup, "capítulo de projeto"}}
 
-{{figure {url: "img/chapter_picture_21.jpg", alt: "Illustration showing two unicycles leaned against a mailbox", chapter: "framed"}}}
+{{figure {url: "img/chapter_picture_21.jpg", alt: "Ilustração mostrando dois monociclos encostados em uma caixa de correio", chapter: "framed"}}}
 
-A _((skill-sharing))_ meeting is an event where people with a shared interest come together and give small, informal presentations about things they know. At a ((gardening)) skill-sharing meeting, someone might explain how to cultivate ((celery)). Or in a programming skill-sharing group, you could drop by and tell people about Node.js.
+Um encontro de _((compartilhamento de habilidades))_ é um evento onde pessoas com um interesse em comum se reúnem e fazem pequenas apresentações informais sobre coisas que sabem. Em um encontro de compartilhamento de habilidades de ((jardinagem)), alguém pode explicar como cultivar ((aipo)). Ou, em um grupo de programação, você pode aparecer e falar sobre Node.js.
 
-In this final project chapter, our goal is to set up a ((website)) for managing ((talk))s given at a skill-sharing meeting. Imagine a small group of people meeting up regularly in the office of one of the members to talk about ((unicycling)). The previous organizer of the meetings moved to another town, and nobody stepped forward to take over this task. We want a system that will let the participants propose and discuss talks among themselves without an active organizer.
+Neste capítulo final de projeto, nosso objetivo é configurar um ((site)) para gerenciar ((palestra))s realizadas em um encontro de compartilhamento de habilidades. Imagine um pequeno grupo de pessoas que se reúne regularmente no escritório de um dos membros para falar sobre ((monociclo)). O organizador anterior dos encontros se mudou para outra cidade, e ninguém se ofereceu para assumir essa tarefa. Queremos um sistema que permita que os participantes proponham e discutam palestras entre si sem um organizador ativo.
 
-[Just like in the [previous chapter](node), some of the code in this chapter is written for Node.js, and running it directly in the HTML page that you are looking at is unlikely to work.]{if interactive} The full code for the project can be ((download))ed from [_https://eloquentjavascript.net/code/skillsharing.zip_](https://eloquentjavascript.net/code/skillsharing.zip).
+[Assim como no [capítulo anterior](node), parte do código neste capítulo foi escrita para Node.js, e executá-lo diretamente na página HTML que você está vendo provavelmente não funcionará.]{if interactive} O código completo do projeto pode ser ((baixado)) em [_https://eloquentjavascript.net/code/skillsharing.zip_](https://eloquentjavascript.net/code/skillsharing.zip).
 
 ## Design
 
-{{index "skill-sharing project", persistence}}
+{{index "projeto de compartilhamento de habilidades", persistência}}
 
-There is a _((server))_ part to this project, written for ((Node.js)), and a _((client))_ part, written for the ((browser)). The server stores the system's data and provides it to the client. It also serves the files that implement the client-side system.
+Há uma parte _((servidor))_ neste projeto, escrita para ((Node.js)), e uma parte _((cliente))_, escrita para o ((browser)). O servidor armazena os dados do sistema e os fornece ao cliente. Ele também serve os arquivos que implementam o sistema do lado do cliente.
 
-{{index [HTTP, client]}}
+{{index [HTTP, cliente]}}
 
-The server keeps the list of ((talk))s proposed for the next meeting, and the client shows this list. Each talk has a presenter name, a title, a summary, and an array of ((comment))s associated with it. The client allows users to propose new talks (adding them to the list), delete talks, and comment on existing talks. Whenever the user makes such a change, the client makes an HTTP ((request)) to tell the server about it.
+O servidor mantém a lista de ((palestra))s propostas para o próximo encontro, e o cliente mostra essa lista. Cada palestra tem um nome do apresentador, um título, um resumo e um array de ((comentário))s associados a ela. O cliente permite que os usuários proponham novas palestras (adicionando-as à lista), excluam palestras e comentem em palestras existentes. Sempre que o usuário faz uma mudança desse tipo, o cliente faz uma ((requisição)) HTTP para informar o servidor.
 
-{{figure {url: "img/skillsharing.png", alt: "Screenshot of the skill-sharing website", width: "10cm"}}}
+{{figure {url: "img/skillsharing.png", alt: "Captura de tela do site de compartilhamento de habilidades", width: "10cm"}}}
 
-{{index "live view", "user experience", "pushing data", connection}}
+{{index "visualização ao vivo", "experiência do usuário", "envio de dados", conexão}}
 
-The ((application)) will be set up to show a _live_ view of the current proposed talks and their comments. Whenever someone, somewhere, submits a new talk or adds a comment, all people who have the page open in their browsers should immediately see the change. This poses a bit of a challenge—there is no way for a web server to open a connection to a client, nor is there a good way to know which clients are currently looking at a given website.
+A ((aplicação)) será configurada para mostrar uma visualização _ao vivo_ das palestras propostas atualmente e seus comentários. Sempre que alguém, em algum lugar, enviar uma nova palestra ou adicionar um comentário, todas as pessoas que tiverem a página aberta em seus browsers devem ver a mudança imediatamente. Isso traz um pequeno desafio—não há como um servidor web abrir uma conexão com um cliente, nem há uma boa maneira de saber quais clientes estão atualmente visualizando um determinado site.
 
 {{index "Node.js"}}
 
-A common solution to this problem is called _((long polling))_, which happens to be one of the motivations for Node's design.
+Uma solução comum para esse problema é chamada _((long polling))_, que, por sinal, é uma das motivações para o design do Node.
 
 ## Long polling
 
-{{index notification, "long polling", network, [browser, security]}}
+{{index notificação, "long polling", rede, [browser, segurança]}}
 
-To be able to immediately notify a client that something changed, we need a ((connection)) to that client. Since web browsers do not traditionally accept connections and clients are often behind ((router))s that would block such connections anyway, having the server initiate this connection is not practical.
+Para poder notificar imediatamente um cliente de que algo mudou, precisamos de uma ((conexão)) com esse cliente. Como browsers normalmente não aceitam conexões e clientes frequentemente estão atrás de ((roteador))es que bloqueariam essas conexões de qualquer forma, fazer o servidor iniciar essa conexão não é prático.
 
 {{index socket}}
 
-We can arrange for the client to open the connection and keep it around so that the server can use it to send information when it needs to do so. But an ((HTTP)) request allows only a simple flow of information: the client sends a request, the server comes back with a single response, and that's it. A technology called _((WebSockets))_ makes it possible to open ((connection))s for arbitrary data exchange, but using such sockets properly is somewhat tricky.
+Podemos organizar para que o cliente abra a conexão e a mantenha ativa, de modo que o servidor possa usá-la para enviar informações quando precisar. Mas uma requisição ((HTTP)) permite apenas um fluxo simples de informação: o cliente envia uma requisição, o servidor retorna uma única resposta, e pronto. Uma tecnologia chamada _((WebSockets))_ permite abrir ((conexão))es para troca arbitrária de dados, mas usar esses sockets corretamente é um pouco complicado.
 
-In this chapter, we use a simpler technique, ((long polling)), where clients continuously ask the server for new information using regular HTTP requests, and the server stalls its answer when it has nothing new to report.
+Neste capítulo, usamos uma técnica mais simples, ((long polling)), em que os clientes continuamente pedem novas informações ao servidor usando requisições HTTP comuns, e o servidor atrasa sua resposta quando não tem nada novo para relatar.
 
-{{index "live view"}}
+{{index "visualização ao vivo"}}
 
-As long as the client makes sure it constantly has a polling request open, it will receive information from the server quickly after it becomes available. For example, if Fatma has our skill-sharing application open in her browser, that browser will have made a request for updates and will be waiting for a response to that request. When Iman submits a talk on Extreme Downhill Unicycling, the server will notice that Fatma is waiting for updates and send a response containing the new talk to her pending request. Fatma's browser will receive the data and update the screen to show the talk.
+Desde que o cliente garanta que sempre haja uma requisição de polling aberta, ele receberá informações do servidor rapidamente assim que estiverem disponíveis. Por exemplo, se Fatma tem nossa aplicação de compartilhamento de habilidades aberta no browser, esse browser terá feito uma requisição por atualizações e estará aguardando uma resposta. Quando Iman envia uma palestra sobre Monociclo Radical em Declive, o servidor perceberá que Fatma está esperando por atualizações e enviará uma resposta contendo a nova palestra para a requisição pendente dela. O browser de Fatma receberá os dados e atualizará a tela para mostrar a palestra.
 
-{{index robustness, timeout}}
+{{index robustez, timeout}}
 
-To prevent connections from timing out (being aborted because of a lack of activity), ((long polling)) techniques usually set a maximum time for each request, after which the server will respond anyway, even though it has nothing to report. The client can then start a new request. Periodically restarting the request also makes the technique more robust, allowing clients to recover from temporary ((connection)) failures or server problems.
+Para evitar que conexões expirem (sejam abortadas por falta de atividade), técnicas de ((long polling)) geralmente definem um tempo máximo para cada requisição, após o qual o servidor responderá de qualquer forma, mesmo que não tenha nada a relatar. O cliente então pode iniciar uma nova requisição. Reiniciar periodicamente a requisição também torna a técnica mais robusta, permitindo que os clientes se recuperem de falhas temporárias de ((conexão)) ou problemas no servidor.
 
 {{index "Node.js"}}
 
-A busy server that is using long polling may have thousands of waiting requests, and thus ((TCP)) connections, open. Node, which makes it easy to manage many connections without creating a separate thread of control for each one, is a good fit for such a system.
+Um servidor ocupado que utiliza long polling pode ter milhares de requisições em espera e, portanto, conexões ((TCP)) abertas. O Node, que facilita o gerenciamento de muitas conexões sem criar uma thread separada de controle para cada uma, é uma boa escolha para esse tipo de sistema.
 
-## HTTP interface
+## Interface HTTP
 
-{{index "skill-sharing project", [interface, HTTP]}}
+{{index "projeto de compartilhamento de habilidades", [interface, HTTP]}}
 
-Before we start designing either the server or the client, let's think about the point where they touch: the ((HTTP)) interface over which they communicate.
+Antes de começarmos a projetar o servidor ou o cliente, vamos pensar no ponto onde eles se encontram: a interface ((HTTP)) pela qual se comunicam.
 
-{{index [path, URL], [method, HTTP]}}
+{{index [caminho, URL], [método, HTTP]}}
 
-We will use ((JSON)) as the format of our request and response body. Like in the file server from [Chapter ?](node#file_server), we'll try to make good use of HTTP methods and ((header))s. The interface is centered around the `/talks` path. Paths that do not start with `/talks` will be used for serving ((static file))s—the HTML and JavaScript code for the client-side system.
+Usaremos ((JSON)) como formato do corpo das requisições e respostas. Como no servidor de arquivos do [Capítulo ?](node#file_server), tentaremos fazer bom uso dos métodos HTTP e dos ((header))s. A interface é centrada no caminho `/talks`. Caminhos que não começam com `/talks` serão usados para servir ((arquivo estático))s—o código HTML e JavaScript do sistema do lado do cliente.
 
-{{index "GET method"}}
+{{index "método GET"}}
 
-A `GET` request to `/talks` returns a JSON document like this:
+Uma requisição `GET` para `/talks` retorna um documento JSON como este:
 
 ```{lang: "json"}
 [{"title": "Unituning",
@@ -83,20 +81,20 @@ A `GET` request to `/talks` returns a JSON document like this:
   "comments": []}]
 ```
 
-{{index "PUT method", URL}}
+{{index "método PUT", URL}}
 
-Creating a new talk is done by making a `PUT` request to a URL like `/talks/Unituning`, where the part after the second slash is the title of the talk. The `PUT` request's body should contain a ((JSON)) object that has `presenter` and `summary` properties.
+Criar uma nova palestra é feito enviando uma requisição `PUT` para uma URL como `/talks/Unituning`, onde a parte após a segunda barra é o título da palestra. O corpo da requisição `PUT` deve conter um objeto ((JSON)) com as propriedades `presenter` e `summary`.
 
-{{index "encodeURIComponent function", [escaping, "in URLs"], [whitespace, "in URLs"]}}
+{{index "função encodeURIComponent", [escape, "em URLs"], [espaço em branco, "em URLs"]}}
 
-Since talk titles may contain spaces and other characters that may not appear normally in a URL, title strings must be encoded with the `encodeURIComponent` function when building up such a URL.
+Como títulos de palestras podem conter espaços e outros caracteres que normalmente não aparecem em uma URL, as strings de título devem ser codificadas com a função `encodeURIComponent` ao construir essa URL.
 
 ```
 console.log("/talks/" + encodeURIComponent("How to Idle"));
 // → /talks/How%20to%20Idle
 ```
 
-A request to create a talk about idling might look something like this:
+Uma requisição para criar uma palestra sobre ficar parado poderia ser assim:
 
 ```{lang: http}
 PUT /talks/How%20to%20Idle HTTP/1.1
@@ -107,11 +105,11 @@ Content-Length: 92
  "summary": "Standing still on a unicycle"}
 ```
 
-Such URLs also support `GET` requests to retrieve the JSON representation of a talk and `DELETE` requests to delete a talk.
+Essas URLs também suportam requisições `GET` para obter a representação JSON de uma palestra e requisições `DELETE` para excluir uma palestra.
 
-{{index "POST method"}}
+{{index "método POST"}}
 
-Adding a ((comment)) to a talk is done with a `POST` request to a URL like `/talks/Unituning/comments`, with a JSON body that has `author` and `message` properties.
+Adicionar um ((comentário)) a uma palestra é feito com uma requisição `POST` para uma URL como `/talks/Unituning/comments`, com um corpo JSON que possui as propriedades `author` e `message`.
 
 ```{lang: http}
 POST /talks/Unituning/comments HTTP/1.1
@@ -122,19 +120,19 @@ Content-Length: 72
  "message": "Will you talk about raising a cycle?"}
 ```
 
-{{index "query string", timeout, "ETag header", "If-None-Match header"}}
+{{index "query string", timeout, "header ETag", "header If-None-Match"}}
 
-To support ((long polling)), `GET` requests to `/talks` may include extra headers that inform the server to delay the response if no new information is available. We'll use a pair of headers normally intended to manage caching: `ETag` and `If-None-Match`.
+Para dar suporte a ((long polling)), requisições `GET` para `/talks` podem incluir headers extras que informam ao servidor para atrasar a resposta caso não haja novas informações disponíveis. Usaremos um par de headers normalmente destinados a gerenciar cache: `ETag` e `If-None-Match`.
 
-{{index "304 (HTTP status code)"}}
+{{index "304 (código de status HTTP)"}}
 
-Servers may include an `ETag` ("entity tag") header in a response. Its value is a string that identifies the current version of the resource. Clients, when they later request that resource again, may make a _((conditional request))_ by including an `If-None-Match` header whose value holds that same string. If the resource hasn't changed, the server will respond with status code 304, which means "not modified", telling the client that its cached version is still current. When the tag does not match, the server responds as normal.
+Servidores podem incluir um header `ETag` ("entity tag") em uma resposta. Seu valor é uma string que identifica a versão atual do recurso. Clientes, quando solicitam esse recurso novamente, podem fazer uma _((requisição condicional))_ incluindo um header `If-None-Match` cujo valor contém essa mesma string. Se o recurso não mudou, o servidor responderá com o código de status 304, que significa "não modificado", informando ao cliente que sua versão em cache ainda é atual. Quando a tag não corresponde, o servidor responde normalmente.
 
-{{index "Prefer header"}}
+{{index "header Prefer"}}
 
-We need something like this, where the client can tell the server which version of the list of talks it has, and the server responds only when that list has changed. But instead of immediately returning a 304 response, the server should stall the response and return only when something new is available or a given amount of time has elapsed. To distinguish long polling requests from normal conditional requests, we give them another header, `Prefer: wait=90`, which tells the server that the client is willing to wait up to 90 seconds for the response.
+Precisamos de algo assim, onde o cliente possa informar ao servidor qual versão da lista de palestras ele possui, e o servidor responda apenas quando essa lista tiver mudado. Mas, em vez de retornar imediatamente uma resposta 304, o servidor deve atrasar a resposta e retorná-la apenas quando algo novo estiver disponível ou quando um certo tempo tiver passado. Para distinguir requisições de long polling de requisições condicionais normais, damos a elas outro header, `Prefer: wait=90`, que informa ao servidor que o cliente está disposto a esperar até 90 segundos pela resposta.
 
-The server will keep a version number that it updates every time the talks change and will use that as the `ETag` value. Clients can make requests like this to be notified when the talks change:
+O servidor manterá um número de versão que atualiza sempre que as palestras mudam e usará isso como valor de `ETag`. Clientes podem fazer requisições como esta para serem notificados quando as palestras mudarem:
 
 ```{lang: null}
 GET /talks HTTP/1.1
@@ -151,31 +149,31 @@ Content-Length: 295
 [...]
 ```
 
-{{index security}}
+{{index segurança}}
 
-The protocol described here doesn't do any ((access control)). Everybody can comment, modify talks, and even delete them. (Since the internet is full of ((hooligan))s, putting such a system online without further protection probably wouldn't end well.)
+O protocolo descrito aqui não faz nenhum ((controle de acesso)). Qualquer pessoa pode comentar, modificar palestras e até excluí-las. (Como a internet está cheia de ((vândalo))s, colocar um sistema desses online sem proteção adicional provavelmente não terminaria bem.)
 
-## The server
+## O servidor
 
-{{index "skill-sharing project"}}
+{{index "projeto de compartilhamento de habilidades"}}
 
-Let's start by building the ((server))-side part of the program. The code in this section runs on ((Node.js)).
+Vamos começar construindo a parte do ((servidor)) do programa. O código nesta seção roda em ((Node.js)).
 
-### Routing
+### Roteamento
 
-{{index "createServer function", [path, URL], [method, HTTP]}}
+{{index "função createServer", [caminho, URL], [método, HTTP]}}
 
-Our server will use Node's `createServer` to start an HTTP server. In the function that handles a new request, we must distinguish between the various kinds of requests (as determined by the method and the path) that we support. This can be done with a long chain of `if` statements, but there's a nicer way.
+Nosso servidor usará `createServer` do Node para iniciar um servidor HTTP. Na função que trata uma nova requisição, precisamos distinguir entre os vários tipos de requisições (determinados pelo método e pelo caminho) que suportamos. Isso pode ser feito com uma longa cadeia de `if`, mas há uma forma melhor.
 
 {{index dispatch}}
 
-A _((router))_ is a component that helps dispatch a request to the function that can handle it. You can tell the router, for example, that `PUT` requests with a path that matches the regular expression `/^\/talks\/([^\/]+)$/` (`/talks/` followed by a talk title) can be handled by a given function. In addition, it can help extract the meaningful parts of the path (in this case the talk title), wrapped in parentheses in the ((regular expression)), and pass them to the handler function.
+Um _((roteador))_ é um componente que ajuda a encaminhar uma requisição para a função que pode tratá-la. Você pode dizer ao roteador, por exemplo, que requisições `PUT` com um caminho que corresponda à expressão regular `/^\/talks\/([^\/]+)$/` (`/talks/` seguido por um título de palestra) podem ser tratadas por uma determinada função. Além disso, ele pode ajudar a extrair as partes relevantes do caminho (neste caso, o título da palestra), envolvidas em parênteses na ((expressão regular)), e passá-las para a função manipuladora.
 
-There are a number of good router packages on ((NPM)), but here we'll write one ourselves to illustrate the principle.
+Existem vários bons pacotes de roteador no ((NPM)), mas aqui vamos escrever um nós mesmos para ilustrar o princípio.
 
-{{index "import keyword", "Router class", module}}
+{{index "palavra-chave import", "classe Router", módulo}}
 
-This is `router.mjs`, which we will later `import` from our server module:
+Este é `router.mjs`, que mais tarde vamos `import`ar em nosso módulo do servidor:
 
 ```{includeCode: ">code/skillsharing/router.mjs"}
 export class Router {
@@ -197,21 +195,21 @@ export class Router {
 }
 ```
 
-{{index "Router class"}}
+{{index "classe Router"}}
 
-The module exports the `Router` class. A router object allows you to register handlers for specific methods and URL patterns with its `add` method. When a request is resolved with the `resolve` method, the router calls the handler whose method and URL match the request and return its result.
+O módulo exporta a classe `Router`. Um objeto roteador permite registrar manipuladores para métodos específicos e padrões de URL com seu método `add`. Quando uma requisição é resolvida com o método `resolve`, o roteador chama o manipulador cujo método e URL correspondem à requisição e retorna seu resultado.
 
-{{index "capture group", "decodeURIComponent function", [escaping, "in URLs"]}}
+{{index "grupo de captura", "função decodeURIComponent", [escape, "em URLs"]}}
 
-Handler functions are called with the `context` value given to `resolve`. We will use this to give them access to our server state. Additionally, they receive the match strings for any groups they defined in their ((regular expression)), and the request object. The strings have to be URL-decoded, since the raw URL may contain `%20`-style codes.
+Funções manipuladoras são chamadas com o valor `context` fornecido a `resolve`. Usaremos isso para dar acesso ao nosso estado do servidor. Além disso, elas recebem as strings correspondentes a quaisquer grupos definidos em sua ((expressão regular)) e o objeto da requisição. As strings precisam ser decodificadas da URL, já que a URL bruta pode conter códigos no estilo `%20`.
 
-### Serving files
+### Servindo arquivos
 
-When a request matches none of the request types defined in our router, the server must interpret it as a request for a file in the `public` directory. It would be possible to use the file server defined in [Chapter ?](node#file_server) to serve such files, but we neither need nor want to support `PUT` and `DELETE` requests on files, and we would like to have advanced features such as support for caching. Let's use a solid, well-tested ((static file)) server from ((NPM)) instead.
+Quando uma requisição não corresponde a nenhum dos tipos definidos em nosso roteador, o servidor deve interpretá-la como uma requisição por um arquivo no diretório `public`. Seria possível usar o servidor de arquivos definido no [Capítulo ?](node#file_server) para servir esses arquivos, mas não precisamos nem queremos dar suporte a requisições `PUT` e `DELETE` em arquivos, e gostaríamos de ter recursos avançados como suporte a cache. Vamos usar um servidor de ((arquivo estático)) sólido e bem testado do ((NPM)).
 
-{{index "createServer function", "serve-static package"}}
+{{index "função createServer", "pacote serve-static"}}
 
-I opted for `serve-static`. This isn't the only such server on NPM, but it works well and fits our purposes. The `serve-static` package exports a function that can be called with a root directory to produce a request handler function. The handler function accepts the `request` and `response` arguments provided by the server from `"node:http"`, and a third argument, a function that it will call if no file matches the request. We want our server to first check for requests we should handle specially, as defined in the router, so we wrap it in another function.
+Optei por `serve-static`. Não é o único desse tipo no NPM, mas funciona bem e atende aos nossos propósitos. O pacote `serve-static` exporta uma função que pode ser chamada com um diretório raiz para produzir uma função manipuladora de requisições. Essa função aceita os argumentos `request` e `response` fornecidos pelo servidor de `"node:http"`, e um terceiro argumento, uma função que será chamada se nenhum arquivo corresponder à requisição. Queremos que nosso servidor primeiro verifique as requisições que devemos tratar de forma especial, conforme definido no roteador, então o envolvemos em outra função.
 
 ```{includeCode: ">code/skillsharing/skillsharing_server.mjs"}
 import {createServer} from "node:http";
@@ -245,9 +243,9 @@ class SkillShareServer {
 }
 ```
 
-The `serveFromRouter` function has the same interface as `fileServer`, taking `(request, response, next)` arguments. We can use this to “chain” several request handlers, allowing each to either handle the request or pass responsibility for that on to the next handler. The final handler, `notFound`, simply responds with a “not found” error.
+A função `serveFromRouter` tem a mesma interface que `fileServer`, recebendo argumentos `(request, response, next)`. Podemos usar isso para “encadear” vários manipuladores de requisição, permitindo que cada um trate a requisição ou passe a responsabilidade para o próximo. O manipulador final, `notFound`, simplesmente responde com um erro “não encontrado”.
 
-Our `serveFromRouter` function uses a similar convention to the file server from the [previous chapter](node) for responses—handlers in the router return promises that resolve to objects describing the response.
+Nossa função `serveFromRouter` usa uma convenção semelhante à do servidor de arquivos do [capítulo anterior](node) para respostas—manipuladores no roteador retornam promises que resolvem para objetos descrevendo a resposta.
 
 ```{includeCode: ">code/skillsharing/skillsharing_server.mjs"}
 import {Router} from "./router.mjs";
@@ -270,13 +268,13 @@ async function serveFromRouter(server, request,
 }
 ```
 
-### Talks as resources
+### Palestras como recursos
 
-The ((talk))s that have been proposed are stored in the `talks` property of the server, an object whose property names are the talk titles. We'll add some handlers to our router that expose these as HTTP ((resource))s under `/talks/<title>`.
+As ((palestra))s propostas são armazenadas na propriedade `talks` do servidor, um objeto cujos nomes de propriedades são os títulos das palestras. Vamos adicionar alguns manipuladores ao nosso roteador que as expõem como ((recurso))s HTTP sob `/talks/<title>`.
 
-{{index "GET method", "404 (HTTP status code)" "hasOwn function"}}
+{{index "método GET", "404 (código de status HTTP)" "função hasOwn"}}
 
-The handler for requests that `GET` a single talk must look up the talk and respond either with the talk's JSON data or with a 404 error response.
+O manipulador para requisições que fazem `GET` de uma única palestra deve procurar a palestra e responder com os dados JSON dela ou com um erro 404.
 
 ```{includeCode: ">code/skillsharing/skillsharing_server.mjs"}
 const talkPath = /^\/talks\/([^\/]+)$/;
@@ -291,9 +289,9 @@ router.add("GET", talkPath, async (server, title) => {
 });
 ```
 
-{{index "DELETE method"}}
+{{index "método DELETE"}}
 
-Deleting a talk is done by removing it from the `talks` object.
+Excluir uma palestra é feito removendo-a do objeto `talks`.
 
 ```{includeCode: ">code/skillsharing/skillsharing_server.mjs"}
 router.add("DELETE", talkPath, async (server, title) => {
@@ -305,21 +303,21 @@ router.add("DELETE", talkPath, async (server, title) => {
 });
 ```
 
-{{index "long polling", "updated method"}}
+{{index "long polling", "método updated"}}
 
-The `updated` method, which we will define [later](skillsharing#updated), notifies waiting long polling requests about the change.
+O método `updated`, que definiremos [mais adiante](skillsharing#updated), notifica requisições de long polling em espera sobre a mudança.
 
-{{index validation, input, "PUT method"}}
+{{index validação, entrada, "método PUT"}}
 
-One handler that needs to read request bodies is the `PUT` handler, which is used to create new ((talk))s. It has to check whether the data it was given has `presenter` and `summary` properties, which are strings. Any data coming from outside the system might be nonsense, and we don't want to corrupt our internal data model or ((crash)) when bad requests come in.
+Um manipulador que precisa ler corpos de requisição é o manipulador `PUT`, usado para criar novas ((palestra))s. Ele precisa verificar se os dados fornecidos têm propriedades `presenter` e `summary`, que devem ser strings. Qualquer dado vindo de fora do sistema pode ser inválido, e não queremos corromper nosso modelo de dados interno nem causar um ((crash)) quando requisições ruins chegarem.
 
-{{index "updated method"}}
+{{index "método updated"}}
 
-If the data looks valid, the handler stores an object that represents the new talk in the `talks` object, possibly ((overwriting)) an existing talk with this title, and again calls `updated`.
+Se os dados parecerem válidos, o manipulador armazena um objeto representando a nova palestra no objeto `talks`, possivelmente ((sobrescrevendo)) uma palestra existente com esse título, e novamente chama `updated`.
 
-{{index "node:stream/consumers package", JSON, "readable stream"}}
+{{index "pacote node:stream/consumers", JSON, "stream legível"}}
 
-To read the body from the request stream, we will use the `json` function from `"node:stream/consumers"`, which collects the data in the stream and then parses it as JSON. There are similar exports called `text` (to read the content as a string) and `buffer` (to read it as binary data) in this package. Since `json` is a very generic name, the import renames it to `readJSON` to avoid confusion.
+Para ler o corpo do stream da requisição, usaremos a função `json` de `"node:stream/consumers"`, que coleta os dados do stream e depois os interpreta como JSON. Há exports semelhantes chamados `text` (para ler como string) e `buffer` (para ler como dados binários) nesse pacote. Como `json` é um nome muito genérico, a importação o renomeia para `readJSON` para evitar confusão.
 
 ```{includeCode: ">code/skillsharing/skillsharing_server.mjs"}
 import {json as readJSON} from "node:stream/consumers";
@@ -343,7 +341,7 @@ router.add("PUT", talkPath,
 });
 ```
 
-Adding a ((comment)) to a ((talk)) works similarly. We use `readJSON` to get the content of the request, validate the resulting data, and store it as a comment when it looks valid.
+Adicionar um ((comentário)) a uma ((palestra)) funciona de forma semelhante. Usamos `readJSON` para obter o conteúdo da requisição, validamos os dados resultantes e os armazenamos como comentário quando parecem válidos.
 
 ```{includeCode: ">code/skillsharing/skillsharing_server.mjs"}
 router.add("POST", /^\/talks\/([^\/]+)\/comments$/,
@@ -363,17 +361,17 @@ router.add("POST", /^\/talks\/([^\/]+)\/comments$/,
 });
 ```
 
-{{index "404 (HTTP status code)"}}
+{{index "404 (código de status HTTP)"}}
 
-Trying to add a comment to a nonexistent talk returns a 404 error.
+Tentar adicionar um comentário a uma palestra inexistente retorna um erro 404.
 
-### Long polling support
+### Suporte a long polling
 
-The most interesting aspect of the server is the part that handles ((long polling)). When a `GET` request comes in for `/talks`, it may be either a regular request or a long polling request.
+O aspecto mais interessante do servidor é a parte que lida com ((long polling)). Quando uma requisição `GET` chega para `/talks`, ela pode ser uma requisição normal ou uma requisição de long polling.
 
-{{index "talkResponse method", "ETag header"}}
+{{index "método talkResponse", "header ETag"}}
 
-There will be multiple places in which we have to send an array of talks to the client, so we first define a helper method that builds up such an array and includes an `ETag` header in the response.
+Haverá vários pontos onde precisamos enviar um array de palestras ao cliente, então primeiro definimos um método auxiliar que constrói esse array e inclui um header `ETag` na resposta.
 
 ```{includeCode: ">code/skillsharing/skillsharing_server.mjs"}
 SkillShareServer.prototype.talkResponse = function() {
@@ -388,9 +386,9 @@ SkillShareServer.prototype.talkResponse = function() {
 };
 ```
 
-{{index "query string", "url package", parsing}}
+{{index "query string", "pacote url", parsing}}
 
-The handler itself needs to look at the request headers to see whether `If-None-Match` and `Prefer` headers are present. Node stores headers, whose names are specified to be case insensitive, under their lowercase names.
+O próprio manipulador precisa olhar os headers da requisição para ver se `If-None-Match` e `Prefer` estão presentes. O Node armazena headers, cujos nomes não diferenciam maiúsculas de minúsculas, em suas versões em minúsculas.
 
 ```{includeCode: ">code/skillsharing/skillsharing_server.mjs"}
 router.add("GET", /^\/talks$/, async (server, request) => {
@@ -406,13 +404,13 @@ router.add("GET", /^\/talks$/, async (server, request) => {
 });
 ```
 
-{{index "long polling", "waitForChanges method", "If-None-Match header", "Prefer header"}}
+{{index "long polling", "método waitForChanges", "header If-None-Match", "header Prefer"}}
 
-If no tag was given or a tag was given that doesn't match the server's current version, the handler responds with the list of talks. If the request is conditional and the talks did not change, we consult the `Prefer` header to see whether we should delay the response or respond right away.
+Se nenhuma tag foi fornecida ou se a tag fornecida não corresponde à versão atual do servidor, o manipulador responde com a lista de palestras. Se a requisição for condicional e as palestras não tiverem mudado, consultamos o header `Prefer` para ver se devemos atrasar a resposta ou responder imediatamente.
 
-{{index "304 (HTTP status code)", "setTimeout function", timeout, "callback function"}}
+{{index "304 (código de status HTTP)", "função setTimeout", timeout, "função callback"}}
 
-Callback functions for delayed requests are stored in the server's `waiting` array so that they can be notified when something happens. The `waitForChanges` method also immediately sets a timer to respond with a 304 status when the request has waited long enough.
+Funções de callback para requisições atrasadas são armazenadas no array `waiting` do servidor para que possam ser notificadas quando algo acontecer. O método `waitForChanges` também define imediatamente um temporizador para responder com status 304 quando a requisição tiver esperado tempo suficiente.
 
 ```{includeCode: ">code/skillsharing/skillsharing_server.mjs"}
 SkillShareServer.prototype.waitForChanges = function(time) {
@@ -427,11 +425,11 @@ SkillShareServer.prototype.waitForChanges = function(time) {
 };
 ```
 
-{{index "updated method"}}
+{{index "método updated"}}
 
 {{id updated}}
 
-Registering a change with `updated` increases the `version` property and wakes up all waiting requests.
+Registrar uma mudança com `updated` aumenta a propriedade `version` e acorda todas as requisições em espera.
 
 ```{includeCode: ">code/skillsharing/skillsharing_server.mjs"}
 SkillShareServer.prototype.updated = function() {
@@ -442,27 +440,27 @@ SkillShareServer.prototype.updated = function() {
 };
 ```
 
-{{index [HTTP, server]}}
+{{index [HTTP, servidor]}}
 
-That concludes the server code. If we create an instance of `SkillShareServer` and start it on port 8000, the resulting HTTP server serves files from the `public` subdirectory alongside a talk-managing interface under the `/talks` URL.
+Isso conclui o código do servidor. Se criarmos uma instância de `SkillShareServer` e a iniciarmos na porta 8000, o servidor HTTP resultante servirá arquivos do subdiretório `public` junto com uma interface de gerenciamento de palestras sob a URL `/talks`.
 
 ```{includeCode: ">code/skillsharing/skillsharing_server.mjs"}
 new SkillShareServer({}).start(8000);
 ```
 
-## The client
+## O cliente
 
-{{index "skill-sharing project"}}
+{{index "projeto de compartilhamento de habilidades"}}
 
-The ((client))-side part of the skill-sharing website consists of three files: a tiny HTML page, a style sheet, and a JavaScript file.
+A parte do ((cliente)) do site consiste em três arquivos: uma pequena página HTML, uma folha de estilo e um arquivo JavaScript.
 
 ### HTML
 
 {{index "index.html"}}
 
-It is a widely used convention for web servers to try to serve a file named `index.html` when a request is made directly to a path that corresponds to a directory. The ((file server)) module we use, `serve-static`, supports this convention. When a request is made to the path `/`, the server looks for the file `./public/index.html` (`./public` being the root we gave it) and returns that file if found.
+É uma convenção amplamente usada que servidores web tentem servir um arquivo chamado `index.html` quando uma requisição é feita diretamente para um caminho que corresponde a um diretório. O módulo de ((servidor de arquivos)) que usamos, `serve-static`, suporta essa convenção. Quando uma requisição é feita para o caminho `/`, o servidor procura o arquivo `./public/index.html` (`./public` sendo a raiz que fornecemos) e retorna esse arquivo, se encontrado.
 
-Thus, if we want a page to show up when a browser is pointed at our server, we should put it in `public/index.html`. This is our index file:
+Assim, se quisermos que uma página apareça quando um browser acessar nosso servidor, devemos colocá-la em `public/index.html`. Este é nosso arquivo de índice:
 
 ```{lang: "html", includeCode: ">code/skillsharing/public/index.html"}
 <!doctype html>
@@ -477,15 +475,15 @@ Thus, if we want a page to show up when a browser is pointed at our server, we s
 
 {{index CSS}}
 
-It defines the document ((title)) and includes a style sheet, which defines a few styles to, among other things, make sure there is some space between talks. It then adds a heading at the top of the page and loads the script that contains the ((client))-side application.
+Ele define o ((título)) do documento e inclui uma folha de estilo, que define alguns estilos para, entre outras coisas, garantir que haja algum espaço entre as palestras. Em seguida, adiciona um cabeçalho no topo da página e carrega o script que contém a aplicação do lado do ((cliente)).
 
-### Actions
+### Ações
 
-The application state consists of the list of talks and the name of the user, and we'll store it in a `{talks, user}` object. We don't allow the user interface to directly manipulate the state or send off HTTP requests. Rather, it may emit _actions_ that describe what the user is trying to do.
+O estado da aplicação consiste na lista de palestras e no nome do usuário, e vamos armazená-lo em um objeto `{talks, user}`. Não permitimos que a interface do usuário manipule diretamente o estado nem envie requisições HTTP. Em vez disso, ela pode emitir _ações_ que descrevem o que o usuário está tentando fazer.
 
-{{index "handleAction function"}}
+{{index "função handleAction"}}
 
-The `handleAction` function takes such an action and makes it happen. Because our state updates are so simple, state changes are handled in the same function.
+A função `handleAction` recebe uma dessas ações e a executa. Como nossas atualizações de estado são simples, as mudanças de estado são tratadas na mesma função.
 
 ```{includeCode: ">code/skillsharing/public/skillsharing_client.js", test: no}
 function handleAction(state, action) {
@@ -520,13 +518,13 @@ function handleAction(state, action) {
 }
 ```
 
-{{index "localStorage object"}}
+{{index "objeto localStorage"}}
 
-We'll store the user's name in `localStorage` so that it can be restored when the page is loaded.
+Armazenaremos o nome do usuário em `localStorage` para que possa ser restaurado quando a página for carregada.
 
-{{index "fetch function", "status property"}}
+{{index "função fetch", "propriedade status"}}
 
-The actions that need to involve the server make network requests, using `fetch`, to the HTTP interface described earlier. We use a wrapper function, `fetchOK`, which makes sure the returned promise is rejected when the server returns an error code.
+As ações que precisam envolver o servidor fazem requisições de rede usando `fetch`, para a interface HTTP descrita anteriormente. Usamos uma função wrapper, `fetchOK`, que garante que a promise retornada seja rejeitada quando o servidor retorna um código de erro.
 
 ```{includeCode: ">code/skillsharing/public/skillsharing_client.js", test: no}
 function fetchOK(url, options) {
@@ -537,9 +535,9 @@ function fetchOK(url, options) {
 }
 ```
 
-{{index "talkURL function", "encodeURIComponent function"}}
+{{index "função talkURL", "função encodeURIComponent"}}
 
-This helper function is used to build up a ((URL)) for a talk with a given title.
+Esta função auxiliar é usada para construir uma ((URL)) para uma palestra com um determinado título.
 
 ```{includeCode: ">code/skillsharing/public/skillsharing_client.js", test: no}
 function talkURL(title) {
@@ -547,9 +545,9 @@ function talkURL(title) {
 }
 ```
 
-{{index "error handling", "user experience", "reportError function"}}
+{{index "tratamento de erro", "experiência do usuário", "função reportError"}}
 
-When the request fails, we don't want our page to just sit there doing nothing without explanation. The function called `reportError`, which we used as the `catch` handler, shows the user a crude dialog to tell them something went wrong.
+Quando a requisição falha, não queremos que nossa página simplesmente fique parada sem explicação. A função chamada `reportError`, que usamos como handler de `catch`, mostra ao usuário um diálogo simples informando que algo deu errado.
 
 ```{includeCode: ">code/skillsharing/public/skillsharing_client.js", test: no}
 function reportError(error) {
@@ -557,11 +555,11 @@ function reportError(error) {
 }
 ```
 
-### Rendering components
+### Renderização de componentes
 
-{{index "renderUserField function"}}
+{{index "função renderUserField"}}
 
-We'll use an approach similar to the one we saw in [Chapter ?](paint), splitting the application into components. However, since some of the components either never need to update or are always fully redrawn when updated, we'll define those not as classes but as functions that directly return a DOM node. For example, here is a component that shows the field where the user can enter their name:
+Usaremos uma abordagem semelhante à que vimos no [Capítulo ?](paint), dividindo a aplicação em componentes. No entanto, como alguns componentes nunca precisam ser atualizados ou são sempre totalmente redesenhados quando atualizados, vamos defini-los não como classes, mas como funções que retornam diretamente um nó DOM. Por exemplo, aqui está um componente que mostra o campo onde o usuário pode inserir seu nome:
 
 ```{includeCode: ">code/skillsharing/public/skillsharing_client.js", test: no}
 function renderUserField(name, dispatch) {
@@ -575,9 +573,9 @@ function renderUserField(name, dispatch) {
 }
 ```
 
-{{index "elt function"}}
+{{index "função elt"}}
 
-The `elt` function used to construct DOM elements is the one we used in [Chapter ?](paint).
+A função `elt` usada para construir elementos DOM é a mesma que usamos no [Capítulo ?](paint).
 
 ```{includeCode: ">code/skillsharing/public/skillsharing_client.js", test: no, hidden: true}
 function elt(type, props, ...children) {
@@ -591,9 +589,9 @@ function elt(type, props, ...children) {
 }
 ```
 
-{{index "renderTalk function"}}
+{{index "função renderTalk"}}
 
-A similar function is used to render talks, which include a list of comments and a form for adding a new ((comment)).
+Uma função semelhante é usada para renderizar palestras, que incluem uma lista de comentários e um formulário para adicionar um novo ((comentário)).
 
 ```{includeCode: ">code/skillsharing/public/skillsharing_client.js", test: no}
 function renderTalk(talk, dispatch) {
@@ -623,13 +621,13 @@ function renderTalk(talk, dispatch) {
 }
 ```
 
-{{index "submit event"}}
+{{index "evento submit"}}
 
-The `"submit"` event handler calls `form.reset` to clear the form's content after creating a `"newComment"` action.
+O manipulador do evento `"submit"` chama `form.reset` para limpar o conteúdo do formulário após criar uma ação `"newComment"`.
 
-When creating moderately complex pieces of DOM, this style of programming starts to look rather messy. To avoid this, people often use a _((templating language))_, which allows you to write your interface as an HTML file with some special markers to indicate where dynamic elements go. Or they use _((JSX))_, a nonstandard JavaScript dialect that allows you to write something very close to HTML tags in your program as if they are JavaScript expressions. Both of these approaches use additional tools to preprocess the code before it can be run, which we will avoid in this chapter.
+Ao criar partes de DOM moderadamente complexas, esse estilo de programação começa a parecer meio confuso. Para evitar isso, as pessoas frequentemente usam uma _((linguagem de template))_, que permite escrever a interface como um arquivo HTML com alguns marcadores especiais para indicar onde elementos dinâmicos devem entrar. Ou usam _((JSX))_, um dialeto não padrão de JavaScript que permite escrever algo muito próximo de tags HTML dentro do programa como se fossem expressões JavaScript. Ambas as abordagens usam ferramentas adicionais para pré-processar o código antes que ele possa ser executado, o que evitaremos neste capítulo.
 
-Comments are simple to render.
+Comentários são simples de renderizar.
 
 ```{includeCode: ">code/skillsharing/public/skillsharing_client.js", test: no}
 function renderComment(comment) {
@@ -639,9 +637,9 @@ function renderComment(comment) {
 }
 ```
 
-{{index "form (HTML tag)", "renderTalkForm function"}}
+{{index "form (tag HTML)", "função renderTalkForm"}}
 
-Finally, the form that the user can use to create a new talk is rendered like this:
+Por fim, o formulário que o usuário pode usar para criar uma nova palestra é renderizado assim:
 
 ```{includeCode: ">code/skillsharing/public/skillsharing_client.js", test: no}
 function renderTalkForm(dispatch) {
@@ -664,9 +662,9 @@ function renderTalkForm(dispatch) {
 
 ### Polling
 
-{{index "pollTalks function", "long polling", "If-None-Match header", "Prefer header", "fetch function"}}
+{{index "função pollTalks", "long polling", "header If-None-Match", "header Prefer", "função fetch"}}
 
-To start the app, we need the current list of talks. Since the initial load is closely related to the long polling process—the `ETag` from the load must be used when polling—we'll write a function that keeps polling the server for `/talks` and calls a ((callback function)) when a new set of talks is available.
+Para iniciar a aplicação, precisamos da lista atual de palestras. Como o carregamento inicial está intimamente relacionado ao processo de long polling—o `ETag` do carregamento deve ser usado no polling—vamos escrever uma função que fica consultando o servidor em `/talks` e chama uma ((função callback)) quando um novo conjunto de palestras estiver disponível.
 
 ```{includeCode: ">code/skillsharing/public/skillsharing_client.js", test: no}
 async function pollTalks(update) {
@@ -690,23 +688,23 @@ async function pollTalks(update) {
 }
 ```
 
-{{index "async function"}}
+{{index "função async"}}
 
-This is an `async` function so that looping and waiting for the request is easier. It runs an infinite loop that, on each iteration, retrieves the list of talks—either normally or, if this isn't the first request, with the headers included that make it a long polling request.
+Esta é uma função `async` para que o loop e a espera pela requisição sejam mais simples. Ela executa um loop infinito que, a cada iteração, recupera a lista de palestras—normalmente ou, se não for a primeira requisição, com os headers que a tornam uma requisição de long polling.
 
-{{index "error handling", "Promise class", "setTimeout function"}}
+{{index "tratamento de erro", "classe Promise", "função setTimeout"}}
 
-When a request fails, the function waits a moment and then tries again. This way, if your network connection goes away for a while and then comes back, the application can recover and continue updating. The promise resolved via `setTimeout` is a way to force the `async` function to wait.
+Quando uma requisição falha, a função espera um momento e tenta novamente. Dessa forma, se sua conexão de rede cair por um tempo e depois voltar, a aplicação pode se recuperar e continuar atualizando. A promise resolvida via `setTimeout` é uma forma de forçar a função `async` a esperar.
 
-{{index "304 (HTTP status code)", "ETag header"}}
+{{index "304 (código de status HTTP)", "header ETag"}}
 
-When the server gives back a 304 response, that means a long polling request timed out, so the function should just immediately start the next request. If the response is a normal 200 response, its body is read as ((JSON)) and passed to the callback, and its `ETag` header value is stored for the next iteration.
+Quando o servidor retorna uma resposta 304, isso significa que uma requisição de long polling expirou, então a função deve simplesmente iniciar a próxima requisição imediatamente. Se a resposta for uma resposta normal 200, seu corpo é lido como ((JSON)) e passado para o callback, e o valor do header `ETag` é armazenado para a próxima iteração.
 
-### The application
+### A aplicação
 
-{{index "SkillShareApp class"}}
+{{index "classe SkillShareApp"}}
 
-The following component ties the whole user interface together:
+O seguinte componente conecta toda a interface do usuário:
 
 ```{includeCode: ">code/skillsharing/public/skillsharing_client.js", test: no}
 class SkillShareApp {
@@ -733,11 +731,11 @@ class SkillShareApp {
 }
 ```
 
-{{index synchronization, "live view"}}
+{{index sincronização, "visualização ao vivo"}}
 
-When the talks change, this component redraws all of them. This is simple but also wasteful. We'll get back to that in the exercises.
+Quando as palestras mudam, esse componente redesenha todas elas. Isso é simples, mas também ineficiente. Voltaremos a isso nos exercícios.
 
-We can start the application like this:
+Podemos iniciar a aplicação assim:
 
 ```{includeCode: ">code/skillsharing/public/skillsharing_client.js", test: no}
 function runApp() {
@@ -762,54 +760,54 @@ function runApp() {
 runApp();
 ```
 
-If you run the server and open two browser windows for [_http://localhost:8000_](http://localhost:8000/) next to each other, you can see that the actions you perform in one window are immediately visible in the other.
+Se você executar o servidor e abrir duas janelas do browser em [_http://localhost:8000_](http://localhost:8000/) lado a lado, poderá ver que as ações realizadas em uma janela aparecem imediatamente na outra.
 
-## Exercises
+## Exercícios
 
 {{index "Node.js", NPM}}
 
-The following exercises will involve modifying the system defined in this chapter. To work on them, make sure you've ((download))ed the code ([_https://eloquentjavascript.net/code/skillsharing.zip_](https://eloquentjavascript.net/code/skillsharing.zip)), installed Node ([_https://nodejs.org_](https://nodejs.org)), and installed the project's dependency with `npm install`.
+Os exercícios a seguir envolvem modificar o sistema definido neste capítulo. Para trabalhar neles, certifique-se de ter ((baixado)) o código ([_https://eloquentjavascript.net/code/skillsharing.zip_](https://eloquentjavascript.net/code/skillsharing.zip)), instalado o Node ([_https://nodejs.org_](https://nodejs.org)) e instalado as dependências do projeto com `npm install`.
 
-### Disk persistence
+### Persistência em disco
 
-{{index "data loss", persistence, [memory, persistence]}}
+{{index "perda de dados", persistência, [memória, persistência]}}
 
-The skill-sharing server keeps its data purely in memory. This means that when it ((crash))es or is restarted for any reason, all talks and comments are lost.
+O servidor de compartilhamento de habilidades mantém seus dados apenas em memória. Isso significa que, quando ele sofre um ((crash)) ou é reiniciado por qualquer motivo, todas as palestras e comentários são perdidos.
 
-{{index "hard drive"}}
+{{index "disco rígido"}}
 
-Extend the server so that it stores the talk data to disk and automatically reloads the data when it is restarted. Don't worry about efficiency—do the simplest thing that works.
+Estenda o servidor para que ele armazene os dados das palestras em disco e recarregue automaticamente esses dados quando for reiniciado. Não se preocupe com eficiência—faça a coisa mais simples que funcione.
 
 {{hint
 
-{{index "filesystem", "writeFile function", "updated method", persistence}}
+{{index "sistema de arquivos", "função writeFile", "método updated", persistência}}
 
-The simplest solution I can come up with is to encode the whole `talks` object as ((JSON)) and dump it to a file with `writeFile`. There is already a method (`updated`) that is called every time the server's data changes. It can be extended to write the new data to disk.
+A solução mais simples que consigo imaginar é codificar todo o objeto `talks` como ((JSON)) e gravá-lo em um arquivo com `writeFile`. Já existe um método (`updated`) que é chamado sempre que os dados do servidor mudam. Ele pode ser estendido para gravar os novos dados em disco.
 
-{{index "readFile function", "JSON.parse function"}}
+{{index "função readFile", "função JSON.parse"}}
 
-Pick a ((file))name, for example `./talks.json`. When the server starts, it can try to read that file with `readFile`, and if that succeeds, the server can use the file's contents as its starting data.
+Escolha um nome de ((arquivo)), por exemplo `./talks.json`. Quando o servidor iniciar, ele pode tentar ler esse arquivo com `readFile` e, se funcionar, usar o conteúdo do arquivo como dados iniciais.
 
 hint}}
 
-### Comment field resets
+### Reset do campo de comentário
 
-{{index "comment field reset (exercise)", template, [state, "of application"]}}
+{{index "reset do campo de comentário (exercício)", template, [estado, "da aplicação"]}}
 
-The wholesale redrawing of talks works pretty well because you usually can't tell the difference between a DOM node and its identical replacement. But there are exceptions. If you start typing something in the comment ((field)) for a talk in one browser window and then, in another, add a comment to that talk, the field in the first window will be redrawn, removing both its content and its ((focus)).
+O redesenho completo das palestras funciona bem porque geralmente não dá para perceber a diferença entre um nó DOM e sua substituição idêntica. Mas há exceções. Se você começar a digitar algo no ((campo)) de comentário de uma palestra em uma janela do browser e então, em outra, adicionar um comentário a essa palestra, o campo na primeira janela será redesenhado, removendo tanto seu conteúdo quanto seu ((foco)).
 
-When multiple people are adding comments at the same time, this would be annoying. Can you come up with a way to solve it?
+Quando várias pessoas estão adicionando comentários ao mesmo tempo, isso pode ser irritante. Você consegue pensar em uma forma de resolver isso?
 
 {{hint
 
-{{index "comment field reset (exercise)", template, "syncState method"}}
+{{index "reset do campo de comentário (exercício)", template, "método syncState"}}
 
-The best way to do this is probably to make the talk component an object, with a `syncState` method, so that they can be updated to show a modified version of the talk. During normal operation, the only way a talk can be changed is by adding more comments, so the `syncState` method can be relatively simple.
+A melhor maneira de fazer isso provavelmente é transformar o componente de palestra em um objeto, com um método `syncState`, para que ele possa ser atualizado para mostrar uma versão modificada da palestra. Durante a operação normal, a única forma de uma palestra mudar é pela adição de novos comentários, então o método `syncState` pode ser relativamente simples.
 
-The difficult part is that when a changed list of talks comes in, we have to reconcile the existing list of DOM components with the talks on the new list—deleting components whose talk was deleted and updating components whose talk changed.
+A parte difícil é que, quando uma lista modificada de palestras chega, precisamos reconciliar a lista existente de componentes DOM com as palestras da nova lista—removendo componentes cuja palestra foi excluída e atualizando componentes cuja palestra mudou.
 
-{{index synchronization, "live view"}}
+{{index sincronização, "visualização ao vivo"}}
 
-To do this, it might be helpful to keep a data structure that stores the talk components under the talk titles so that you can easily figure out whether a component exists for a given talk. You can then loop over the new array of talks, and for each of them, either synchronize an existing component or create a new one. To delete components for deleted talks, you'll have to also loop over the components and check whether the corresponding talks still exist.
+Para fazer isso, pode ser útil manter uma estrutura de dados que armazene os componentes de palestra pelos títulos das palestras, para que você possa facilmente verificar se já existe um componente para uma determinada palestra. Você pode então percorrer o novo array de palestras e, para cada uma, sincronizar um componente existente ou criar um novo. Para excluir componentes de palestras removidas, você também terá que percorrer os componentes e verificar se as palestras correspondentes ainda existem.
 
 hint}}

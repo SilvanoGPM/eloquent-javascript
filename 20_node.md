@@ -4,54 +4,54 @@
 
 {{quote {author: "Master Yuan-Ma", title: "The Book of Programming", chapter: true}
 
-A student asked, 'The programmers of old used only simple machines and no programming languages, yet they made beautiful programs. Why do we use complicated machines and programming languages?' Fu-Tzu replied, 'The builders of old used only sticks and clay, yet they made beautiful huts.'
+Um estudante perguntou: “Os programadores de antigamente usavam apenas máquinas simples e nenhuma linguagem de programação, ainda assim criavam programas belíssimos. Por que usamos máquinas e linguagens de programação complicadas?” Fu-Tzu respondeu: “Os construtores de antigamente usavam apenas gravetos e argila, ainda assim faziam belas cabanas.”
 
 quote}}
 
 {{index "Yuan-Ma", "Book of Programming"}}
 
-{{figure {url: "img/chapter_picture_20.jpg", alt: "Illustration showing a telephone pole with a tangle of wires going in all directions", chapter: "framed"}}}
+{{figure {url: "img/chapter_picture_20.jpg", alt: "Ilustração mostrando um poste telefônico com um emaranhado de fios indo em todas as direções", chapter: "framed"}}}
 
 {{index "command line"}}
 
-So far, we've used the JavaScript language in a single environment: the browser. This chapter and the [next one](skillsharing) will briefly introduce ((Node.js)), a program that allows you to apply your JavaScript skills outside of the browser. With it, you can build anything from small command line tools to HTTP ((server))s that power dynamic ((website))s.
+Até agora, usamos a linguagem JavaScript em um único ambiente: o browser. Este capítulo e o [próximo](skillsharing) vão introduzir brevemente o ((Node.js)), um programa que permite aplicar suas habilidades em JavaScript fora do browser. Com ele, você pode construir desde pequenas ferramentas de linha de comando até ((servidor))es HTTP que alimentam ((site))s dinâmicos.
 
-These chapters aim to teach you the main concepts that Node.js uses and to give you enough information to write useful programs for it. They do not try to be a complete, or even a thorough, treatment of the platform.
+Esses capítulos têm como objetivo ensinar os principais conceitos usados pelo Node.js e dar informações suficientes para escrever programas úteis para ele. Eles não tentam ser um tratamento completo, nem mesmo aprofundado, da plataforma.
 
 {{if interactive
 
-Whereas you could run the code in previous chapters directly on these pages, because it was either raw JavaScript or written for the browser, the code samples in this chapter are written for Node and often won't run in the browser.
+Enquanto você podia executar o código dos capítulos anteriores diretamente nestas páginas, porque era JavaScript puro ou voltado para o browser, os exemplos deste capítulo são escritos para Node e frequentemente não vão funcionar no browser.
 
 if}}
 
-If you want to follow along and run the code in this chapter, you'll need to install Node.js version 18 or higher. To do so, go to [_https://nodejs.org_](https://nodejs.org) and follow the installation instructions for your operating system. You can also find further ((documentation)) for Node.js there.
+Se quiser acompanhar e executar o código deste capítulo, você precisará instalar o Node.js versão 18 ou superior. Para isso, acesse [_https://nodejs.org_](https://nodejs.org) e siga as instruções de instalação para o seu sistema operacional. Você também pode encontrar mais ((documentação)) sobre Node.js lá.
 
-## Background
+## Contexto
 
 {{index responsiveness, input, [network, speed]}}
 
-When building systems that communicate over the network, the way you manage input and ((output))—that is, the reading and writing of data to and from the network and ((hard drive))—can make a big difference in how quickly a system responds to the user or to network requests.
+Ao construir sistemas que se comunicam pela rede, a forma como você gerencia entrada e ((saída))—isto é, a leitura e escrita de dados de e para a rede e o ((disco rígido))—pode fazer uma grande diferença na rapidez com que um sistema responde ao usuário ou a requisições de rede.
 
 {{index ["asynchronous programming", "in Node.js"]}}
 
-In such programs, asynchronous programming is often helpful. It allows the program to send and receive data from and to multiple devices at the same time without complicated thread management and synchronization.
+Nesses programas, a programação assíncrona costuma ser útil. Ela permite que o programa envie e receba dados de múltiplos dispositivos ao mesmo tempo, sem gerenciamento complicado de threads e sincronização.
 
 {{index "programming language", "Node.js", standard}}
 
-Node was initially conceived for the purpose of making asynchronous programming easy and convenient. JavaScript lends itself well to a system like Node. It is one of the few programming languages that does not have a built-in way to do input and output. Thus, JavaScript could be fit onto Node's rather eccentric approach to network and filesystem programming without ending up with two inconsistent interfaces. In 2009, when Node was being designed, people were already doing callback-based programming in the browser, so the ((community)) around the language was used to an asynchronous programming style.
+O Node foi inicialmente concebido com o objetivo de tornar a programação assíncrona fácil e conveniente. JavaScript se adapta bem a um sistema como o Node. É uma das poucas linguagens de programação que não possui uma forma embutida de fazer entrada e saída. Assim, JavaScript pôde se encaixar na abordagem um tanto excêntrica do Node para programação de rede e de sistema de arquivos sem acabar com duas interfaces inconsistentes. Em 2009, quando o Node estava sendo projetado, as pessoas já faziam programação baseada em callback no browser, então a ((comunidade)) da linguagem já estava acostumada com um estilo assíncrono.
 
-## The node command
+## O comando node
 
 {{index "node program"}}
 
-When ((Node.js)) is installed on a system, it provides a program called `node`, which is used to run JavaScript files. Say you have a file `hello.js`, containing this code:
+Quando o ((Node.js)) é instalado em um sistema, ele fornece um programa chamado `node`, que é usado para executar arquivos JavaScript. Suponha que você tenha um arquivo `hello.js`, contendo este código:
 
 ```
 let message = "Hello world";
 console.log(message);
 ```
 
-You can then run `node` from the ((command line)) like this to execute the program:
+Você pode então executar `node` a partir da ((linha de comando)) assim para rodar o programa:
 
 ```{lang: null}
 $ node hello.js
@@ -60,11 +60,11 @@ Hello world
 
 {{index "console.log"}}
 
-The `console.log` method in Node does something similar to what it does in the browser. It prints out a piece of text. But in Node, the text will go to the process's ((standard output)) stream rather than to a browser's ((JavaScript console)). When running `node` from the command line, that means you see the logged values in your ((terminal)).
+O método `console.log` no Node faz algo semelhante ao que faz no browser. Ele imprime um texto. Mas no Node, o texto vai para o fluxo de ((saída padrão)) do processo, em vez do ((console JavaScript)) do browser. Ao executar `node` pela linha de comando, isso significa que você vê os valores registrados no seu ((terminal)).
 
 {{index "node program", "read-eval-print loop"}}
 
-If you run `node` without giving it a file, it provides you with a prompt at which you can type JavaScript code and immediately see the result.
+Se você executar `node` sem fornecer um arquivo, ele oferece um prompt onde você pode digitar código JavaScript e ver imediatamente o resultado.
 
 ```{lang: null}
 $ node
@@ -78,11 +78,11 @@ $
 
 {{index "process object", "global scope", [binding, global], "exit method", "status code"}}
 
-The `process` binding, just like the `console` binding, is available globally in Node. It provides various ways to inspect and manipulate the current program. The `exit` method ends the process and can be given an exit status code, which tells the program that started `node` (in this case, the command line shell) whether the program completed successfully (code zero) or encountered an error (any other code).
+O binding `process`, assim como o `console`, está disponível globalmente no Node. Ele fornece várias formas de inspecionar e manipular o programa atual. O método `exit` encerra o processo e pode receber um código de status de saída, que informa ao programa que iniciou o `node` (neste caso, o shell da linha de comando) se o programa terminou com sucesso (código zero) ou encontrou um erro (qualquer outro código).
 
 {{index "command line", "argv property"}}
 
-To find the command line arguments given to your script, you can read `process.argv`, which is an array of strings. Note that it also includes the name of the `node` command and your script name, so the actual arguments start at index 2. If `showargv.js` contains the statement `console.log(process.argv)`, you could run it like this:
+Para encontrar os argumentos de linha de comando fornecidos ao seu script, você pode ler `process.argv`, que é um array de strings. Note que ele também inclui o nome do comando `node` e o nome do seu script, então os argumentos reais começam no índice 2. Se `showargv.js` contiver a instrução `console.log(process.argv)`, você pode executá-lo assim:
 
 ```{lang: null}
 $ node showargv.js one --and two
@@ -91,38 +91,38 @@ $ node showargv.js one --and two
 
 {{index [binding, global]}}
 
-All the ((standard)) JavaScript global bindings, such as `Array`, `Math`, and `JSON`, are also present in Node's environment. Browser-related functionality, such as `document` or `prompt`, is not.
+Todos os bindings globais ((padrão)) do JavaScript, como `Array`, `Math` e `JSON`, também estão presentes no ambiente do Node. Funcionalidades relacionadas ao browser, como `document` ou `prompt`, não estão.
 
-## Modules
+## Módulos
 
 {{index "Node.js", "global scope", "module loader"}}
 
-Beyond the bindings I mentioned, such as `console` and `process`, Node puts few additional bindings in the global scope. If you want to access built-in functionality, you have to ask the module system for it.
+Além dos bindings mencionados, como `console` e `process`, o Node coloca poucos bindings adicionais no escopo global. Se você quiser acessar funcionalidades embutidas, precisa solicitá-las ao sistema de módulos.
 
 {{index "require function"}}
 
-Node started out using the ((CommonJS)) module system, based on the `require` function, which we saw in [Chapter ?](modules#commonjs). It will still use this system by default when you load a `.js` file.
+O Node começou usando o sistema de módulos ((CommonJS)), baseado na função `require`, que vimos no [Capítulo ?](modules#commonjs). Ele ainda usa esse sistema por padrão ao carregar um arquivo `.js`.
 
 {{index "import keyword", "ES modules"}}
 
-But today, Node also supports the more modern ES module system. When a script's filename ends in `.mjs`, it is considered to be such a module, and you can use `import` and `export` in it (but not `require`). We will use ES modules in this chapter.
+Mas hoje o Node também suporta o sistema de módulos ES mais moderno. Quando o nome de um script termina em `.mjs`, ele é considerado desse tipo, e você pode usar `import` e `export` nele (mas não `require`). Usaremos módulos ES neste capítulo.
 
 {{index [path, "filesystem"], "relative path", resolution}}
 
-When importing a module—whether with `require` or `import`—Node has to resolve the given string to an actual ((file)) that it can load. Names that start with `/`, `./`, or `../` are resolved as files, relative to the current module's path. Here, `.` stands for the current directory, `../` for one directory up, and `/` for the root of the filesystem. If you ask for `"./graph.mjs"` from the file `/tmp/robot/robot.mjs`, Node will try to load the file `/tmp/robot/graph.mjs`.
+Ao importar um módulo—seja com `require` ou `import`—o Node precisa resolver a string fornecida para um ((arquivo)) real que ele possa carregar. Nomes que começam com `/`, `./` ou `../` são resolvidos como arquivos, relativos ao caminho do módulo atual. Aqui, `.` representa o diretório atual, `../` um diretório acima, e `/` a raiz do sistema de arquivos. Se você pedir `"./graph.mjs"` a partir do arquivo `/tmp/robot/robot.mjs`, o Node tentará carregar o arquivo `/tmp/robot/graph.mjs`.
 
 {{index "node_modules directory", directory}}
 
-When a string that does not look like a relative or absolute path is imported, it is assumed to refer to either a built-in ((module)) or a module installed in a `node_modules` directory. For example, importing from `"node:fs"` will give you Node's built-in filesystem module. Importing `"robot"` might try to load the library found in `node_modules/robot/`. It's common to install such libraries using ((NPM)), which we'll return to in a moment.
+Quando uma string que não parece um caminho relativo ou absoluto é importada, presume-se que ela se refere a um ((módulo)) embutido ou a um módulo instalado em um diretório `node_modules`. Por exemplo, importar `"node:fs"` lhe dará o módulo de sistema de arquivos embutido do Node. Importar `"robot"` pode tentar carregar a biblioteca encontrada em `node_modules/robot/`. É comum instalar essas bibliotecas usando ((NPM)), ao qual voltaremos em breve.
 
 {{index "import keyword", "Node.js", "garble example"}}
 
-Let's set up a small project consisting of two files. The first one, called `main.mjs`, defines a script that can be called from the ((command line)) to reverse a string.
+Vamos montar um pequeno projeto com dois arquivos. O primeiro, chamado `main.mjs`, define um script que pode ser chamado pela ((linha de comando)) para inverter uma string.
 
 ```
 import {reverse} from "./reverse.mjs";
 
-// Index 2 holds the first actual command line argument
+// O índice 2 contém o primeiro argumento real da linha de comando
 let argument = process.argv[2];
 
 console.log(reverse(argument));
@@ -130,7 +130,7 @@ console.log(reverse(argument));
 
 {{index reuse, "Array.from function", "join method"}}
 
-The file `reverse.mjs` defines a library for reversing strings, which can be used both by this command line tool and by other scripts that need direct access to a string-reversing function.
+O arquivo `reverse.mjs` define uma biblioteca para inverter strings, que pode ser usada tanto por essa ferramenta de linha de comando quanto por outros scripts que precisem de acesso direto a uma função de inversão de string.
 
 ```
 export function reverse(string) {
@@ -140,24 +140,24 @@ export function reverse(string) {
 
 {{index "export keyword", "ES modules", [interface, module]}}
 
-Remember that `export` is used to declare that a binding is part of the module's interface. That allows `main.mjs` to import and use the function.
+Lembre-se de que `export` é usado para declarar que um binding faz parte da interface do módulo. Isso permite que `main.mjs` importe e use a função.
 
-We can now call our tool like this:
+Agora podemos chamar nossa ferramenta assim:
 
 ```{lang: null}
 $ node main.mjs JavaScript
 tpircSavaJ
 ```
 
-## Installing with NPM
+## Instalando com NPM
 
 {{index NPM, "Node.js", "npm program", library}}
 
-NPM, introduced in [Chapter ?](modules#modules_npm), is an online repository of JavaScript ((module))s, many of which are specifically written for Node. When you install Node on your computer, you also get the `npm` command, which you can use to interact with this repository.
+O NPM, apresentado no [Capítulo ?](modules#modules_npm), é um repositório online de ((módulo))s JavaScript, muitos dos quais são escritos especificamente para Node. Quando você instala o Node no seu computador, também recebe o comando `npm`, que pode ser usado para interagir com esse repositório.
 
 {{index "ini package"}}
 
-NPM's main use is ((download))ing packages. We saw the `ini` package in [Chapter ?](modules#modules_ini). We can use NPM to fetch and install that package on our computer.
+O principal uso do NPM é ((baixar)) pacotes. Vimos o pacote `ini` no [Capítulo ?](modules#modules_ini). Podemos usar o NPM para buscar e instalar esse pacote no nosso computador.
 
 ```{lang: null}
 $ npm install ini
@@ -171,17 +171,17 @@ $ node
 
 {{index "require function", "node_modules directory", "npm program"}}
 
-After running `npm install`, ((NPM)) will have created a directory called `node_modules`. Inside that directory will be an `ini` directory that contains the ((library)). You can open it and look at the code. When we import `"ini"`, this library is loaded, and we can call its `parse` property to parse a configuration file.
+Após executar `npm install`, o ((NPM)) terá criado um diretório chamado `node_modules`. Dentro dele haverá um diretório `ini` que contém a ((biblioteca)). Você pode abri-lo e ver o código. Quando importamos `"ini"`, essa biblioteca é carregada, e podemos chamar sua propriedade `parse` para interpretar um arquivo de configuração.
 
-By default, NPM installs packages under the current directory rather than in a central place. If you are used to other package managers, this may seem unusual, but it has advantages—it puts each application in full control of the packages it installs and makes it easier to manage versions and clean up when removing an application.
+Por padrão, o NPM instala pacotes no diretório atual em vez de um local central. Se você está acostumado a outros gerenciadores de pacotes, isso pode parecer incomum, mas tem vantagens—coloca cada aplicação no controle total dos pacotes que instala e facilita gerenciar versões e limpar tudo ao remover uma aplicação.
 
-### Package files
+### Arquivos de pacote
 
 {{index "package.json", dependency}}
 
-After running `npm install` to install some package, you will find not only a `node_modules` directory but also a file called `package.json` in your current directory. It is recommended to have such a file for each project. You can create it manually or run `npm init`. This file contains information about the project, such as its name and ((version)), and lists its dependencies.
+Após executar `npm install` para instalar algum pacote, você encontrará não apenas um diretório `node_modules`, mas também um arquivo chamado `package.json` no diretório atual. Recomenda-se ter esse arquivo para cada projeto. Você pode criá-lo manualmente ou executar `npm init`. Esse arquivo contém informações sobre o projeto, como nome e ((versão)), e lista suas dependências.
 
-The robot simulation from [Chapter ?](robot), as modularized in the exercise in [Chapter ?](modules#modular_robot), might have a `package.json` file like this:
+A simulação do robô do [Capítulo ?](robot), modularizada no exercício do [Capítulo ?](modules#modular_robot), pode ter um arquivo `package.json` assim:
 
 ```{lang: "json"}
 {
@@ -200,189 +200,189 @@ The robot simulation from [Chapter ?](robot), as modularized in the exercise in 
 
 {{index "npm program", tool}}
 
-When you run `npm install` without naming a package to install, NPM will install the dependencies listed in `package.json`. When you install a specific package that is not already listed as a dependency, NPM will add it to `package.json`.
+Quando você executa `npm install` sem especificar um pacote, o NPM instala as dependências listadas em `package.json`. Quando você instala um pacote específico que ainda não está listado como dependência, o NPM o adiciona ao `package.json`.
 
-### Versions
+### Versões
 
 {{index "package.json", dependency, evolution}}
 
-A `package.json` file lists both the program's own ((version)) and versions for its dependencies. Versions are a way to deal with the fact that ((package))s evolve separately, and code written to work with a package as it existed at one point may not work with a later, modified version of the package.
+Um arquivo `package.json` lista tanto a ((versão)) do próprio programa quanto as versões de suas dependências. Versões são uma forma de lidar com o fato de que ((pacote))s evoluem separadamente, e código escrito para funcionar com um pacote em determinado momento pode não funcionar com uma versão posterior modificada.
 
 {{index compatibility}}
 
-NPM demands that its packages follow a schema called _((semantic versioning))_, which encodes some information about which versions are _compatible_ (don't break the old interface) in the version number. A semantic version consists of three numbers separated by periods, such as `2.3.0`. Every time new functionality is added, the middle number has to be incremented. Every time compatibility is broken, so that existing code that uses the package might not work with the new version, the first number has to be incremented.
+O NPM exige que seus pacotes sigam um esquema chamado _((versionamento semântico))_, que codifica informações sobre quais versões são _compatíveis_ (não quebram a interface antiga) no número da versão. Uma versão semântica consiste em três números separados por pontos, como `2.3.0`. Sempre que nova funcionalidade é adicionada, o número do meio deve ser incrementado. Sempre que a compatibilidade é quebrada, de modo que código existente possa não funcionar com a nova versão, o primeiro número deve ser incrementado.
 
 {{index "caret character"}}
 
-A caret character (`^`) in front of the version number for a dependency in `package.json` indicates that any version compatible with the given number may be installed. For example, `"^2.3.0"` would mean that any version greater than or equal to 2.3.0 and less than 3.0.0 is allowed.
+Um caractere de acento circunflexo (`^`) antes do número de versão de uma dependência em `package.json` indica que qualquer versão compatível com aquele número pode ser instalada. Por exemplo, `"^2.3.0"` significa que qualquer versão maior ou igual a 2.3.0 e menor que 3.0.0 é permitida.
 
 {{index publishing}}
 
-The `npm` command is also used to publish new packages or new versions of packages. If you run `npm publish` in a ((directory)) that has a `package.json` file, it will publish a package with the name and version listed in the JSON file to the registry. Anyone can publish packages to NPM—though only under a package name that isn't in use yet, since it wouldn't be good if random people could update existing packages.
+O comando `npm` também é usado para publicar novos pacotes ou novas versões de pacotes. Se você executar `npm publish` em um ((diretório)) que tenha um arquivo `package.json`, ele publicará um pacote com o nome e a versão listados no arquivo JSON no registro. Qualquer pessoa pode publicar pacotes no NPM—desde que use um nome que ainda não esteja em uso, já que não seria bom se pessoas aleatórias pudessem atualizar pacotes existentes.
 
-This book won't delve further into the details of ((NPM)) usage. Refer to [_https://npmjs.com_](https://npmjs.com) for further documentation and a way to search for packages.
+Este livro não vai se aprofundar mais nos detalhes de uso do ((NPM)). Consulte [_https://npmjs.com_](https://npmjs.com) para mais documentação e para buscar pacotes.
 
-## The filesystem module
+## O módulo filesystem
 
 {{index directory, "node:fs package", "Node.js", [file, access]}}
 
-One of the most commonly used built-in modules in Node is the `node:fs` module, which stands for _((filesystem))_. It exports functions for working with files and directories.
+Um dos módulos embutidos mais usados no Node é o módulo `node:fs`, que significa _((sistema de arquivos))_. Ele exporta funções para trabalhar com arquivos e diretórios.
 
 {{index "readFile function", "callback function"}}
 
-For example, the function called `readFile` reads a file and then calls a callback with the file's contents.
+Por exemplo, a função `readFile` lê um arquivo e então chama um callback com o conteúdo do arquivo.
 
 ```
 import {readFile} from "node:fs";
 readFile("file.txt", "utf8", (error, text) => {
   if (error) throw error;
-  console.log("The file contains:", text);
+  console.log("O arquivo contém:", text);
 });
 ```
 
 {{index "Buffer class"}}
 
-The second argument to `readFile` indicates the _((character encoding))_ used to decode the file into a string. There are several ways in which ((text)) can be encoded to ((binary data)), but most modern systems use ((UTF-8)). Unless you have reasons to believe another encoding is used, pass `"utf8"` when reading a text file. If you do not pass an encoding, Node will assume you are interested in the binary data and will give you a `Buffer` object instead of a string. This is an ((array-like object)) that contains numbers representing the bytes (8-bit chunks of data) in the files.
+O segundo argumento de `readFile` indica a _((codificação de caracteres))_ usada para decodificar o arquivo em uma string. Existem várias formas de codificar ((texto)) em ((dados binários)), mas a maioria dos sistemas modernos usa ((UTF-8)). A menos que você tenha motivos para acreditar que outra codificação está sendo usada, passe `"utf8"` ao ler um arquivo de texto. Se você não passar uma codificação, o Node assumirá que você quer os dados binários e retornará um objeto `Buffer` em vez de uma string. Esse é um ((objeto semelhante a array)) que contém números representando os bytes (pedaços de 8 bits) nos arquivos.
 
 ```
 import {readFile} from "node:fs";
 readFile("file.txt", (error, buffer) => {
   if (error) throw error;
-  console.log("The file contained", buffer.length, "bytes.",
-              "The first byte is:", buffer[0]);
+  console.log("O arquivo continha", buffer.length, "bytes.",
+              "O primeiro byte é:", buffer[0]);
 });
 ```
 
 {{index "writeFile function", "filesystem", [file, access]}}
 
-A similar function, `writeFile`, is used to write a file to disk.
+Uma função semelhante, `writeFile`, é usada para escrever um arquivo no disco.
 
 ```
 import {writeFile} from "node:fs";
-writeFile("graffiti.txt", "Node was here", err => {
-  if (err) console.log(`Failed to write file: ${err}`);
-  else console.log("File written.");
+writeFile("graffiti.txt", "Node esteve aqui", err => {
+  if (err) console.log(`Falha ao escrever arquivo: ${err}`);
+  else console.log("Arquivo escrito.");
 });
 ```
 
 {{index "Buffer class", "character encoding"}}
 
-Here it was not necessary to specify the encoding—`writeFile` will assume that when it is given a string to write, rather than a `Buffer` object, it should write it out as text using its default character encoding, which is ((UTF-8)).
+Aqui não foi necessário especificar a codificação—`writeFile` assume que, ao receber uma string em vez de um objeto `Buffer`, deve gravá-la como texto usando sua codificação padrão, que é ((UTF-8)).
 
 {{index "node:fs package", "readdir function", "stat function", "rename function", "unlink function"}}
 
-The `node:fs` module contains many other useful functions: `readdir` will give you the files in a ((directory)) as an array of strings, `stat` will retrieve information about a file, `rename` will rename a file, `unlink` will remove one, and so on. See the documentation at [_https://nodejs.org_](https://nodejs.org) for specifics.
+O módulo `node:fs` contém muitas outras funções úteis: `readdir` fornece os arquivos em um ((diretório)) como um array de strings, `stat` obtém informações sobre um arquivo, `rename` renomeia um arquivo, `unlink` remove um arquivo, e assim por diante. Veja a documentação em [_https://nodejs.org_](https://nodejs.org) para detalhes.
 
 {{index ["asynchronous programming", "in Node.js"], "Node.js", "error handling", "callback function"}}
 
-Most of these take a callback function as the last parameter, which they call either with an error (the first argument) or with a successful result (the second). As we saw in [Chapter ?](async), there are downsides to this style of programming—the biggest one being that error handling becomes verbose and error prone.
+A maioria dessas funções recebe um callback como último parâmetro, que é chamado com um erro (primeiro argumento) ou com um resultado bem-sucedido (segundo). Como vimos no [Capítulo ?](async), esse estilo tem desvantagens—principalmente o fato de que o tratamento de erros se torna verboso e propenso a falhas.
 
 {{index "Promise class", "node:fs/promises package"}}
 
-The `node:fs/promises` module exports most of the same functions as the old `node:fs` module but uses promises rather than callback functions.
+O módulo `node:fs/promises` exporta a maioria das mesmas funções do antigo `node:fs`, mas usa promises em vez de callbacks.
 
 ```
 import {readFile} from "node:fs/promises";
 readFile("file.txt", "utf8")
-  .then(text => console.log("The file contains:", text));
+  .then(text => console.log("O arquivo contém:", text));
 ```
 
 {{index "synchronous programming", "node:fs package", "readFileSync function"}}
 
-Sometimes you don't need asynchronicity and it just gets in the way. Many of the functions in `node:fs` also have a synchronous variant, which has the same name with `Sync` added to the end. For example, the synchronous version of `readFile` is called `readFileSync`.
+Às vezes você não precisa de assincronicidade e ela só atrapalha. Muitas funções em `node:fs` também têm uma variante síncrona, com o mesmo nome acrescido de `Sync`. Por exemplo, a versão síncrona de `readFile` se chama `readFileSync`.
 
 ```
 import {readFileSync} from "node:fs";
-console.log("The file contains:",
+console.log("O arquivo contém:",
             readFileSync("file.txt", "utf8"));
 ```
 
 {{index optimization, performance, blocking}}
 
-Note that while such a synchronous operation is being performed, your program is stopped entirely. If it should be responding to the user or to other machines on the network, being stuck on a synchronous action might produce annoying delays.
+Note que, enquanto uma operação síncrona está sendo executada, seu programa fica totalmente parado. Se ele precisar responder ao usuário ou a outras máquinas na rede, ficar preso em uma ação síncrona pode causar atrasos incômodos.
 
-## The HTTP module
+## O módulo HTTP
 
 {{index "Node.js", "node:http package", [HTTP, server]}}
 
-Another central module is called `node:http`. It provides functionality for running an HTTP ((server)).
+Outro módulo central é o `node:http`. Ele fornece funcionalidades para executar um ((servidor)) HTTP.
 
 {{index "listening (TCP)", "listen method", "createServer function"}}
 
-This is all it takes to start an HTTP server:
+Isso é tudo que é necessário para iniciar um servidor HTTP:
 
 ```
 import {createServer} from "node:http";
 let server = createServer((request, response) => {
   response.writeHead(200, {"Content-Type": "text/html"});
   response.write(`
-    <h1>Hello!</h1>
-    <p>You asked for <code>${request.url}</code></p>`);
+    <h1>Olá!</h1>
+    <p>Você pediu <code>${request.url}</code></p>`);
   response.end();
 });
 server.listen(8000);
-console.log("Listening! (port 8000)");
+console.log("Escutando! (porta 8000)");
 ```
 
 {{index port, localhost}}
 
-If you run this script on your own machine, you can point your web browser at [_http://localhost:8000/hello_](http://localhost:8000/hello) to make a request to your server. It will respond with a small HTML page.
+Se você executar esse script na sua máquina, pode apontar seu browser para [_http://localhost:8000/hello_](http://localhost:8000/hello) para fazer uma requisição ao seu servidor. Ele responderá com uma pequena página HTML.
 
 {{index "createServer function", HTTP}}
 
-The function passed as the argument to `createServer` is called every time a client connects to the server. The `request` and `response` bindings are objects representing the incoming and outgoing data. The first contains information about the ((request)), such as its `url` property, which tells us to what URL the request was made.
+A função passada como argumento para `createServer` é chamada sempre que um cliente se conecta ao servidor. Os bindings `request` e `response` são objetos que representam os dados de entrada e saída. O primeiro contém informações sobre a ((requisição)), como sua propriedade `url`, que indica a URL para a qual a requisição foi feita.
 
-When you open that page in your browser, it sends a request to your own computer. This causes the server function to run and send back a response, which you can then see in the browser.
+Quando você abre essa página no browser, ele envia uma requisição para o seu próprio computador. Isso faz com que a função do servidor seja executada e envie uma resposta, que você então vê no browser.
 
 {{index "200 (HTTP status code)", "Content-Type header", "writeHead method"}}
 
-To send something to the client, you call methods on the `response` object. The first, `writeHead`, will write out the ((response)) ((header))s (see [Chapter ?](http#headers)). You give it the status code (200 for "OK" in this case) and an object that contains header values. The example sets the `Content-Type` header to inform the client that we'll be sending back an HTML document.
+Para enviar algo ao cliente, você chama métodos no objeto `response`. O primeiro, `writeHead`, escreve os ((cabeçalho))s da ((resposta)) (veja [Capítulo ?](http#headers)). Você fornece o código de status (200 para “OK” neste caso) e um objeto com os valores dos cabeçalhos. O exemplo define o cabeçalho `Content-Type` para informar ao cliente que enviaremos um documento HTML.
 
 {{index "writable stream", "body (HTTP)", stream, "write method", "end method"}}
 
-Next, the actual response body (the document itself) is sent with `response.write`. You're allowed to call this method multiple times if you want to send the response piece by piece—for example, to stream data to the client as it becomes available. Finally, `response.end` signals the end of the response.
+Em seguida, o corpo da resposta (o documento em si) é enviado com `response.write`. Você pode chamar esse método várias vezes se quiser enviar a resposta em partes—por exemplo, para transmitir dados ao cliente conforme eles ficam disponíveis. Por fim, `response.end` sinaliza o fim da resposta.
 
 {{index "listen method"}}
 
-The call to `server.listen` causes the ((server)) to start waiting for connections on ((port)) 8000. This is why you have to connect to _localhost:8000_ to speak to this server, rather than just _localhost_, which would use the default port 80.
+A chamada para `server.listen` faz com que o ((servidor)) comece a aguardar conexões na ((porta)) 8000. É por isso que você precisa se conectar a _localhost:8000_ para falar com esse servidor, em vez de apenas _localhost_, que usaria a porta padrão 80.
 
 {{index "Node.js", "kill process"}}
 
-When you run this script, the process just sits there and waits. When a script is listening for events—in this case, network connections—`node` will not automatically exit when it reaches the end of the script. To close it, press [ctrl]{keyname}-C.
+Quando você executa esse script, o processo fica ali esperando. Quando um script está ouvindo eventos—neste caso, conexões de rede—o `node` não sai automaticamente ao chegar ao fim do script. Para encerrá-lo, pressione [ctrl]{keyname}-C.
 
 {{index [method, HTTP]}}
 
-A real web ((server)) usually does more than the one in the example—it looks at the request's ((method)) (the `method` property) to see what action the client is trying to perform and looks at the request's ((URL)) to find out on which resource this action is being performed. We'll see a more advanced server [later in this chapter](node#file_server).
+Um ((servidor)) web real geralmente faz mais do que o do exemplo—ele observa o ((método)) da requisição (propriedade `method`) para ver qual ação o cliente quer realizar e olha a ((URL)) da requisição para descobrir em qual recurso essa ação está sendo executada. Veremos um servidor mais avançado [mais adiante neste capítulo](node#file_server).
 
 {{index "node:http package", "request function", "fetch function", [HTTP, client]}}
 
-The `node:http` module also provides a `request` function that can be used to make HTTP requests. However, it is a lot more cumbersome to use than `fetch`, which we saw in [Chapter ?](http). Fortunately, `fetch` is also available in Node as a global binding. Unless you want to do something very specific, such as processing the response document piece by piece as the data comes in over the network, I recommend sticking to `fetch`.
+O módulo `node:http` também fornece uma função `request` que pode ser usada para fazer requisições HTTP. No entanto, ela é bem mais complicada de usar do que `fetch`, que vimos no [Capítulo ?](http). Felizmente, `fetch` também está disponível no Node como binding global. A menos que você queira fazer algo muito específico, como processar o documento de resposta em partes conforme os dados chegam pela rede, recomendo usar `fetch`.
 
 ## Streams
 
 {{index "Node.js", stream, "writable stream", "callback function", ["asynchronous programming", "in Node.js"], "write method", "end method", "Buffer class"}}
 
-The response object that the HTTP server could write to is an example of a _writable stream_ object, which is a widely used concept in Node. Such objects have a `write` method that can be passed a string or a `Buffer` object to write something to the stream. Their `end` method closes the stream and optionally takes a value to write to the stream before closing. Both of these methods can also be given a callback as an additional argument, which they will call when the writing or closing has finished.
+O objeto de resposta no servidor HTTP é um exemplo de _writable stream_ (fluxo de escrita), um conceito amplamente usado no Node. Esses objetos têm um método `write` que pode receber uma string ou um objeto `Buffer` para escrever algo no fluxo. O método `end` fecha o fluxo e opcionalmente recebe um valor para escrever antes de fechar. Ambos também podem receber um callback como argumento adicional, que será chamado quando a escrita ou o fechamento terminar.
 
 {{index "createWriteStream function", "writeFile function", [file, stream]}}
 
-It is possible to create a writable stream that points at a file with the `createWriteStream` function from the `node:fs` module. You can then use the `write` method on the resulting object to write the file one piece at a time rather than in one shot, as with `writeFile`.
+É possível criar um fluxo de escrita apontando para um arquivo com a função `createWriteStream` do módulo `node:fs`. Você pode então usar o método `write` no objeto resultante para escrever o arquivo em partes, em vez de tudo de uma vez, como em `writeFile`.
 
 {{index "createServer function", "request function", "event handling", "readable stream"}}
 
-_Readable ((stream))s_ are a little more involved. The `request` argument to the HTTP server's callback is a readable stream. Reading from a stream is done using event handlers rather than methods.
+_Readable ((stream))s_ são um pouco mais complexos. O argumento `request` do callback do servidor HTTP é um fluxo de leitura. A leitura de um fluxo é feita usando manipuladores de eventos, em vez de métodos.
 
 {{index "on method", "addEventListener method"}}
 
-Objects that emit events in Node have a method called `on` that is similar to the `addEventListener` method in the browser. You give it an event name and then a function, and it will register that function to be called whenever the given event occurs.
+Objetos que emitem eventos no Node têm um método chamado `on`, semelhante ao método `addEventListener` no browser. Você fornece um nome de evento e uma função, e ele registra essa função para ser chamada sempre que o evento ocorrer.
 
 {{index "createReadStream function", "data event", "end event", "readable stream"}}
 
-Readable ((stream))s have `"data"` and `"end"` events. The first is fired every time data comes in, and the second is called whenever the stream is at its end. This model is most suited for _streaming_ data that can be immediately processed, even when the whole document isn't available yet. A file can be read as a readable stream by using the `createReadStream` function from `node:fs`.
+Readable ((stream))s têm eventos `"data"` e `"end"`. O primeiro é disparado sempre que dados chegam, e o segundo quando o fluxo chega ao fim. Esse modelo é mais adequado para _streaming_ de dados que podem ser processados imediatamente, mesmo quando o documento completo ainda não está disponível. Um arquivo pode ser lido como fluxo com `createReadStream` de `node:fs`.
 
 {{index "upcasing server example", capitalization, "toUpperCase method"}}
 
-This code creates a ((server)) that reads request bodies and streams them back to the client as all-uppercase text:
+Este código cria um ((servidor)) que lê corpos de requisição e os envia de volta ao cliente em texto todo em maiúsculas:
 
 ```
 import {createServer} from "node:http";
@@ -396,9 +396,9 @@ createServer((request, response) => {
 
 {{index "Buffer class", "toString method"}}
 
-The `chunk` value passed to the data handler will be a binary `Buffer`. We can convert this to a string by decoding it as UTF-8 encoded characters with its `toString` method.
+O valor `chunk` passado ao manipulador de dados será um `Buffer` binário. Podemos convertê-lo para string decodificando como UTF-8 com o método `toString`.
 
-The following piece of code, when run with the uppercasing server active, will send a request to that server and write out the response it gets:
+O código a seguir, quando executado com o servidor de maiúsculas ativo, enviará uma requisição a esse servidor e exibirá a resposta:
 
 ```
 fetch("http://localhost:8000/", {
@@ -410,23 +410,23 @@ fetch("http://localhost:8000/", {
 
 {{id file_server}}
 
-## A file server
+## Um servidor de arquivos
 
 {{index "file server example", "Node.js", [HTTP, server]}}
 
-Let's combine our newfound knowledge about HTTP ((server))s and working with the ((filesystem)) to create a bridge between the two: an HTTP server that allows ((remote access)) to a filesystem. Such a server has all kinds of uses—it allows web applications to store and share data, or it can give a group of people shared access to a bunch of files.
+Vamos combinar nosso conhecimento sobre ((servidor))es HTTP e trabalho com o ((sistema de arquivos)) para criar uma ponte entre os dois: um servidor HTTP que permite ((acesso remoto)) a um sistema de arquivos. Esse tipo de servidor tem vários usos—permite que aplicações web armazenem e compartilhem dados, ou que um grupo de pessoas tenha acesso compartilhado a vários arquivos.
 
 {{index [path, URL], "GET method", "PUT method", "DELETE method", [file, resource]}}
 
-When we treat files as HTTP ((resource))s, the HTTP methods `GET`, `PUT`, and `DELETE` can be used to read, write, and delete the files, respectively. We will interpret the path in the request as the path of the file that the request refers to.
+Ao tratar arquivos como ((recurso))s HTTP, os métodos `GET`, `PUT` e `DELETE` podem ser usados para ler, escrever e apagar arquivos, respectivamente. Vamos interpretar o caminho na requisição como o caminho do arquivo ao qual a requisição se refere.
 
 {{index [path, "filesystem"], "relative path"}}
 
-We probably don't want to share our whole filesystem, so we'll interpret these paths as starting in the server's working ((directory)), which is the directory in which it was started. If I ran the server from `/tmp/public/` (or `C:\tmp\public\` on Windows), then a request for `/file.txt` should refer to `/tmp/public/file.txt` (or `C:\tmp\public\file.txt`).
+Provavelmente não queremos compartilhar todo o nosso sistema de arquivos, então vamos interpretar esses caminhos como começando no ((diretório)) de trabalho do servidor, que é o diretório onde ele foi iniciado. Se eu executar o servidor em `/tmp/public/` (ou `C:\tmp\public\` no Windows), então uma requisição para `/file.txt` deve se referir a `/tmp/public/file.txt` (ou `C:\tmp\public\file.txt`).
 
 {{index "file server example", "Node.js", "methods object", "Promise class"}}
 
-We'll build the program piece by piece, using an object called `methods` to store the functions that handle the various HTTP methods. Method handlers are `async` functions that get the request object as their argument and return a promise that resolves to an object that describes the response.
+Vamos construir o programa aos poucos, usando um objeto chamado `methods` para armazenar as funções que lidam com os diferentes métodos HTTP. Os manipuladores são funções `async` que recebem o objeto de requisição e retornam uma promise que resolve para um objeto que descreve a resposta.
 
 ```{includeCode: ">code/file_server.mjs"}
 import {createServer} from "node:http";
@@ -455,23 +455,23 @@ async function notAllowed(request) {
 
 {{index "405 (HTTP status code)"}}
 
-This starts a server that just returns 405 error responses, which is the code used to indicate that the server refuses to handle a given method.
+Isso inicia um servidor que apenas retorna respostas de erro 405, que é o código usado para indicar que o servidor se recusa a lidar com determinado método.
 
 {{index "500 (HTTP status code)", "error handling", "error response"}}
 
-When a request handler's promise is rejected, the `catch` call translates the error into a response object, if it isn't one already, so that the server can send back an error response to inform the client that it failed to handle the request.
+Quando a promise de um manipulador é rejeitada, o `catch` transforma o erro em um objeto de resposta, se ainda não for um, para que o servidor possa enviar uma resposta de erro ao cliente.
 
 {{index "200 (HTTP status code)", "Content-Type header"}}
 
-The `status` field of the response description may be omitted, in which case it defaults to 200 (OK). The content type, in the `type` property, can also be left off, in which case the response is assumed to be plain text.
+O campo `status` pode ser omitido, caso em que assume 200 (OK). O tipo de conteúdo, na propriedade `type`, também pode ser omitido, e a resposta será considerada texto simples.
 
 {{index "end method", "pipe method", stream}}
 
-When the value of `body` is a ((readable stream)), it will have a `pipe` method that we can use to forward all content from a readable stream to a ((writable stream)). If not, it is assumed to be either `null` (no body), a string, or a buffer, and it is passed directly to the ((response))'s `end` method.
+Quando o valor de `body` é um ((stream)) legível, ele terá um método `pipe` que podemos usar para encaminhar todo o conteúdo para um ((stream)) de escrita. Caso contrário, assume-se que seja `null`, uma string ou um buffer, e ele é passado diretamente para o método `end` da ((resposta)).
 
 {{index [path, URL], "urlPath function", "URL class", parsing, [escaping, "in URLs"], "decodeURIComponent function", "startsWith method"}}
 
-To figure out which file path corresponds to a request URL, the `urlPath` function uses the built-in `URL` class (which also exists in the browser) to parse the URL. This constructor expects a full URL, not just the part starting with the slash that we get from `request.url`, so we give it a dummy domain name to fill in. It extracts its pathname, which will be something like `"/file.txt"`, decodes that to get rid of the `%20`-style escape codes, and resolves it relative to the program's working directory.
+Para descobrir qual caminho de arquivo corresponde a uma URL de requisição, a função `urlPath` usa a classe `URL` (também presente no browser) para fazer o parse. Esse construtor espera uma URL completa, então fornecemos um domínio fictício. Ele extrai o pathname, como `"/file.txt"`, decodifica para remover códigos de escape como `%20`, e resolve em relação ao diretório de trabalho.
 
 ```{includeCode: ">code/file_server.mjs"}
 import {resolve, sep} from "node:path";
@@ -489,25 +489,25 @@ function urlPath(url) {
 }
 ```
 
-As soon as you set up a program to accept network requests, you have to start worrying about ((security)). In this case, if we aren't careful, it is likely that we'll accidentally expose our whole ((filesystem)) to the network.
+Assim que você permite que um programa aceite requisições de rede, precisa se preocupar com ((segurança)). Nesse caso, se não tomarmos cuidado, podemos expor todo o nosso ((sistema de arquivos)).
 
-File paths are strings in Node. To map such a string to an actual file, there's a nontrivial amount of interpretation going on. Paths may, for example, include `../` to refer to a parent directory. One obvious source of problems would be requests for paths like `/../secret_file`.
+Caminhos de arquivo são strings no Node. Para mapeá-los a arquivos reais, há bastante interpretação envolvida. Caminhos podem incluir `../` para se referir a diretórios pai. Uma fonte óbvia de problemas seria requisições como `/../secret_file`.
 
 {{index "node:path package", "resolve function", "cwd function", "process object", "403 (HTTP status code)", "sep binding", ["backslash character", "as path separator"], "slash character"}}
 
-To avoid such problems, `urlPath` uses the `resolve` function from the `node:path` module, which resolves relative paths. It then verifies that the result is _below_ the working directory. The `process.cwd` function (where `cwd` stands for _current working directory_) can be used to find this working directory. The `sep` binding from the `node:path` package is the system's path separator—a backslash on Windows and a forward slash on most other systems. When the path doesn't start with the base directory, the function throws an error response object, using the HTTP status code indicating that access to the resource is forbidden.
+Para evitar isso, `urlPath` usa `resolve` de `node:path`, que resolve caminhos relativos. Depois verifica se o resultado está _dentro_ do diretório de trabalho. A função `process.cwd` retorna esse diretório. O binding `sep` é o separador de caminho do sistema—barra invertida no Windows e barra normal na maioria dos outros. Se o caminho não começa com o diretório base, a função lança um erro com status 403.
 
 {{index "file server example", "Node.js", "GET method", [file, resource]}}
 
-We'll set up the `GET` method to return a list of files when reading a ((directory)) and to return the file's content when reading a regular file.
+Vamos configurar o método `GET` para retornar uma lista de arquivos ao ler um ((diretório)) e o conteúdo do arquivo ao ler um arquivo normal.
 
 {{index "media type", "Content-Type header", "mime-types package"}}
 
-One tricky question is what kind of `Content-Type` header we should set when returning a file's content. Since these files could be anything, our server can't simply return the same content type for all of them. ((NPM)) can help us again here. The `mime-types` package (content type indicators like `text/plain` are also called _((MIME type))s_) knows the correct type for a large number of ((file extension))s.
+Uma questão é qual `Content-Type` usar ao retornar arquivos. Como eles podem ser qualquer coisa, não podemos usar um tipo fixo. O ((NPM)) ajuda aqui. O pacote `mime-types` conhece o tipo correto para muitas ((extensão de arquivo))s.
 
 {{index "npm program"}}
 
-The following `npm` command, in the directory where the server script lives, installs a specific version of `mime`:
+O seguinte comando instala uma versão específica de `mime`:
 
 ```{lang: null}
 $ npm install mime-types@2.1.0
@@ -515,7 +515,7 @@ $ npm install mime-types@2.1.0
 
 {{index "404 (HTTP status code)", "stat function", [file, resource]}}
 
-When a requested file does not exist, the correct HTTP status code to return is 404. We'll use the `stat` function, which looks up information about a file, to find out both whether the file exists and whether it is a ((directory)).
+Quando um arquivo não existe, o código HTTP correto é 404. Usaremos `stat` para verificar existência e tipo.
 
 ```{includeCode: ">code/file_server.mjs"}
 import {createReadStream} from "node:fs";
@@ -529,7 +529,7 @@ methods.GET = async function(request) {
     stats = await stat(path);
   } catch (error) {
     if (error.code != "ENOENT") throw error;
-    else return {status: 404, body: "File not found"};
+    else return {status: 404, body: "Arquivo não encontrado"};
   }
   if (stats.isDirectory()) {
     return {body: (await readdir(path)).join("\n")};
@@ -542,21 +542,21 @@ methods.GET = async function(request) {
 
 {{index "createReadStream function", ["asynchronous programming", "in Node.js"], "error handling", "ENOENT (status code)", "Error type", inheritance}}
 
-Because it has to touch the disk and thus might take a while, `stat` is asynchronous. Since we're using promises rather than callback style, it has to be imported from `node:fs/promises` instead of directly from `node:fs`.
+Como acessa o disco, `stat` é assíncrono. Usamos a versão de `node:fs/promises`.
 
-When the file does not exist, `stat` will throw an error object with a `code` property of `"ENOENT"`. These somewhat obscure, ((Unix))-inspired codes are how you recognize error types in Node.
+Quando o arquivo não existe, `stat` lança um erro com `code` `"ENOENT"`.
 
 {{index "Stats type", "stat function", "isDirectory method"}}
 
-The `stats` object returned by `stat` tells us a number of things about a ((file)), such as its size (`size` property) and its ((modification date)) (`mtime` property). Here we are interested in the question of whether it is a ((directory)) or a regular file, which the `isDirectory` method tells us.
+O objeto `stats` informa detalhes como tamanho e ((data de modificação)). Aqui usamos `isDirectory`.
 
 {{index "readdir function"}}
 
-We use `readdir` to read the array of files in a ((directory)) and return it to the client. For normal files, we create a readable stream with `createReadStream` and return that as the body, along with the content type that the `mime` package gives us for the file's name.
+Usamos `readdir` para listar arquivos. Para arquivos normais, criamos um stream com `createReadStream` e usamos `mime` para o tipo.
 
 {{index "Node.js", "file server example", "DELETE method", "rmdir function", "unlink function"}}
 
-The code to handle `DELETE` requests is slightly simpler.
+O código para `DELETE`:
 
 ```{includeCode: ">code/file_server.mjs"}
 import {rmdir, unlink} from "node:fs/promises";
@@ -578,15 +578,15 @@ methods.DELETE = async function(request) {
 
 {{index "204 (HTTP status code)", "body (HTTP)"}}
 
-When an ((HTTP)) ((response)) does not contain any data, the status code 204 ("no content") can be used to indicate this. Since the response to deletion doesn't need to transmit any information beyond whether the operation succeeded, that is a sensible thing to return here.
+Quando uma ((resposta)) HTTP não tem corpo, usa-se 204 (“no content”).
 
 {{index idempotence, "error response"}}
 
-You may be wondering why trying to delete a nonexistent file returns a success status code rather than an error. When the file being deleted is not there, you could say that the request's objective is already fulfilled. The ((HTTP)) standard encourages us to make requests _idempotent_, which means that making the same request multiple times produces the same result as making it once. In a way, if you try to delete something that's already gone, the effect you were trying to create has been achieved—the thing is no longer there.
+Excluir um arquivo inexistente retorna sucesso para manter idempotência.
 
 {{index "file server example", "Node.js", "PUT method"}}
 
-This is the handler for `PUT` requests:
+Handler de `PUT`:
 
 ```{includeCode: ">code/file_server.mjs"}
 import {createWriteStream} from "node:fs";
@@ -609,90 +609,86 @@ methods.PUT = async function(request) {
 
 {{index overwriting, "204 (HTTP status code)", "error event", "finish event", "createWriteStream function", "pipe method", stream}}
 
-We don't need to check whether the file exists this time—if it does, we'll just overwrite it. We again use `pipe` to move data from a readable stream to a writable one, in this case from the request to the file. But since `pipe` isn't written to return a promise, we have to write a wrapper, `pipeStream`, that creates a promise around the outcome of calling `pipe`.
+Se existir, o arquivo é sobrescrito. Usamos `pipe` com um wrapper de promise.
 
 {{index "error event", "finish event"}}
 
-When something goes wrong when opening the file, `createWriteStream` will still return a stream, but that stream will fire an `"error"` event. The stream from the request may also fail—for example, if the network goes down. So we wire up both streams' `"error"` events to reject the promise. When `pipe` is done, it will close the output stream, which causes it to fire a `"finish"` event. That's the point at which we can successfully resolve the promise (returning nothing).
+Eventos `"error"` rejeitam a promise; `"finish"` resolve.
 
 {{index download, "file server example", "Node.js"}}
 
-The full script for the server is available at [_https://eloquentjavascript.net/code/file_server.mjs_](https://eloquentjavascript.net/code/file_server.mjs). You can download that and, after installing its dependencies, run it with Node to start your own file server. And, of course, you can modify and extend it to solve this chapter's exercises or to experiment.
+Script completo: [_https://eloquentjavascript.net/code/file_server.mjs_](https://eloquentjavascript.net/code/file_server.mjs).
 
 {{index "body (HTTP)", "curl program", [HTTP, client], [method, HTTP]}}
 
-The command line tool `curl`, widely available on ((Unix))-like systems (such as macOS and Linux), can be used to make HTTP ((request))s. The following session briefly tests our server. The `-X` option is used to set the request's method, and `-d` is used to include a request body.
+Teste com `curl`:
 
 ```{lang: null}
 $ curl http://localhost:8000/file.txt
-File not found
+Arquivo não encontrado
 $ curl -X PUT -d CONTENT http://localhost:8000/file.txt
 $ curl http://localhost:8000/file.txt
 CONTENT
 $ curl -X DELETE http://localhost:8000/file.txt
 $ curl http://localhost:8000/file.txt
-File not found
+Arquivo não encontrado
 ```
 
-The first request for `file.txt` fails since the file does not exist yet. The `PUT` request creates the file, and behold, the next request successfully retrieves it. After deleting it with a `DELETE` request, the file is again missing.
-
-## Summary
+## Resumo
 
 {{index "Node.js"}}
 
-Node is a nice, small system that lets us run JavaScript in a nonbrowser context. It was originally designed for network tasks to play the role of a node in a network, but it lends itself to all kinds of scripting tasks. If writing JavaScript is something you enjoy, automating tasks with Node may work well for you.
+Node é um sistema simples que permite executar JavaScript fora do browser. Foi projetado para tarefas de rede, mas serve para vários tipos de script. Se você gosta de JavaScript, automatizar tarefas com Node pode ser útil.
 
-NPM provides packages for everything you can think of (and quite a few things you'd probably never think of), and it allows you to fetch and install those packages with the `npm` program. Node comes with a number of built-in modules, including the `node:fs` module for working with the filesystem and the `node:http` module for running HTTP servers.
+O NPM fornece pacotes para quase tudo e permite instalá-los com `npm`. Node inclui módulos como `node:fs` (sistema de arquivos) e `node:http` (servidores HTTP).
 
-All input and output in Node is done asynchronously, unless you explicitly use a synchronous variant of a function, such as `readFileSync`. Node originally used callbacks for asynchronous functionality, but the `node:fs/promises` package provides a promise-based interface to the filesystem.
+Entrada e saída no Node são assíncronas por padrão, exceto quando se usam variantes síncronas como `readFileSync`. O Node começou com callbacks, mas `node:fs/promises` fornece uma interface baseada em promises.
 
-## Exercises
+## Exercícios
 
-### Search tool
+### Ferramenta de busca
 
 {{index grep, "search problem", "search tool (exercise)"}}
 
-On ((Unix)) systems, there is a command line tool called `grep` that can be used to quickly search files for a ((regular expression)).
+Em sistemas ((Unix)), há uma ferramenta chamada `grep` para buscar rapidamente arquivos por uma ((expressão regular)).
 
-Write a Node script that can be run from the ((command line)) and acts somewhat like `grep`. It treats its first command line argument as a regular expression and treats any further arguments as files to search. It outputs the names of any file whose content matches the regular expression.
+Escreva um script Node que funcione de forma semelhante. O primeiro argumento é uma expressão regular e os demais são arquivos a buscar. Ele deve mostrar os nomes dos arquivos cujo conteúdo corresponde à expressão.
 
-When that works, extend it so that when one of the arguments is a ((directory)), it searches through all files in that directory and its subdirectories.
+Depois, estenda para que, quando um argumento for um ((diretório)), ele busque em todos os arquivos dentro dele e de seus subdiretórios.
 
 {{index ["asynchronous programming", "in Node.js"], "synchronous programming"}}
 
-Use asynchronous or synchronous filesystem functions as you see fit. Setting things up so that multiple asynchronous actions are requested at the same time might speed things up a little, but not a huge amount, since most filesystems can read only one thing at a time.
+Use funções síncronas ou assíncronas como preferir.
 
 {{hint
 
 {{index "RegExp class", "search tool (exercise)"}}
 
-Your first command line argument, the ((regular expression)), can be found in `process.argv[2]`. The input files come after that. You can use the `RegExp` constructor to go from a string to a regular expression object.
+A expressão regular está em `process.argv[2]`. Use `RegExp`.
 
 {{index "readFileSync function"}}
 
-Doing this synchronously, with `readFileSync`, is more straightforward, but if you use `node:fs/promises` to get promise-returning functions and write an `async` function, the code looks similar.
+`readFileSync` é mais simples, mas `node:fs/promises` também funciona bem com `async`.
 
 {{index "stat function", "statSync function", "isDirectory method"}}
 
-To figure out whether something is a directory, you can again use `stat` (or `statSync`) and the stats object's `isDirectory` method.
+Use `stat`/`statSync` e `isDirectory`.
 
 {{index "readdir function", "readdirSync function"}}
 
-Exploring a directory is a branching process. You can do it either by using a recursive function or by keeping an array of work (files that still need to be explored). To find the files in a directory, you can call `readdir` or `readdirSync`. Note the strange capitalization—Node's filesystem function naming is loosely based on standard Unix functions, such as `readdir`, that are all lowercase, but then it adds `Sync` with a capital letter.
-
-To go from a filename read with `readdir` to a full path name, you have to combine it with the name of the directory, either putting `sep` from `node:path` between them or using the `join` function from that same package.
+Percorrer diretórios pode ser recursivo ou com fila. Use `readdir`. Para montar caminhos, use `sep` ou `join`.
 
 hint}}
 
-### Directory creation
+### Criação de diretório
 
 {{index "file server example", "directory creation (exercise)", "rmdir function"}}
 
-Though the `DELETE` method in our file server is able to delete directories (using `rmdir`), the server currently does not provide any way to _create_ a ((directory)).
+O servidor atual não cria ((diretório))s.
 
 {{index "MKCOL method", "mkdir function"}}
 
-Add support for the `MKCOL` method ("make collection"), which should create a directory by calling `mkdir` from the `node:fs` module. `MKCOL` is not a widely used HTTP method, but it does exist for this same purpose in the _((WebDAV))_ standard, which specifies a set of conventions on top of ((HTTP)) that make it suitable for creating documents.
+Adicione suporte ao método `MKCOL` usando `mkdir`.
 
 ```{hidden: true, includeCode: ">code/file_server.mjs"}
 import {mkdir} from "node:fs/promises";
@@ -708,48 +704,46 @@ methods.MKCOL = async function(request) {
     return {status: 204};
   }
   if (stats.isDirectory()) return {status: 204};
-  else return {status: 400, body: "Not a directory"};
+  else return {status: 400, body: "Não é um diretório"};
 };
 ```
 
 {{hint
 
-{{index "directory creation (exercise)", "file server example", "MKCOL method", "mkdir function", idempotency, "400 (HTTP status code)"}}
-
-You can use the function that implements the `DELETE` method as a blueprint for the `MKCOL` method. When no file is found, try to create a directory with `mkdir`. When a directory exists at that path, you can return a 204 response so that directory creation requests are idempotent. If a nondirectory file exists here, return an error code. Code 400 ("bad request") would be appropriate.
+Use o `DELETE` como base. Se não existir, crie com `mkdir`. Se já for diretório, retorne 204. Caso contrário, erro 400.
 
 hint}}
 
-### A public space on the web
+### Um espaço público na web
 
 {{index "public space (exercise)", "file server example", "Content-Type header", website}}
 
-Since the file server serves up any kind of file and even includes the right `Content-Type` header, you can use it to serve a website. Given that this server allows everybody to delete and replace files, this would make for an interesting kind of website: one that can be modified, improved, and vandalized by everybody who takes the time to make the right HTTP request.
+Como o servidor serve qualquer arquivo, você pode usá-lo para hospedar um site.
 
-Write a basic ((HTML)) page that includes a simple JavaScript file. Put the files in a directory served by the file server and open them in your browser.
+Crie uma página ((HTML)) simples com um arquivo JavaScript. Coloque-os no diretório do servidor e abra no browser.
 
-Next, as an advanced exercise or even a ((weekend project)), combine all the knowledge you gained from this book to build a more user-friendly interface for modifying the website—from _inside_ the website.
+Depois, como exercício avançado, construa uma interface para editar o site de dentro dele.
 
-Use an HTML ((form)) to edit the content of the files that make up the website, allowing the user to update them on the server by using HTTP requests, as described in [Chapter ?](http).
+Use um ((formulário)) HTML para editar arquivos via requisições HTTP.
 
-Start by making only a single file editable. Then make it so that the user can select which file to edit. Use the fact that our file server returns lists of files when reading a directory.
+Comece com um único arquivo, depois permita escolher qual editar. Use o fato de que o servidor lista arquivos ao ler um diretório.
 
 {{index overwriting}}
 
-Don't work directly in the code exposed by the file server, since if you make a mistake, you are likely to damage the files there. Instead, keep your work outside of the publicly accessible directory and copy it there when testing.
+Não trabalhe direto nos arquivos públicos—mantenha uma cópia separada.
 
 {{hint
 
 {{index "file server example", "textarea (HTML tag)", "fetch function", "relative path", "public space (exercise)"}}
 
-You can create a `<textarea>` element to hold the content of the file that is being edited. A `GET` request, using `fetch`, can retrieve the current content of the file. You can use relative URLs like _index.html_, instead of [_http://localhost:8000/index.html_](http://localhost:8000/index.html), to refer to files on the same server as the running script.
+Use `<textarea>` para o conteúdo. Use `fetch` com `GET` para carregar.
 
 {{index "form (HTML tag)", "submit event", "PUT method"}}
 
-Then, when the user clicks a button (you can use a `<form>` element and `"submit"` event), make a `PUT` request to the same URL, with the content of the `<textarea>` as the request body, to save the file.
+No envio, faça `PUT` com o conteúdo.
 
 {{index "select (HTML tag)", "option (HTML tag)", "change event"}}
 
-You can then add a `<select>` element that contains all the files in the server's top ((directory)) by adding `<option>` elements containing the lines returned by a `GET` request to the URL `/`. When the user selects another file (a `"change"` event on the field), the script must fetch and display that file. When saving a file, use the currently selected filename.
+Use `<select>` para listar arquivos. Ao mudar, carregue o arquivo. Ao salvar, use o selecionado.
 
 hint}}

@@ -1,28 +1,28 @@
 {{meta {load_files: ["code/chapter/07_robot.js", "code/animatevillage.js"], zip: html}}}
 
-# Project: A Robot
+# Projeto: Um Robô
 
 {{quote {author: "Edsger Dijkstra", title: "The Threats to Computing Science", chapter: true}
 
-The question of whether Machines Can Think [...] is about as relevant as the question of whether Submarines Can Swim.
+A questão de saber se Máquinas Podem Pensar [...] é tão relevante quanto a questão de saber se Submarinos Podem Nadar.
 
 quote}}
 
-{{index "artificial intelligence", "Dijkstra, Edsger"}}
+{{index "inteligência artificial", "Dijkstra, Edsger"}}
 
-{{figure {url: "img/chapter_picture_7.jpg", alt: "Illustration of a robot holding a stack of packages", chapter: framed}}}
+{{figure {url: "img/chapter_picture_7.jpg", alt: "Ilustração de um robô segurando uma pilha de pacotes", chapter: framed}}}
 
-{{index "project chapter", "reading code", "writing code"}}
+{{index "capítulo de projeto", "leitura de código", "escrita de código"}}
 
-In "project" chapters, I'll stop pummeling you with new theory for a brief moment, and instead we'll work through a program together. Theory is necessary to learn to program, but reading and understanding actual programs is just as important.
+Nos capítulos de "projeto", vou parar de bombardear você com teoria nova por um momento e, em vez disso, vamos trabalhar juntos em um programa. A teoria é necessária para aprender a programar, mas ler e entender programas reais é igualmente importante.
 
-Our project in this chapter is to build an ((automaton)), a little program that performs a task in a ((virtual world)). Our automaton will be a mail-delivery ((robot)) picking up and dropping off parcels.
+Nosso projeto neste capítulo é construir um ((autômato)), um pequeno programa que executa uma tarefa em um ((mundo virtual)). Nosso autômato será um ((robô)) de entrega de correspondências que coleta e entrega encomendas.
 
 ## Meadowfield
 
-{{index "roads array"}}
+{{index "array roads"}}
 
-The village of ((Meadowfield)) isn't very big. It consists of 11 places with 14 roads between them. It can be described with this array of roads:
+A vila de ((Meadowfield)) não é muito grande. Ela consiste em 11 lugares com 14 estradas entre eles. Pode ser descrita com este array de estradas:
 
 ```{includeCode: true}
 const roads = [
@@ -36,13 +36,13 @@ const roads = [
 ];
 ```
 
-{{figure {url: "img/village2x.png", alt: "Pixel art illustration of a small village with 11 locations, labeled with letters, and roads going being them"}}}
+{{figure {url: "img/village2x.png", alt: "Ilustração em pixel art de uma pequena vila com 11 locais, rotulados com letras, e estradas entre eles"}}}
 
-The network of roads in the village forms a _((graph))_. A graph is a collection of points (places in the village) with lines between them (roads). This graph will be the world that our robot moves through.
+A rede de estradas da vila forma um _((grafo))_. Um grafo é uma coleção de pontos (lugares na vila) com linhas entre eles (estradas). Esse grafo será o mundo pelo qual nosso robô se move.
 
-{{index "roadGraph object"}}
+{{index "objeto roadGraph"}}
 
-The array of strings isn't very easy to work with. What we're interested in is the destinations that we can reach from a given place. Let's convert the list of roads to a data structure that, for each place, tells us what can be reached from there.
+O array de strings não é muito fácil de trabalhar. O que nos interessa são os destinos que podemos alcançar a partir de um determinado lugar. Vamos converter a lista de estradas em uma estrutura de dados que, para cada lugar, nos diga o que pode ser alcançado a partir dele.
 
 ```{includeCode: true}
 function buildGraph(edges) {
@@ -64,33 +64,33 @@ function buildGraph(edges) {
 const roadGraph = buildGraph(roads);
 ```
 
-{{index "split method"}}
+{{index "método split"}}
 
-Given an array of edges, `buildGraph` creates a map object that, for each node, stores an array of connected nodes. It uses the `split` method to go from the road strings—which have the form `"Start-End"`)—to two-element arrays containing the start and end as separate strings.
+Dado um array de arestas, `buildGraph` cria um objeto de mapa que, para cada nó, armazena um array de nós conectados. Ele usa o método `split` para ir das strings de estrada — que têm a forma `"Start-End"` — para arrays de dois elementos contendo o início e o fim como strings separadas.
 
-## The task
+## A tarefa
 
-Our ((robot)) will be moving around the village. There are parcels in various places, each addressed to some other place. The robot picks up parcels when it comes across them and delivers them when it arrives at their destinations.
+Nosso ((robô)) estará se movendo pela vila. Há encomendas em vários lugares, cada uma endereçada a outro lugar. O robô coleta encomendas quando passa por elas e as entrega quando chega aos seus destinos.
 
-The automaton must decide, at each point, where to go next. It has finished its task when all parcels have been delivered.
+O autômato deve decidir, em cada ponto, para onde ir a seguir. Ele termina sua tarefa quando todas as encomendas foram entregues.
 
-{{index simulation, "virtual world"}}
+{{index simulação, "mundo virtual"}}
 
-To be able to simulate this process, we must define a virtual world that can describe it. This model tells us where the robot is and where the parcels are. When the robot has decided to move somewhere, we need to update the model to reflect the new situation.
+Para podermos simular esse processo, precisamos definir um mundo virtual que possa descrevê-lo. Esse modelo nos diz onde o robô está e onde as encomendas estão. Quando o robô decide se mover para algum lugar, precisamos atualizar o modelo para refletir a nova situação.
 
-{{index [state, in objects]}}
+{{index [estado, em objetos]}}
 
-If you're thinking in terms of ((object-oriented programming)), your first impulse might be to start defining objects for the various elements in the world: a ((class)) for the robot, one for a parcel, maybe one for places. These could then hold properties that describe their current ((state)), such as the pile of parcels at a location, which we could change when updating the world.
+Se você estiver pensando em termos de ((programação orientada a objetos)), seu primeiro impulso pode ser começar a definir objetos para os vários elementos do mundo: uma ((classe)) para o robô, uma para uma encomenda, talvez uma para lugares. Esses poderiam então conter propriedades que descrevem seu ((estado)) atual, como a pilha de encomendas em um local, que poderíamos alterar ao atualizar o mundo.
 
-This is wrong. At least, it usually is. The fact that something sounds like an object does not automatically mean that it should be an object in your program. Reflexively writing classes for every concept in your application tends to leave you with a collection of interconnected objects that each have their own internal, changing state. Such programs are often hard to understand and thus easy to break.
+Isso está errado. Ou pelo menos, geralmente está. O fato de algo parecer um objeto não significa automaticamente que ele deva ser um objeto no seu programa. Escrever classes reflexivamente para cada conceito na sua aplicação tende a deixar você com uma coleção de objetos interconectados, cada um com seu próprio estado interno mutável. Tais programas costumam ser difíceis de entender e, portanto, fáceis de quebrar.
 
-{{index [state, in objects]}}
+{{index [estado, em objetos]}}
 
-Instead, let's condense the village's state down to the minimal set of values that define it. There's the robot's current location and the collection of undelivered parcels, each of which has a current location and a destination address. That's it.
+Em vez disso, vamos condensar o estado da vila no conjunto mínimo de valores que o definem. Há a localização atual do robô e a coleção de encomendas não entregues, cada uma com uma localização atual e um endereço de destino. É só isso.
 
-{{index "VillageState class", "persistent data structure"}}
+{{index "classe VillageState", "estrutura de dados persistente"}}
 
-While we're at it, let's make it so that we don't _change_ this state when the robot moves but rather compute a _new_ state for the situation after the move.
+Já que estamos nisso, vamos fazer com que não _alteremos_ esse estado quando o robô se move, mas sim calculemos um _novo_ estado para a situação após o movimento.
 
 ```{includeCode: true}
 class VillageState {
@@ -113,13 +113,13 @@ class VillageState {
 }
 ```
 
-The `move` method is where the action happens. It first checks whether there is a road going from the current place to the destination, and if not, it returns the old state, since this is not a valid move.
+O método `move` é onde a ação acontece. Primeiro, ele verifica se há uma estrada do lugar atual para o destino e, se não houver, retorna o estado antigo, já que isso não é um movimento válido.
 
-{{index "map method", "filter method"}}
+{{index "método map", "método filter"}}
 
-Next, the method creates a new state with the destination as the robot's new place. It also needs to create a new set of parcels—parcels that the robot is carrying (that are at the robot's current place) need to be moved along to the new place. And parcels that are addressed to the new place need to be delivered—that is, they need to be removed from the set of undelivered parcels. The call to `map` takes care of the moving, and the call to `filter` does the delivering.
+Em seguida, o método cria um novo estado com o destino como o novo local do robô. Ele também precisa criar um novo conjunto de encomendas — as encomendas que o robô está carregando (que estão no local atual do robô) precisam ser levadas para o novo lugar. E as encomendas cujo endereço é o novo lugar precisam ser entregues — isto é, removidas do conjunto de encomendas não entregues. A chamada para `map` cuida da movimentação, e a chamada para `filter` faz a entrega.
 
-Parcel objects aren't changed when they are moved but re-created. The `move` method gives us a new village state but leaves the old one entirely intact.
+Os objetos de encomenda não são alterados quando são movidos, mas recriados. O método `move` nos dá um novo estado da vila, mas deixa o antigo completamente intacto.
 
 ```
 let first = new VillageState(
@@ -136,15 +136,15 @@ console.log(first.place);
 // → Post Office
 ```
 
-The move causes the parcel to be delivered, which is reflected in the next state. But the initial state still describes the situation where the robot is at the post office and the parcel is undelivered.
+O movimento faz com que a encomenda seja entregue, o que se reflete no próximo estado. Mas o estado inicial ainda descreve a situação em que o robô está no correio e a encomenda não foi entregue.
 
-## Persistent data
+## Dados persistentes
 
-{{index "persistent data structure", mutability, ["data structure", immutable]}}
+{{index "estrutura de dados persistente", mutabilidade, ["estrutura de dados", imutável]}}
 
-Data structures that don't change are called _((immutable))_ or _persistent_. They behave a lot like strings and numbers in that they are who they are and stay that way, rather than containing different things at different times.
+Estruturas de dados que não mudam são chamadas de _((imutáveis))_ ou _persistentes_. Elas se comportam muito como strings e números, no sentido de que são o que são e permanecem assim, em vez de conter coisas diferentes em momentos diferentes.
 
-In JavaScript, just about everything _can_ be changed, so working with values that are supposed to be persistent requires some restraint. There is a function called `Object.freeze` that changes an object so that writing to its properties is ignored. You could use that to make sure your objects aren't changed, if you want to be careful. Freezing does require the computer to do some extra work, and having updates ignored is just about as likely to confuse someone as having them do the wrong thing. I usually prefer to just tell people that a given object shouldn't be messed with and hope they remember it.
+Em JavaScript, praticamente tudo _pode_ ser alterado, então trabalhar com valores que deveriam ser persistentes exige certa disciplina. Existe uma função chamada `Object.freeze` que modifica um objeto para que escritas em suas propriedades sejam ignoradas. Você pode usá-la para garantir que seus objetos não sejam alterados, se quiser ser cuidadoso. Congelar exige um pouco de trabalho extra do computador, e ter atualizações ignoradas é quase tão propenso a confundir alguém quanto fazerem a coisa errada. Eu geralmente prefiro apenas dizer às pessoas que um determinado objeto não deve ser mexido e torcer para que se lembrem disso.
 
 ```
 let object = Object.freeze({value: 5});
@@ -153,21 +153,21 @@ console.log(object.value);
 // → 5
 ```
 
-Why am I going out of my way to not change objects when the language is obviously expecting me to? Because it helps me understand my programs. This is about complexity management again. When the objects in my system are fixed, stable things, I can consider operations on them in isolation—moving to Alice's house from a given start state always produces the same new state. When objects change over time, that adds a whole new dimension of complexity to this kind of reasoning.
+Por que estou me esforçando para não alterar objetos quando a linguagem claramente espera que eu faça isso? Porque isso me ajuda a entender meus programas. Isso é novamente sobre gerenciar complexidade. Quando os objetos no meu sistema são coisas fixas e estáveis, posso considerar operações sobre eles isoladamente — mover para a casa da Alice a partir de um estado inicial sempre produz o mesmo novo estado. Quando objetos mudam ao longo do tempo, isso adiciona uma nova dimensão de complexidade a esse tipo de raciocínio.
 
-For a small system like the one we are building in this chapter, we could handle that bit of extra complexity. But the most important limit on what kind of systems we can build is how much we can understand. Anything that makes your code easier to understand makes it possible to build a more ambitious system.
+Para um sistema pequeno como o que estamos construindo neste capítulo, poderíamos lidar com esse pequeno aumento de complexidade. Mas o limite mais importante para o tipo de sistemas que podemos construir é o quanto conseguimos entendê-los. Qualquer coisa que torne seu código mais fácil de entender torna possível construir um sistema mais ambicioso.
 
-Unfortunately, although understanding a system built on persistent data structures is easier, _designing_ one, especially when your programming language isn't helping, can be a little harder. We'll look for opportunities to use persistent data structures in this book, but we'll also be using changeable ones.
+Infelizmente, embora entender um sistema baseado em estruturas de dados persistentes seja mais fácil, _projetar_ um, especialmente quando sua linguagem de programação não ajuda, pode ser um pouco mais difícil. Vamos procurar oportunidades de usar estruturas de dados persistentes neste livro, mas também usaremos estruturas mutáveis.
 
-## Simulation
+## Simulação
 
-{{index simulation, "virtual world"}}
+{{index simulação, "mundo virtual"}}
 
-A delivery ((robot)) looks at the world and decides in which direction it wants to move. So we could say that a robot is a function that takes a `VillageState` object and returns the name of a nearby place.
+Um ((robô)) de entrega observa o mundo e decide em qual direção quer se mover. Portanto, podemos dizer que um robô é uma função que recebe um objeto `VillageState` e retorna o nome de um lugar próximo.
 
-{{index "runRobot function"}}
+{{index "função runRobot"}}
 
-Because we want robots to be able to remember things so they can make and execute plans, we also pass them their memory and allow them to return a new memory. Thus, the thing a robot returns is an object containing both the direction it wants to move in and a memory value that will be given back to it the next time it is called.
+Como queremos que os robôs possam lembrar coisas para que possam fazer e executar planos, também passamos a eles sua memória e permitimos que retornem uma nova memória. Assim, o que um robô retorna é um objeto contendo tanto a direção para a qual quer se mover quanto um valor de memória que será devolvido a ele na próxima vez que for chamado.
 
 ```{includeCode: true}
 function runRobot(state, robot, memory) {
@@ -184,13 +184,13 @@ function runRobot(state, robot, memory) {
 }
 ```
 
-Consider what a robot has to do to "solve" a given state. It must pick up all parcels by visiting every location that has a parcel and deliver them by visiting every location to which a parcel is addressed, but only after picking up the parcel.
+Considere o que um robô precisa fazer para "resolver" um determinado estado. Ele deve coletar todas as encomendas visitando cada local que tem uma encomenda e entregá-las visitando cada local para o qual uma encomenda está endereçada, mas apenas depois de coletá-la.
 
-What is the dumbest strategy that could possibly work? The robot could just walk in a random direction every turn. That means, with great likelihood, it will eventually run into all parcels and then also at some point reach the place where they should be delivered.
+Qual é a estratégia mais burra que ainda pode funcionar? O robô poderia simplesmente andar em uma direção aleatória a cada turno. Isso significa que, com grande probabilidade, ele eventualmente encontrará todas as encomendas e depois também chegará, em algum momento, ao lugar onde devem ser entregues.
 
-{{index "randomPick function", "randomRobot function"}}
+{{index "função randomPick", "função randomRobot"}}
 
-Here's what that could look like:
+Veja como isso poderia ser:
 
 ```{includeCode: true}
 function randomPick(array) {
@@ -203,13 +203,13 @@ function randomRobot(state) {
 }
 ```
 
-{{index "Math.random function", "Math.floor function", [array, "random element"]}}
+{{index "função Math.random", "função Math.floor", [array, "elemento aleatório"]}}
 
-Remember that `Math.random()` returns a number between 0 and 1—but always below 1. Multiplying such a number by the length of an array and then applying `Math.floor` to it gives us a random index for the array.
+Lembre-se de que `Math.random()` retorna um número entre 0 e 1 — mas sempre menor que 1. Multiplicar esse número pelo tamanho de um array e depois aplicar `Math.floor` nos dá um índice aleatório para o array.
 
-Since this robot does not need to remember anything, it ignores its second argument (remember that JavaScript functions can be called with extra arguments without ill effects) and omits the `memory` property in its returned object.
+Como esse robô não precisa lembrar de nada, ele ignora seu segundo argumento (lembre-se de que funções em JavaScript podem ser chamadas com argumentos extras sem efeitos colaterais) e omite a propriedade `memory` no objeto retornado.
 
-To put this sophisticated robot to work, we'll first need a way to create a new state with some parcels. A static method (written here by directly adding a property to the constructor) is a good place to put that functionality.
+Para colocar esse robô sofisticado para trabalhar, primeiro precisamos de uma maneira de criar um novo estado com algumas encomendas. Um método estático (escrito aqui adicionando diretamente uma propriedade ao construtor) é um bom lugar para colocar essa funcionalidade.
 
 ```{includeCode: true}
 VillageState.random = function(parcelCount = 5) {
@@ -226,11 +226,11 @@ VillageState.random = function(parcelCount = 5) {
 };
 ```
 
-{{index "do loop"}}
+{{index "loop do"}}
 
-We don't want any parcels to be sent from the same place that they are addressed to. For this reason, the `do` loop keeps picking new places when it gets one that's equal to the address.
+Não queremos que nenhuma encomenda seja enviada do mesmo lugar para o qual está endereçada. Por isso, o loop `do` continua escolhendo novos lugares quando obtém um que é igual ao endereço.
 
-Let's start up a virtual world.
+Vamos iniciar um mundo virtual.
 
 ```{test: no}
 runRobot(VillageState.random(), randomRobot);
@@ -240,25 +240,25 @@ runRobot(VillageState.random(), randomRobot);
 // → Done in 63 turns
 ```
 
-It takes the robot a lot of turns to deliver the parcels because it isn't planning ahead very well. We'll address that soon.
+Leva muitos turnos para o robô entregar as encomendas porque ele não planeja muito bem. Vamos melhorar isso em breve.
 
 {{if interactive
 
-For a more pleasant perspective on the simulation, you can use the `runRobotAnimation` function that's available in [this chapter's programming environment](https://eloquentjavascript.net/code/#7). This runs the simulation, but instead of outputting text, it shows you the robot moving around the village map.
+Para uma visualização mais agradável da simulação, você pode usar a função `runRobotAnimation`, disponível no [ambiente de programação deste capítulo](https://eloquentjavascript.net/code/#7). Ela executa a simulação, mas em vez de mostrar texto, exibe o robô se movendo pelo mapa da vila.
 
 ```{test: no}
 runRobotAnimation(VillageState.random(), randomRobot);
 ```
 
-The way `runRobotAnimation` is implemented will remain a mystery for now, but after you've read the [later chapters](dom) of this book, which discuss JavaScript integration in web browsers, you'll be able to guess how it works.
+A forma como `runRobotAnimation` é implementada permanecerá um mistério por enquanto, mas depois de ler os [capítulos posteriores](dom) deste livro, que discutem a integração do JavaScript em browsers, você será capaz de imaginar como ela funciona.
 
 if}}
 
-## The mail truck's route
+## A rota do caminhão de correio
 
-{{index "mailRoute array"}}
+{{index "array mailRoute"}}
 
-We should be able to do a lot better than the random ((robot)). An easy improvement would be to take a hint from the way real-world mail delivery works. If we find a route that passes all places in the village, the robot could run that route twice, at which point it is guaranteed to be done. Here is one such route (starting from the post office):
+Devemos conseguir fazer muito melhor do que o ((robô)) aleatório. Uma melhoria fácil seria se inspirar na forma como a entrega de correspondências funciona no mundo real. Se encontrarmos uma rota que passe por todos os lugares da vila, o robô pode percorrer essa rota duas vezes, e então é garantido que terminará. Aqui está uma dessas rotas (começando pelo correio):
 
 ```{includeCode: true}
 const mailRoute = [
@@ -269,9 +269,9 @@ const mailRoute = [
 ];
 ```
 
-{{index "routeRobot function"}}
+{{index "função routeRobot"}}
 
-To implement the route-following robot, we'll need to make use of robot memory. The robot keeps the rest of its route in its memory and drops the first element every turn.
+Para implementar o robô que segue rotas, precisaremos usar memória. O robô mantém o restante de sua rota na memória e remove o primeiro elemento a cada turno.
 
 ```{includeCode: true}
 function routeRobot(state, memory) {
@@ -282,7 +282,7 @@ function routeRobot(state, memory) {
 }
 ```
 
-This robot is a lot faster already. It'll take a maximum of 26 turns (twice the 13-step route) but usually less.
+Esse robô já é muito mais rápido. Ele levará no máximo 26 turnos (duas vezes a rota de 13 passos), mas geralmente menos.
 
 {{if interactive
 
@@ -292,25 +292,25 @@ runRobotAnimation(VillageState.random(), routeRobot, []);
 
 if}}
 
-## Pathfinding
+## Busca de caminho
 
-Still, I wouldn't really call blindly following a fixed route intelligent behavior. The ((robot)) could work more efficiently if it adjusted its behavior to the actual work that needs to be done.
+Ainda assim, eu não chamaria seguir cegamente uma rota fixa de comportamento inteligente. O ((robô)) poderia trabalhar de forma mais eficiente se ajustasse seu comportamento ao trabalho real que precisa ser feito.
 
 {{index pathfinding}}
 
-To do that, it has to be able to deliberately move toward a given parcel or toward the location where a parcel has to be delivered. Doing that, even when the goal is more than one move away, will require some kind of route-finding function.
+Para isso, ele precisa ser capaz de se mover deliberadamente em direção a uma determinada encomenda ou ao local onde uma encomenda deve ser entregue. Fazer isso, mesmo quando o objetivo está a mais de um movimento de distância, exigirá algum tipo de função de busca de rota.
 
-The problem of finding a route through a ((graph)) is a typical _((search problem))_. We can tell whether a given solution (a route) is valid, but we can't directly compute the solution the way we could for 2 + 2. Instead, we have to keep creating potential solutions until we find one that works.
+O problema de encontrar uma rota em um ((grafo)) é um típico _((problema de busca))_. Podemos dizer se uma determinada solução (uma rota) é válida, mas não podemos calcular diretamente a solução como fazemos com 2 + 2. Em vez disso, precisamos continuar criando soluções potenciais até encontrar uma que funcione.
 
-The  number of possible routes through a graph is infinite. But when searching for a route from _A_ to _B_, we are interested only in the ones that start at _A_. We also don't care about routes that visit the same place twice—those are definitely not the most efficient route anywhere. So that cuts down on the number of routes that the route finder has to consider.
+O número de rotas possíveis em um grafo é infinito. Mas ao buscar uma rota de _A_ até _B_, estamos interessados apenas nas que começam em _A_. Também não nos importamos com rotas que visitam o mesmo lugar duas vezes — essas definitivamente não são as mais eficientes. Isso reduz o número de rotas que o algoritmo precisa considerar.
 
-In fact, since we are mostly interested in the _shortest_ route, we want to make sure we look at short routes before we look at longer ones. A good approach would be to "grow" routes from the starting point, exploring every reachable place that hasn't been visited yet until a route reaches the goal. That way, we'll explore only routes that are potentially interesting, and we know that the first route we find is the shortest route (or one of the shortest routes, if there are more than one).
+Na verdade, como estamos principalmente interessados na _rota mais curta_, queremos garantir que analisamos rotas curtas antes das mais longas. Uma boa abordagem seria "expandir" rotas a partir do ponto inicial, explorando cada lugar alcançável que ainda não foi visitado até que uma rota alcance o objetivo. Assim, exploramos apenas rotas potencialmente interessantes, e sabemos que a primeira rota encontrada é a mais curta (ou uma das mais curtas, se houver mais de uma).
 
-{{index "findRoute function"}}
+{{index "função findRoute"}}
 
 {{id findRoute}}
 
-Here is a function that does this:
+Aqui está uma função que faz isso:
 
 ```{includeCode: true}
 function findRoute(graph, from, to) {
@@ -327,17 +327,17 @@ function findRoute(graph, from, to) {
 }
 ```
 
-The exploring has to be done in the right order—the places that were reached first have to be explored first. We can't immediately explore a place as soon as we reach it because that would mean places reached _from there_ would also be explored immediately, and so on, even though there may be other, shorter paths that haven't yet been explored.
+A exploração deve ser feita na ordem correta — os lugares alcançados primeiro devem ser explorados primeiro. Não podemos explorar imediatamente um lugar assim que o alcançamos, porque isso significaria que lugares alcançados _a partir dele_ também seriam explorados imediatamente, e assim por diante, mesmo que existam caminhos mais curtos que ainda não foram explorados.
 
-Therefore, the function keeps a _((work list))_. This is an array of places that should be explored next, along with the route that got us there. It starts with just the start position and an empty route.
+Por isso, a função mantém uma _((lista de trabalho))_. Este é um array de lugares que devem ser explorados em seguida, junto com a rota que nos levou até eles. Começa apenas com a posição inicial e uma rota vazia.
 
-The search then operates by taking the next item in the list and exploring that, which means it looks at all roads going from that place. If one of them is the goal, a finished route can be returned. Otherwise, if we haven't looked at this place before, a new item is added to the list. If we have looked at it before, since we are looking at short routes first, we've found either a longer route to that place or one precisely as long as the existing one, and we don't need to explore it.
+A busca então opera pegando o próximo item da lista e explorando-o, ou seja, analisando todas as estradas que saem daquele lugar. Se uma delas for o objetivo, uma rota completa pode ser retornada. Caso contrário, se ainda não analisamos esse lugar antes, um novo item é adicionado à lista. Se já o analisamos, como estamos olhando primeiro as rotas curtas, encontramos uma rota mais longa ou do mesmo tamanho, e não precisamos explorá-la.
 
-You can visualize this as a web of known routes crawling out from the start location, growing evenly on all sides (but never tangling back into itself). As soon as the first thread reaches the goal location, that thread is traced back to the start, giving us our route.
+Você pode visualizar isso como uma teia de rotas conhecidas se expandindo a partir do ponto inicial, crescendo uniformemente em todas as direções (mas nunca se cruzando consigo mesma). Assim que o primeiro fio alcança o destino, esse fio é rastreado de volta até o início, nos dando a rota.
 
-{{index "connected graph"}}
+{{index "grafo conectado"}}
 
-Our code doesn't handle the situation where there are no more work items on the work list because we know that our graph is _connected_, meaning that every location can be reached from all other locations. We'll always be able to find a route between two points, and the search can't fail.
+Nosso código não trata o caso em que não há mais itens na lista de trabalho porque sabemos que nosso grafo é _conectado_, ou seja, todo local pode ser alcançado a partir de qualquer outro. Sempre será possível encontrar uma rota entre dois pontos, e a busca não pode falhar.
 
 ```{includeCode: true}
 function goalOrientedRobot({place, parcels}, route) {
@@ -353,13 +353,13 @@ function goalOrientedRobot({place, parcels}, route) {
 }
 ```
 
-{{index "goalOrientedRobot function"}}
+{{index "função goalOrientedRobot"}}
 
-This robot uses its memory value as a list of directions to move in, just like the route-following robot. Whenever that list is empty, it has to figure out what to do next. It takes the first undelivered parcel in the set and, if that parcel hasn't been picked up yet, plots a route toward it. If the parcel _has_ been picked up, it still needs to be delivered, so the robot creates a route toward the delivery address instead.
+Este robô usa seu valor de memória como uma lista de direções para se mover, assim como o robô que segue rotas. Sempre que essa lista está vazia, ele precisa decidir o que fazer a seguir. Ele pega a primeira encomenda não entregue e, se ainda não foi coletada, traça uma rota até ela. Se já foi coletada, ainda precisa ser entregue, então o robô cria uma rota até o endereço de entrega.
 
 {{if interactive
 
-Let's see how it does.
+Vamos ver como ele se sai.
 
 ```{test: no, startCode: true}
 runRobotAnimation(VillageState.random(),
@@ -368,25 +368,25 @@ runRobotAnimation(VillageState.random(),
 
 if}}
 
-This robot usually finishes the task of delivering 5 parcels in about 16 turns. That's slightly better than `routeRobot` but still definitely not optimal. We'll continue refining it in the exercises.
+Esse robô geralmente termina a tarefa de entregar 5 encomendas em cerca de 16 turnos. Isso é um pouco melhor que `routeRobot`, mas ainda está longe do ideal. Vamos continuar aprimorando nos exercícios.
 
-## Exercises
+## Exercícios
 
-### Measuring a robot
+### Medindo um robô
 
-{{index "measuring a robot (exercise)", testing, automation, "compareRobots function"}}
+{{index "medindo um robô (exercício)", testing, automation, "função compareRobots"}}
 
-It's hard to objectively compare ((robot))s by just letting them solve a few scenarios. Maybe one robot just happened to get easier tasks or the kind of tasks that it is good at, whereas the other didn't.
+É difícil comparar ((robô))s objetivamente apenas deixando-os resolver alguns cenários. Talvez um robô tenha recebido tarefas mais fáceis ou o tipo de tarefa em que ele é bom, enquanto o outro não.
 
-Write a function `compareRobots` that takes two robots (and their starting memory). It should generate 100 tasks and let both of the robots solve each of these tasks. When done, it should output the average number of steps each robot took per task.
+Escreva uma função `compareRobots` que receba dois robôs (e suas memórias iniciais). Ela deve gerar 100 tarefas e permitir que ambos os robôs resolvam cada uma delas. Ao final, deve mostrar o número médio de passos que cada robô levou por tarefa.
 
-For the sake of fairness, make sure you give each task to both robots, rather than generating different tasks per robot.
+Por uma questão de justiça, certifique-se de dar cada tarefa para ambos os robôs, em vez de gerar tarefas diferentes para cada um.
 
 {{if interactive
 
 ```{test: no}
 function compareRobots(robot1, memory1, robot2, memory2) {
-  // Your code here
+  // Seu código aqui
 }
 
 compareRobots(routeRobot, [], goalOrientedRobot, []);
@@ -395,26 +395,26 @@ if}}
 
 {{hint
 
-{{index "measuring a robot (exercise)", "runRobot function"}}
+{{index "medindo um robô (exercício)", "função runRobot"}}
 
-You'll have to write a variant of the `runRobot` function that, instead of logging the events to the console, returns the number of steps the robot took to complete the task.
+Você terá que escrever uma variação da função `runRobot` que, em vez de registrar eventos no console, retorne o número de passos que o robô levou para completar a tarefa.
 
-Your measurement function can then, in a loop, generate new states and count the steps each of the robots takes. When it has generated enough measurements, it can use `console.log` to output the average for each robot, which is the total number of steps taken divided by the number of measurements.
+Sua função de medição pode então, em um loop, gerar novos estados e contar os passos que cada robô leva. Quando tiver medições suficientes, pode usar `console.log` para mostrar a média de cada robô, que é o número total de passos dividido pelo número de medições.
 
 hint}}
 
-### Robot efficiency
+### Eficiência do robô
 
-{{index "robot efficiency (exercise)"}}
+{{index "eficiência do robô (exercício)"}}
 
-Can you write a robot that finishes the delivery task faster than `goalOrientedRobot`? If you observe that robot's behavior, what obviously stupid things does it do? How could those be improved?
+Você consegue escrever um robô que termine a tarefa de entrega mais rápido que `goalOrientedRobot`? Se você observar o comportamento desse robô, que coisas obviamente burras ele faz? Como isso poderia ser melhorado?
 
-If you solved the previous exercise, you might want to use your `compareRobots` function to verify whether you improved the robot.
+Se você resolveu o exercício anterior, pode querer usar sua função `compareRobots` para verificar se melhorou o robô.
 
 {{if interactive
 
 ```{test: no}
-// Your code here
+// Seu código aqui
 
 runRobotAnimation(VillageState.random(), yourRobot, memory);
 ```
@@ -423,37 +423,37 @@ if}}
 
 {{hint
 
-{{index "robot efficiency (exercise)"}}
+{{index "eficiência do robô (exercício)"}}
 
-The main limitation of `goalOrientedRobot` is that it considers only one parcel at a time. It will often walk back and forth across the village because the parcel it happens to be looking at happens to be at the other side of the map, even if there are others much closer.
+A principal limitação do `goalOrientedRobot` é que ele considera apenas uma encomenda por vez. Ele frequentemente vai e volta pela vila porque a encomenda que está analisando no momento está do outro lado do mapa, mesmo que existam outras muito mais próximas.
 
-One possible solution would be to compute routes for all packages and then take the shortest one. Even better results can be obtained, if there are multiple shortest routes, by preferring the ones that go to pick up a package instead of delivering a package.
+Uma possível solução seria calcular rotas para todos os pacotes e então escolher a mais curta. Resultados ainda melhores podem ser obtidos se, quando houver várias rotas mais curtas, preferirmos aquelas que vão buscar uma encomenda em vez de entregar uma.
 
 hint}}
 
-### Persistent group
+### Grupo persistente
 
-{{index "persistent group (exercise)", "persistent data structure", "Set class", "set (data structure)", "Group class", "PGroup class"}}
+{{index "grupo persistente (exercício)", "estrutura de dados persistente", "classe Set", "set (estrutura de dados)", "classe Group", "classe PGroup"}}
 
-Most data structures provided in a standard JavaScript environment aren't very well suited for persistent use. Arrays have `slice` and `concat` methods, which allow us to easily create new arrays without damaging the old one. But `Set`, for example, has no methods for creating a new set with an item added or removed.
+A maioria das estruturas de dados fornecidas em um ambiente JavaScript padrão não é muito adequada para uso persistente. Arrays têm métodos `slice` e `concat`, que nos permitem criar novos arrays facilmente sem danificar o antigo. Mas `Set`, por exemplo, não tem métodos para criar um novo conjunto com um item adicionado ou removido.
 
-Write a new class `PGroup`, similar to the `Group` class from [Chapter ?](object#groups), which stores a set of values. Like `Group`, it has `add`, `delete`, and `has` methods. Its `add` method, however, should return a _new_ `PGroup` instance with the given member added and leave the old one unchanged. Similarly, `delete` should create a new instance without a given member.
+Escreva uma nova classe `PGroup`, semelhante à classe `Group` do [Capítulo ?](object#groups), que armazena um conjunto de valores. Como `Group`, ela tem métodos `add`, `delete` e `has`. No entanto, seu método `add` deve retornar uma _nova_ instância de `PGroup` com o membro adicionado e deixar a antiga inalterada. Da mesma forma, `delete` deve criar uma nova instância sem um determinado membro.
 
-The class should work for values of any type, not just strings. It does _not_ have to be efficient when used with large numbers of values.
+A classe deve funcionar para valores de qualquer tipo, não apenas strings. Ela _não_ precisa ser eficiente quando usada com grandes quantidades de valores.
 
-{{index [interface, object]}}
+{{index [interface, objeto]}}
 
-The ((constructor)) shouldn't be part of the class's interface (though you'll definitely want to use it internally). Instead, there is an empty instance, `PGroup.empty`, that can be used as a starting value.
+O ((construtor)) não deve fazer parte da interface da classe (embora você provavelmente vá usá-lo internamente). Em vez disso, há uma instância vazia, `PGroup.empty`, que pode ser usada como valor inicial.
 
 {{index singleton}}
 
-Why do you need only one `PGroup.empty` value rather than having a function that creates a new, empty map every time?
+Por que você precisa de apenas um valor `PGroup.empty`, em vez de ter uma função que cria um novo mapa vazio toda vez?
 
 {{if interactive
 
 ```{test: no}
 class PGroup {
-  // Your code here
+  // Seu código aqui
 }
 
 let a = PGroup.empty.add("a");
@@ -470,22 +470,22 @@ console.log(b.has("a"));
 
 if}}
 
+{{index "mapa persistente (exercício)", "classe Set", [array, criação], "classe PGroup"}}
+
 {{hint
 
-{{index "persistent map (exercise)", "Set class", [array, creation], "PGroup class"}}
+A maneira mais conveniente de representar o conjunto de valores é ainda como um array, já que arrays são fáceis de copiar.
 
-The most convenient way to represent the set of member values is still as an array, since arrays are easy to copy.
+{{index "método concat", "método filter"}}
 
-{{index "concat method", "filter method"}}
+Quando um valor é adicionado ao grupo, você pode criar um novo grupo com uma cópia do array original que tenha o valor adicionado (por exemplo, usando `concat`). Quando um valor é removido, você o filtra do array.
 
-When a value is added to the group, you can create a new group with a copy of the original array that has the value added (for example, using `concat`). When a value is deleted, you filter it from the array.
+O ((construtor)) da classe pode receber esse array como argumento e armazená-lo como a única propriedade da instância. Esse array nunca é atualizado.
 
-The class's ((constructor)) can take such an array as its argument and store it as the instance's (only) property. This array is never updated.
+{{index "propriedade estática"}}
 
-{{index "static property"}}
+Para adicionar a propriedade `empty` ao construtor, você pode declará-la como uma propriedade estática.
 
-To add the `empty` property to the constructor, you can declare it as a static property.
-
-You need only one `empty` instance because all empty groups are the same and instances of the class don't change. You can create many different groups from that single empty group without affecting it.
+Você precisa de apenas uma instância `empty` porque todos os grupos vazios são iguais e as instâncias da classe não mudam. Você pode criar muitos grupos diferentes a partir desse único grupo vazio sem afetá-lo.
 
 hint}}

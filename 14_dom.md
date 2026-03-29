@@ -1,26 +1,26 @@
-# The Document Object Model
+# O Modelo de Objeto do Documento
 
 {{quote {author: "Friedrich Nietzsche", title: "Beyond Good and Evil", chapter: true}
 
-Too bad! Same old story! Once you've finished building your house you notice you've accidentally learned something that you really should have known—before you started.
+Que pena! A mesma velha história! Depois que você termina de construir sua casa, percebe que acabou aprendendo algo que realmente deveria saber—antes de começar.
 
 quote}}
 
-{{figure {url: "img/chapter_picture_14.jpg", alt: "Illustration showing a tree with letters, pictures, and gears hanging on its branches", chapter: "framed"}}}
+{{figure {url: "img/chapter_picture_14.jpg", alt: "Ilustração mostrando uma árvore com letras, imagens e engrenagens penduradas em seus galhos", chapter: "framed"}}}
 
-{{index drawing, parsing}}
+{{index desenho, parsing}}
 
-When you open a web page, your browser retrieves the page's ((HTML)) text and parses it, much like our parser from [Chapter ?](language#parsing) parsed programs. The browser builds up a model of the document's ((structure)) and uses this model to draw the page on the screen.
+Quando você abre uma página web, seu browser recupera o texto ((HTML)) da página e o analisa, de forma muito parecida com como nosso parser do [Capítulo ?](language#parsing) analisava programas. O browser constrói um modelo da ((estrutura)) do documento e usa esse modelo para desenhar a página na tela.
 
-{{index "live data structure"}}
+{{index "estrutura de dados viva"}}
 
-This representation of the ((document)) is one of the toys that a JavaScript program has available in its ((sandbox)). It is a ((data structure)) that you can read or modify. It acts as a _live_ data structure: when it's modified, the page on the screen is updated to reflect the changes.
+Essa representação do ((documento)) é um dos brinquedos que um programa JavaScript tem disponível em seu ((sandbox)). Trata-se de uma ((estrutura de dados)) que você pode ler ou modificar. Ela funciona como uma estrutura de dados _viva_: quando é modificada, a página na tela é atualizada para refletir as mudanças.
 
-## Document structure
+## Estrutura do documento
 
-{{index [HTML, structure]}}
+{{index [HTML, estrutura]}}
 
-You can imagine an HTML document as a nested set of ((box))es. Tags such as `<body>` and `</body>` enclose other ((tag))s, which in turn contain other tags or ((text)). Here's the example document from the [previous chapter](browser):
+Você pode imaginar um documento HTML como um conjunto aninhado de ((caixa))s. Tags como `<body>` e `</body>` envolvem outras ((tag))s, que por sua vez contêm outras tags ou ((texto)). Aqui está o documento de exemplo do [capítulo anterior](browser):
 
 ```{lang: html, sandbox: "homepage"}
 <!doctype html>
@@ -37,97 +37,97 @@ You can imagine an HTML document as a nested set of ((box))es. Tags such as `<bo
 </html>
 ```
 
-This page has the following structure:
+Essa página tem a seguinte estrutura:
 
-{{figure {url: "img/html-boxes.svg", alt: "Diagram showing an HTML document as a set of nested boxes. The outer box is labeled 'html' and contains two boxes labeled 'head' and 'body'. Inside those are further boxes, with some of the innermost boxes containing the document's text.", width: "7cm"}}}
+{{figure {url: "img/html-boxes.svg", alt: "Diagrama mostrando um documento HTML como um conjunto de caixas aninhadas. A caixa externa é rotulada 'html' e contém duas caixas chamadas 'head' e 'body'. Dentro delas há mais caixas, sendo que algumas das mais internas contêm o texto do documento.", width: "7cm"}}}
 
 {{indexsee "Document Object Model", DOM}}
 
-The data structure the browser uses to represent the document follows this shape. For each box, there is an object, which we can interact with to find out things such as what HTML tag it represents and which boxes and text it contains. This representation is called the _Document Object Model_, or _((DOM))_ for short.
+A estrutura de dados que o browser usa para representar o documento segue esse formato. Para cada caixa, existe um objeto com o qual podemos interagir para descobrir coisas como qual tag HTML ele representa e quais caixas e textos ele contém. Essa representação é chamada de _Document Object Model_, ou _((DOM))_.
 
-{{index "documentElement property", "head property", "body property", "html (HTML tag)", "body (HTML tag)", "head (HTML tag)"}}
+{{index "propriedade documentElement", "propriedade head", "propriedade body", "html (HTML tag)", "body (HTML tag)", "head (HTML tag)"}}
 
-The global binding `document` gives us access to these objects. Its `documentElement` property refers to the object representing the `<html>` tag. Since every HTML document has a head and a body, it also has `head` and `body` properties pointing at those elements.
+A variável global `document` nos dá acesso a esses objetos. Sua propriedade `documentElement` refere-se ao objeto que representa a tag `<html>`. Como todo documento HTML tem um head e um body, ele também possui propriedades `head` e `body` que apontam para esses elementos.
 
-## Trees
+## Árvores
 
-{{index [nesting, "of objects"]}}
+{{index [aninhamento, "de objetos"]}}
 
-Think back to the ((syntax tree))s from [Chapter ?](language#parsing) for a moment. Their structures are strikingly similar to the structure of a browser's document. Each _((node))_ may refer to other nodes, _children_, which in turn may have their own children. This shape is typical of nested structures, where elements can contain subelements that are similar to themselves.
+Lembre-se por um momento das ((árvore sintática))s do [Capítulo ?](language#parsing). Suas estruturas são surpreendentemente semelhantes à estrutura de um documento no browser. Cada _((nó))_ pode se referir a outros nós, chamados _filhos_, que por sua vez podem ter seus próprios filhos. Esse formato é típico de estruturas aninhadas, em que elementos podem conter subelementos semelhantes a eles mesmos.
 
-{{index "documentElement property", [DOM, tree]}}
+{{index "propriedade documentElement", [DOM, árvore]}}
 
-We call a data structure a _((tree))_ when it has a branching structure, no ((cycle))s (a node may not contain itself, directly or indirectly), and a single, well-defined _((root))_. In the case of the DOM, `document.documentElement` serves as the root.
+Chamamos uma estrutura de dados de _((árvore))_ quando ela tem uma estrutura ramificada, sem ((ciclo))s (um nó não pode conter a si mesmo, direta ou indiretamente), e uma única _((raiz))_ bem definida. No caso do DOM, `document.documentElement` serve como a raiz.
 
-{{index sorting, ["data structure", "tree"], "syntax tree"}}
+{{index ordenação, ["estrutura de dados", "árvore"], "árvore sintática"}}
 
-Trees come up a lot in computer science. In addition to representing recursive structures such as HTML documents or programs, they are often used to maintain sorted ((set))s of data because elements can usually be found or inserted more efficiently in a tree than in a flat array.
+Árvores aparecem muito na ciência da computação. Além de representar estruturas recursivas como documentos HTML ou programas, elas são frequentemente usadas para manter ((conjunto))s de dados ordenados, pois os elementos geralmente podem ser encontrados ou inseridos com mais eficiência em uma árvore do que em um array simples.
 
-{{index "leaf node", "Egg language"}}
+{{index "nó folha", "linguagem Egg"}}
 
-A typical tree has different kinds of ((node))s. The syntax tree for [the Egg language](language) had identifiers, values, and application nodes. Application nodes may have children, whereas identifiers and values are _leaves_, or nodes without children.
+Uma árvore típica tem diferentes tipos de ((nó))s. A árvore sintática da [linguagem Egg](language) tinha identificadores, valores e nós de aplicação. Nós de aplicação podem ter filhos, enquanto identificadores e valores são _folhas_, ou nós sem filhos.
 
-{{index "body property", [HTML, structure]}}
+{{index "propriedade body", [HTML, estrutura]}}
 
-The same goes for the DOM. Nodes for _((element))s_, which represent HTML tags, determine the structure of the document. These can have ((child node))s. An example of such a node is `document.body`. Some of these children can be ((leaf node))s, such as pieces of ((text)) or ((comment)) nodes.
+O mesmo vale para o DOM. Nós de _((elemento))s_, que representam tags HTML, determinam a estrutura do documento. Esses podem ter ((nó filho))s. Um exemplo desse tipo de nó é `document.body`. Alguns desses filhos podem ser ((nó folha))s, como pedaços de ((texto)) ou nós de ((comentário)).
 
-{{index "text node", element, "ELEMENT_NODE code", "COMMENT_NODE code", "TEXT_NODE code", "nodeType property"}}
+{{index "nó de texto", elemento, "código ELEMENT_NODE", "código COMMENT_NODE", "código TEXT_NODE", "propriedade nodeType"}}
 
-Each DOM node object has a `nodeType` property, which contains a code (number) that identifies the type of node. Elements have code 1, which is also defined as the constant property `Node.ELEMENT_NODE`. Text nodes, representing a section of text in the document, get code 3 (`Node.TEXT_NODE`). Comments have code 8 (`Node.COMMENT_NODE`).
+Cada objeto de nó do DOM tem uma propriedade `nodeType`, que contém um código (número) que identifica o tipo de nó. Elementos têm código 1, também definido como a constante `Node.ELEMENT_NODE`. Nós de texto, que representam uma seção de texto no documento, recebem o código 3 (`Node.TEXT_NODE`). Comentários têm código 8 (`Node.COMMENT_NODE`).
 
-Another way to visualize our document ((tree)) is as follows:
+Outra forma de visualizar nossa ((árvore)) de documento é a seguinte:
 
-{{figure {url: "img/html-tree.svg", alt: "Diagram showing the HTML document as a tree, with arrows from parent nodes to child nodes", width: "8cm"}}}
+{{figure {url: "img/html-tree.svg", alt: "Diagrama mostrando o documento HTML como uma árvore, com setas dos nós pai para os nós filhos", width: "8cm"}}}
 
-The leaves are text nodes, and the arrows indicate parent-child relationships between nodes.
+As folhas são nós de texto, e as setas indicam as relações de pai e filho entre os nós.
 
 {{id standard}}
 
-## The standard
+## O padrão
 
-{{index "programming language", [interface, design], [DOM, interface]}}
+{{index "linguagem de programação", [interface, design], [DOM, interface]}}
 
-Using cryptic numeric codes to represent node types is not a very JavaScript-like thing to do. Later in this chapter, we'll see that other parts of the DOM interface also feel cumbersome and alien. This is because the DOM interface wasn't designed for JavaScript alone. Rather, it tries to be a language-neutral interface that can be used in other systems as well—not just for HTML but also for ((XML)), which is a generic ((data format)) with an HTML-like syntax.
+Usar códigos numéricos enigmáticos para representar tipos de nó não é algo muito característico de JavaScript. Mais adiante neste capítulo, veremos que outras partes da interface do DOM também parecem pesadas e estranhas. Isso acontece porque a interface do DOM não foi projetada apenas para JavaScript. Na verdade, ela tenta ser uma interface neutra em relação à linguagem, que pode ser usada em outros sistemas também—não apenas para HTML, mas também para ((XML)), que é um ((formato de dados)) genérico com sintaxe semelhante ao HTML.
 
-{{index consistency, integration}}
+{{index consistência, integração}}
 
-This is unfortunate. Standards are often useful. But in this case, the advantage (cross-language consistency) isn't all that compelling. Having an interface that is properly integrated with the language you're using will save you more time than having a familiar interface across languages.
+Isso é um pouco infeliz. Padrões costumam ser úteis. Mas neste caso, a vantagem (consistência entre linguagens) não é tão convincente. Ter uma interface bem integrada com a linguagem que você está usando economiza mais tempo do que ter uma interface familiar entre linguagens.
 
-{{index "array-like object", "NodeList type"}}
+{{index "objeto tipo array", "tipo NodeList"}}
 
-As an example of this poor integration, consider the `childNodes` property that element nodes in the DOM have. This property holds an array-like object with a `length` property and properties labeled by numbers to access the child nodes. But it is an instance of the `NodeList` type, not a real array, so it does not have methods such as `slice` and `map`.
+Como exemplo dessa má integração, considere a propriedade `childNodes` que os nós de elemento no DOM possuem. Essa propriedade guarda um objeto semelhante a um array, com uma propriedade `length` e propriedades numeradas para acessar os nós filhos. Mas ele é uma instância do tipo `NodeList`, não um array real, então não possui métodos como `slice` e `map`.
 
-{{index [interface, design], [DOM, construction], "side effect"}}
+{{index [interface, design], [DOM, construção], "efeito colateral"}}
 
-Then there are issues that are simply caused by poor design. For example, there is no way to create a new node and immediately add children or ((attribute))s to it. Instead, you have to first create it and then add the children and attributes one by one, using side effects. Code that interacts heavily with the DOM tends to get long, repetitive, and ugly.
+Também há problemas que são simplesmente causados por um design ruim. Por exemplo, não há uma forma de criar um novo nó e imediatamente adicionar filhos ou ((atributo))s a ele. Em vez disso, você precisa primeiro criá-lo e depois adicionar os filhos e atributos um por um, usando efeitos colaterais. Código que interage muito com o DOM tende a ficar longo, repetitivo e feio.
 
-{{index library}}
+{{index biblioteca}}
 
-But these flaws aren't fatal. Since JavaScript allows us to create our own ((abstraction))s, it is possible to design improved ways to express the operations we are performing. Many libraries intended for browser programming come with such tools.
+Mas essas falhas não são fatais. Como JavaScript nos permite criar nossas próprias ((abstração))s, é possível projetar maneiras melhores de expressar as operações que estamos realizando. Muitas bibliotecas voltadas para programação em browser vêm com ferramentas desse tipo.
 
-## Moving through the tree
+## Percorrendo a árvore
 
-{{index pointer}}
+{{index ponteiro}}
 
-DOM nodes contain a wealth of ((link))s to other nearby nodes. The following diagram illustrates these:
+Os nós do DOM contêm uma grande quantidade de ((ligação))s para outros nós próximos. O diagrama a seguir ilustra isso:
 
-{{figure {url: "img/html-links.svg", alt: "Diagram that shows the links between DOM nodes. The 'body' node is shown as a box, with a 'firstChild' arrow pointing at the 'h1' node at its start, a 'lastChild' arrow pointing at the last paragraph node, and 'childNodes' arrow pointing at an array of links to all its children. The middle paragraph has a 'previousSibling' arrow pointing at the node before it, a 'nextSibling' arrow to the node after it, and a 'parentNode' arrow pointing at the 'body' node.", width: "6cm"}}}
+{{figure {url: "img/html-links.svg", alt: "Diagrama que mostra as ligações entre nós do DOM. O nó 'body' aparece como uma caixa, com uma seta 'firstChild' apontando para o nó 'h1' no início, uma seta 'lastChild' apontando para o último parágrafo, e uma seta 'childNodes' apontando para um array de ligações para todos os seus filhos. O parágrafo do meio tem uma seta 'previousSibling' apontando para o nó anterior, uma 'nextSibling' para o nó seguinte, e uma 'parentNode' apontando para o nó 'body'.", width: "6cm"}}}
 
-{{index "child node", "parentNode property", "childNodes property"}}
+{{index "nó filho", "propriedade parentNode", "propriedade childNodes"}}
 
-Although the diagram shows only one link of each type, every node has a `parentNode` property that points to the node it is part of, if any. Likewise, every element node (node type 1) has a `childNodes` property that points to an ((array-like object)) holding its children.
+Embora o diagrama mostre apenas uma ligação de cada tipo, todo nó tem uma propriedade `parentNode` que aponta para o nó ao qual ele pertence, se houver. Da mesma forma, todo nó de elemento (tipo 1) tem uma propriedade `childNodes` que aponta para um ((objeto tipo array)) contendo seus filhos.
 
-{{index "firstChild property", "lastChild property", "previousSibling property", "nextSibling property"}}
+{{index "propriedade firstChild", "propriedade lastChild", "propriedade previousSibling", "propriedade nextSibling"}}
 
-In theory, you could move anywhere in the tree using just these parent and child links. But JavaScript also gives you access to a number of additional convenience links. The `firstChild` and `lastChild` properties point to the first and last child elements or have the value `null` for nodes without children. Similarly, `previousSibling` and `nextSibling` point to adjacent nodes, which are nodes with the same parent that appear immediately before or after the node itself. For a first child, `previousSibling` will be null, and for a last child, `nextSibling` will be null.
+Em teoria, você poderia navegar por toda a árvore usando apenas essas ligações de pai e filho. Mas JavaScript também fornece várias ligações de conveniência. As propriedades `firstChild` e `lastChild` apontam para o primeiro e o último filho ou têm valor `null` para nós sem filhos. Da mesma forma, `previousSibling` e `nextSibling` apontam para nós adjacentes, que são nós com o mesmo pai que aparecem imediatamente antes ou depois do próprio nó. Para o primeiro filho, `previousSibling` será null, e para o último filho, `nextSibling` será null.
 
-{{index "children property", "text node", element}}
+{{index "propriedade children", "nó de texto", elemento}}
 
-There's also the `children` property, which is like `childNodes` but contains only element (type 1) children, not other types of child nodes. This can be useful when you aren't interested in text nodes.
+Há também a propriedade `children`, que é como `childNodes`, mas contém apenas filhos que são elementos (tipo 1), não outros tipos de nós. Isso pode ser útil quando você não está interessado em nós de texto.
 
-{{index "talksAbout function", recursion, [nesting, "of objects"]}}
+{{index "função talksAbout", recursão, [aninhamento, "de objetos"]}}
 
-When dealing with a nested data structure like this one, recursive functions are often useful. The following function scans a document for ((text node))s containing a given string and returns `true` when it has found one:
+Ao lidar com uma estrutura de dados aninhada como essa, funções recursivas costumam ser úteis. A função a seguir percorre um documento em busca de ((nó de texto))s contendo uma string específica e retorna `true` quando encontra um:
 
 {{id talksAbout}}
 
@@ -149,32 +149,32 @@ console.log(talksAbout(document.body, "book"));
 // → true
 ```
 
-{{index "nodeValue property"}}
+{{index "propriedade nodeValue"}}
 
-The `nodeValue` property of a text node holds the string of text that it represents.
+A propriedade `nodeValue` de um nó de texto contém a string de texto que ele representa.
 
-## Finding elements
+## Encontrando elementos
 
-{{index [DOM, querying], "body property", "hard-coding", [whitespace, "in HTML"]}}
+{{index [DOM, consulta], "propriedade body", "hard-coding", [whitespace, "em HTML"]}}
 
-Navigating these ((link))s among parents, children, and siblings is often useful. But if we want to find a specific node in the document, reaching it by starting at `document.body` and following a fixed path of properties is a bad idea. Doing so bakes assumptions into our program about the precise structure of the document—a structure you might want to change later. Another complicating factor is that text nodes are created even for the whitespace between nodes. The example document's `<body>` tag has not just three children (`<h1>` and two `<p>` elements), but seven: those three, plus the spaces before, after, and between them.
+Navegar por essas ((ligação))s entre pais, filhos e irmãos costuma ser útil. Mas, se quisermos encontrar um nó específico no documento, alcançá-lo começando em `document.body` e seguindo um caminho fixo de propriedades é uma má ideia. Isso embute suposições no programa sobre a estrutura exata do documento—uma estrutura que você pode querer mudar depois. Outro fator complicador é que nós de texto são criados até mesmo para os espaços em branco entre nós. A tag `<body>` do documento de exemplo não tem apenas três filhos (`<h1>` e dois `<p>`), mas sete: esses três, mais os espaços antes, depois e entre eles.
 
-{{index "search problem", "href attribute", "getElementsByTagName method"}}
+{{index "problema de busca", "atributo href", "método getElementsByTagName"}}
 
-If we want to get the `href` attribute of the link in that document, we don't want to say something like "Get the second child of the sixth child of the document body". It'd be better if we could say "Get the first link in the document". And we can.
+Se quisermos obter o atributo `href` do link nesse documento, não queremos dizer algo como “pegue o segundo filho do sexto filho do body do documento”. Seria melhor poder dizer “pegue o primeiro link no documento”. E podemos.
 
 ```{sandbox: "homepage"}
 let link = document.body.getElementsByTagName("a")[0];
 console.log(link.href);
 ```
 
-{{index "child node"}}
+{{index "nó filho"}}
 
-All element nodes have a `getElementsByTagName` method, which collects all elements with the given tag name that are descendants (direct or indirect children) of that node and returns them as an ((array-like object)).
+Todos os nós de elemento têm um método `getElementsByTagName`, que coleta todos os elementos com o nome de tag dado que são descendentes (filhos diretos ou indiretos) daquele nó e os retorna como um ((objeto tipo array)).
 
-{{index "id attribute", "getElementById method"}}
+{{index "atributo id", "método getElementById"}}
 
-To find a specific _single_ node, you can give it an `id` attribute and use `document.getElementById` instead.
+Para encontrar um nó _único_ específico, você pode dar a ele um atributo `id` e usar `document.getElementById`.
 
 ```{lang: html}
 <p>My ostrich Gertrude:</p>
@@ -186,15 +186,15 @@ To find a specific _single_ node, you can give it an `id` attribute and use `doc
 </script>
 ```
 
-{{index "getElementsByClassName method", "class attribute"}}
+{{index "método getElementsByClassName", "atributo class"}}
 
-A third, similar method is `getElementsByClassName`, which, like `getElementsByTagName`, searches through the contents of an element node and retrieves all elements that have the given string in their `class` attribute.
+Um terceiro método semelhante é `getElementsByClassName`, que, assim como `getElementsByTagName`, percorre o conteúdo de um nó de elemento e recupera todos os elementos que têm a string dada em seu atributo `class`.
 
-## Changing the document
+## Alterando o documento
 
-{{index "side effect", "removeChild method", "appendChild method", "insertBefore method", [DOM, construction], [DOM, modification]}}
+{{index "efeito colateral", "método removeChild", "método appendChild", "método insertBefore", [DOM, construção], [DOM, modificação]}}
 
-Almost everything about the DOM data structure can be changed. The shape of the document tree can be modified by changing parent-child relationships. Nodes have a `remove` method to remove them from their current parent node. To add a child node to an element node, we can use `appendChild`, which puts it at the end of the list of children, or `insertBefore`, which inserts the node given as the first argument before the node given as the second argument.
+Quase tudo na estrutura de dados do DOM pode ser alterado. A forma da árvore do documento pode ser modificada alterando relações de pai e filho. Nós têm um método `remove` para removê-los de seu nó pai atual. Para adicionar um nó filho a um nó de elemento, podemos usar `appendChild`, que o coloca no final da lista de filhos, ou `insertBefore`, que insere o nó dado como primeiro argumento antes do nó dado como segundo argumento.
 
 ```{lang: html}
 <p>One</p>
@@ -207,17 +207,17 @@ Almost everything about the DOM data structure can be changed. The shape of the 
 </script>
 ```
 
-A node can exist in the document in only one place. Thus, inserting paragraph _Three_ in front of paragraph _One_ will first remove it from the end of the document and then insert it at the front, resulting in _Three_/_One_/_Two_. All operations that insert a node somewhere will, as a ((side effect)), cause it to be removed from its current position (if it has one).
+Um nó pode existir no documento em apenas um lugar. Assim, inserir o parágrafo _Three_ antes do parágrafo _One_ primeiro o removerá do final do documento e depois o inserirá no início, resultando em _Three_/_One_/_Two_. Todas as operações que inserem um nó em algum lugar irão, como ((efeito colateral)), removê-lo de sua posição atual (se tiver uma).
 
-{{index "insertBefore method", "replaceChild method"}}
+{{index "método insertBefore", "método replaceChild"}}
 
-The `replaceChild` method is used to replace a child node with another one. It takes as arguments two nodes: a new node and the node to be replaced. The replaced node must be a child of the element the method is called on. Note that both `replaceChild` and `insertBefore` expect the _new_ node as their first argument.
+O método `replaceChild` é usado para substituir um nó filho por outro. Ele recebe dois nós como argumentos: um novo nó e o nó a ser substituído. O nó substituído deve ser filho do elemento no qual o método é chamado. Note que tanto `replaceChild` quanto `insertBefore` esperam o nó _novo_ como primeiro argumento.
 
-## Creating nodes
+## Criando nós
 
-{{index "alt attribute", "img (HTML tag)", "createTextNode method"}}
+{{index "atributo alt", "img (HTML tag)", "método createTextNode"}}
 
-Say we want to write a script that replaces all ((image))s (`<img>` tags) in the document with the text held in their `alt` attributes, which specifies an alternative textual representation of the image. This involves not only removing the images but also adding a new text node to replace them.
+Suponha que queremos escrever um script que substitua todas as ((imagem))s (tags `<img>`) no documento pelo texto contido em seus atributos `alt`, que especifica uma representação textual alternativa da imagem. Isso envolve não apenas remover as imagens, mas também adicionar um novo nó de texto para substituí-las.
 
 ```{lang: html}
 <p>The <img src="img/cat.png" alt="Cat"> in the
@@ -239,17 +239,17 @@ Say we want to write a script that replaces all ((image))s (`<img>` tags) in the
 </script>
 ```
 
-{{index "text node"}}
+{{index "nó de texto"}}
 
-Given a string, `createTextNode` gives us a text node that we can insert into the document to make it show up on the screen.
+Dada uma string, `createTextNode` nos fornece um nó de texto que podemos inserir no documento para fazê-lo aparecer na tela.
 
-{{index "live data structure", "getElementsByTagName method", "childNodes property"}}
+{{index "estrutura de dados viva", "método getElementsByTagName", "propriedade childNodes"}}
 
-The loop that goes over the images starts at the end of the list. This is necessary because the node list returned by a method like `getElementsByTagName` (or a property like `childNodes`) is _live_. That is, it is updated as the document changes. If we started from the front, removing the first image would cause the list to lose its first element so that the second time the loop repeats, where `i` is 1, it would stop because the length of the collection is now also 1.
+O loop que percorre as imagens começa do fim da lista. Isso é necessário porque a lista de nós retornada por um método como `getElementsByTagName` (ou uma propriedade como `childNodes`) é _viva_. Ou seja, ela é atualizada conforme o documento muda. Se começássemos do início, remover a primeira imagem faria com que a lista perdesse seu primeiro elemento, de modo que na segunda repetição do loop, quando `i` fosse 1, ele pararia porque o tamanho da coleção agora também é 1.
 
-{{index "slice method"}}
+{{index "método slice"}}
 
-If you want a _solid_ collection of nodes, as opposed to a live one, you can convert the collection to a real array by calling `Array.from`.
+Se você quiser uma coleção _fixa_ de nós, em vez de uma viva, pode converter a coleção em um array real chamando `Array.from`.
 
 ```
 let arrayish = {0: "one", 1: "two", length: 2};
@@ -258,15 +258,15 @@ console.log(array.map(s => s.toUpperCase()));
 // → ["ONE", "TWO"]
 ```
 
-{{index "createElement method"}}
+{{index "método createElement"}}
 
-To create ((element)) nodes, you can use the `document.createElement` method. This method takes a tag name and returns a new empty node of the given type.
+Para criar nós de ((elemento)), você pode usar o método `document.createElement`. Esse método recebe um nome de tag e retorna um novo nó vazio do tipo especificado.
 
-{{index "Popper, Karl", [DOM, construction], "elt function"}}
+{{index "Popper, Karl", [DOM, construção], "função elt"}}
 
 {{id elt}}
 
-The following example defines a utility `elt`, which creates an element node and treats the rest of its arguments as children to that node. This function is then used to add an attribution to a quote.
+O exemplo a seguir define um utilitário `elt`, que cria um nó de elemento e trata o restante de seus argumentos como filhos desse nó. Essa função é então usada para adicionar uma atribuição a uma citação.
 
 ```{lang: html}
 <blockquote id="quote">
@@ -296,21 +296,21 @@ The following example defines a utility `elt`, which creates an element node and
 
 {{if book
 
-This is what the resulting document looks like:
+Isto é como o documento resultante se parece:
 
-{{figure {url: "img/blockquote.png", alt: "Rendered picture of the blockquote with attribution", width: "8cm"}}}
+{{figure {url: "img/blockquote.png", alt: "Imagem renderizada da citação com atribuição", width: "8cm"}}}
 
 if}}
 
-## Attributes
+## Atributos
 
-{{index "href attribute", [DOM, attributes]}}
+{{index "atributo href", [DOM, atributos]}}
 
-Some element ((attribute))s, such as `href` for links, can be accessed through a property of the same name on the element's ((DOM)) object. This is the case for most commonly used standard attributes.
+Alguns ((atributo))s de elemento, como `href` para links, podem ser acessados por meio de uma propriedade com o mesmo nome no objeto ((DOM)) do elemento. Esse é o caso da maioria dos atributos padrão mais usados.
 
-{{index "data attribute", "getAttribute method", "setAttribute method", attribute}}
+{{index "atributo data", "método getAttribute", "método setAttribute", atributo}}
 
-HTML allows you to set any attribute you want on nodes. This can be useful because it allows you to store extra information in a document. To read or change custom attributes, which aren't available as regular object properties, you have to use the `getAttribute` and `setAttribute` methods.
+O HTML permite que você defina qualquer atributo que quiser em nós. Isso pode ser útil porque permite armazenar informações extras em um documento. Para ler ou alterar atributos personalizados, que não estão disponíveis como propriedades normais do objeto, você deve usar os métodos `getAttribute` e `setAttribute`.
 
 ```{lang: html}
 <p data-classified="secret">The launch code is 00000000.</p>
@@ -326,27 +326,27 @@ HTML allows you to set any attribute you want on nodes. This can be useful becau
 </script>
 ```
 
-It is recommended to prefix the names of such made-up attributes with `data-` to ensure they do not conflict with any other attributes.
+Recomenda-se prefixar os nomes desses atributos inventados com `data-` para garantir que não entrem em conflito com outros atributos.
 
-{{index "getAttribute method", "setAttribute method", "className property", "class attribute"}}
+{{index "método getAttribute", "método setAttribute", "propriedade className", "atributo class"}}
 
-There is a commonly used attribute, `class`, which is a ((keyword)) in the JavaScript language. For historical reasons—some old JavaScript implementations could not handle property names that matched keywords—the property used to access this attribute is called `className`. You can also access it under its real name, `"class"`, with the `getAttribute` and `setAttribute` methods.
+Existe um atributo muito usado, `class`, que é uma ((palavra-chave)) na linguagem JavaScript. Por razões históricas—algumas implementações antigas de JavaScript não conseguiam lidar com nomes de propriedades que coincidiam com palavras-chave—a propriedade usada para acessar esse atributo é chamada `className`. Você também pode acessá-lo pelo seu nome real, `"class"`, com os métodos `getAttribute` e `setAttribute`.
 
 ## Layout
 
-{{index layout, "block element", "inline element", "p (HTML tag)", "h1 (HTML tag)", "a (HTML tag)", "strong (HTML tag)"}}
+{{index layout, "elemento de bloco", "elemento inline", "p (HTML tag)", "h1 (HTML tag)", "a (HTML tag)", "strong (HTML tag)"}}
 
-You may have noticed that different types of elements are laid out differently. Some, such as paragraphs (`<p>`) or headings (`<h1>`), take up the whole width of the document and are rendered on separate lines. These are called _block_ elements. Others, such as links (`<a>`) or the `<strong>` element, are rendered on the same line with their surrounding text. Such elements are called _inline_ elements.
+Você pode ter notado que diferentes tipos de elementos são organizados de maneiras diferentes. Alguns, como parágrafos (`<p>`) ou títulos (`<h1>`), ocupam toda a largura do documento e são renderizados em linhas separadas. Esses são chamados de elementos _block_. Outros, como links (`<a>`) ou o elemento `<strong>`, são renderizados na mesma linha que o texto ao redor. Esses são chamados de elementos _inline_.
 
-{{index drawing}}
+{{index desenho}}
 
-For any given document, browsers are able to compute a layout, which gives each element a size and position based on its type and content. This layout is then used to actually draw the document.
+Para qualquer documento, os browsers são capazes de calcular um layout, que dá a cada elemento um tamanho e uma posição com base em seu tipo e conteúdo. Esse layout é então usado para realmente desenhar o documento.
 
-{{index "border (CSS)", "offsetWidth property", "offsetHeight property", "clientWidth property", "clientHeight property", dimensions}}
+{{index "border (CSS)", "propriedade offsetWidth", "propriedade offsetHeight", "propriedade clientWidth", "propriedade clientHeight", dimensões}}
 
-The size and position of an element can be accessed from JavaScript. The `offsetWidth` and `offsetHeight` properties give you the space the element takes up in _((pixel))s_. A pixel is the basic unit of measurement in the browser. It traditionally corresponds to the smallest dot that the screen can draw, but on modern displays, which can draw _very_ small dots, that may no longer be the case, and a browser pixel may span multiple display dots.
+O tamanho e a posição de um elemento podem ser acessados a partir do JavaScript. As propriedades `offsetWidth` e `offsetHeight` fornecem o espaço que o elemento ocupa em _((pixel))s_. Um pixel é a unidade básica de medida no browser. Tradicionalmente, corresponde ao menor ponto que a tela pode desenhar, mas em telas modernas, que conseguem desenhar pontos _muito_ pequenos, isso pode não ser mais o caso, e um pixel do browser pode abranger vários pontos físicos da tela.
 
-Similarly, `clientWidth` and `clientHeight` give you the size of the space _inside_ the element, ignoring border width.
+Da mesma forma, `clientWidth` e `clientHeight` fornecem o tamanho do espaço _dentro_ do elemento, ignorando a largura da borda.
 
 ```{lang: html}
 <p style="border: 3px solid red">
@@ -364,25 +364,25 @@ Similarly, `clientWidth` and `clientHeight` give you the size of the space _insi
 
 {{if book
 
-Giving a paragraph a border causes a rectangle to be drawn around it.
+Adicionar uma borda a um parágrafo faz com que um retângulo seja desenhado ao redor dele.
 
-{{figure {url: "img/boxed-in.png", alt: "Rendered picture of a paragraph with a border", width: "8cm"}}}
+{{figure {url: "img/boxed-in.png", alt: "Imagem renderizada de um parágrafo com borda", width: "8cm"}}}
 
 if}}
 
-{{index "getBoundingClientRect method", position, "pageXOffset property", "pageYOffset property"}}
+{{index "método getBoundingClientRect", posição, "propriedade pageXOffset", "propriedade pageYOffset"}}
 
 {{id boundingRect}}
 
-The most effective way to find the precise position of an element on the screen is the `getBoundingClientRect` method. It returns an object with `top`, `bottom`, `left`, and `right` properties, indicating the pixel positions of the sides of the element relative to the upper left of the screen. If you want pixel positions relative to the whole document, you must add the current scroll position, which you can find in the `pageXOffset` and `pageYOffset` bindings.
+A maneira mais eficaz de encontrar a posição precisa de um elemento na tela é o método `getBoundingClientRect`. Ele retorna um objeto com propriedades `top`, `bottom`, `left` e `right`, indicando as posições em pixels dos lados do elemento em relação ao canto superior esquerdo da tela. Se você quiser posições em pixels relativas ao documento inteiro, deve adicionar a posição atual de rolagem, que pode ser encontrada nas variáveis `pageXOffset` e `pageYOffset`.
 
-{{index "offsetHeight property", "getBoundingClientRect method", drawing, laziness, performance, efficiency}}
+{{index "propriedade offsetHeight", "método getBoundingClientRect", desenho, preguiça, performance, eficiência}}
 
-Laying out a document can be quite a lot of work. In the interest of speed, browser engines do not immediately re-layout a document every time you change it but wait as long as they can before doing so. When a JavaScript program that changed the document finishes running, the browser will have to compute a new layout to draw the changed document to the screen. When a program _asks_ for the position or size of something by reading properties such as `offsetHeight` or calling `getBoundingClientRect`, providing that information also requires computing a ((layout)).
+Organizar o layout de um documento pode dar bastante trabalho. Por questão de velocidade, os motores de browser não recalculam imediatamente o layout toda vez que você altera o documento, mas esperam o máximo possível antes de fazê-lo. Quando um programa JavaScript que alterou o documento termina de executar, o browser terá que calcular um novo layout para desenhar o documento atualizado na tela. Quando um programa _solicita_ a posição ou o tamanho de algo lendo propriedades como `offsetHeight` ou chamando `getBoundingClientRect`, fornecer essa informação também exige calcular o ((layout)).
 
-{{index "side effect", optimization, benchmark}}
+{{index "efeito colateral", otimização, benchmark}}
 
-A program that repeatedly alternates between reading DOM layout information and changing the DOM forces a lot of layout computations to happen and will consequently run very slowly. The following code is an example of this. It contains two different programs that build up a line of _X_ characters 2,000 pixels wide and measures the time each one takes.
+Um programa que alterna repetidamente entre ler informações de layout do DOM e modificar o DOM força muitos cálculos de layout e, consequentemente, será muito lento. O código a seguir é um exemplo disso. Ele contém dois programas diferentes que constroem uma linha de caracteres _X_ com 2.000 pixels de largura e mede o tempo que cada um leva.
 
 ```{lang: html, test: nonumbers}
 <p><span id="one"></span></p>
@@ -390,7 +390,7 @@ A program that repeatedly alternates between reading DOM layout information and 
 
 <script>
   function time(name, action) {
-    let start = Date.now(); // Current time in milliseconds
+    let start = Date.now(); // Tempo atual em milissegundos
     action();
     console.log(name, "took", Date.now() - start, "ms");
   }
@@ -413,15 +413,15 @@ A program that repeatedly alternates between reading DOM layout information and 
 </script>
 ```
 
-## Styling
+## Estilo
 
-{{index "block element", "inline element", style, "strong (HTML tag)", "a (HTML tag)", underline}}
+{{index "elemento de bloco", "elemento inline", estilo, "strong (HTML tag)", "a (HTML tag)", sublinhado}}
 
-We have seen that different HTML elements are drawn differently. Some are displayed as blocks, others inline. Some add styling—`<strong>` makes its content ((bold)), and `<a>` makes it blue and underlines it.
+Vimos que diferentes elementos HTML são desenhados de formas diferentes. Alguns são exibidos como blocos, outros inline. Alguns adicionam estilo—`<strong>` deixa seu conteúdo em ((negrito)), e `<a>` o deixa azul e sublinhado.
 
-{{index "img (HTML tag)", "default behavior", "style attribute"}}
+{{index "img (HTML tag)", "comportamento padrão", "atributo style"}}
 
-The way an `<img>` tag shows an image or an `<a>` tag causes a link to be followed when it is clicked is strongly tied to the element type. But we can change the styling associated with an element, such as the text color or underline. Here is an example that uses the `style` property:
+A forma como uma tag `<img>` exibe uma imagem ou uma tag `<a>` faz com que um link seja seguido ao ser clicado está fortemente ligada ao tipo do elemento. Mas podemos alterar o estilo associado a um elemento, como a cor do texto ou o sublinhado. Aqui está um exemplo que usa a propriedade `style`:
 
 ```{lang: html}
 <p><a href=".">Normal link</a></p>
@@ -430,19 +430,19 @@ The way an `<img>` tag shows an image or an `<a>` tag causes a link to be follow
 
 {{if book
 
-The second link will be green instead of the default link color:
+O segundo link será verde em vez da cor padrão:
 
-{{figure {url: "img/colored-links.png", alt: "Rendered picture of a normal blue link and a styled green link", width: "2.2cm"}}}
+{{figure {url: "img/colored-links.png", alt: "Imagem renderizada de um link azul normal e um link verde estilizado", width: "2.2cm"}}}
 
 if}}
 
-{{index "border (CSS)", "color (CSS)", CSS, "colon character"}}
+{{index "border (CSS)", "color (CSS)", CSS, "dois-pontos"}}
 
-A style attribute may contain one or more _((declaration))s_, which are a property (such as `color`) followed by a colon and a value (such as `green`). When there is more than one declaration, they must be separated by ((semicolon))s, as in `"color: red; border: none"`.
+Um atributo de estilo pode conter uma ou mais _((declaração))s_, que são uma propriedade (como `color`) seguida de dois-pontos e um valor (como `green`). Quando há mais de uma declaração, elas devem ser separadas por ((ponto e vírgula))s, como em `"color: red; border: none"`.
 
 {{index "display (CSS)", layout}}
 
-A lot of aspects of the document can be influenced by styling. For example, the `display` property controls whether an element is displayed as a block or an inline element.
+Muitos aspectos do documento podem ser influenciados por estilo. Por exemplo, a propriedade `display` controla se um elemento é exibido como bloco ou inline.
 
 ```{lang: html}
 This text is displayed <strong>inline</strong>,
@@ -450,19 +450,19 @@ This text is displayed <strong>inline</strong>,
 <strong style="display: none">not at all</strong>.
 ```
 
-{{index "hidden element"}}
+{{index "elemento oculto"}}
 
-The `block` tag will end up on its own line, since ((block element))s are not displayed inline with the text around them. The last tag is not displayed at all—`display: none` prevents an element from showing up on the screen. This is a way to hide elements. It is often preferable to removing them from the document entirely because it makes it easy to reveal them again later.
+A tag `block` ficará em sua própria linha, já que ((elemento de bloco))s não são exibidos inline com o texto ao redor. A última tag não é exibida—`display: none` impede que um elemento apareça na tela. Essa é uma forma de ocultar elementos. Muitas vezes é preferível a removê-los completamente do documento, pois facilita mostrá-los novamente depois.
 
 {{if book
 
-{{figure {url: "img/display.png", alt: "Different display styles", width: "4cm"}}}
+{{figure {url: "img/display.png", alt: "Diferentes estilos de exibição", width: "4cm"}}}
 
 if}}
 
-{{index "color (CSS)", "style attribute"}}
+{{index "color (CSS)", "atributo style"}}
 
-JavaScript code can directly manipulate the style of an element through the element's `style` property. This property holds an object that has properties for all possible style properties. The values of these properties are strings, which we can write to in order to change a particular aspect of the element's style.
+Código JavaScript pode manipular diretamente o estilo de um elemento por meio da propriedade `style` do elemento. Essa propriedade contém um objeto com propriedades para todas as propriedades de estilo possíveis. Os valores dessas propriedades são strings, que podemos alterar para mudar aspectos específicos do estilo do elemento.
 
 ```{lang: html}
 <p id="para" style="color: purple">
@@ -476,18 +476,18 @@ JavaScript code can directly manipulate the style of an element through the elem
 </script>
 ```
 
-{{index "camel case", capitalization, "hyphen character", "font-family (CSS)"}}
+{{index "camel case", capitalização, "hífen", "font-family (CSS)"}}
 
-Some style property names contain hyphens, such as `font-family`. Because such property names are awkward to work with in JavaScript (you'd have to say `style["font-family"]`), the property names in the `style` object for such properties have their hyphens removed and the letters after them capitalized (`style.fontFamily`).
+Alguns nomes de propriedades de estilo contêm hífens, como `font-family`. Como esses nomes são inconvenientes em JavaScript (você teria que usar `style["font-family"]`), no objeto `style` os hífens são removidos e as letras seguintes são capitalizadas (`style.fontFamily`).
 
-## Cascading styles
+## Estilos em cascata
 
-{{index "rule (CSS)", "style (HTML tag)"}}
+{{index "regra (CSS)", "style (HTML tag)"}}
 
 {{indexsee "Cascading Style Sheets", CSS}}
-{{indexsee "style sheet", CSS}}
+{{indexsee "folha de estilo", CSS}}
 
-The styling system for HTML is called _((CSS))_, for _Cascading Style Sheets_. A _style sheet_ is a set of rules for how to style elements in a document. It can be given inside a `<style>` tag.
+O sistema de estilização do HTML é chamado _((CSS))_, de _Cascading Style Sheets_. Uma _folha de estilo_ é um conjunto de regras sobre como estilizar elementos em um documento. Ela pode ser definida dentro de uma tag `<style>`.
 
 ```{lang: html}
 <style>
@@ -499,17 +499,17 @@ The styling system for HTML is called _((CSS))_, for _Cascading Style Sheets_. A
 <p>Now <strong>strong text</strong> is italic and gray.</p>
 ```
 
-{{index "rule (CSS)", "font-weight (CSS)", overlay}}
+{{index "regra (CSS)", "font-weight (CSS)", sobreposição}}
 
-The _((cascading))_ in the name refers to the fact that multiple such rules are combined to produce the final style for an element. In the example, the default styling for `<strong>` tags, which gives them `font-weight: bold`, is overlaid by the rule in the `<style>` tag, which adds `font-style` and `color`.
+O termo _((cascading))_ no nome refere-se ao fato de que múltiplas regras são combinadas para produzir o estilo final de um elemento. No exemplo, o estilo padrão das tags `<strong>`, que define `font-weight: bold`, é sobreposto pela regra na tag `<style>`, que adiciona `font-style` e `color`.
 
-{{index "style (HTML tag)", "style attribute"}}
+{{index "style (HTML tag)", "atributo style"}}
 
-When multiple rules define a value for the same property, the most recently read rule gets a higher ((precedence)) and wins. For example, if the rule in the `<style>` tag included `font-weight: normal`, contradicting the default `font-weight` rule, the text would be normal, _not_ bold. Styles in a `style` attribute applied directly to the node have the highest precedence and always win.
+Quando várias regras definem um valor para a mesma propriedade, a regra lida mais recentemente tem maior ((precedência)) e prevalece. Por exemplo, se a regra na tag `<style>` incluísse `font-weight: normal`, contradizendo a regra padrão, o texto ficaria normal, _não_ em negrito. Estilos no atributo `style` aplicado diretamente ao nó têm a maior precedência e sempre vencem.
 
-{{index uniqueness, "class attribute", "id attribute"}}
+{{index unicidade, "atributo class", "atributo id"}}
 
-It is possible to target things other than ((tag)) names in CSS rules. A rule for `.abc` applies to all elements with `"abc"` in their `class` attribute. A rule for `#xyz` applies to the element with an `id` attribute of `"xyz"` (which should be unique within the document).
+É possível direcionar coisas além de nomes de ((tag)) em regras CSS. Uma regra para `.abc` aplica-se a todos os elementos com `"abc"` no atributo `class`. Uma regra para `#xyz` aplica-se ao elemento com atributo `id` igual a `"xyz"` (que deve ser único no documento).
 
 ```{lang: "css"}
 .subtle {
@@ -520,29 +520,29 @@ It is possible to target things other than ((tag)) names in CSS rules. A rule fo
   background: blue;
   color: white;
 }
-/* p elements with id main and with classes a and b */
+/* elementos p com id main e classes a e b */
 p#main.a.b {
   margin-bottom: 20px;
 }
 ```
 
-{{index "rule (CSS)"}}
+{{index "regra (CSS)"}}
 
-The ((precedence)) rule favoring the most recently defined rule applies only when the rules have the same _((specificity))_. A rule's specificity is a measure of how precisely it describes matching elements, determined by the number and kind (tag, class, or ID) of element aspects it requires. For example, a rule that targets `p.a` is more specific than rules that target `p` or just `.a` and would thus take precedence over them.
+A regra de ((precedência)) que favorece a regra mais recente aplica-se apenas quando as regras têm a mesma _((especificidade))_. A especificidade mede o quão precisamente uma regra descreve os elementos que ela seleciona, com base no número e tipo (tag, classe ou ID) dos aspectos exigidos. Por exemplo, uma regra que seleciona `p.a` é mais específica do que regras que selecionam `p` ou apenas `.a`, e portanto terá precedência sobre elas.
 
-{{index "direct child node"}}
+{{index "nó filho direto"}}
 
-The notation `p > a {…}` applies the given styles to all `<a>` tags that are direct children of `<p>` tags. Similarly, `p a {…}` applies to all `<a>` tags inside `<p>` tags, whether they are direct or indirect children.
+A notação `p > a {…}` aplica os estilos dados a todas as tags `<a>` que são filhas diretas de `<p>`. Da mesma forma, `p a {…}` aplica-se a todas as `<a>` dentro de `<p>`, sejam filhos diretos ou indiretos.
 
-## Query selectors
+## Seletores de consulta
 
-{{index complexity, CSS, "domain-specific language", [DOM, querying]}}
+{{index complexidade, CSS, "linguagem específica de domínio", [DOM, consulta]}}
 
-We won't be using style sheets very much in this book. Understanding them is helpful when programming in the browser, but they are complicated enough to warrant a separate book. The main reason I introduced _((selector))_ syntax—the notation used in style sheets to determine which elements a set of styles apply to—is that we can use this same mini-language as an effective way to find DOM elements.
+Não usaremos muito folhas de estilo neste livro. Entendê-las é útil ao programar no browser, mas são complexas o suficiente para justificar um livro próprio. O principal motivo de eu ter introduzido a sintaxe de _((seletor))_—a notação usada em folhas de estilo para determinar a quais elementos um conjunto de estilos se aplica—é que podemos usar essa mesma mini-linguagem como uma forma eficaz de encontrar elementos do DOM.
 
-{{index "querySelectorAll method", "NodeList type"}}
+{{index "método querySelectorAll", "tipo NodeList"}}
 
-The `querySelectorAll` method, which is defined both on the `document` object and on element nodes, takes a selector string and returns a `NodeList` containing all the elements that it matches.
+O método `querySelectorAll`, definido tanto no objeto `document` quanto em nós de elemento, recebe uma string de seletor e retorna um `NodeList` contendo todos os elementos que correspondem a ele.
 
 ```{lang: html}
 <p>And if you go chasing
@@ -567,25 +567,25 @@ The `querySelectorAll` method, which is defined both on the `document` object an
 </script>
 ```
 
-{{index "live data structure"}}
+{{index "estrutura de dados viva"}}
 
-Unlike methods such as `getElementsByTagName`, the object returned by `querySelectorAll` is _not_ live. It won't change when you change the document. It is still not a real array, though, so you need to call `Array.from` if you want to treat it like one.
+Diferentemente de métodos como `getElementsByTagName`, o objeto retornado por `querySelectorAll` _não_ é vivo. Ele não muda quando você altera o documento. Ainda assim, não é um array real, então você precisa chamar `Array.from` se quiser tratá-lo como um.
 
-{{index "querySelector method"}}
+{{index "método querySelector"}}
 
-The `querySelector` method (without the `All` part) works in a similar way. This one is useful if you want a specific single element. It will return only the first matching element, or `null` when no element matches.
+O método `querySelector` (sem o `All`) funciona de forma semelhante. Ele é útil quando você quer um único elemento específico. Retorna apenas o primeiro elemento correspondente, ou `null` quando nenhum elemento corresponde.
 
 {{id animation}}
 
-## Positioning and animating
+## Posicionamento e animação
 
-{{index "position (CSS)", "relative positioning", "top (CSS)", "left (CSS)", "absolute positioning"}}
+{{index "position (CSS)", "posicionamento relativo", "top (CSS)", "left (CSS)", "posicionamento absoluto"}}
 
-The `position` style property influences layout in a powerful way. It has a default value of `static`, meaning the element sits in its normal place in the document. When it is set to `relative`, the element still takes up space in the document, but now the `top` and `left` style properties can be used to move it relative to that normal place. When `position` is set to `absolute`, the element is removed from the normal document flow—that is, it no longer takes up space and may overlap with other elements. Its `top` and `left` properties can be used to absolutely position it relative to the upper-left corner of the nearest enclosing element whose `position` property isn't `static`, or relative to the document if no such enclosing element exists.
+A propriedade de estilo `position` influencia o layout de forma poderosa. Ela tem valor padrão `static`, significando que o elemento fica em sua posição normal no documento. Quando definida como `relative`, o elemento ainda ocupa espaço no documento, mas agora as propriedades `top` e `left` podem ser usadas para movê-lo em relação a essa posição normal. Quando `position` é definida como `absolute`, o elemento é removido do fluxo normal do documento—ou seja, deixa de ocupar espaço e pode sobrepor outros elementos. Suas propriedades `top` e `left` podem ser usadas para posicioná-lo em relação ao canto superior esquerdo do elemento pai mais próximo cujo `position` não seja `static`, ou em relação ao documento se não houver tal elemento.
 
-{{index [animation, "spinning cat"]}}
+{{index [animação, "gato girando"]}}
 
-We can use this to create an animation. The following document displays a picture of a cat that moves around in an ((ellipse)):
+Podemos usar isso para criar uma animação. O documento a seguir exibe uma imagem de um gato que se move em uma ((elipse)):
 
 ```{lang: html, startCode: true}
 <p style="text-align: center">
@@ -608,71 +608,71 @@ We can use this to create an animation. The following document displays a pictur
 
 {{if book
 
-The gray arrow shows the path along which the image moves.
+A seta cinza mostra o caminho ao longo do qual a imagem se move.
 
-{{figure {url: "img/cat-animation.png", alt: "A diagram showing a picture of a cat with a circular arrow indicating its motion", width: "8cm"}}}
+{{figure {url: "img/cat-animation.png", alt: "Diagrama mostrando a imagem de um gato com uma seta circular indicando seu movimento", width: "8cm"}}}
 
 if}}
 
-{{index "top (CSS)", "left (CSS)", centering, "relative positioning"}}
+{{index "top (CSS)", "left (CSS)", centralização, "posicionamento relativo"}}
 
-Our picture is centered on the page and given a `position` of `relative`. We'll repeatedly update that picture's `top` and `left` styles to move it.
+Nossa imagem está centralizada na página e recebe `position: relative`. Vamos atualizar repetidamente os estilos `top` e `left` dessa imagem para movê-la.
 
-{{index "requestAnimationFrame function", drawing, animation}}
+{{index "função requestAnimationFrame", desenho, animação}}
 
 {{id animationFrame}}
 
-The script uses `requestAnimationFrame` to schedule the `animate` function to run whenever the browser is ready to repaint the screen. The `animate` function itself again calls `requestAnimationFrame` to schedule the next update. When the browser window (or tab) is active, this will cause updates to happen at a rate of about 60 per second, which tends to produce a good-looking animation.
+O script usa `requestAnimationFrame` para agendar a execução da função `animate` sempre que o browser estiver pronto para redesenhar a tela. A própria função `animate` chama novamente `requestAnimationFrame` para agendar a próxima atualização. Quando a janela (ou aba) do browser está ativa, isso faz com que as atualizações ocorram cerca de 60 vezes por segundo, o que tende a produzir uma animação suave.
 
-{{index timeline, blocking}}
+{{index linha do tempo, bloqueio}}
 
-If we just updated the DOM in a loop, the page would freeze, and nothing would show up on the screen. Browsers do not update their display while a JavaScript program is running, nor do they allow any interaction with the page. This is why we need `requestAnimationFrame`—it lets the browser know that we are done for now, and it can go ahead and do the things that browsers do, such as updating the screen and responding to user actions.
+Se simplesmente atualizássemos o DOM em um loop, a página travaria e nada apareceria na tela. Browsers não atualizam a exibição enquanto um programa JavaScript está em execução, nem permitem interação com a página nesse período. É por isso que precisamos de `requestAnimationFrame`—ele informa ao browser que terminamos por agora, permitindo que ele atualize a tela e responda às ações do usuário.
 
-{{index "smooth animation"}}
+{{index "animação suave"}}
 
-The animation function is passed the current ((time)) as an argument. To ensure that the motion of the cat per millisecond is stable, it bases the speed at which the angle changes on the difference between the current time and the last time the function ran. If it just moved the angle by a fixed amount per step, the motion would stutter when, for example, another heavy task running on the same computer prevented the function from running for a fraction of a second.
+A função de animação recebe o ((tempo)) atual como argumento. Para garantir que o movimento do gato por milissegundo seja estável, ela baseia a velocidade de mudança do ângulo na diferença entre o tempo atual e o tempo da última execução. Se simplesmente aumentasse o ângulo por uma quantidade fixa a cada passo, o movimento ficaria irregular quando, por exemplo, outra tarefa pesada impedisse a execução da função por uma fração de segundo.
 
-{{index "Math.cos function", "Math.sin function", cosine, sine, trigonometry}}
+{{index "Math.cos function", "Math.sin function", cosseno, seno, trigonometria}}
 
 {{id sin_cos}}
 
-Moving in ((circle))s is done using the trigonometry functions `Math.cos` and `Math.sin`. For those who aren't familiar with these, I'll briefly introduce them, since we will occasionally use them in this book.
+Mover-se em ((círculo))s é feito usando as funções trigonométricas `Math.cos` e `Math.sin`. Para quem não está familiarizado com elas, vou apresentá-las brevemente, pois as usaremos ocasionalmente neste livro.
 
-{{index coordinates, pi}}
+{{index coordenadas, pi}}
 
-`Math.cos` and `Math.sin` are useful for finding points that lie on a circle around point (0, 0) with a radius of 1. Both functions interpret their argument as the position on this circle, with 0 denoting the point on the far right of the circle, going clockwise until 2π (about 6.28) has taken us around the whole circle. `Math.cos` tells you the x-coordinate of the point that corresponds to the given position, and `Math.sin` yields the y-coordinate. Positions (or angles) greater than 2π or less than 0 are valid—the rotation repeats so that _a_+2π refers to the same ((angle)) as _a_.
+`Math.cos` e `Math.sin` são úteis para encontrar pontos que estão em um círculo ao redor do ponto (0, 0) com raio 1. Ambas interpretam seu argumento como a posição nesse círculo, onde 0 representa o ponto mais à direita, seguindo no sentido horário até 2π (cerca de 6,28), completando a volta inteira. `Math.cos` fornece a coordenada x do ponto correspondente, e `Math.sin` fornece a coordenada y. Posições (ou ângulos) maiores que 2π ou menores que 0 são válidas—a rotação se repete, de modo que _a_+2π representa o mesmo ((ângulo)) que _a_.
 
-{{index "PI constant"}}
+{{index "constante PI"}}
 
-This unit for measuring angles is called ((radian))s—a full circle is 2π radians, similar to how it is 360 degrees when measuring in degrees. The constant π is available as `Math.PI` in JavaScript.
+Essa unidade de medida de ângulos é chamada de ((radiano))—um círculo completo tem 2π radianos, assim como tem 360 graus. A constante π está disponível como `Math.PI` em JavaScript.
 
-{{figure {url: "img/cos_sin.svg", alt: "Diagram showing the use of cosine and sine to compute coordinates. A circle with radius 1 is shown with two points on it. The angle from the right side of the circle to the point, in radians, is used to compute the position of each point by using 'cos(angle)' for the horizontal distance from the center of the circle and sin(angle) for the vertical distance.", width: "6cm"}}}
+{{figure {url: "img/cos_sin.svg", alt: "Diagrama mostrando o uso de cosseno e seno para calcular coordenadas. Um círculo de raio 1 é mostrado com dois pontos nele. O ângulo desde o lado direito do círculo até o ponto, em radianos, é usado para calcular a posição de cada ponto usando 'cos(angle)' para a distância horizontal do centro e 'sin(angle)' para a vertical.", width: "6cm"}}}
 
-{{index "counter variable", "Math.sin function", "top (CSS)", "Math.cos function", "left (CSS)", ellipse}}
+{{index "variável contador", "Math.sin function", "top (CSS)", "Math.cos function", "left (CSS)", elipse}}
 
-The cat animation code keeps a counter, `angle`, for the current angle of the animation and increments it every time the `animate` function is called. It can then use this angle to compute the current position of the image element. The `top` style is computed with `Math.sin` and multiplied by 20, which is the vertical radius of our ellipse. The `left` style is based on `Math.cos` and multiplied by 200 so that the ellipse is much wider than it is high.
+O código da animação do gato mantém um contador, `angle`, para o ângulo atual da animação e o incrementa a cada chamada da função `animate`. Ele então usa esse ângulo para calcular a posição atual da imagem. O estilo `top` é calculado com `Math.sin` multiplicado por 20, que é o raio vertical da nossa elipse. O estilo `left` é baseado em `Math.cos` multiplicado por 200, tornando a elipse muito mais larga do que alta.
 
-{{index "unit (CSS)"}}
+{{index "unidade (CSS)"}}
 
-Note that styles usually need _units_. In this case, we have to append `"px"` to the number to tell the browser that we are counting in ((pixel))s (as opposed to centimeters, "ems", or other units). This is easy to forget. Using numbers without units will result in your style being ignored—unless the number is 0, which always means the same thing, regardless of its unit.
+Note que estilos geralmente precisam de _unidades_. Neste caso, precisamos adicionar `"px"` ao número para indicar ao browser que estamos usando ((pixel))s (em vez de centímetros, "ems" ou outras unidades). Isso é fácil de esquecer. Usar números sem unidade fará com que o estilo seja ignorado—exceto quando o número é 0, que sempre significa a mesma coisa, independentemente da unidade.
 
-## Summary
+## Resumo
 
-JavaScript programs may inspect and interfere with the document that the browser is displaying through a data structure called the DOM. This data structure represents the browser's model of the document, and a JavaScript program can modify it to change the visible document.
+Programas JavaScript podem inspecionar e interferir no documento que o browser está exibindo por meio de uma estrutura de dados chamada DOM. Essa estrutura representa o modelo do documento no browser, e um programa JavaScript pode modificá-la para alterar o documento visível.
 
-The DOM is organized like a tree, where elements are arranged hierarchically according to the structure of the document. The objects representing elements have properties such as `parentNode` and `childNodes`, which can be used to navigate through this tree.
+O DOM é organizado como uma árvore, onde os elementos são dispostos hierarquicamente de acordo com a estrutura do documento. Os objetos que representam elementos têm propriedades como `parentNode` e `childNodes`, que podem ser usadas para navegar por essa árvore.
 
-The way a document is displayed can be influenced by _styling_, both by attaching styles to nodes directly and by defining rules that match certain nodes. There are many different style properties, such as `color` or `display`. JavaScript code can manipulate an element's style directly through its `style` property.
+A forma como um documento é exibido pode ser influenciada por _estilo_, tanto aplicando estilos diretamente aos nós quanto definindo regras que correspondem a certos nós. Existem muitas propriedades de estilo diferentes, como `color` ou `display`. Código JavaScript pode manipular diretamente o estilo de um elemento por meio de sua propriedade `style`.
 
-## Exercises
+## Exercícios
 
 {{id exercise_table}}
 
-### Build a table
+### Construindo uma tabela
 
 {{index "table (HTML tag)"}}
 
-An HTML table is built with the following tag structure:
+Uma tabela HTML é construída com a seguinte estrutura de tags:
 
 ```{lang: html}
 <table>
@@ -691,17 +691,17 @@ An HTML table is built with the following tag structure:
 
 {{index "tr (HTML tag)", "th (HTML tag)", "td (HTML tag)"}}
 
-For each _((row))_, the `<table>` tag contains a `<tr>` tag. Inside of these `<tr>` tags, we can put cell elements: either heading cells (`<th>`) or regular cells (`<td>`).
+Para cada _((linha))_, a tag `<table>` contém uma tag `<tr>`. Dentro dessas `<tr>`, podemos colocar elementos de célula: células de cabeçalho (`<th>`) ou células comuns (`<td>`).
 
-Given a dataset of mountains, an array of objects with `name`, `height`, and `place` properties, generate the DOM structure for a table that enumerates the objects. It has one column per key and one row per object, plus a header row with `<th>` elements at the top, listing the column names.
+Dado um conjunto de dados de montanhas, um array de objetos com propriedades `name`, `height` e `place`, gere a estrutura DOM de uma tabela que enumere os objetos. Ela deve ter uma coluna por chave e uma linha por objeto, além de uma linha de cabeçalho com elementos `<th>` no topo listando os nomes das colunas.
 
-Write this so that the columns are automatically derived from the objects, by taking the property names of the first object in the data.
+Escreva isso de forma que as colunas sejam automaticamente derivadas dos objetos, usando os nomes das propriedades do primeiro objeto do conjunto de dados.
 
-Show the resulting table in the document by appending it to the element that has an `id` attribute of `"mountains"`.
+Mostre a tabela resultante no documento adicionando-a ao elemento que tem atributo `id` igual a `"mountains"`.
 
-{{index "right-aligning", "text-align (CSS)"}}
+{{index "alinhamento à direita", "text-align (CSS)"}}
 
-Once you have this working, right-align cells that contain number values by setting their `style.textAlign` property to `"right"`.
+Depois que isso estiver funcionando, alinhe à direita as células que contêm valores numéricos definindo sua propriedade `style.textAlign` como `"right"`.
 
 {{if interactive
 
@@ -729,29 +729,29 @@ if}}
 
 {{hint
 
-{{index "createElement method", "table example", "appendChild method"}}
+{{index "método createElement", "exemplo de tabela", "método appendChild"}}
 
-You can use `document.createElement` to create new element nodes, `document.createTextNode` to create text nodes, and the `appendChild` method to put nodes into other nodes.
+Você pode usar `document.createElement` para criar novos nós de elemento, `document.createTextNode` para criar nós de texto, e o método `appendChild` para inserir nós em outros nós.
 
-{{index "Object.keys function"}}
+{{index "função Object.keys"}}
 
-You'll want to loop over the key names once to fill in the top row and then again for each object in the array to construct the data rows. To get an array of key names from the first object, `Object.keys` will be useful.
+Você vai querer percorrer os nomes das chaves uma vez para preencher a linha superior e depois novamente para cada objeto no array para construir as linhas de dados. Para obter um array com os nomes das propriedades do primeiro objeto, `Object.keys` será útil.
 
-{{index "getElementById method", "querySelector method"}}
+{{index "método getElementById", "método querySelector"}}
 
-To add the table to the correct parent node, you can use `document.getElementById` or `document.querySelector` with `"#mountains"` to find the node.
+Para adicionar a tabela ao nó pai correto, você pode usar `document.getElementById` ou `document.querySelector` com `"#mountains"`.
 
 hint}}
 
-### Elements by tag name
+### Elementos por nome de tag
 
-{{index "getElementsByTagName method", recursion}}
+{{index "método getElementsByTagName", recursão}}
 
-The `document.getElementsByTagName` method returns all child elements with a given tag name. Implement your own version of this as a function that takes a node and a string (the tag name) as arguments and returns an array containing all descendant element nodes with the given tag name. Your function should go through the document itself. It may not use a method like `querySelectorAll` to do the work.
+O método `document.getElementsByTagName` retorna todos os elementos filhos com um determinado nome de tag. Implemente sua própria versão disso como uma função que recebe um nó e uma string (o nome da tag) como argumentos e retorna um array contendo todos os nós de elemento descendentes com esse nome de tag. Sua função deve percorrer o próprio documento. Ela não pode usar um método como `querySelectorAll` para fazer o trabalho.
 
-{{index "nodeName property", capitalization, "toLowerCase method", "toUpperCase method"}}
+{{index "propriedade nodeName", capitalização, "método toLowerCase", "método toUpperCase"}}
 
-To find the tag name of an element, use its `nodeName` property. But note that this will return the tag name in all uppercase. Use the `toLowerCase` or `toUpperCase` string methods to compensate for this.
+Para encontrar o nome da tag de um elemento, use sua propriedade `nodeName`. Mas observe que ela retorna o nome da tag em letras maiúsculas. Use os métodos de string `toLowerCase` ou `toUpperCase` para lidar com isso.
 
 {{if interactive
 
@@ -778,31 +778,31 @@ if}}
 
 {{hint
 
-{{index "getElementsByTagName method", recursion}}
+{{index "método getElementsByTagName", recursão}}
 
-The solution is most easily expressed with a recursive function, similar to the [`talksAbout` function](dom#talksAbout) defined earlier in this chapter.
+A solução é mais facilmente expressa com uma função recursiva, semelhante à função [`talksAbout`](dom#talksAbout) definida anteriormente neste capítulo.
 
-{{index concatenation, "concat method", closure}}
+{{index concatenação, "método concat", closure}}
 
-You could call `byTagname` itself recursively, concatenating the resulting arrays to produce the output. Or you could create an inner function that calls itself recursively and that has access to an array binding defined in the outer function, to which it can add the matching elements it finds. Don't forget to call the ((inner function)) once from the outer function to start the process.
+Você pode chamar `byTagname` recursivamente, concatenando os arrays resultantes para produzir a saída. Ou pode criar uma função interna que chama a si mesma recursivamente e que tem acesso a um array definido na função externa, ao qual pode adicionar os elementos correspondentes que encontrar. Não se esqueça de chamar a ((função interna)) uma vez a partir da função externa para iniciar o processo.
 
-{{index "nodeType property", "ELEMENT_NODE code"}}
+{{index "propriedade nodeType", "código ELEMENT_NODE"}}
 
-The recursive function must check the node type. Here we are interested only in node type 1 (`Node.ELEMENT_NODE`). For such nodes, we must loop over their children and, for each child, see whether the child matches the query while also doing a recursive call on it to inspect its own children.
+A função recursiva deve verificar o tipo do nó. Aqui estamos interessados apenas em nós do tipo 1 (`Node.ELEMENT_NODE`). Para esses nós, devemos percorrer seus filhos e, para cada filho, verificar se ele corresponde à busca, além de fazer uma chamada recursiva para inspecionar seus próprios filhos.
 
 hint}}
 
-### The cat's hat
+### O chapéu do gato
 
-{{index "cat's hat (exercise)", [animation, "spinning cat"]}}
+{{index "chapéu do gato (exercício)", [animação, "gato girando"]}}
 
-Extend the cat animation defined [earlier](dom#animation) so that both the cat and his hat (`<img src="img/hat.png">`) orbit at opposite sides of the ellipse.
+Estenda a animação do gato definida [anteriormente](dom#animation) para que tanto o gato quanto seu chapéu (`<img src="img/hat.png">`) orbitem em lados opostos da elipse.
 
-Or make the hat circle around the cat. Or alter the animation in some other interesting way.
+Ou faça o chapéu girar ao redor do gato. Ou altere a animação de alguma outra forma interessante.
 
-{{index "absolute positioning", "top (CSS)", "left (CSS)", "position (CSS)"}}
+{{index "posicionamento absoluto", "top (CSS)", "left (CSS)", "position (CSS)"}}
 
-To make positioning multiple objects easier, you'll probably want to switch to absolute positioning. This means that `top` and `left` are counted relative to the upper left of the document. To avoid using negative coordinates, which would cause the image to move outside of the visible page, you can add a fixed number of pixels to the position values.
+Para facilitar o posicionamento de múltiplos objetos, você provavelmente vai querer usar posicionamento absoluto. Isso significa que `top` e `left` são medidos a partir do canto superior esquerdo do documento. Para evitar usar coordenadas negativas, que fariam a imagem sair da área visível, você pode adicionar um número fixo de pixels aos valores de posição.
 
 {{if interactive
 
@@ -835,6 +835,6 @@ if}}
 
 {{hint
 
-`Math.cos` and `Math.sin` measure angles in radians, where a full circle is 2π. For a given angle, you can get the opposite angle by adding half of this, which is `Math.PI`. This can be useful for putting the hat on the opposite side of the orbit.
+`Math.cos` e `Math.sin` medem ângulos em radianos, onde um círculo completo é 2π. Para um dado ângulo, você pode obter o ângulo oposto adicionando metade disso, ou seja, `Math.PI`. Isso pode ser útil para posicionar o chapéu no lado oposto da órbita.
 
 hint}}

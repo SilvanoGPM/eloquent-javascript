@@ -1,60 +1,60 @@
 {{meta {load_files: ["code/journal.js", "code/chapter/04_data.js"], zip: "node/html"}}}
 
-# Data Structures: Objects and Arrays
+# Estruturas de Dados: Objetos e Arrays
 
 {{quote {author: "Charles Babbage", title: "Passages from the Life of a Philosopher (1864)", chapter: true}
 
-On two occasions I have been asked, 'Pray, Mr. Babbage, if you put into the machine wrong figures, will the right answers come out?' [...] I am not able rightly to apprehend the kind of confusion of ideas that could provoke such a question.
+Em duas ocasiões me perguntaram: “Diga, Sr. Babbage, se você colocar números errados na máquina, sairão respostas corretas?” [...] Não sou capaz de compreender corretamente o tipo de confusão de ideias que poderia provocar tal pergunta.
 
 quote}}
 
 {{index "Babbage, Charles"}}
 
-{{figure {url: "img/chapter_picture_4.jpg", alt: "Illustration of a squirrel next to a pile of books and a pair of glasses. A moon and stars are visible in the background.", chapter: framed}}}
+{{figure {url: "img/chapter_picture_4.jpg", alt: "Ilustração de um esquilo ao lado de uma pilha de livros e um par de óculos. Uma lua e estrelas são visíveis ao fundo.", chapter: framed}}}
 
-{{index object, "data structure"}}
+{{index object, "estrutura de dados"}}
 
-Numbers, Booleans, and strings are the atoms from which ((data)) structures are built. Many types of information require more than one atom, though. _Objects_ allow us to group values—including other objects—to build more complex structures.
+Números, valores booleanos e strings são os átomos a partir dos quais as estruturas de ((dados)) são construídas. Muitos tipos de informação exigem mais de um átomo, porém. _Objetos_ nos permitem agrupar valores—including outros objetos—para construir estruturas mais complexas.
 
-The programs we have built so far have been limited by the fact that they were operating only on simple data types. After learning the basics of data structures in this chapter, you'll know enough to start writing useful programs.
+Os programas que construímos até agora foram limitados pelo fato de operarem apenas sobre tipos de dados simples. Depois de aprender os fundamentos de estruturas de dados neste capítulo, você saberá o suficiente para começar a escrever programas úteis.
 
-The chapter will work through a more or less realistic programming example, introducing concepts as they apply to the problem at hand. The example code will often build on functions and bindings introduced earlier in the book.
+O capítulo percorre um exemplo de programação mais ou menos realista, introduzindo conceitos conforme se aplicam ao problema em questão. O código de exemplo frequentemente se baseará em funções e vínculos apresentados anteriormente no livro.
 
 {{if book
 
-The online coding ((sandbox)) for the book ([_https://eloquentjavascript.net/code_](https://eloquentjavascript.net/code)) provides a way to run code in the context of a particular chapter. If you decide to work through the examples in another environment, be sure to first download the full code for this chapter from the sandbox page.
+O ((sandbox)) de código online do livro ([_https://eloquentjavascript.net/code_](https://eloquentjavascript.net/code)) fornece uma maneira de executar código no contexto de um capítulo específico. Se você decidir trabalhar com os exemplos em outro ambiente, certifique-se de primeiro baixar todo o código deste capítulo na página do sandbox.
 
 if}}
 
-## The weresquirrel
+## O esquilo-homem
 
-{{index "weresquirrel example", lycanthropy}}
+{{index "weresquirrel example", licantropia}}
 
-Every now and then, usually between 8 p.m. and 10 p.m., ((Jacques)) finds himself transforming into a small furry rodent with a bushy tail.
+De vez em quando, geralmente entre 20h e 22h, ((Jacques)) se vê se transformando em um pequeno roedor peludo com um rabo espesso.
 
-On one hand, Jacques is quite glad that he doesn't have classic lycanthropy. Turning into a squirrel does cause fewer problems than turning into a wolf. Instead of having to worry about accidentally eating the neighbor (_that_ would be awkward), he worries about being eaten by the neighbor's cat. After two occasions of waking up on a precariously thin branch in the crown of an oak, naked and disoriented, he has taken to locking the doors and windows of his room at night and putting a few walnuts on the floor to keep himself busy.
+Por um lado, Jacques fica bastante feliz por não ter a licantropia clássica. Transformar-se em um esquilo causa menos problemas do que virar um lobo. Em vez de ter que se preocupar em comer acidentalmente o vizinho (_isso_ seria constrangedor), ele se preocupa em ser comido pelo gato do vizinho. Após duas ocasiões em que acordou em um galho perigosamente fino no topo de um carvalho, nu e desorientado, ele passou a trancar portas e janelas do quarto à noite e colocar algumas nozes no chão para se manter ocupado.
 
-But Jacques would prefer to get rid of his condition entirely. The irregular occurrences of the transformation make him suspect that they might be triggered by something. For a while, he believed that it happened only on days when he had been near oak trees. However, avoiding oak trees did not solve the problem.
+Mas Jacques preferiria se livrar completamente de sua condição. As ocorrências irregulares da transformação fazem com que ele suspeite que possam ser desencadeadas por algo. Por um tempo, ele acreditou que isso acontecia apenas em dias em que ele havia estado perto de carvalhos. No entanto, evitar carvalhos não resolveu o problema.
 
 {{index journal}}
 
-Switching to a more scientific approach, Jacques has started keeping a daily log of everything he does on a given day and whether he changed form. With this data he hopes to narrow down the conditions that trigger the transformations.
+Adotando uma abordagem mais científica, Jacques começou a manter um registro diário de tudo o que faz em um determinado dia e se mudou de forma ou não. Com esses dados, ele espera reduzir as condições que desencadeiam as transformações.
 
-The first thing he needs is a data structure to store this information.
+A primeira coisa de que ele precisa é uma estrutura de dados para armazenar essas informações.
 
-## Datasets
+## Conjuntos de dados
 
-{{index ["data structure", collection], [memory, organization]}}
+{{index ["estrutura de dados", coleção], [memória, organização]}}
 
-To work with a chunk of digital data, we first have to find a way to represent it in our machine's memory. Say, for example, that we want to represent a ((collection)) of the numbers 2, 3, 5, 7, and 11.
+Para trabalhar com um pedaço de dados digitais, primeiro precisamos encontrar uma maneira de representá-los na memória da máquina. Digamos, por exemplo, que queremos representar uma ((coleção)) dos números 2, 3, 5, 7 e 11.
 
 {{index string}}
 
-We could get creative with strings—after all, strings can have any length, so we can put a lot of data into them—and use `"2 3 5 7 11"` as our representation. But this is awkward. We'd have to somehow extract the digits and convert them back to numbers to access them.
+Poderíamos ser criativos com strings—afinal, strings podem ter qualquer tamanho, então podemos colocar muitos dados nelas—e usar `"2 3 5 7 11"` como nossa representação. Mas isso é estranho. Teríamos que extrair os dígitos de alguma forma e convertê-los de volta para números para acessá-los.
 
-{{index [array, creation], "[] (array)"}}
+{{index [array, criação], "[] (array)"}}
 
-Fortunately, JavaScript provides a data type specifically for storing sequences of values. It is called an _array_ and is written as a list of values between ((square brackets)), separated by commas.
+Felizmente, o JavaScript fornece um tipo de dado específico para armazenar sequências de valores. Ele é chamado de _array_ e é escrito como uma lista de valores entre ((colchetes)), separados por vírgulas.
 
 ```
 let listOfNumbers = [2, 3, 5, 7, 11];
@@ -66,26 +66,26 @@ console.log(listOfNumbers[2 - 1]);
 // → 3
 ```
 
-{{index "[] (subscript)", [array, indexing]}}
+{{index "[] (subscript)", [array, indexação]}}
 
-The notation for getting at the elements inside an array also uses ((square brackets)). A pair of square brackets immediately after an expression, with another expression inside of them, will look up the element in the left-hand expression that corresponds to the _((index))_ given by the expression in the brackets.
+A notação para acessar os elementos dentro de um array também usa ((colchetes)). Um par de colchetes imediatamente após uma expressão, com outra expressão dentro deles, irá buscar o elemento na expressão à esquerda que corresponde ao _((índice))_ dado pela expressão entre os colchetes.
 
 {{id array_indexing}}
-{{index "zero-based counting"}}
+{{index "contagem iniciada em zero"}}
 
-The first index of an array is zero, not one, so the first element is retrieved with `listOfNumbers[0]`. Zero-based counting has a long tradition in technology and in certain ways makes a lot of sense, but it takes some getting used to. Think of the index as the number of items to skip, counting from the start of the array.
+O primeiro índice de um array é zero, não um, então o primeiro elemento é recuperado com `listOfNumbers[0]`. A contagem baseada em zero tem uma longa tradição na tecnologia e, de certa forma, faz bastante sentido, mas leva um tempo para se acostumar. Pense no índice como o número de itens a pular, contando a partir do início do array.
 
 {{id properties}}
 
-## Properties
+## Propriedades
 
 {{index "Math object", "Math.max function", ["length property", "for string"], [object, property], "period character", [property, access]}}
 
-We've seen a few expressions like `myString.length` (to get the length of a string) and `Math.max` (the maximum function) in past chapters. These expressions access a _property_ of some value. In the first case, we access the `length` property of the value in `myString`. In the second, we access the property named `max` in the `Math` object (which is a collection of mathematics-related constants and functions).
+Já vimos algumas expressões como `myString.length` (para obter o comprimento de uma string) e `Math.max` (a função de máximo) em capítulos anteriores. Essas expressões acessam uma _propriedade_ de algum valor. No primeiro caso, acessamos a propriedade `length` do valor em `myString`. No segundo, acessamos a propriedade chamada `max` no objeto `Math` (que é uma coleção de constantes e funções relacionadas à matemática).
 
 {{index [property, access], null, undefined}}
 
-Almost all JavaScript values have properties. The exceptions are `null` and `undefined`. If you try to access a property on one of these nonvalues, you get an error:
+Quase todos os valores em JavaScript têm propriedades. As exceções são `null` e `undefined`. Se você tentar acessar uma propriedade em um desses não-valores, obterá um erro:
 
 ```{test: no}
 null.length;
@@ -95,23 +95,23 @@ null.length;
 {{indexsee "dot character", "period character"}}
 {{index "[] (subscript)", "period character", "square brackets", "computed property", [property, access]}}
 
-The two main ways to access properties in JavaScript are with a dot and with square brackets. Both `value.x` and `value[x]` access a property on `value`—but not necessarily the same property. The difference is in how `x` is interpreted. When using a dot, the word after the dot is the literal name of the property. When using square brackets, the expression between the brackets is _evaluated_ to get the property name. Whereas `value.x` fetches the property of `value` named "x", `value[x]` takes the value of the variable named `x` and uses that, converted to a string, as the property name.
+As duas principais maneiras de acessar propriedades em JavaScript são com um ponto e com colchetes. Tanto `value.x` quanto `value[x]` acessam uma propriedade em `value`—mas não necessariamente a mesma propriedade. A diferença está em como `x` é interpretado. Ao usar um ponto, a palavra após o ponto é o nome literal da propriedade. Ao usar colchetes, a expressão dentro deles é _avaliada_ para obter o nome da propriedade. Enquanto `value.x` busca a propriedade de `value` chamada "x", `value[x]` pega o valor da variável chamada `x` e usa isso, convertido para string, como nome da propriedade.
 
-If you know that the property in which you are interested is called _color_, you say `value.color`. If you want to extract the property named by the value held in the binding `i`, you say `value[i]`. Property names are strings. They can be any string, but the dot notation works only with names that look like valid binding names—starting with a letter or underscore, and containing only letters, numbers, and underscores. If you want to access a property named _2_ or _John Doe_, you must use square brackets: `value[2]` or `value["John Doe"]`.
+Se você sabe que a propriedade que lhe interessa se chama _color_, você escreve `value.color`. Se quiser extrair a propriedade nomeada pelo valor armazenado na variável `i`, você escreve `value[i]`. Nomes de propriedades são strings. Eles podem ser qualquer string, mas a notação com ponto só funciona com nomes que se parecem com nomes válidos de variáveis—começando com uma letra ou sublinhado e contendo apenas letras, números e sublinhados. Se quiser acessar uma propriedade chamada _2_ ou _John Doe_, você deve usar colchetes: `value[2]` ou `value["John Doe"]`.
 
-The elements in an ((array)) are stored as the array's properties, using numbers as property names. Because you can't use the dot notation with numbers and usually want to use a binding that holds the index anyway, you have to use the bracket notation to get at them.
+Os elementos em um ((array)) são armazenados como propriedades do array, usando números como nomes de propriedade. Como você não pode usar a notação com ponto com números e normalmente quer usar uma variável que contém o índice, é necessário usar a notação com colchetes para acessá-los.
 
 {{index ["length property", "for array"], [array, "length of"]}}
 
-Just like strings, arrays have a `length` property that tells us how many elements the array has.
+Assim como strings, arrays têm uma propriedade `length` que nos diz quantos elementos o array possui.
 
 {{id methods}}
 
-## Methods
+## Métodos
 
 {{index [function, "as property"], method, string}}
 
-Both string and array values contain, in addition to the `length` property, a number of properties that hold function values.
+Tanto valores do tipo string quanto array contêm, além da propriedade `length`, várias propriedades que armazenam funções.
 
 ```
 let doh = "Doh";
@@ -123,17 +123,17 @@ console.log(doh.toUpperCase());
 
 {{index "case conversion", "toUpperCase method", "toLowerCase method"}}
 
-Every string has a `toUpperCase` property. When called, it will return a copy of the string in which all letters have been converted to uppercase. There is also `toLowerCase`, going the other way.
+Toda string possui uma propriedade `toUpperCase`. Quando chamada, ela retorna uma cópia da string em que todas as letras foram convertidas para maiúsculas. Também existe `toLowerCase`, que faz o contrário.
 
 {{index "this binding"}}
 
-Interestingly, even though the call to `toUpperCase` does not pass any arguments, the function somehow has access to the string `"Doh"`, the value whose property we called. You'll find out how this works in [Chapter ?](object#obj_methods).
+Curiosamente, mesmo que a chamada de `toUpperCase` não passe nenhum argumento, a função de alguma forma tem acesso à string `"Doh"`, o valor cuja propriedade chamamos. Você descobrirá como isso funciona no [Capítulo ?](object#obj_methods).
 
-Properties that contain functions are generally called _methods_ of the value they belong to, as in "`toUpperCase` is a method of a string".
+Propriedades que contêm funções geralmente são chamadas de _métodos_ do valor ao qual pertencem, como em “`toUpperCase` é um método de uma string”.
 
 {{id array_methods}}
 
-This example demonstrates two methods you can use to manipulate arrays.
+Este exemplo demonstra dois métodos que você pode usar para manipular arrays.
 
 ```
 let sequence = [1, 2, 3];
@@ -149,21 +149,21 @@ console.log(sequence);
 
 {{index collection, array, "push method", "pop method"}}
 
-The `push` method adds values to the end of an array. The `pop` method does the opposite, removing the last value in the array and returning it.
+O método `push` adiciona valores ao final de um array. O método `pop` faz o oposto, removendo o último valor do array e retornando-o.
 
-{{index ["data structure", stack]}}
+{{index ["estrutura de dados", pilha]}}
 
-These somewhat silly names are the traditional terms for operations on a _((stack))_. A stack, in programming, is a data structure that allows you to push values into it and pop them out again in the opposite order so that the thing that was added last is removed first. Stacks are common in programming—you might remember the function ((call stack)) from [the previous chapter](functions#stack), which is an instance of the same idea.
+Esses nomes um tanto estranhos são os termos tradicionais para operações em uma _((pilha))_. Uma pilha, na programação, é uma estrutura de dados que permite inserir valores e removê-los na ordem inversa, de modo que o último elemento adicionado seja o primeiro a ser removido. Pilhas são comuns na programação—você talvez se lembre da ((pilha de chamadas)) do [capítulo anterior](functions#stack), que é um exemplo da mesma ideia.
 
-## Objects
+## Objetos
 
 {{index journal, "weresquirrel example", array, record}}
 
-Back to the weresquirrel. A set of daily log entries can be represented as an array, but the entries do not consist of just a number or a string—each entry needs to store a list of activities and a Boolean value that indicates whether Jacques turned into a squirrel or not. Ideally, we would like to group these together into a single value and then put those grouped values into an array of log entries.
+De volta ao esquilo-homem. Um conjunto de registros diários pode ser representado como um array, mas as entradas não consistem apenas de um número ou uma string—cada entrada precisa armazenar uma lista de atividades e um valor booleano que indica se Jacques se transformou em esquilo ou não. Idealmente, gostaríamos de agrupar isso em um único valor e então colocar esses valores agrupados em um array de registros.
 
 {{index [syntax, object], [property, definition], [braces, object], "{} (object)"}}
 
-Values of the type _((object))_ are arbitrary collections of properties. One way to create an object is by using braces as an expression.
+Valores do tipo _((objeto))_ são coleções arbitrárias de propriedades. Uma maneira de criar um objeto é usando chaves como expressão.
 
 ```
 let day1 = {
@@ -181,7 +181,7 @@ console.log(day1.wolf);
 
 {{index [quoting, "of object properties"], "colon character"}}
 
-Inside the braces, you write a list of properties separated by commas. Each property has a name followed by a colon and a value. When an object is written over multiple lines, indenting it as shown in this example helps with readability. Properties whose names aren't valid binding names or valid numbers must be quoted:
+Dentro das chaves, você escreve uma lista de propriedades separadas por vírgulas. Cada propriedade tem um nome seguido por dois pontos e um valor. Quando um objeto é escrito em várias linhas, a indentação como no exemplo ajuda na legibilidade. Propriedades cujos nomes não são nomes válidos de variáveis ou números válidos devem ser colocadas entre aspas:
 
 ```
 let descriptions = {
@@ -192,23 +192,23 @@ let descriptions = {
 
 {{index [braces, object]}}
 
-This means that braces have _two_ meanings in JavaScript. At the start of a ((statement)), they begin a ((block)) of statements. In any other position, they describe an object. Fortunately, it is rarely useful to start a statement with an object in braces, so the ambiguity between these two is not much of a problem. The one case where this does come up is when you want to return an object from a shorthand arrow function—you can't write `n => {prop: n}` since the braces will be interpreted as a function body. Instead, you have to put a set of parentheses around the object to make it clear that it is an expression.
+Isso significa que chaves têm _dois_ significados em JavaScript. No início de uma ((instrução)), elas iniciam um ((bloco)) de instruções. Em qualquer outra posição, descrevem um objeto. Felizmente, raramente é útil iniciar uma instrução com um objeto entre chaves, então essa ambiguidade não é um grande problema. Um caso em que isso aparece é ao retornar um objeto em uma arrow function curta—você não pode escrever `n => {prop: n}`, pois as chaves serão interpretadas como corpo da função. Em vez disso, é preciso envolver o objeto em parênteses para deixar claro que é uma expressão.
 
 {{index undefined}}
 
-Reading a property that doesn't exist will give you the value `undefined`.
+Ler uma propriedade que não existe retorna o valor `undefined`.
 
 {{index [property, assignment], mutability, "= operator"}}
 
-It is possible to assign a value to a property expression with the `=` operator. This will replace the property's value if it already existed or create a new property on the object if it didn't.
+É possível atribuir um valor a uma expressão de propriedade com o operador `=`. Isso substituirá o valor da propriedade se ela já existir ou criará uma nova propriedade no objeto se não existir.
 
 {{index "tentacle (analogy)", [property, "model of"], [binding, "model of"]}}
 
-To briefly return to our tentacle model of ((binding))s—property bindings are similar. They _grasp_ values, but other bindings and properties might be holding onto those same values. You can think of objects as octopuses with any number of tentacles, each of which has a name written on it.
+Voltando brevemente ao nosso modelo de tentáculos para ((vínculo))s—vínculos de propriedades são semelhantes. Eles _agarram_ valores, mas outros vínculos e propriedades podem estar segurando esses mesmos valores. Você pode pensar em objetos como polvos com qualquer número de tentáculos, cada um com um nome escrito nele.
 
 {{index "delete operator", [property, deletion]}}
 
-The `delete` operator cuts off a tentacle from such an octopus. It is a unary operator that, when applied to an object property, will remove the named property from the object. This is not a common thing to do, but it is possible.
+O operador `delete` corta um tentáculo desse polvo. É um operador unário que, quando aplicado a uma propriedade de objeto, remove a propriedade nomeada do objeto. Isso não é muito comum, mas é possível.
 
 ```
 let anObject = {left: 1, right: 2};
@@ -225,18 +225,18 @@ console.log("right" in anObject);
 
 {{index "in operator", [property, "testing for"], object}}
 
-The binary `in` operator, when applied to a string and an object, tells you whether that object has a property with that name. The difference between setting a property to `undefined` and actually deleting it is that in the first case, the object still _has_ the property (it just doesn't have a very interesting value), whereas in the second case, the property is no longer present and `in` will return `false`.
+O operador binário `in`, quando aplicado a uma string e um objeto, informa se esse objeto possui uma propriedade com esse nome. A diferença entre definir uma propriedade como `undefined` e realmente deletá-la é que, no primeiro caso, o objeto ainda _tem_ a propriedade (apenas com um valor pouco interessante), enquanto no segundo caso a propriedade não está mais presente e `in` retornará `false`.
 
 {{index "Object.keys function"}}
 
-To find out what properties an object has, you can use the `Object.keys` function. Give the function an object and it will return an array of strings—the object's property names:
+Para descobrir quais propriedades um objeto possui, você pode usar a função `Object.keys`. Dê a ela um objeto e ela retornará um array de strings—os nomes das propriedades do objeto:
 
 ```
 console.log(Object.keys({x: 0, y: 0, z: 2}));
 // → ["x", "y", "z"]
 ```
 
-There's an `Object.assign` function that copies all properties from one object into another:
+Existe uma função `Object.assign` que copia todas as propriedades de um objeto para outro:
 
 ```
 let objectA = {a: 1, b: 2};
@@ -247,11 +247,11 @@ console.log(objectA);
 
 {{index array, collection}}
 
-Arrays, then, are just a kind of object specialized for storing sequences of things. If you evaluate `typeof []`, it produces `"object"`. You can visualize arrays as long, flat octopuses with all their tentacles in a neat row, labeled with numbers.
+Arrays, então, são apenas um tipo de objeto especializado para armazenar sequências de coisas. Se você avaliar `typeof []`, o resultado será `"object"`. Você pode visualizar arrays como polvos longos e achatados com todos os seus tentáculos alinhados em uma fileira, rotulados com números.
 
 {{index journal, "weresquirrel example"}}
 
-Jacques will represent the journal that Jacques keeps as an array of objects:
+Jacques representará o diário que mantém como um array de objetos:
 
 ```{test: wrap}
 let journal = [
@@ -264,23 +264,23 @@ let journal = [
   {events: ["weekend", "cycling", "break", "peanuts",
             "beer"],
    squirrel: true},
-  /* And so on... */
+  /* E assim por diante... */
 ];
 ```
 
-## Mutability
+## Mutabilidade
 
-We will get to actual programming soon, but first, there's one more piece of theory to understand.
+Chegaremos à programação de fato em breve, mas antes há mais uma parte de teoria para entender.
 
 {{index mutability, "side effect", number, string, Boolean, [object, mutability]}}
 
-We saw that object values can be modified. The types of values discussed in earlier chapters, such as numbers, strings, and Booleans, are all _((immutable))_—it is impossible to change values of those types. You can combine them and derive new values from them, but when you take a specific string value, that value will always remain the same. The text inside it cannot be changed. If you have a string that contains `"cat"`, it is not possible for other code to change a character in your string to make it spell `"rat"`.
+Vimos que valores do tipo objeto podem ser modificados. Os tipos de valores discutidos em capítulos anteriores, como números, strings e booleanos, são todos _((imutáveis))_—é impossível alterar valores desses tipos. Você pode combiná-los e derivar novos valores a partir deles, mas quando pega um valor específico de string, ele sempre permanecerá o mesmo. O texto dentro dele não pode ser alterado. Se você tem uma string contendo `"cat"`, não é possível que outro código altere um caractere para formar `"rat"`.
 
-Objects work differently. You _can_ change their properties, causing a single object value to have different content at different times.
+Objetos funcionam de forma diferente. Você _pode_ alterar suas propriedades, fazendo com que um mesmo valor de objeto tenha conteúdos diferentes em momentos diferentes.
 
 {{index [object, identity], identity, [memory, organization], mutability}}
 
-When we have two numbers, 120 and 120, we can consider them precisely the same number, whether or not they refer to the same physical bits. With objects, there is a difference between having two references to the same object and having two different objects that contain the same properties. Consider the following code:
+Quando temos dois números, 120 e 120, podemos considerá-los exatamente o mesmo número, independentemente de se referirem aos mesmos bits físicos. Com objetos, há uma diferença entre ter duas referências ao mesmo objeto e ter dois objetos diferentes com as mesmas propriedades. Considere o seguinte código:
 
 ```
 let object1 = {value: 10};
@@ -301,29 +301,29 @@ console.log(object3.value);
 
 {{index "tentacle (analogy)", [binding, "model of"]}}
 
-The `object1` and `object2` bindings grasp the _same_ object, which is why changing `object1` also changes the value of `object2`. They are said to have the same _identity_. The binding `object3` points to a different object, which initially contains the same properties as `object1` but lives a separate life.
+Os vínculos `object1` e `object2` apontam para o _mesmo_ objeto, por isso alterar `object1` também altera o valor visto por `object2`. Dizemos que eles têm a mesma _identidade_. O vínculo `object3` aponta para um objeto diferente, que inicialmente contém as mesmas propriedades que `object1`, mas vive uma vida separada.
 
 {{index "const keyword", "let keyword", [binding, "as state"]}}
 
-Bindings can also be changeable or constant, but this is separate from the way their values behave. Even though number values don't change, you can use a `let` binding to keep track of a changing number by changing the value at which the binding points. Similarly, though a `const` binding to an object can itself not be changed and will continue to point at the same object, the _contents_ of that object might change.
+Vínculos também podem ser mutáveis ou constantes, mas isso é separado da forma como seus valores se comportam. Mesmo que valores numéricos não mudem, você pode usar um vínculo `let` para acompanhar um número que muda, alterando o valor ao qual o vínculo aponta. Da mesma forma, embora um vínculo `const` para um objeto não possa ser alterado e continuará apontando para o mesmo objeto, o _conteúdo_ desse objeto pode mudar.
 
 ```{test: no}
 const score = {visitors: 0, home: 0};
-// This is okay
+// Isso é permitido
 score.visitors = 1;
-// This isn't allowed
+// Isso não é permitido
 score = {visitors: 1, home: 1};
 ```
 
 {{index "== operator", [comparison, "of objects"], "deep comparison"}}
 
-When you compare objects with JavaScript's `==` operator, it compares by identity: it will produce `true` only if both objects are precisely the same value. Comparing different objects will return `false`, even if they have identical properties. There is no "deep" comparison operation built into JavaScript that compares objects by contents, but it is possible to write it yourself (which is one of the [exercises](data#exercise_deep_compare) at the end of this chapter).
+Quando você compara objetos com o operador `==` do JavaScript, a comparação é feita por identidade: ele retorna `true` apenas se ambos os objetos forem exatamente o mesmo valor. Comparar objetos diferentes retorna `false`, mesmo que tenham propriedades idênticas. Não existe uma operação de comparação “profunda” embutida no JavaScript que compare objetos pelo conteúdo, mas é possível escrevê-la você mesmo (um dos [exercícios](data#exercise_deep_compare) ao final deste capítulo).
 
-## The lycanthrope's log
+## O diário do licantropo
 
-{{index "weresquirrel example", lycanthropy, "addEntry function"}}
+{{index "weresquirrel example", licantropia, "addEntry function"}}
 
-Jacques starts up his JavaScript interpreter and sets up the environment he needs to keep his ((journal)):
+Jacques abre seu interpretador JavaScript e prepara o ambiente de que precisa para manter seu ((diário)):
 
 ```{includeCode: true}
 let journal = [];
@@ -335,9 +335,9 @@ function addEntry(events, squirrel) {
 
 {{index [braces, object], "{} (object)", [property, definition]}}
 
-Note that the object added to the journal looks a little odd. Instead of declaring properties like `events: events`, it just gives a property name: `events`. This is shorthand that means the same thing—if a property name in brace notation isn't followed by a value, its value is taken from the binding with the same name.
+Note que o objeto adicionado ao diário parece um pouco estranho. Em vez de declarar propriedades como `events: events`, ele apenas fornece o nome da propriedade: `events`. Isso é uma forma abreviada que significa a mesma coisa—se um nome de propriedade na notação com chaves não for seguido de um valor, seu valor é obtido do vínculo com o mesmo nome.
 
-Every evening at 10 p.m.—or sometimes the next morning, after climbing down from the top shelf of his bookcase—Jacques records the day:
+Todas as noites às 22h—ou às vezes na manhã seguinte, depois de descer do topo da estante—Jacques registra o dia:
 
 ```
 addEntry(["work", "touched tree", "pizza", "running",
@@ -348,21 +348,21 @@ addEntry(["weekend", "cycling", "break", "peanuts",
           "beer"], true);
 ```
 
-Once he has enough data points, he intends to use statistics to find out which of these events may be related to the squirrelifications.
+Quando tiver dados suficientes, ele pretende usar estatística para descobrir quais desses eventos podem estar relacionados às transformações em esquilo.
 
 {{index correlation}}
 
-_Correlation_ is a measure of ((dependence)) between statistical variables. A statistical variable is not quite the same as a programming variable. In statistics you typically have a set of _measurements_, and each variable is measured for every measurement. Correlation between variables is usually expressed as a value that ranges from -1 to 1. Zero correlation means the variables are not related. A correlation of 1 indicates that the two are perfectly related—if you know one, you also know the other. Negative 1 also means that the variables are perfectly related but are opposites—when one is true, the other is false.
+_Correlação_ é uma medida de ((dependência)) entre variáveis estatísticas. Uma variável estatística não é exatamente a mesma coisa que uma variável de programação. Em estatística, você geralmente tem um conjunto de _medições_, e cada variável é medida para cada medição. A correlação entre variáveis costuma ser expressa como um valor que varia de -1 a 1. Correlação zero significa que as variáveis não estão relacionadas. Uma correlação de 1 indica que as duas estão perfeitamente relacionadas—se você conhece uma, também conhece a outra. -1 também significa que as variáveis estão perfeitamente relacionadas, mas são opostas—quando uma é verdadeira, a outra é falsa.
 
 {{index "phi coefficient"}}
 
-To compute the measure of correlation between two Boolean variables, we can use the _phi coefficient_ (_ϕ_). This is a formula whose input is a ((frequency table)) containing the number of times the different combinations of the variables were observed. The output of the formula is a number between -1 and 1 that describes the correlation.
+Para calcular a medida de correlação entre duas variáveis booleanas, podemos usar o _coeficiente phi_ (_ϕ_). Essa é uma fórmula cuja entrada é uma ((tabela de frequência)) contendo o número de vezes que diferentes combinações das variáveis foram observadas. A saída da fórmula é um número entre -1 e 1 que descreve a correlação.
 
-We could take the event of eating ((pizza)) and put that in a frequency table like this, where each number indicates the number of times that combination occurred in our measurements.
+Podemos pegar o evento de comer ((pizza)) e colocá-lo em uma tabela de frequência como esta, onde cada número indica quantas vezes aquela combinação ocorreu em nossas medições.
 
-{{figure {url: "img/pizza-squirrel.svg", alt: "A two-by-two table showing the pizza variable on the horizontal, and the squirrel variable on the vertical axis. Each cell show how many time that combination occurred. In 76 cases, neither happened. In 9 cases, only pizza was true. In 4 cases only squirrel was true. And in one case both occurred.", width: "7cm"}}}
+{{figure {url: "img/pizza-squirrel.svg", alt: "Uma tabela 2x2 mostrando a variável pizza no eixo horizontal e a variável esquilo no eixo vertical. Cada célula mostra quantas vezes aquela combinação ocorreu. Em 76 casos, nenhum ocorreu. Em 9 casos, apenas pizza foi verdadeiro. Em 4 casos apenas esquilo foi verdadeiro. E em um caso ambos ocorreram.", width: "7cm"}}}
 
-If we call that table _n_, we can compute _ϕ_ using the following formula:
+Se chamarmos essa tabela de _n_, podemos calcular _ϕ_ usando a seguinte fórmula:
 
 {{if html
 
@@ -376,27 +376,27 @@ if}}
 
 if}}
 
-(If at this point you're putting the book down to focus on a terrible flashback to 10th grade math class—hold on! I do not intend to torture you with endless pages of cryptic notation—it's just this one formula for now. And even with this one, all we do is turn it into JavaScript.)
+(Se neste ponto você está fechando o livro por causa de um terrível flashback das aulas de matemática—calma! Não pretendo torturá-lo com páginas intermináveis de notação críptica—é só essa fórmula por enquanto. E mesmo assim, tudo o que fazemos é traduzi-la para JavaScript.)
 
-The notation [_n_~01~]{if html}[[$n_{01}$]{latex}]{if tex} indicates the number of measurements where the first variable (squirrelness) is false (0) and the second variable (pizza) is true (1). In the pizza table, [_n_~01~]{if html}[[$n_{01}$]{latex}]{if tex} is 9.
+A notação [_n_~01~]{if html}[[$n_{01}$]{latex}]{if tex} indica o número de medições em que a primeira variável (estado de esquilo) é falsa (0) e a segunda variável (pizza) é verdadeira (1). Na tabela da pizza, [_n_~01~]{if html}[[$n_{01}$]{latex}]{if tex} é 9.
 
-The value [_n_~1•~]{if html}[[$n_{1\bullet}$]{latex}]{if tex} refers to the sum of all measurements where the first variable is true, which is 5 in the example table. Likewise, [_n_~•0~]{if html}[[$n_{\bullet0}$]{latex}]{if tex} refers to the sum of the measurements where the second variable is false.
+O valor [_n_~1•~]{if html}[[$n_{1\bullet}$]{latex}]{if tex} refere-se à soma de todas as medições em que a primeira variável é verdadeira, que é 5 na tabela de exemplo. Da mesma forma, [_n_~•0~]{if html}[[$n_{\bullet0}$]{latex}]{if tex} refere-se à soma das medições em que a segunda variável é falsa.
 
 {{index correlation, "phi coefficient"}}
 
-So for the pizza table, the part above the division line (the dividend) would be 1×76−4×9 = 40, and the part below it (the divisor) would be the square root of 5×85×10×80, or [√340,000]{if html}[[$\sqrt{340,000}$]{latex}]{if tex}. This comes out to _ϕ_ ≈ 0.069, which is tiny. Eating ((pizza)) does not appear to have influence on the transformations.
+Então, para a tabela da pizza, a parte acima da linha de divisão (o numerador) seria 1×76−4×9 = 40, e a parte abaixo (o denominador) seria a raiz quadrada de 5×85×10×80, ou [√340,000]{if html}[[$\sqrt{340,000}$]{latex}]{if tex}. Isso resulta em _ϕ_ ≈ 0,069, que é muito pequeno. Comer ((pizza)) não parece ter influência nas transformações.
 
-## Computing correlation
+## Calculando correlação
 
 {{index [array, "as table"], [nesting, "of arrays"]}}
 
-We can represent a two-by-two ((table)) in JavaScript with a four-element array (`[76, 9, 4, 1]`). We could also use other representations, such as an array containing two two-element arrays (`[[76, 9], [4, 1]]`) or an object with property names like `"11"` and `"01"`, but the flat array is simple and makes the expressions that access the table pleasantly short. We'll interpret the indices to the array as two-((bit)) ((binary number))s, where the leftmost (most significant) digit refers to the squirrel variable and the rightmost (least significant) digit refers to the event variable. For example, the binary number `10` refers to the case where Jacques did turn into a squirrel, but the event (say, "pizza") didn't occur. This happened four times. And since binary `10` is 2 in decimal notation, we will store this number at index 2 of the array.
+Podemos representar uma ((tabela)) 2x2 em JavaScript com um array de quatro elementos (`[76, 9, 4, 1]`). Também poderíamos usar outras representações, como um array contendo dois arrays de dois elementos (`[[76, 9], [4, 1]]`) ou um objeto com nomes de propriedades como `"11"` e `"01"`, mas o array plano é simples e torna as expressões de acesso agradavelmente curtas. Interpretaremos os índices do array como números ((binários)) de dois ((bits)), onde o dígito mais à esquerda (mais significativo) se refere à variável esquilo e o da direita (menos significativo) se refere ao evento. Por exemplo, o número binário `10` refere-se ao caso em que Jacques se transformou em esquilo, mas o evento (digamos, "pizza") não ocorreu. Isso aconteceu quatro vezes. E como `10` em binário é 2 em decimal, armazenamos esse número no índice 2 do array.
 
 {{index "phi coefficient", "phi function"}}
 
 {{id phi_function}}
 
-This is the function that computes the _ϕ_ coefficient from such an array:
+Esta é a função que calcula o coeficiente _ϕ_ a partir desse tipo de array:
 
 ```{includeCode: strip_log, test: clip}
 function phi(table) {
@@ -413,15 +413,15 @@ console.log(phi([76, 9, 4, 1]));
 
 {{index "square root", "Math.sqrt function"}}
 
-This is a direct translation of the _ϕ_ formula into JavaScript. `Math.sqrt` is the square root function, as provided by the `Math` object in a standard JavaScript environment. We have to add two fields from the table to get fields like [n~1•~]{if html}[[$n_{1\bullet}$]{latex}]{if tex} because the sums of rows or columns are not stored directly in our data structure.
+Esta é uma tradução direta da fórmula de _ϕ_ para JavaScript. `Math.sqrt` é a função de raiz quadrada, fornecida pelo objeto `Math` em um ambiente JavaScript padrão. Precisamos somar dois campos da tabela para obter valores como [n~1•~]{if html}[[$n_{1\bullet}$]{latex}]{if tex}, porque as somas de linhas ou colunas não são armazenadas diretamente em nossa estrutura de dados.
 
 {{index "JOURNAL dataset"}}
 
-Jacques keeps his journal for three months. The resulting ((dataset)) is available in the [coding sandbox](https://eloquentjavascript.net/code#4) for this chapter[ ([_https://eloquentjavascript.net/code#4_](https://eloquentjavascript.net/code#4))]{if book}, where it is stored in the `JOURNAL` binding, and in a downloadable [file](https://eloquentjavascript.net/code/journal.js).
+Jacques mantém seu diário por três meses. O ((conjunto de dados)) resultante está disponível no [sandbox de código](https://eloquentjavascript.net/code#4) deste capítulo[ ([_https://eloquentjavascript.net/code#4_](https://eloquentjavascript.net/code#4))]{if book}, onde está armazenado no vínculo `JOURNAL`, e também em um [arquivo](https://eloquentjavascript.net/code/journal.js) para download.
 
 {{index "tableFor function"}}
 
-To extract a two-by-two ((table)) for a specific event from the journal, we must loop over all the entries and tally how many times the event occurs in relation to squirrel transformations:
+Para extrair uma ((tabela)) 2x2 para um evento específico a partir do diário, precisamos percorrer todas as entradas e contar quantas vezes o evento ocorre em relação às transformações:
 
 ```{includeCode: strip_log}
 function tableFor(event, journal) {
@@ -441,32 +441,32 @@ console.log(tableFor("pizza", JOURNAL));
 
 {{index [array, searching], "includes method"}}
 
-Arrays have an `includes` method that checks whether a given value exists in the array. The function uses that to determine whether the event name it is interested in is part of the event list for a given day.
+Arrays têm um método `includes` que verifica se um determinado valor existe no array. A função usa isso para determinar se o nome do evento de interesse faz parte da lista de eventos de um determinado dia.
 
 {{index [array, indexing]}}
 
-The body of the loop in `tableFor` figures out which box in the table each journal entry falls into by checking whether the entry contains the specific event it's interested in and whether the event happens alongside a squirrel incident. The loop then adds one to the correct box in the table.
+O corpo do loop em `tableFor` determina em qual célula da tabela cada entrada do diário se encaixa, verificando se a entrada contém o evento específico e se esse evento ocorre junto com um incidente de esquilo. O loop então adiciona um à célula correta da tabela.
 
-We now have the tools we need to compute individual ((correlation))s. The only step remaining is to find a correlation for every type of event that was recorded and see whether anything stands out.
+Agora temos as ferramentas necessárias para calcular ((correlação))s individuais. O único passo restante é encontrar uma correlação para cada tipo de evento registrado e ver se algo se destaca.
 
 {{id for_of_loop}}
 
-## Array loops
+## Loops com array
 
 {{index "for loop", loop, [array, iteration]}}
 
-In the `tableFor` function, there's a loop like this:
+Na função `tableFor`, há um loop assim:
 
 ```
 for (let i = 0; i < JOURNAL.length; i++) {
   let entry = JOURNAL[i];
-  // Do something with entry
+  // Fazer algo com entry
 }
 ```
 
-This kind of loop is common in classical JavaScript—going over arrays one element at a time is something that comes up a lot, and to do that you'd run a counter over the length of the array and pick out each element in turn.
+Esse tipo de loop é comum no JavaScript clássico—percorrer arrays elemento por elemento é algo frequente, e para isso você usa um contador ao longo do tamanho do array e pega cada elemento em sequência.
 
-There is a simpler way to write such loops in modern JavaScript:
+Há uma maneira mais simples de escrever esses loops no JavaScript moderno:
 
 ```
 for (let entry of JOURNAL) {
@@ -476,15 +476,15 @@ for (let entry of JOURNAL) {
 
 {{index "for/of loop"}}
 
-When a `for` loop uses the word `of` after its variable definition, it will loop over the elements of the value given after `of`. This works not only for arrays but also for strings and some other data structures. We'll discuss _how_ it works in [Chapter ?](object).
+Quando um `for` usa a palavra `of` após a definição da variável, ele percorre os elementos do valor fornecido após `of`. Isso funciona não apenas para arrays, mas também para strings e algumas outras estruturas de dados. Discutiremos _como_ isso funciona no [Capítulo ?](object).
 
 {{id analysis}}
 
-## The final analysis
+## A análise final
 
 {{index journal, "weresquirrel example", "journalEvents function"}}
 
-We need to compute a correlation for every type of event that occurs in the dataset. To do that, we first need to _find_ every type of event.
+Precisamos calcular uma correlação para cada tipo de evento que ocorre no conjunto de dados. Para isso, primeiro precisamos _encontrar_ todos os tipos de evento.
 
 {{index "includes method", "push method"}}
 
@@ -505,9 +505,9 @@ console.log(journalEvents(JOURNAL));
 // → ["carrot", "exercise", "weekend", "bread", …]
 ```
 
-By adding any event names that aren't already in it to the `events` array, the function collects every type of event.
+Ao adicionar ao array `events` quaisquer nomes de eventos que ainda não estejam nele, a função coleta todos os tipos de evento.
 
-Using that function, we can see all the ((correlation))s:
+Usando essa função, podemos ver todas as ((correlações)):
 
 ```{test: no}
 for (let event of journalEvents(JOURNAL)) {
@@ -518,10 +518,10 @@ for (let event of journalEvents(JOURNAL)) {
 // → weekend:  0.1371988681
 // → bread:   -0.0757554019
 // → pudding: -0.0648203724
-// And so on...
+// E assim por diante...
 ```
 
-Most correlations seem to lie close to zero. Eating carrots, bread, or pudding apparently does not trigger squirrel-lycanthropy. The transformations _do_ seem to occur somewhat more often on weekends. Let's filter the results to show only correlations greater than 0.1 or less than -0.1:
+A maioria das correlações parece próxima de zero. Comer cenoura, pão ou pudim aparentemente não desencadeia a licantropia esquiloide. As transformações _parecem_ ocorrer com um pouco mais de frequência nos fins de semana. Vamos filtrar os resultados para mostrar apenas correlações maiores que 0,1 ou menores que -0,1:
 
 ```{test: no, startCode: true}
 for (let event of journalEvents(JOURNAL)) {
@@ -539,9 +539,9 @@ for (let event of journalEvents(JOURNAL)) {
 // → peanuts:        0.5902679812
 ```
 
-Aha! There are two factors with a ((correlation)) clearly stronger than the others. Eating ((peanuts)) has a strong positive effect on the chance of turning into a squirrel, whereas brushing teeth has a significant negative effect.
+Aha! Existem dois fatores com uma ((correlação)) claramente mais forte que os outros. Comer ((amendoim)) tem um forte efeito positivo na chance de se transformar em esquilo, enquanto escovar os dentes tem um efeito negativo significativo.
 
-Interesting. Let's try something.
+Interessante. Vamos tentar algo.
 
 ```
 for (let entry of JOURNAL) {
@@ -554,23 +554,23 @@ console.log(phi(tableFor("peanut teeth", JOURNAL)));
 // → 1
 ```
 
-That's a strong result. The phenomenon occurs precisely when Jacques eats ((peanuts)) and fails to brush his teeth. If only he weren't such a slob about dental hygiene, he'd never even have noticed his affliction.
+Esse é um resultado forte. O fenômeno ocorre exatamente quando Jacques come ((amendoim)) e não escova os dentes. Se ele não fosse tão relaxado com a higiene bucal, talvez nunca tivesse percebido sua condição.
 
-Knowing this, Jacques stops eating peanuts altogether and finds that his transformations stop.
+Sabendo disso, Jacques para completamente de comer amendoim e descobre que suas transformações cessam.
 
 {{index "weresquirrel example"}}
 
-But it takes only a few months for him to notice that something is missing from this entirely human way of living. Without his feral adventures, Jacques hardly feels alive at all. He decides he'd rather be a full-time wild animal. After building a beautiful little tree house in the forest and equipping it with a peanut butter dispenser and a ten-year supply of peanut butter, he changes form one last time, and lives the short and energetic life of a squirrel.
+Mas leva apenas alguns meses para ele perceber que algo está faltando nesse modo de vida totalmente humano. Sem suas aventuras selvagens, Jacques mal se sente vivo. Ele decide que prefere ser um animal selvagem em tempo integral. Depois de construir uma bela casinha na árvore na floresta e equipá-la com um dispensador de manteiga de amendoim e um suprimento para dez anos, ele se transforma uma última vez e vive a curta e energética vida de um esquilo.
 
-## Further arrayology
+## Mais sobre arrays
 
 {{index [array, methods], [method, array]}}
 
-Before finishing the chapter, I want to introduce you to a few more object-related concepts. I'll start with some generally useful array methods.
+Antes de terminar o capítulo, quero apresentar mais alguns conceitos relacionados a objetos. Começarei com alguns métodos de array úteis.
 
 {{index "push method", "pop method", "shift method", "unshift method"}}
 
-We saw `push` and `pop`, which add and remove elements at the end of an array, [earlier](data#array_methods) in this chapter. The corresponding methods for adding and removing things at the start of an array are called `unshift` and `shift`.
+Já vimos `push` e `pop`, que adicionam e removem elementos no final de um array, [anteriormente](data#array_methods) neste capítulo. Os métodos correspondentes para adicionar e remover elementos no início do array são chamados `unshift` e `shift`.
 
 ```
 let todoList = [];
@@ -587,11 +587,11 @@ function rememberUrgently(task) {
 
 {{index "task management example"}}
 
-This program manages a queue of tasks. You add tasks to the end of the queue by calling `remember("groceries")`, and when you're ready to do something, you call `getTask()` to get (and remove) the front item from the queue. The `rememberUrgently` function also adds a task but adds it to the front instead of the back of the queue.
+Este programa gerencia uma fila de tarefas. Você adiciona tarefas ao final da fila chamando `remember("groceries")`, e quando estiver pronto para fazer algo, chama `getTask()` para obter (e remover) o item da frente da fila. A função `rememberUrgently` também adiciona uma tarefa, mas a coloca no início da fila em vez do final.
 
 {{index [array, searching], "indexOf method", "lastIndexOf method"}}
 
-To search for a specific value, arrays provide an `indexOf` method. The method searches through the array from the start to the end and returns the index at which the requested value was found—or -1 if it wasn't found. To search from the end instead of the start, there's a similar method called `lastIndexOf`:
+Para procurar um valor específico, arrays fornecem o método `indexOf`. O método percorre o array do início ao fim e retorna o índice onde o valor foi encontrado—ou -1 se não foi encontrado. Para procurar a partir do final, existe um método semelhante chamado `lastIndexOf`:
 
 ```
 console.log([1, 2, 3, 2, 1].indexOf(2));
@@ -600,11 +600,11 @@ console.log([1, 2, 3, 2, 1].lastIndexOf(2));
 // → 3
 ```
 
-Both `indexOf` and `lastIndexOf` take an optional second argument that indicates where to start searching.
+Ambos `indexOf` e `lastIndexOf` aceitam um segundo argumento opcional que indica onde começar a busca.
 
 {{index "slice method", [array, indexing]}}
 
-Another fundamental array method is `slice`, which takes start and end indices and returns an array that has only the elements between them. The start index is inclusive and the end index is exclusive.
+Outro método fundamental de array é `slice`, que recebe índices de início e fim e retorna um array contendo apenas os elementos entre eles. O índice inicial é inclusivo e o final é exclusivo.
 
 ```
 console.log([0, 1, 2, 3, 4].slice(2, 4));
@@ -615,13 +615,13 @@ console.log([0, 1, 2, 3, 4].slice(2));
 
 {{index [string, indexing]}}
 
-When the end index is not given, `slice` will take all of the elements after the start index. You can also omit the start index to copy the entire array.
+Quando o índice final não é fornecido, `slice` pega todos os elementos após o índice inicial. Você também pode omitir o índice inicial para copiar o array inteiro.
 
 {{index concatenation, "concat method"}}
 
-The `concat` method can be used to append arrays together to create a new array, similar to what the `+` operator does for strings.
+O método `concat` pode ser usado para unir arrays e criar um novo array, semelhante ao que o operador `+` faz com strings.
 
-The following example shows both `concat` and `slice` in action. It takes an array and an index and returns a new array that is a copy of the original array with the element at the given index removed:
+O exemplo a seguir mostra `concat` e `slice` em ação. Ele recebe um array e um índice e retorna um novo array que é uma cópia do original sem o elemento na posição indicada:
 
 ```
 function remove(array, index) {
@@ -632,13 +632,13 @@ console.log(remove(["a", "b", "c", "d", "e"], 2));
 // → ["a", "b", "d", "e"]
 ```
 
-If you pass `concat` an argument that is not an array, that value will be added to the new array as if it were a one-element array.
+Se você passar para `concat` um argumento que não é um array, esse valor será adicionado ao novo array como se fosse um array de um único elemento.
 
-## Strings and their properties
+## Strings e suas propriedades
 
 {{index [string, properties]}}
 
-We can read properties like `length` and `toUpperCase` from string values. But if we try to add a new property, it doesn't stick.
+Podemos ler propriedades como `length` e `toUpperCase` de valores string. Mas se tentarmos adicionar uma nova propriedade, ela não será mantida.
 
 ```
 let kim = "Kim";
@@ -647,11 +647,11 @@ console.log(kim.age);
 // → undefined
 ```
 
-Values of type string, number, and Boolean are not objects, and though the language doesn't complain if you try to set new properties on them, it doesn't actually store those properties. As mentioned earlier, such values are immutable and cannot be changed.
+Valores do tipo string, number e Boolean não são objetos e, embora a linguagem não reclame se você tentar definir novas propriedades neles, ela não armazena essas propriedades. Como mencionado anteriormente, esses valores são imutáveis e não podem ser alterados.
 
 {{index [string, methods], "slice method", "indexOf method", [string, searching]}}
 
-But these types do have built-in properties. Every string value has a number of methods. Some very useful ones are `slice` and `indexOf`, which resemble the array methods of the same name:
+Mas esses tipos possuem propriedades internas. Toda string tem vários métodos. Alguns muito úteis são `slice` e `indexOf`, que se parecem com os métodos de array de mesmo nome:
 
 ```
 console.log("coconuts".slice(4, 7));
@@ -660,7 +660,7 @@ console.log("coconut".indexOf("u"));
 // → 5
 ```
 
-One difference is that a string's `indexOf` can search for a string containing more than one character, whereas the corresponding array method looks only for a single element:
+Uma diferença é que o `indexOf` de string pode buscar por uma string com mais de um caractere, enquanto o método equivalente de array procura apenas um elemento único:
 
 ```
 console.log("one two three".indexOf("ee"));
@@ -669,7 +669,7 @@ console.log("one two three".indexOf("ee"));
 
 {{index [whitespace, trimming], "trim method"}}
 
-The `trim` method removes whitespace (spaces, newlines, tabs, and similar characters) from the start and end of a string:
+O método `trim` remove espaços em branco (espaços, quebras de linha, tabs e caracteres semelhantes) do início e do fim de uma string:
 
 ```
 console.log("  okay \n ".trim());
@@ -678,7 +678,7 @@ console.log("  okay \n ".trim());
 
 {{id padStart}}
 
-The `zeroPad` function from the [previous chapter](functions) also exists as a method. It is called `padStart` and takes the desired length and padding character as arguments:
+A função `zeroPad` do [capítulo anterior](functions) também existe como método. Ela se chama `padStart` e recebe o tamanho desejado e o caractere de preenchimento como argumentos:
 
 ```
 console.log(String(6).padStart(3, "0"));
@@ -689,7 +689,7 @@ console.log(String(6).padStart(3, "0"));
 
 {{index "split method"}}
 
-You can split a string on every occurrence of another string with `split` and join it again with `join`:
+Você pode dividir uma string em cada ocorrência de outra string com `split` e juntá-la novamente com `join`:
 
 ```
 let sentence = "Secretarybirds specialize in stomping";
@@ -702,7 +702,7 @@ console.log(words.join(". "));
 
 {{index "repeat method"}}
 
-A string can be repeated with the `repeat` method, which creates a new string containing multiple copies of the original string, glued together:
+Uma string pode ser repetida com o método `repeat`, que cria uma nova string contendo várias cópias da original concatenadas:
 
 ```
 console.log("LA".repeat(3));
@@ -711,7 +711,7 @@ console.log("LA".repeat(3));
 
 {{index ["length property", "for string"], [string, indexing]}}
 
-We have already seen the string type's `length` property. Accessing the individual characters in a string looks like accessing array elements (with a complication that we'll discuss in [Chapter ?](higher_order#code_units)).
+Já vimos a propriedade `length` de strings. Acessar caracteres individuais em uma string é parecido com acessar elementos de um array (com uma complicação que veremos no [Capítulo ?](higher_order#code_units)).
 
 ```
 let string = "abc";
@@ -723,11 +723,11 @@ console.log(string[1]);
 
 {{id rest_parameters}}
 
-## Rest parameters
+## Parâmetros rest
 
 {{index "Math.max function", "period character", "max example", spread, [array, "of rest arguments"]}}
 
-It can be useful for a function to accept any number of ((argument))s. For example, `Math.max` computes the maximum of _all_ the arguments it is given. To write such a function, you put three dots before the function's last ((parameter)), like this:
+Pode ser útil que uma função aceite qualquer quantidade de ((argumento))s. Por exemplo, `Math.max` calcula o maior entre _todos_ os argumentos recebidos. Para escrever uma função assim, você coloca três pontos antes do último ((parâmetro)) da função, assim:
 
 ```{includeCode: strip_log}
 function max(...numbers) {
@@ -741,11 +741,11 @@ console.log(max(4, 1, 9, -2));
 // → 9
 ```
 
-When such a function is called, the _((rest parameter))_ is bound to an array containing all further arguments. If there are other parameters before it, their values aren't part of that array. When, as in `max`, it is the only parameter, it will hold all arguments.
+Quando essa função é chamada, o _((parâmetro rest))_ é associado a um array contendo todos os argumentos restantes. Se houver outros parâmetros antes dele, seus valores não fazem parte desse array. Quando, como em `max`, ele é o único parâmetro, ele conterá todos os argumentos.
 
 {{index [function, application]}}
 
-You can use a similar three-dot notation to _call_ a function with an array of arguments.
+Você pode usar uma notação semelhante de três pontos para _chamar_ uma função com um array de argumentos.
 
 ```
 let numbers = [5, 1, 7];
@@ -753,11 +753,11 @@ console.log(max(...numbers));
 // → 7
 ```
 
-This "((spread))s" out the array into the function call, passing its elements as separate arguments. It is possible to include an array like that along with other arguments, as in `max(9, ...numbers, 2)`.
+Isso “((espalha))” o array na chamada da função, passando seus elementos como argumentos separados. Também é possível incluir esse array junto com outros argumentos, como em `max(9, ...numbers, 2)`.
 
 {{index "[] (array)"}}
 
-Square bracket array notation similarly allows the triple-dot operator to spread another array into the new array:
+A notação de array com colchetes também permite usar o operador de três pontos para espalhar outro array dentro de um novo array:
 
 ```
 let words = ["never", "fully"];
@@ -767,7 +767,7 @@ console.log(["will", ...words, "understand"]);
 
 {{index "{} (object)"}}
 
-This works even in curly brace objects, where it adds all properties from another object. If a property is added multiple times, the last value to be added wins:
+Isso funciona até mesmo em objetos com chaves, onde adiciona todas as propriedades de outro objeto. Se uma propriedade for adicionada várias vezes, o último valor prevalece:
 
 ```
 let coordinates = {x: 10, y: 0};
@@ -775,29 +775,29 @@ console.log({...coordinates, y: 5, z: 1});
 // → {x: 10, y: 5, z: 1}
 ```
 
-## The Math object
+## O objeto Math
 
 {{index "Math object", "Math.min function", "Math.max function", "Math.sqrt function", minimum, maximum, "square root"}}
 
-As we've seen, `Math` is a grab bag of number-related utility functions such as `Math.max` (maximum), `Math.min` (minimum), and `Math.sqrt` (square root).
+Como vimos, `Math` é um conjunto de funções utilitárias relacionadas a números, como `Math.max` (máximo), `Math.min` (mínimo) e `Math.sqrt` (raiz quadrada).
 
 {{index namespace, [object, property]}}
 
 {{id namespace_pollution}}
 
-The `Math` object is used as a container to group a bunch of related functionality. There is only one `Math` object, and it is almost never useful as a value. Rather, it provides a _namespace_ so that all these functions and values do not have to be global bindings.
+O objeto `Math` é usado como um contêiner para agrupar várias funcionalidades relacionadas. Existe apenas um objeto `Math`, e raramente ele é útil como valor. Em vez disso, ele fornece um _namespace_ para que todas essas funções e valores não precisem ser vínculos globais.
 
 {{index [binding, naming]}}
 
-Having too many global bindings "pollutes" the namespace. The more names have been taken, the more likely you are to accidentally overwrite the value of some existing binding. For example, it's not unlikely you'll want to name something `max` in one of your programs. Since JavaScript's built-in `max` function is tucked safely inside the `Math` object, you don't have to worry about overwriting it.
+Ter muitos vínculos globais “polui” o namespace. Quanto mais nomes já estiverem em uso, maior a chance de você sobrescrever acidentalmente o valor de algum vínculo existente. Por exemplo, não é improvável que você queira nomear algo como `max` em um de seus programas. Como a função `max` do JavaScript está protegida dentro do objeto `Math`, você não precisa se preocupar em sobrescrevê-la.
 
 {{index "let keyword", "const keyword"}}
 
-Many languages will stop you, or at least warn you, when you are defining a binding with a name that is already taken. JavaScript does this for bindings you declared with `let` or `const` but—perversely—not for standard bindings nor for bindings declared with `var` or `function`.
+Muitas linguagens impedem você, ou pelo menos avisam, quando você define um vínculo com um nome já utilizado. JavaScript faz isso para vínculos declarados com `let` ou `const`, mas—de forma curiosa—não para vínculos padrão nem para aqueles declarados com `var` ou `function`.
 
 {{index "Math.cos function", "Math.sin function", "Math.tan function", "Math.acos function", "Math.asin function", "Math.atan function", "Math.PI constant", cosine, sine, tangent, "PI constant", pi}}
 
-Back to the `Math` object. If you need to do ((trigonometry)), `Math` can help. It contains `cos` (cosine), `sin` (sine), and `tan` (tangent), as well as their inverse functions, `acos`, `asin`, and `atan`, respectively. The number π (pi)—or at least the closest approximation that fits in a JavaScript number—is available as `Math.PI`. There is an old programming tradition of writing the names of ((constant)) values in all caps.
+Voltando ao objeto `Math`. Se você precisa fazer ((trigonometria)), ele pode ajudar. Ele contém `cos` (cosseno), `sin` (seno) e `tan` (tangente), bem como suas funções inversas, `acos`, `asin` e `atan`. O número π (pi)—ou pelo menos a melhor aproximação que cabe em um número JavaScript—está disponível como `Math.PI`. Existe uma antiga tradição na programação de escrever nomes de valores ((constantes)) em letras maiúsculas.
 
 ```{test: no}
 function randomPointOnCircle(radius) {
@@ -809,11 +809,11 @@ console.log(randomPointOnCircle(2));
 // → {x: 0.3667, y: 1.966}
 ```
 
-If you're not familiar with sines and cosines, don't worry. I'll explain them when they are used in [Chapter ?](dom#sin_cos).
+Se você não estiver familiarizado com seno e cosseno, não se preocupe. Vou explicá-los quando forem usados no [Capítulo ?](dom#sin_cos).
 
 {{index "Math.random function", "random number"}}
 
-The previous example used `Math.random`. This is a function that returns a new pseudorandom number between 0 (inclusive) and 1 (exclusive) every time you call it:
+O exemplo anterior usou `Math.random`. Esta é uma função que retorna um novo número pseudoaleatório entre 0 (inclusivo) e 1 (exclusivo) toda vez que é chamada:
 
 ```{test: no}
 console.log(Math.random());
@@ -826,28 +826,28 @@ console.log(Math.random());
 
 {{index "pseudorandom number", "random number"}}
 
-Though computers are deterministic machines—they always react the same way if given the same input—it is possible to have them produce numbers that appear random. To do that, the machine keeps some hidden value, and whenever you ask for a new random number, it performs complicated computations on this hidden value to create a new value. It stores a new value and returns some number derived from it. That way, it can produce ever new, hard-to-predict numbers in a way that _seems_ random.
+Embora computadores sejam máquinas determinísticas—sempre reagem da mesma forma à mesma entrada—é possível fazê-los produzir números que parecem aleatórios. Para isso, a máquina mantém um valor oculto e, sempre que você solicita um novo número aleatório, ela realiza cálculos complexos sobre esse valor para gerar um novo. Ela armazena esse novo valor e retorna um número derivado dele. Assim, consegue produzir números sempre novos e difíceis de prever, de uma forma que _parece_ aleatória.
 
 {{index rounding, "Math.floor function"}}
 
-If we want a whole random number instead of a fractional one, we can use `Math.floor` (which rounds down to the nearest whole number) on the result of `Math.random`:
+Se quisermos um número inteiro aleatório em vez de um fracionário, podemos usar `Math.floor` (que arredonda para baixo) no resultado de `Math.random`:
 
 ```{test: no}
 console.log(Math.floor(Math.random() * 10));
 // → 2
 ```
 
-Multiplying the random number by 10 gives us a number greater than or equal to 0 and below 10. Since `Math.floor` rounds down, this expression will produce, with equal chance, any number from 0 through 9.
+Multiplicar o número aleatório por 10 nos dá um número maior ou igual a 0 e menor que 10. Como `Math.floor` arredonda para baixo, essa expressão produzirá, com igual probabilidade, qualquer número de 0 a 9.
 
 {{index "Math.ceil function", "Math.round function", "Math.abs function", "absolute value"}}
 
-There are also the functions `Math.ceil` (for "ceiling", which rounds up to a whole number), `Math.round` (to the nearest whole number), and `Math.abs`, which takes the absolute value of a number, meaning it negates negative values but leaves positive ones as they are.
+Existem também as funções `Math.ceil` (que arredonda para cima), `Math.round` (para o inteiro mais próximo) e `Math.abs`, que retorna o valor absoluto de um número, ou seja, transforma negativos em positivos e mantém positivos como estão.
 
-## Destructuring
+## Desestruturação
 
 {{index "phi function"}}
 
-Let's return to the `phi` function for a moment.
+Vamos voltar à função `phi` por um momento.
 
 ```{test: wrap}
 function phi(table) {
@@ -861,7 +861,7 @@ function phi(table) {
 
 {{index "destructuring binding", parameter}}
 
-One reason this function is awkward to read is that we have a binding pointing at our array, but we'd much prefer to have bindings for the _elements_ of the array—that is, `let n00 = table[0]` and so on. Fortunately, there is a succinct way to do this in JavaScript:
+Um dos motivos pelos quais essa função é difícil de ler é que temos um vínculo apontando para nosso array, mas preferiríamos ter vínculos para os _elementos_ do array—isto é, `let n00 = table[0]` e assim por diante. Felizmente, há uma maneira concisa de fazer isso em JavaScript:
 
 ```
 function phi([n00, n01, n10, n11]) {
@@ -873,11 +873,11 @@ function phi([n00, n01, n10, n11]) {
 
 {{index "let keyword", "var keyword", "const keyword", [binding, destructuring]}}
 
-This also works for bindings created with `let`, `var`, or `const`. If you know that the value you are binding is an array, you can use ((square brackets)) to "look inside" of the value, binding its contents.
+Isso também funciona para vínculos criados com `let`, `var` ou `const`. Se você sabe que o valor que está sendo atribuído é um array, pode usar ((colchetes)) para “olhar dentro” dele e associar seu conteúdo.
 
 {{index [object, property], [braces, object]}}
 
-A similar trick works for objects, using braces instead of square brackets.
+Um truque semelhante funciona para objetos, usando chaves em vez de colchetes.
 
 ```
 let {name} = {name: "Faraji", age: 23};
@@ -887,13 +887,13 @@ console.log(name);
 
 {{index null, undefined}}
 
-Note that if you try to destructure `null` or `undefined`, you get an error, much as you would if you directly try to access a property of those values.
+Note que, se você tentar fazer desestruturação com `null` ou `undefined`, obterá um erro, assim como aconteceria ao tentar acessar diretamente uma propriedade desses valores.
 
-## Optional property access
+## Acesso opcional a propriedades
 
 {{index "optional chaining", "period character"}}
 
-When you aren't sure whether a given value produces an object, but still want to read a property from it when it does, you can use a variant of the dot notation: `object?.property`.
+Quando você não tem certeza se um determinado valor produz um objeto, mas ainda quer ler uma propriedade dele quando possível, pode usar uma variação da notação com ponto: `object?.property`.
 
 ```
 function city(object) {
@@ -905,9 +905,9 @@ console.log(city({name: "Vera"}));
 // → undefined
 ```
 
-The expression `a?.b` means the same as `a.b` when `a` isn't null or undefined. When it is, it evaluates to `undefined`. This can be convenient when, as in the example, you aren't sure that a given property exists or when a variable might hold an undefined value.
+A expressão `a?.b` significa o mesmo que `a.b` quando `a` não é null nem undefined. Quando é, ela resulta em `undefined`. Isso pode ser útil quando, como no exemplo, você não tem certeza de que uma determinada propriedade existe ou quando uma variável pode conter um valor indefinido.
 
-A similar notation can be used with square bracket access, and even with function calls, by putting `?.` in front of the parentheses or brackets:
+Uma notação semelhante pode ser usada com acesso por colchetes e até com chamadas de função, colocando `?.` antes dos parênteses ou colchetes:
 
 ```
 console.log("string".notAMethod?.());
@@ -920,21 +920,21 @@ console.log({}.arrayProp?.[0]);
 
 {{index [array, representation], [object, representation], "data format", [memory, organization]}}
 
-Because properties grasp their value rather than contain it, objects and arrays are stored in the computer's memory as sequences of bits holding the _((address))es_—the place in memory—of their contents. An array with another array inside of it consists of (at least) one memory region for the inner array and another for the outer array, containing (among other things) a number that represents the address of the inner array.
+Como propriedades apontam para seus valores em vez de contê-los, objetos e arrays são armazenados na memória do computador como sequências de bits que guardam os _((endereços))_—os locais na memória—de seus conteúdos. Um array que contém outro array consiste (no mínimo) em uma região de memória para o array interno e outra para o externo, contendo (entre outras coisas) um número que representa o endereço do array interno.
 
-If you want to save data in a file for later or send it to another computer over the network, you have to somehow convert these tangles of memory addresses to a description that can be stored or sent. You _could_ send over your entire computer memory along with the address of the value you're interested in, I suppose, but that doesn't seem like the best approach.
+Se você quiser salvar dados em um arquivo para uso posterior ou enviá-los para outro computador pela rede, é preciso converter esses emaranhados de endereços de memória em uma descrição que possa ser armazenada ou transmitida. Você _poderia_ enviar toda a memória do computador junto com o endereço do valor de interesse, mas isso não parece uma boa abordagem.
 
 {{indexsee "JavaScript Object Notation", JSON}}
 
 {{index serialization, "World Wide Web"}}
 
-What we can do is _serialize_ the data. That means it is converted into a flat description. A popular serialization format is called _((JSON))_ (pronounced "Jason"), which stands for JavaScript Object Notation. It is widely used as a data storage and communication format on the web, even with languages other than JavaScript.
+O que podemos fazer é _serializar_ os dados. Isso significa convertê-los em uma descrição plana. Um formato popular de serialização é chamado _((JSON))_ (pronunciado “Jason”), que significa JavaScript Object Notation. Ele é amplamente usado como formato de armazenamento e comunicação de dados na web, inclusive com linguagens diferentes de JavaScript.
 
 {{index [array, notation], [object, creation], [quoting, "in JSON"], comment}}
 
-JSON looks similar to JavaScript's way of writing arrays and objects, with a few restrictions. All property names have to be surrounded by double quotes, and only simple data expressions are allowed—no function calls, bindings, or anything that involves actual computation. Comments are not allowed in JSON.
+JSON se parece com a forma de escrever arrays e objetos em JavaScript, com algumas restrições. Todos os nomes de propriedades devem estar entre aspas duplas, e apenas expressões de dados simples são permitidas—nenhuma chamada de função, vínculos ou qualquer coisa que envolva computação. Comentários não são permitidos em JSON.
 
-A journal entry might look like this when represented as JSON data:
+Uma entrada do diário pode se parecer com isto quando representada em JSON:
 
 ```{lang: "json"}
 {
@@ -945,7 +945,7 @@ A journal entry might look like this when represented as JSON data:
 
 {{index "JSON.stringify function", "JSON.parse function", serialization, deserialization, parsing}}
 
-JavaScript gives us the functions `JSON.stringify` and `JSON.parse` to convert data to and from this format. The first takes a JavaScript value and returns a JSON-encoded string. The second takes such a string and converts it to the value it encodes:
+JavaScript nos fornece as funções `JSON.stringify` e `JSON.parse` para converter dados de e para esse formato. A primeira recebe um valor JavaScript e retorna uma string codificada em JSON. A segunda recebe essa string e a converte de volta para o valor que ela representa:
 
 ```
 let string = JSON.stringify({squirrel: false,
@@ -956,23 +956,23 @@ console.log(JSON.parse(string).events);
 // → ["weekend"]
 ```
 
-## Summary
+## Resumo
 
-Objects and arrays provide ways to group several values into a single value. This allows us to put a bunch of related things in a bag and run around with the bag instead of wrapping our arms around all of the individual things and trying to hold on to them separately.
+Objetos e arrays fornecem maneiras de agrupar vários valores em um único valor. Isso nos permite colocar várias coisas relacionadas em uma “bolsa” e carregar tudo junto, em vez de tentar segurar cada coisa separadamente.
 
-Most values in JavaScript have properties, with the exceptions being `null` and `undefined`. Properties are accessed using `value.prop` or `value["prop"]`. Objects tend to use names for their properties and store more or less a fixed set of them. Arrays, on the other hand, usually contain varying amounts of conceptually identical values and use numbers (starting from 0) as the names of their properties.
+A maioria dos valores em JavaScript tem propriedades, com exceção de `null` e `undefined`. Propriedades são acessadas usando `value.prop` ou `value["prop"]`. Objetos tendem a usar nomes para suas propriedades e armazenar um conjunto mais ou menos fixo delas. Arrays, por outro lado, geralmente contêm quantidades variáveis de valores conceitualmente idênticos e usam números (a partir de 0) como nomes de suas propriedades.
 
-There _are_ some named properties in arrays, such as `length` and a number of methods. Methods are functions that live in properties and (usually) act on the value of which they are a property.
+Existem algumas propriedades nomeadas em arrays, como `length` e vários métodos. Métodos são funções que vivem em propriedades e (geralmente) atuam sobre o valor ao qual pertencem.
 
-You can iterate over arrays using a special kind of `for` loop: `for (let element of array)`.
+Você pode iterar sobre arrays usando um tipo especial de loop `for`: `for (let element of array)`.
 
-## Exercises
+## Exercícios
 
-### The sum of a range
+### A soma de um intervalo
 
 {{index "summing (exercise)"}}
 
-The [introduction](intro) of this book alluded to the following as a nice way to compute the sum of a range of numbers:
+A [introdução](intro) deste livro mencionou o seguinte como uma boa forma de calcular a soma de um intervalo de números:
 
 ```{test: no}
 console.log(sum(range(1, 10)));
@@ -980,18 +980,18 @@ console.log(sum(range(1, 10)));
 
 {{index "range function", "sum function"}}
 
-Write a `range` function that takes two arguments, `start` and `end`, and returns an array containing all the numbers from `start` up to and including `end`.
+Escreva uma função `range` que receba dois argumentos, `start` e `end`, e retorne um array contendo todos os números de `start` até `end`, inclusive.
 
-Next, write a `sum` function that takes an array of numbers and returns the sum of these numbers. Run the example program and see whether it does indeed return 55.
+Em seguida, escreva uma função `sum` que receba um array de números e retorne a soma desses números. Execute o programa de exemplo e verifique se ele realmente retorna 55.
 
 {{index "optional argument"}}
 
-As a bonus assignment, modify your `range` function to take an optional third argument that indicates the "step" value used when building the array. If no step is given, the elements should go up by increments of one, corresponding to the old behavior. The function call `range(1, 10, 2)` should return `[1, 3, 5, 7, 9]`. Make sure this also works with negative step values so that `range(5, 2, -1)` produces `[5, 4, 3, 2]`.
+Como exercício bônus, modifique sua função `range` para receber um terceiro argumento opcional que indique o valor de "passo" usado na construção do array. Se nenhum passo for informado, os elementos devem crescer de um em um, como no comportamento original. A chamada `range(1, 10, 2)` deve retornar `[1, 3, 5, 7, 9]`. Certifique-se de que isso também funcione com valores negativos de passo, de modo que `range(5, 2, -1)` produza `[5, 4, 3, 2]`.
 
 {{if interactive
 
 ```{test: no}
-// Your code here.
+// Seu código aqui.
 
 console.log(range(1, 10));
 // → [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
@@ -1007,36 +1007,36 @@ if}}
 
 {{index "summing (exercise)", [array, creation], "square brackets"}}
 
-Building up an array is most easily done by first initializing a binding to `[]` (a fresh, empty array) and repeatedly calling its `push` method to add a value. Don't forget to return the array at the end of the function.
+Construir um array é mais fácil inicializando uma variável com `[]` (um array vazio) e chamando repetidamente o método `push` para adicionar valores. Não se esqueça de retornar o array ao final da função.
 
 {{index [array, indexing], comparison}}
 
-Since the end boundary is inclusive, you'll need to use the `<=` operator rather than `<` to check for the end of your loop.
+Como o limite final é inclusivo, você precisará usar o operador `<=` em vez de `<` para verificar o fim do loop.
 
-The step parameter can be an optional parameter that defaults (using the `=` operator) to 1.
+O parâmetro de passo pode ser um parâmetro opcional com valor padrão (usando `=`) igual a 1.
 
 {{index "range function", "for loop"}}
 
-Having `range` understand negative step values is probably best done by writing two separate loops—one for counting up and one for counting down—because the comparison that checks whether the loop is finished needs to be `>=` rather than `<=` when counting downward.
+Fazer com que `range` entenda valores negativos de passo provavelmente é melhor feito com dois loops separados — um para contar para cima e outro para contar para baixo — porque a comparação que verifica o fim do loop precisa ser `>=` em vez de `<=` quando se está contando para baixo.
 
-It might also be worthwhile to use a different default step, namely, -1, when the end of the range is smaller than the start. That way, `range(5, 2)` returns something meaningful rather than getting stuck in an ((infinite loop)). It is possible to refer to previous parameters in the default value of a parameter.
+Também pode ser interessante usar um valor padrão diferente para o passo, isto é, -1, quando o final do intervalo é menor que o início. Assim, `range(5, 2)` retorna algo útil em vez de entrar em um ((loop infinito)). É possível referenciar parâmetros anteriores no valor padrão de um parâmetro.
 
 hint}}
 
-### Reversing an array
+### Invertendo um array
 
 {{index "reversing (exercise)", "reverse method", [array, methods]}}
 
-Arrays have a `reverse` method that changes the array by inverting the order in which its elements appear. For this exercise, write two functions, `reverseArray` and `reverseArrayInPlace`. The first, `reverseArray`, should take an array as its argument and produce a _new_ array that has the same elements in the inverse order. The second, `reverseArrayInPlace`, should do what the `reverse` method does: _modify_ the array given as its argument by reversing its elements. Neither may use the standard `reverse` method.
+Arrays possuem um método `reverse` que altera o array invertendo a ordem de seus elementos. Para este exercício, escreva duas funções, `reverseArray` e `reverseArrayInPlace`. A primeira deve receber um array como argumento e produzir um *novo* array com os mesmos elementos em ordem inversa. A segunda deve fazer o que o método `reverse` faz: *modificar* o array recebido invertendo seus elementos. Nenhuma das duas pode usar o método padrão `reverse`.
 
 {{index efficiency, "pure function", "side effect"}}
 
-Thinking back to the notes about side effects and pure functions in the [previous chapter](functions#pure), which variant do you expect to be useful in more situations? Which one runs faster?
+Pensando nas observações sobre efeitos colaterais e funções puras no [capítulo anterior](functions#pure), qual variante você espera que seja mais útil na maioria dos casos? Qual delas é mais rápida?
 
 {{if interactive
 
 ```{test: no}
-// Your code here.
+// Seu código aqui.
 
 let myArray = ["A", "B", "C"];
 console.log(reverseArray(myArray));
@@ -1055,23 +1055,23 @@ if}}
 
 {{index "reversing (exercise)"}}
 
-There are two obvious ways to implement `reverseArray`. The first is to simply go over the input array from front to back and use the `unshift` method on the new array to insert each element at its start. The second is to loop over the input array backward and use the `push` method. Iterating over an array backward requires a (somewhat awkward) `for` specification, like `(let i = array.length - 1; i >= 0; i--)`.
+Existem duas maneiras óbvias de implementar `reverseArray`. A primeira é percorrer o array de entrada do início ao fim e usar o método `unshift` no novo array para inserir cada elemento no começo. A segunda é percorrer o array de trás para frente e usar o método `push`. Iterar um array ao contrário exige uma especificação de `for` um pouco mais estranha, como `(let i = array.length - 1; i >= 0; i--)`.
 
 {{index "slice method"}}
 
-Reversing the array in place is harder. You have to be careful not to overwrite elements that you will later need. Using `reverseArray` or otherwise copying the whole array (`array.slice()` is a good way to copy an array) works but is cheating.
+Reverter o array no próprio lugar é mais difícil. Você precisa ter cuidado para não sobrescrever elementos que ainda serão usados. Usar `reverseArray` ou copiar todo o array (`array.slice()` é uma boa forma de copiar um array) funciona, mas é trapaça.
 
-The trick is to _swap_ the first and last elements, then the second and second-to-last, and so on. You can do this by looping over half the length of the array (use `Math.floor` to round down—you don't need to touch the middle element in an array with an odd number of elements) and swapping the element at position `i` with the one at position `array.length - 1 - i`. You can use a local binding to briefly hold onto one of the elements, overwrite that one with its mirror image, and then put the value from the local binding in the place where the mirror image used to be.
+O truque é *trocar* o primeiro e o último elementos, depois o segundo e o penúltimo, e assim por diante. Você pode fazer isso percorrendo metade do tamanho do array (use `Math.floor` para arredondar para baixo — não é necessário mexer no elemento do meio em arrays com quantidade ímpar de elementos) e trocando o elemento na posição `i` com o da posição `array.length - 1 - i`. Você pode usar uma variável local para guardar temporariamente um dos elementos, sobrescrevê-lo com seu correspondente espelhado e depois colocar o valor armazenado no lugar do outro.
 
 hint}}
 
 {{id list}}
 
-### A list
+### Uma lista
 
 {{index ["data structure", list], "list (exercise)", "linked list", array, collection}}
 
-As generic blobs of values, objects can be used to build all sorts of data structures. A common data structure is the _list_ (not to be confused with arrays). A list is a nested set of objects, with the first object holding a reference to the second, the second to the third, and so on:
+Como blocos genéricos de valores, objetos podem ser usados para construir diversos tipos de estruturas de dados. Uma estrutura comum é a *lista* (não confundir com arrays). Uma lista é um conjunto encadeado de objetos, onde o primeiro aponta para o segundo, o segundo para o terceiro, e assim por diante:
 
 ```{includeCode: true}
 let list = {
@@ -1086,24 +1086,24 @@ let list = {
 };
 ```
 
-The resulting objects form a chain, as shown in the following diagram:
+Os objetos resultantes formam uma cadeia, como mostrado no diagrama a seguir:
 
-{{figure {url: "img/linked-list.svg", alt: "A diagram showing the memory structure of a linked list. There are 3 cells, each with a value field holding a number, and a 'rest' field with an arrow to the rest of the list. The first cell's arrow points at the second cell, the second cell's arrow at the last cell, and the last cell's 'rest' field holds null.",width: "8cm"}}}
+{{figure {url: "img/linked-list.svg", alt: "Um diagrama mostrando a estrutura de memória de uma lista encadeada. Existem 3 células, cada uma com um campo de valor contendo um número e um campo 'rest' com uma seta apontando para o restante da lista. A primeira célula aponta para a segunda, a segunda aponta para a última, e a última possui 'rest' igual a null.",width: "8cm"}}}
 
 {{index "structure sharing", [memory, structure sharing]}}
 
-A nice thing about lists is that they can share parts of their structure. For example, if I create two new values `{value: 0, rest: list}` and `{value: -1, rest: list}` (with `list` referring to the binding defined earlier), they are both independent lists, but they share the structure that makes up their last three elements. The original list is also still a valid three-element list.
+Uma característica interessante das listas é que elas podem compartilhar partes de sua estrutura. Por exemplo, se eu criar dois novos valores `{value: 0, rest: list}` e `{value: -1, rest: list}` (com `list` referenciando a variável definida anteriormente), ambos são listas independentes, mas compartilham a estrutura que forma seus últimos três elementos. A lista original também continua sendo uma lista válida com três elementos.
 
-Write a function `arrayToList` that builds up a list structure like the one shown when given `[1, 2, 3]` as argument. Also write a `listToArray` function that produces an array from a list. Add the helper functions `prepend`, which takes an element and a list and creates a new list that adds the element to the front of the input list, and `nth`, which takes a list and a number and returns the element at the given position in the list (with zero referring to the first element) or `undefined` when there is no such element.
+Escreva uma função `arrayToList` que construa uma estrutura de lista como a mostrada ao receber `[1, 2, 3]` como argumento. Escreva também uma função `listToArray` que produza um array a partir de uma lista. Adicione as funções auxiliares `prepend`, que recebe um elemento e uma lista e cria uma nova lista adicionando o elemento no início, e `nth`, que recebe uma lista e um número e retorna o elemento na posição indicada (onde zero corresponde ao primeiro elemento) ou `undefined` quando não houver tal elemento.
 
 {{index recursion}}
 
-If you haven't already, also write a recursive version of `nth`.
+Se ainda não tiver feito, escreva também uma versão recursiva de `nth`.
 
 {{if interactive
 
 ```{test: no}
-// Your code here.
+// Seu código aqui.
 
 console.log(arrayToList([10, 20]));
 // → {value: 10, rest: {value: 20, rest: null}}
@@ -1121,46 +1121,46 @@ if}}
 
 {{index "list (exercise)", "linked list"}}
 
-Building up a list is easier when done back to front. So `arrayToList` could iterate over the array backward (see the previous exercise) and, for each element, add an object to the list. You can use a local binding to hold the part of the list that was built so far and use an assignment like `list = {value: X, rest: list}` to add an element.
+Construir uma lista é mais fácil quando feito de trás para frente. Assim, `arrayToList` pode iterar o array ao contrário e, para cada elemento, adicionar um objeto à lista. Você pode usar uma variável local para armazenar a parte já construída da lista e fazer algo como `list = {value: X, rest: list}` para adicionar um elemento.
 
 {{index "for loop"}}
 
-To run over a list (in `listToArray` and `nth`), a `for` loop specification like this can be used:
+Para percorrer uma lista (em `listToArray` e `nth`), pode-se usar um loop `for` como este:
 
 ```
 for (let node = list; node; node = node.rest) {}
 ```
 
-Can you see how that works? Every iteration of the loop, `node` points to the current sublist, and the body can read its `value` property to get the current element. At the end of an iteration, `node` moves to the next sublist. When that is `null`, we have reached the end of the list, and the loop is finished.
+Consegue entender como isso funciona? A cada iteração, `node` aponta para a sublista atual, e o corpo pode ler a propriedade `value` para obter o elemento atual. Ao final da iteração, `node` avança para a próxima sublista. Quando for `null`, chegamos ao fim da lista e o loop termina.
 
 {{index recursion}}
 
-The recursive version of `nth` will, similarly, look at an ever smaller part of the "tail" of the list and at the same time count down the index until it reaches zero, at which point it can return the `value` property of the node it is looking at. To get the zeroth element of a list, you simply take the `value` property of its head node. To get element _N_ + 1, you take the *N*th element of the list that's in this list's `rest` property.
+A versão recursiva de `nth` funciona de forma semelhante, olhando para uma parte cada vez menor da "cauda" da lista enquanto reduz o índice até chegar a zero, momento em que pode retornar o valor do nó atual. Para obter o elemento de índice zero, basta acessar o `value` do primeiro nó. Para obter o elemento *N* + 1, você pega o elemento *N* da lista contida na propriedade `rest`.
 
 hint}}
 
 {{id exercise_deep_compare}}
 
-### Deep comparison
+### Comparação profunda
 
 {{index "deep comparison (exercise)", [comparison, deep], "deep comparison", "== operator"}}
 
-The `==` operator compares objects by identity, but sometimes you'd prefer to compare the values of their actual properties.
+O operador `==` compara objetos por identidade, mas às vezes você prefere comparar os valores reais de suas propriedades.
 
-Write a function `deepEqual` that takes two values and returns `true` only if they are the same value or are objects with the same properties, where the values of the properties are equal when compared with a recursive call to `deepEqual`.
+Escreva uma função `deepEqual` que receba dois valores e retorne `true` apenas se eles forem iguais ou se forem objetos com as mesmas propriedades, cujos valores também sejam iguais quando comparados com chamadas recursivas a `deepEqual`.
 
 {{index null, "=== operator", "typeof operator"}}
 
-To find out whether values should be compared directly (using the `===` operator for that) or have their properties compared, you can use the `typeof` operator. If it produces `"object"` for both values, you should do a deep comparison. But you have to take one silly exception into account: because of a historical accident, `typeof null` also produces `"object"`.
+Para descobrir se os valores devem ser comparados diretamente (usando `===`) ou se suas propriedades devem ser comparadas, você pode usar o operador `typeof`. Se ele retornar `"object"` para ambos os valores, você deve fazer uma comparação profunda. Porém, há uma exceção estranha: por um acidente histórico, `typeof null` também retorna `"object"`.
 
 {{index "Object.keys function"}}
 
-The `Object.keys` function will be useful when you need to go over the properties of objects to compare them.
+A função `Object.keys` será útil quando você precisar percorrer as propriedades dos objetos para compará-los.
 
 {{if interactive
 
 ```{test: no}
-// Your code here.
+// Seu código aqui.
 
 let obj = {here: {is: "an"}, object: 2};
 console.log(deepEqual(obj, obj));
@@ -1177,14 +1177,14 @@ if}}
 
 {{index "deep comparison (exercise)", [comparison, deep], "typeof operator", "=== operator"}}
 
-Your test for whether you are dealing with a real object will look something like `typeof x == "object" && x != null`. Be careful to compare properties only when _both_ arguments are objects. In all other cases you can just immediately return the result of applying `===`.
+Seu teste para saber se está lidando com um objeto real será algo como `typeof x == "object" && x != null`. Tenha cuidado para comparar propriedades apenas quando *ambos* os argumentos forem objetos. Em todos os outros casos, você pode simplesmente retornar o resultado de `===`.
 
 {{index "Object.keys function"}}
 
-Use `Object.keys` to go over the properties. You need to test whether both objects have the same set of property names and whether those properties have identical values. One way to do that is to ensure that both objects have the same number of properties (the lengths of the property lists are the same). And then, when looping over one of the object's properties to compare them, always first make sure the other actually has a property by that name. If they have the same number of properties and all properties in one also exist in the other, they have the same set of property names.
+Use `Object.keys` para percorrer as propriedades. Você precisa verificar se ambos os objetos possuem o mesmo conjunto de nomes de propriedades e se esses valores são idênticos. Uma forma de fazer isso é garantir que ambos tenham o mesmo número de propriedades (ou seja, o tamanho das listas é igual). Depois, ao percorrer as propriedades de um dos objetos, sempre verifique se o outro também possui aquela propriedade.
 
 {{index "return value"}}
 
-Returning the correct value from the function is best done by immediately returning `false` when a mismatch is found and returning `true` at the end of the function.
+Retornar o valor correto é mais fácil retornando `false` imediatamente ao encontrar uma diferença e retornando `true` ao final da função.
 
 hint}}

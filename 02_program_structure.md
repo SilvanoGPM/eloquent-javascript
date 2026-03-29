@@ -1,56 +1,56 @@
-# Program Structure
+# Estrutura de Programas
 
 {{quote {author: "_why", title: "Why's (Poignant) Guide to Ruby", chapter: true}
 
-And my heart glows bright red under my filmy, translucent skin and they have to administer 10cc of JavaScript to get me to come back. (I respond well to toxins in the blood.) Man, that stuff will kick the peaches right out your gills!
+E meu coração brilha em vermelho vivo sob minha pele fina e translúcida e eles precisam administrar 10cc de JavaScript para me trazer de volta. (Eu respondo bem a toxinas no sangue.) Cara, esse negócio vai chutar os pêssegos direto para fora das suas guelras!
 
 quote}}
 
 {{index why, "Poignant Guide"}}
 
-{{figure {url: "img/chapter_picture_2.jpg", alt: "Illustration showing a number of tentacles holding chess pieces", chapter: framed}}}
+{{figure {url: "img/chapter_picture_2.jpg", alt: "Ilustração mostrando vários tentáculos segurando peças de xadrez", chapter: framed}}}
 
-In this chapter, we will start to do things that can actually be called _programming_. We will expand our command of the JavaScript language beyond the nouns and sentence fragments we've seen so far to the point where we can express meaningful prose.
+Neste capítulo, começaremos a fazer coisas que podem realmente ser chamadas de _programação_. Vamos expandir nosso domínio da linguagem JavaScript além dos substantivos e fragmentos de frases que vimos até agora, até o ponto em que possamos expressar uma prosa significativa.
 
-## Expressions and statements
+## Expressões e instruções
 
 {{index grammar, [syntax, expression], [code, "structure of"], grammar, [JavaScript, syntax]}}
 
-In [Chapter ?](values), we made values and applied operators to them to get new values. Creating values like this is the main substance of any JavaScript program. But that substance has to be framed in a larger structure to be useful. That's what we'll cover in this chapter.
+No [Capítulo ?](values), criamos valores e aplicamos operadores a eles para obter novos valores. Criar valores dessa forma é a principal substância de qualquer programa JavaScript. Mas essa substância precisa ser estruturada em algo maior para ser útil. É isso que veremos neste capítulo.
 
 {{index "literal expression", [parentheses, expression]}}
 
-A fragment of code that produces a value is called an _((expression))_. Every value that is written literally (such as `22` or `"psychoanalysis"`) is an expression. An expression between parentheses is also an expression, as is a ((binary operator)) applied to two expressions or a ((unary operator)) applied to one.
+Um fragmento de código que produz um valor é chamado de _((expressão))_. Todo valor que é escrito literalmente (como `22` ou `"psychoanalysis"`) é uma expressão. Uma expressão entre parênteses também é uma expressão, assim como um ((operador binário)) aplicado a duas expressões ou um ((operador unário)) aplicado a uma.
 
 {{index [nesting, "of expressions"], "human language"}}
 
-This shows part of the beauty of a language-based interface. Expressions can contain other expressions in a way similar to how subsentences in human languages are nested—a subsentence can contain its own subsentences, and so on. This allows us to build expressions that describe arbitrarily complex computations.
+Isso mostra parte da beleza de uma interface baseada em linguagem. Expressões podem conter outras expressões de maneira semelhante a como orações subordinadas em linguagens humanas são aninhadas—uma oração pode conter suas próprias suborações, e assim por diante. Isso nos permite construir expressões que descrevem cálculos arbitrariamente complexos.
 
 {{index statement, semicolon, program}}
 
-If an expression corresponds to a sentence fragment, a JavaScript _statement_ corresponds to a full sentence. A program is a list of statements.
+Se uma expressão corresponde a um fragmento de frase, uma _instrução_ JavaScript corresponde a uma frase completa. Um programa é uma lista de instruções.
 
 {{index [syntax, statement]}}
 
-The simplest kind of statement is an expression with a semicolon after it. This is a program:
+O tipo mais simples de instrução é uma expressão seguida de ponto e vírgula. Este é um programa:
 
 ```
 1;
 !false;
 ```
 
-It is a useless program, though. An ((expression)) can be content to just produce a value, which can then be used by the enclosing code. However, a ((statement)) stands on its own, so if it doesn't affect the world, it's useless. It may display something on the screen, as with `console.log`, or change the state of the machine in a way that will affect the statements that come after it. These changes are called _((side effect))s_. The statements in the previous example just produce the values `1` and `true` and then immediately throw them away. This leaves no impression on the world at all. When you run this program, nothing observable happens.
+No entanto, é um programa inútil. Uma ((expressão)) pode simplesmente produzir um valor, que então pode ser usado pelo código que a envolve. Porém, uma ((instrução)) existe por si só, então, se não afeta o mundo, é inútil. Ela pode exibir algo na tela, como com `console.log`, ou alterar o estado da máquina de uma forma que afete as instruções que vêm depois. Essas mudanças são chamadas de _((efeitos colaterais))_. As instruções no exemplo anterior apenas produzem os valores `1` e `true` e então os descartam imediatamente. Isso não deixa nenhuma marca no mundo. Quando você executa esse programa, nada observável acontece.
 
 {{index "programming style", "automatic semicolon insertion", semicolon}}
 
-In some cases, JavaScript allows you to omit the semicolon at the end of a statement. In other cases, it has to be there, or the next ((line)) will be treated as part of the same statement. The rules for when it can be safely omitted are somewhat complex and error prone. So in this book, every statement that needs a semicolon will always get one. I recommend you do the same, at least until you've learned more about the subtleties of missing semicolons.
+Em alguns casos, o JavaScript permite omitir o ponto e vírgula no final de uma instrução. Em outros casos, ele precisa estar presente, ou a próxima ((linha)) será tratada como parte da mesma instrução. As regras sobre quando ele pode ser omitido com segurança são um pouco complexas e propensas a erro. Portanto, neste livro, toda instrução que precisar de ponto e vírgula sempre terá um. Recomendo que você faça o mesmo, pelo menos até aprender mais sobre as sutilezas da ausência de ponto e vírgula.
 
-## Bindings
+## Ligações
 
 {{indexsee variable, binding}}
 {{index [syntax, statement], [binding, definition], "side effect", [memory, organization], [state, in binding]}}
 
-How does a program keep an internal state? How does it remember things? We have seen how to produce new values from old values, but this does not change the old values, and the new value must be used immediately or it will dissipate again. To catch and hold values, JavaScript provides a thing called a _binding_, or _variable_.
+Como um programa mantém um estado interno? Como ele lembra das coisas? Vimos como produzir novos valores a partir de valores antigos, mas isso não altera os valores antigos, e o novo valor precisa ser usado imediatamente ou desaparecerá novamente. Para capturar e manter valores, o JavaScript fornece algo chamado _ligação_, ou _variável_.
 
 ```
 let caught = 5 * 5;
@@ -58,11 +58,11 @@ let caught = 5 * 5;
 
 {{index "let keyword"}}
 
-That gives us a second kind of ((statement)). The special word (_((keyword))_) `let` indicates that this sentence is going to define a binding. It is followed by the name of the binding and, if we want to immediately give it a value, by an `=` operator and an expression.
+Isso nos dá um segundo tipo de ((instrução)). A palavra especial (_((palavra-chave))_) `let` indica que essa instrução vai definir uma ligação. Ela é seguida pelo nome da ligação e, se quisermos atribuir imediatamente um valor a ela, por um operador `=` e uma expressão.
 
-The example creates a binding called `caught` and uses it to grab hold of the number that is produced by multiplying 5 by 5.
+O exemplo cria uma ligação chamada `caught` e a usa para capturar o número produzido pela multiplicação de 5 por 5.
 
-After a binding has been defined, its name can be used as an ((expression)). The value of such an expression is the value the binding currently holds. Here's an example:
+Depois que uma ligação é definida, seu nome pode ser usado como uma ((expressão)). O valor dessa expressão é o valor que a ligação contém no momento. Veja um exemplo:
 
 ```
 let ten = 10;
@@ -72,7 +72,7 @@ console.log(ten * ten);
 
 {{index "= operator", assignment, [binding, assignment]}}
 
-When a binding points at a value, that does not mean it is tied to that value forever. The `=` operator can be used at any time on existing bindings to disconnect them from their current value and have them point to a new one:
+Quando uma ligação aponta para um valor, isso não significa que ela está presa a esse valor para sempre. O operador `=` pode ser usado a qualquer momento em ligações existentes para desconectá-las de seu valor atual e fazê-las apontar para um novo:
 
 ```
 let mood = "light";
@@ -85,9 +85,9 @@ console.log(mood);
 
 {{index [binding, "model of"], "tentacle (analogy)"}}
 
-You should imagine bindings as tentacles rather than boxes. They do not _contain_ values; they _grasp_ them—two bindings can refer to the same value. A program can access only the values to which it still has a reference. When you need to remember something, you either grow a tentacle to hold on to it or reattach one of your existing tentacles to it.
+Você deve imaginar ligações como tentáculos, e não como caixas. Elas não _contêm_ valores; elas os _seguram_—duas ligações podem se referir ao mesmo valor. Um programa só pode acessar os valores aos quais ainda tem uma referência. Quando você precisa lembrar de algo, você cresce um tentáculo para segurá-lo ou reconecta um dos seus tentáculos existentes a ele.
 
-Let's look at another example. To remember the number of dollars that Luigi still owes you, you create a binding. When he pays back $35, you give this binding a new value.
+Vamos ver outro exemplo. Para lembrar quantos dólares Luigi ainda lhe deve, você cria uma ligação. Quando ele paga $35, você dá a essa ligação um novo valor.
 
 ```
 let luigisDebt = 140;
@@ -98,11 +98,11 @@ console.log(luigisDebt);
 
 {{index undefined}}
 
-When you define a binding without giving it a value, the tentacle has nothing to grasp, so it ends in thin air. If you ask for the value of an empty binding, you'll get the value `undefined`.
+Quando você define uma ligação sem atribuir um valor a ela, o tentáculo não tem nada para segurar, então termina no ar. Se você pedir o valor de uma ligação vazia, receberá o valor `undefined`.
 
 {{index "let keyword"}}
 
-A single `let` statement may define multiple bindings. The definitions must be separated by commas:
+Uma única instrução `let` pode definir múltiplas ligações. As definições devem ser separadas por vírgulas:
 
 ```
 let one = 1, two = 2;
@@ -110,7 +110,7 @@ console.log(one + two);
 // → 3
 ```
 
-The words `var` and `const` can also be used to create bindings, in a similar fashion to `let`.
+As palavras `var` e `const` também podem ser usadas para criar ligações, de forma semelhante a `let`.
 
 ```
 var name = "Ayda";
@@ -121,21 +121,21 @@ console.log(greeting + name);
 
 {{index "var keyword"}}
 
-The first of these, `var` (short for "variable"), is the way bindings were declared in pre-2015 JavaScript, when `let` didn't exist yet. I'll get back to the precise way it differs from `let` in the [next chapter](functions). For now, remember that it mostly does the same thing, but we'll rarely use it in this book because it behaves oddly in some situations.
+A primeira delas, `var` (abreviação de "variable"), era a forma de declarar ligações no JavaScript antes de 2015, quando `let` ainda não existia. Voltarei à forma exata como ela difere de `let` no [próximo capítulo](functions). Por enquanto, lembre-se de que ela faz basicamente a mesma coisa, mas raramente a usaremos neste livro porque se comporta de maneira estranha em algumas situações.
 
 {{index "const keyword", naming}}
 
-The word `const` stands for _((constant))_. It defines a constant binding, which points at the same value for as long as it lives. This is useful for bindings that just give a name to a value so that you can easily refer to it later.
+A palavra `const` significa _((constante))_. Ela define uma ligação constante, que aponta para o mesmo valor enquanto existir. Isso é útil para ligações que apenas dão um nome a um valor para que você possa se referir a ele facilmente depois.
 
-## Binding names
+## Nomes de ligações
 
 {{index "underscore character", "dollar sign", [binding, naming]}}
 
-Binding names can be any sequence of one or more letters. Digits can be part of binding names—`catch22` is a valid name, for example—but the name must not start with a digit. A binding name may include dollar signs (`$`) or underscores (`_`) but no other punctuation or special characters.
+Nomes de ligações podem ser qualquer sequência de uma ou mais letras. Dígitos podem fazer parte dos nomes—`catch22` é um nome válido, por exemplo—mas o nome não deve começar com um dígito. Um nome de ligação pode incluir cifrões (`$`) ou sublinhados (`_`), mas nenhum outro sinal de pontuação ou caractere especial.
 
 {{index [syntax, identifier], "implements (reserved word)", "interface (reserved word)", "package (reserved word)", "private (reserved word)", "protected (reserved word)", "public (reserved word)", "static (reserved word)", "void operator", "yield (reserved word)", "enum (reserved word)", "reserved word", [binding, naming]}}
 
-Words with a special meaning, such as `let`, are _((keyword))s_, and may not be used as binding names. There are also a number of words that are "reserved for use" in ((future)) versions of JavaScript, which also can't be used as binding names. The full list of keywords and reserved words is rather long:
+Palavras com significado especial, como `let`, são _((palavras-chave))_ e não podem ser usadas como nomes de ligações. Também há várias palavras reservadas para uso em versões ((futuras)) do JavaScript, que também não podem ser usadas como nomes. A lista completa é bastante longa:
 
 ```{lang: "null"}
 break case catch class const continue debugger default
@@ -147,44 +147,44 @@ switch this throw true try typeof var void while with yield
 
 {{index [syntax, error]}}
 
-Don't worry about memorizing this list. When creating a binding produces an unexpected syntax error, check whether you're trying to define a reserved word.
+Não se preocupe em memorizar essa lista. Quando a criação de uma ligação produzir um erro de sintaxe inesperado, verifique se você está tentando usar uma palavra reservada.
 
-## The environment
+## O ambiente
 
 {{index "standard environment", [browser, environment]}}
 
-The collection of bindings and their values that exist at a given time is called the _((environment))_. When a program starts up, this environment is not empty. It always contains bindings that are part of the language ((standard)), and most of the time, it also has bindings that provide ways to interact with the surrounding system. For example, in a browser, there are functions to interact with the currently loaded website and to read ((mouse)) and ((keyboard)) input.
+O conjunto de ligações e seus valores existentes em um dado momento é chamado de _((ambiente))_. Quando um programa começa, esse ambiente não está vazio. Ele sempre contém ligações que fazem parte do ((padrão)) da linguagem e, na maioria das vezes, também contém ligações que permitem interagir com o sistema ao redor. Por exemplo, em um browser, há funções para interagir com o site carregado e para ler entrada de ((mouse)) e ((teclado)).
 
-## Functions
+## Funções
 
 {{indexsee "application (of functions)", [function, application]}}
 {{indexsee "invoking (of functions)", [function, application]}}
 {{indexsee "calling (of functions)", [function, application]}}
 {{index output, function, [function, application], [browser, environment]}}
 
-A lot of the values provided in the default environment have the type _((function))_. A function is a piece of program wrapped in a value. Such values can be _applied_ in order to run the wrapped program. For example, in a browser environment, the binding `prompt` holds a function that shows a little ((dialog)) asking for user input. It is used like this:
+Muitos dos valores fornecidos no ambiente padrão têm o tipo _((função))_. Uma função é um pedaço de programa encapsulado em um valor. Esses valores podem ser _aplicados_ para executar o programa encapsulado. Por exemplo, em um ambiente de browser, a ligação `prompt` contém uma função que mostra um pequeno ((diálogo)) pedindo entrada do usuário. Ela é usada assim:
 
 ```
 prompt("Enter passcode");
 ```
 
-{{figure {url: "img/prompt.png", alt: "A prompt dialog that says 'enter passcode'", width: "8cm"}}}
+{{figure {url: "img/prompt.png", alt: "Um diálogo solicitando 'enter passcode'", width: "8cm"}}}
 
 {{index parameter, [function, application], [parentheses, arguments]}}
 
-Executing a function is called _invoking_, _calling_, or _applying_ it. You can call a function by putting parentheses after an expression that produces a function value. Usually you'll directly use the name of the binding that holds the function. The values between the parentheses are given to the program inside the function. In the example, the `prompt` function uses the string that we give it as the text to show in the dialog box. Values given to functions are called _((argument))s_. Different functions might need a different number or different types of arguments.
+Executar uma função é chamado de _invocar_, _chamar_ ou _aplicar_. Você pode chamar uma função colocando parênteses após uma expressão que produza um valor de função. Normalmente você usará diretamente o nome da ligação que contém a função. Os valores entre os parênteses são passados para o programa dentro da função. No exemplo, a função `prompt` usa a string que fornecemos como texto exibido na caixa de diálogo. Valores passados para funções são chamados de _((argumentos))_. Diferentes funções podem precisar de diferentes quantidades ou tipos de argumentos.
 
-The `prompt` function isn't used much in modern web programming, mostly because you have no control over the way the resulting dialog looks, but it can be helpful in toy programs and experiments.
+A função `prompt` não é muito usada na programação web moderna, principalmente porque você não tem controle sobre a aparência da caixa de diálogo, mas pode ser útil em programas simples e experimentos.
 
-## The console.log function
+## A função console.log
 
 {{index "JavaScript console", "developer tools", "Node.js", "console.log", output, [browser, environment]}}
 
-In the examples, I used `console.log` to output values. Most JavaScript systems (including all modern web browsers and Node.js) provide a `console.log` function that writes out its arguments to _some_ text output device. In browsers, the output lands in the ((JavaScript console)). This part of the browser interface is hidden by default, but most browsers open it when you press F12 or, on a Mac, [command]{keyname}-[option]{keyname}-I. If that does not work, search through the menus for an item named Developer Tools or similar.
+Nos exemplos, usei `console.log` para exibir valores. A maioria dos sistemas JavaScript (incluindo todos os browsers modernos e o Node.js) fornece uma função `console.log` que escreve seus argumentos em _algum_ dispositivo de saída de texto. Nos browsers, a saída aparece no ((console JavaScript)). Essa parte da interface do browser fica oculta por padrão, mas a maioria dos browsers a abre quando você pressiona F12 ou, no Mac, [command]{keyname}-[option]{keyname}-I. Se isso não funcionar, procure nos menus por uma opção chamada Ferramentas de Desenvolvedor ou similar.
 
 {{if interactive
 
-When running the examples (or your own code) on the pages of this book, `console.log` output will be shown after the example, instead of in the browser's JavaScript console.
+Ao executar os exemplos (ou seu próprio código) nas páginas deste livro, a saída de `console.log` será mostrada após o exemplo, em vez de no console do browser.
 
 ```
 let x = 30;
@@ -196,14 +196,14 @@ if}}
 
 {{index [object, property], [property, access]}}
 
-Though binding names cannot contain ((period character))s, `console.log` does have one. This is because `console.log` isn't a simple binding, but an expression that retrieves the `log` property from the value held by the `console` binding. We'll find out exactly what this means in [Chapter ?](data#properties).
+Embora nomes de ligações não possam conter ((ponto)), `console.log` tem um. Isso ocorre porque `console.log` não é uma ligação simples, mas uma expressão que obtém a propriedade `log` do valor armazenado na ligação `console`. Veremos exatamente o que isso significa no [Capítulo ?](data#properties).
 
 {{id return_values}}
-## Return values
+## Valores de retorno
 
 {{index [comparison, "of numbers"], "return value", "Math.max function", maximum}}
 
-Showing a dialog box or writing text to the screen is a _((side effect))_. Many functions are useful because of the side effects they produce. Functions may also produce values, in which case they don't need to have a side effect to be useful. For example, the function `Math.max` takes any amount of number arguments and gives back the greatest.
+Mostrar uma caixa de diálogo ou escrever texto na tela é um _((efeito colateral))_. Muitas funções são úteis por causa dos efeitos colaterais que produzem. Funções também podem produzir valores, e nesse caso não precisam ter efeitos colaterais para serem úteis. Por exemplo, a função `Math.max` recebe qualquer quantidade de números como argumentos e retorna o maior deles.
 
 ```
 console.log(Math.max(2, 4));
@@ -212,20 +212,20 @@ console.log(Math.max(2, 4));
 
 {{index [function, application], minimum, "Math.min function"}}
 
-When a function produces a value, it is said to _return_ that value. Anything that produces a value is an ((expression)) in JavaScript, which means that function calls can be used within larger expressions. In the following code, a call to `Math.min`, which is the opposite of `Math.max`, is used as part of a plus expression:
+Quando uma função produz um valor, dizemos que ela _retorna_ esse valor. Qualquer coisa que produza um valor é uma ((expressão)) em JavaScript, o que significa que chamadas de função podem ser usadas dentro de expressões maiores. No código a seguir, uma chamada para `Math.min`, que é o oposto de `Math.max`, é usada como parte de uma expressão de soma:
 
 ```
 console.log(Math.min(2, 4) + 100);
 // → 102
 ```
 
-[Chapter ?](functions) will explain how to write your own functions.
+O [Capítulo ?](functions) explicará como escrever suas próprias funções.
 
-## Control flow
+## Fluxo de controle
 
 {{index "execution order", program, "control flow"}}
 
-When your program contains more than one ((statement)), the statements are executed as though they were a story, from top to bottom. For example, the following program has two statements. The first asks the user for a number, and the second, which is executed after the first, shows the ((square)) of that number:
+Quando seu programa contém mais de uma ((instrução)), elas são executadas como se fossem uma história, de cima para baixo. Por exemplo, o programa a seguir tem duas instruções. A primeira pede um número ao usuário, e a segunda, executada depois da primeira, mostra o ((quadrado)) desse número:
 
 ```
 let theNumber = Number(prompt("Pick a number"));
@@ -235,23 +235,23 @@ console.log("Your number is the square root of " +
 
 {{index [number, "conversion to"], "type coercion", "Number function", "String function", "Boolean function", [Boolean, "conversion to"]}}
 
-The function `Number` converts a value to a number. We need that conversion because the result of `prompt` is a string value, and we want a number. There are similar functions called `String` and `Boolean` that convert values to those types.
+A função `Number` converte um valor para número. Precisamos dessa conversão porque o resultado de `prompt` é uma string, e queremos um número. Existem funções semelhantes chamadas `String` e `Boolean` que convertem valores para esses tipos.
 
-Here is the rather trivial schematic representation of straight-line control flow:
+Aqui está uma representação esquemática simples do fluxo de controle linear:
 
-{{figure {url: "img/controlflow-straight.svg", alt: "Diagram showing a straight arrow", width: "4cm"}}}
+{{figure {url: "img/controlflow-straight.svg", alt: "Diagrama mostrando uma seta reta", width: "4cm"}}}
 
-## Conditional execution
+## Execução condicional
 
 {{index Boolean, ["control flow", conditional]}}
 
-Not all programs are straight roads. We may, for example, want to create a branching road where the program takes the proper branch based on the situation at hand. This is called _((conditional execution))_.
+Nem todos os programas são estradas retas. Podemos, por exemplo, querer criar uma bifurcação onde o programa segue o caminho adequado dependendo da situação. Isso é chamado de _((execução condicional))_.
 
-{{figure {url: "img/controlflow-if.svg", alt: "Diagram of an arrow that splits in two, and then rejoins again",width: "4cm"}}}
+{{figure {url: "img/controlflow-if.svg", alt: "Diagrama de uma seta que se divide em duas e depois se junta novamente",width: "4cm"}}}
 
 {{index [syntax, statement], "Number function", "if keyword"}}
 
-Conditional execution is created with the `if` keyword in JavaScript. In the simple case, we want some code to be executed if, and only if, a certain condition holds. We might, for example, want to show the square of the input only if the input is actually a number:
+A execução condicional é criada com a palavra-chave `if` em JavaScript. No caso simples, queremos que algum código seja executado se, e somente se, uma determinada condição for verdadeira. Podemos, por exemplo, querer mostrar o quadrado do valor apenas se ele realmente for um número:
 
 ```{test: wrap}
 let theNumber = Number(prompt("Pick a number"));
@@ -261,19 +261,19 @@ if (!Number.isNaN(theNumber)) {
 }
 ```
 
-With this modification, if you enter "parrot", no output is shown.
+Com essa modificação, se você digitar "parrot", nada será exibido.
 
 {{index [parentheses, statement]}}
 
-The `if` keyword executes or skips a statement depending on the value of a Boolean expression. The deciding expression is written after the keyword, between parentheses, followed by the statement to execute.
+A palavra-chave `if` executa ou ignora uma instrução dependendo do valor de uma expressão booleana. A expressão de decisão é escrita após a palavra-chave, entre parênteses, seguida pela instrução a ser executada.
 
 {{index "Number.isNaN function"}}
 
-The `Number.isNaN` function is a standard JavaScript function that returns `true` only if the argument it is given is `NaN`. The `Number` function happens to return `NaN` when you give it a string that doesn't represent a valid number. Thus, the condition translates to "unless `theNumber` is not-a-number, do this".
+A função `Number.isNaN` é uma função padrão do JavaScript que retorna `true` apenas se o argumento fornecido for `NaN`. A função `Number` retorna `NaN` quando recebe uma string que não representa um número válido. Assim, a condição significa "a menos que `theNumber` seja não-numérico, faça isto".
 
 {{index grouping, "{} (block)", [braces, "block"]}}
 
-The statement after the `if` is wrapped in braces (`{` and `}`) in this example. The braces can be used to group any number of statements into a single statement, called a _((block))_. You could also have omitted them in this case, since they hold only a single statement, but to avoid having to think about whether they are needed, most JavaScript programmers use them in every wrapped statement like this. We'll mostly follow that convention in this book, except for the occasional one-liner.
+A instrução após o `if` está envolvida por chaves (`{` e `}`) neste exemplo. As chaves podem ser usadas para agrupar qualquer número de instruções em uma única instrução, chamada _((bloco))_. Você poderia omiti-las aqui, já que há apenas uma instrução, mas para evitar ter que pensar sobre isso, a maioria dos programadores JavaScript as usa sempre. Seguiremos essa convenção na maior parte do livro, exceto em casos simples de uma linha.
 
 ```
 if (1 + 1 == 2) console.log("It's true");
@@ -282,7 +282,7 @@ if (1 + 1 == 2) console.log("It's true");
 
 {{index "else keyword"}}
 
-You often won't just have code that executes when a condition holds true, but also code that handles the other case. This alternate path is represented by the second arrow in the diagram. You can use the `else` keyword, together with `if`, to create two separate, alternative execution paths:
+Frequentemente, não temos apenas código que executa quando a condição é verdadeira, mas também código para o caso contrário. Esse caminho alternativo é representado pela segunda seta no diagrama. Você pode usar a palavra-chave `else`, junto com `if`, para criar dois caminhos alternativos:
 
 ```{test: wrap}
 let theNumber = Number(prompt("Pick a number"));
@@ -296,7 +296,7 @@ if (!Number.isNaN(theNumber)) {
 
 {{index ["if keyword", chaining]}}
 
-If you have more than two paths to choose from, you can "chain" multiple `if`/`else` pairs together. Here's an example:
+Se você tiver mais de dois caminhos, pode encadear múltiplos pares `if`/`else`. Veja:
 
 ```
 let num = Number(prompt("Pick a number"));
@@ -310,16 +310,16 @@ if (num < 10) {
 }
 ```
 
-The program will first check whether `num` is less than 10. If it is, it chooses that branch, shows `"Small"`, and is done. If it isn't, it takes the `else` branch, which itself contains a second `if`. If the second condition (`< 100`) holds, that means the number is at least 10 but below 100, and `"Medium"` is shown. If it doesn't, the second and last `else` branch is chosen.
+O programa primeiro verifica se `num` é menor que 10. Se for, mostra `"Small"` e termina. Caso contrário, segue para o `else`, que contém outro `if`. Se a segunda condição (`< 100`) for verdadeira, o número está entre 10 e 99, e `"Medium"` é exibido. Caso contrário, o último `else` é escolhido.
 
-The schema for this program looks something like this:
+O esquema desse programa é algo assim:
 
-{{figure {url: "img/controlflow-nested-if.svg", alt: "Diagram showing arrow that splits in two, with on the branches splitting again, before all branches rejoin again", width: "4cm"}}}
+{{figure {url: "img/controlflow-nested-if.svg", alt: "Diagrama mostrando uma seta que se divide em duas, com uma das ramificações se dividindo novamente antes de todas se juntarem", width: "4cm"}}}
 
 {{id loops}}
-## while and do loops
+## Loops while e do
 
-Consider a program that outputs all ((even number))s from 0 to 12. One way to write this is as follows:
+Considere um programa que exibe todos os ((números pares)) de 0 a 12. Uma forma de escrever isso é:
 
 ```
 console.log(0);
@@ -333,13 +333,13 @@ console.log(12);
 
 {{index ["control flow", loop]}}
 
-That works, but the idea of writing a program is to make something _less_ work, not more. If we needed all even numbers less than 1,000, this approach would be unworkable. What we need is a way to run a piece of code multiple times. This form of control flow is called a _((loop))_.
+Isso funciona, mas a ideia de programar é fazer menos trabalho, não mais. Se precisássemos de todos os números pares menores que 1.000, essa abordagem seria inviável. Precisamos de uma forma de executar um trecho de código várias vezes. Essa forma de fluxo de controle é chamada de _((loop))_.
 
-{{figure {url: "img/controlflow-loop.svg", alt: "Diagram showing an arrow to a point which has a cyclic arrow going back to itself and another arrow going further", width: "4cm"}}}
+{{figure {url: "img/controlflow-loop.svg", alt: "Diagrama mostrando uma seta para um ponto que possui uma seta cíclica retornando a si mesma e outra seguindo adiante", width: "4cm"}}}
 
 {{index [syntax, statement], "counter variable"}}
 
-Looping control flow allows us to go back to some point in the program where we were before and repeat it with our current program state. If we combine this with a binding that counts, we can do something like this:
+Loops permitem voltar a um ponto do programa e repeti-lo com o estado atual. Se combinarmos isso com uma ligação que conta, podemos fazer algo assim:
 
 ```
 let number = 0;
@@ -354,15 +354,15 @@ while (number <= 12) {
 
 {{index "while loop", Boolean, [parentheses, statement]}}
 
-A ((statement)) starting with the keyword `while` creates a loop. The word `while` is followed by an ((expression)) in parentheses and then a statement, much like `if`. The loop keeps entering that statement as long as the expression produces a value that gives `true` when converted to Boolean.
+Uma ((instrução)) que começa com `while` cria um loop. A palavra `while` é seguida por uma ((expressão)) entre parênteses e depois por uma instrução, como no `if`. O loop continua executando enquanto a expressão resultar em `true` quando convertida para Boolean.
 
 {{index [state, in binding], [binding, as state]}}
 
-The `number` binding demonstrates the way a ((binding)) can track the progress of a program. Every time the loop repeats, `number` gets a value that is 2 more than its previous value. At the beginning of every repetition, it is compared with the number 12 to decide whether the program's work is finished.
+A ligação `number` mostra como uma ((ligação)) pode acompanhar o progresso de um programa. A cada repetição, `number` recebe um valor 2 maior que o anterior. No início de cada repetição, ele é comparado com 12 para decidir se o trabalho terminou.
 
 {{index exponentiation}}
 
-As an example that actually does something useful, we can now write a program that calculates and shows the value of 2^10^ (2 to the 10th power). We use two bindings: one to keep track of our result and one to count how often we have multiplied this result by 2. The loop tests whether the second binding has reached 10 yet and, if not, updates both bindings.
+Como exemplo útil, podemos escrever um programa que calcula 2^10^. Usamos duas ligações: uma para o resultado e outra para contar quantas vezes multiplicamos por 2.
 
 ```
 let result = 1;
@@ -375,15 +375,15 @@ console.log(result);
 // → 1024
 ```
 
-The counter could also have started at `1` and checked for `<= 10`, but for reasons that will become apparent in [Chapter ?](data#array_indexing), it is a good idea to get used to counting from 0.
+O contador também poderia começar em `1` e usar `<= 10`, mas por motivos que ficarão claros no [Capítulo ?](data#array_indexing), é melhor se acostumar a contar a partir de 0.
 
 {{index "** operator"}}
 
-Note that JavaScript also has an operator for exponentiation (`2 ** 10`), which you would use to compute this in real code—but that would have ruined the example.
+Note que JavaScript também tem o operador de exponenciação (`2 ** 10`), que você usaria em código real—mas isso estragaria o exemplo.
 
 {{index "loop body", "do loop", ["control flow", loop]}}
 
-A `do` loop is a control structure similar to a `while` loop. It differs only on one point: a `do` loop always executes its body at least once, and it starts testing whether it should stop only after that first execution. To reflect this, the test appears after the body of the loop:
+Um loop `do` é semelhante ao `while`, com uma diferença: ele sempre executa o corpo pelo menos uma vez e só depois verifica a condição:
 
 ```
 let yourName;
@@ -395,15 +395,15 @@ console.log("Hello " + yourName);
 
 {{index [Boolean, "conversion to"], "! operator"}}
 
-This program will force you to enter a name. It will ask again and again until it gets something that is not an empty string. Applying the `!` operator will convert a value to Boolean type before negating it, and all strings except `""` convert to `true`. This means the loop continues going round until you provide a non-empty name.
+Esse programa obriga você a inserir um nome. Ele continuará perguntando até receber algo que não seja uma string vazia. O operador `!` converte o valor para Boolean antes de negá-lo, e todas as strings exceto `""` viram `true`. Assim, o loop continua até você fornecer um nome não vazio.
 
-## Indenting Code
+## Indentando código
 
 {{index [code, "structure of"], [whitespace, indentation], "programming style"}}
 
-In the examples, I've been adding spaces in front of statements that are part of some larger statement. These spaces are not required—the computer will accept the program just fine without them. In fact, even the ((line)) breaks in programs are optional. You could write a program as a single long line if you felt like it.
+Nos exemplos, adicionei espaços antes de instruções que fazem parte de outras. Esses espaços não são obrigatórios—o computador aceita o programa sem eles. Na verdade, até quebras de ((linha)) são opcionais.
 
-The role of this ((indentation)) inside ((block))s is to make the structure of the code stand out to human readers. In code where new blocks are opened inside other blocks, it can become hard to see where one block ends and another begins. With proper indentation, the visual shape of a program corresponds to the shape of the blocks inside it. I like to use two spaces for every open block, but tastes differ—some people use four spaces, and some people use ((tab character))s. The important thing is that each new block adds the same amount of space.
+O papel dessa ((indentação)) dentro de ((bloco))s é tornar a estrutura visível para humanos. Com blocos aninhados, fica difícil ver onde um termina e outro começa. Com indentação adequada, a forma visual do programa corresponde à sua estrutura. Eu prefiro dois espaços por bloco, mas há quem use quatro ou ((tabulação)). O importante é ser consistente.
 
 ```
 if (false != true) {
@@ -414,17 +414,17 @@ if (false != true) {
 }
 ```
 
-Most code ((editor)) programs[ (including the one in this book)]{if interactive} will help by automatically indenting new lines the proper amount.
+A maioria dos ((editor))es de código[ (incluindo o deste livro)]{if interactive} ajuda a indentar automaticamente.
 
-## for loops
+## Loops for
 
 {{index [syntax, statement], "while loop", "counter variable"}}
 
-Many loops follow the pattern shown in the `while` examples. First a "counter" binding is created to track the progress of the loop. Then comes a `while` loop, usually with a test expression that checks whether the counter has reached its end value. At the end of the loop body, the counter is updated to track progress.
+Muitos loops seguem o padrão visto com `while`: criar um contador, testar uma condição e atualizar o contador.
 
 {{index "for loop", loop}}
 
-Because this pattern is so common, JavaScript and similar languages provide a slightly shorter and more comprehensive form, the `for` loop:
+Como isso é comum, existe uma forma mais compacta: o loop `for`:
 
 ```
 for (let number = 0; number <= 12; number = number + 2) {
@@ -437,15 +437,15 @@ for (let number = 0; number <= 12; number = number + 2) {
 
 {{index ["control flow", loop], state}}
 
-This program is exactly equivalent to the [earlier](program_structure#loops) even-number-printing example. The only change is that all the ((statement))s that are related to the "state" of the loop are grouped together after `for`.
+Esse programa é equivalente ao exemplo anterior. A diferença é que tudo relacionado ao estado do loop está agrupado no `for`.
 
 {{index [binding, as state], [parentheses, statement]}}
 
-The parentheses after a `for` keyword must contain two ((semicolon))s. The part before the first semicolon _initializes_ the loop, usually by defining a binding. The second part is the ((expression)) that _checks_ whether the loop must continue. The final part _updates_ the state of the loop after every iteration. In most cases, this is shorter and clearer than a `while` construct.
+Os parênteses após `for` contêm dois ((ponto e vírgula))s. A primeira parte _inicializa_, a segunda _testa_ e a terceira _atualiza_ o estado do loop.
 
 {{index exponentiation}}
 
-This is the code that computes 2^10^ using `for` instead of `while`:
+Versão com `for` para calcular 2^10^:
 
 ```{test: wrap}
 let result = 1;
@@ -456,11 +456,11 @@ console.log(result);
 // → 1024
 ```
 
-## Breaking Out of a Loop
+## Saindo de um loop
 
 {{index [loop, "termination of"], "break keyword"}}
 
-Having the looping condition produce `false` is not the only way a loop can finish. The `break` statement has the effect of immediately jumping out of the enclosing loop. Its use is demonstrated in the following program, which finds the first number that is both greater than or equal to 20 and divisible by 7:
+O loop também pode terminar com `break`, que interrompe imediatamente:
 
 ```
 for (let current = 20; ; current = current + 1) {
@@ -474,43 +474,41 @@ for (let current = 20; ; current = current + 1) {
 
 {{index "remainder operator", "% operator"}}
 
-Using the remainder (`%`) operator is an easy way to test whether a number is divisible by another number. If it is, the remainder of their division is zero.
+O operador de resto (`%`) ajuda a verificar divisibilidade.
 
 {{index "for loop"}}
 
-The `for` construct in the example does not have a part that checks for the end of the loop. This means that the loop will never stop unless the `break` statement inside is executed.
+Nesse exemplo, o `for` não tem condição de parada—ele só termina com `break`.
 
-If you were to remove that `break` statement or you accidentally write an end condition that always produces `true`, your program would get stuck in an _((infinite loop))_. A program stuck in an infinite loop will never finish running, which is usually a bad thing.
+Sem `break`, você teria um _((loop infinito))_, que nunca termina.
 
 {{if interactive
 
-If you create an infinite loop in one of the examples on these pages, you'll usually be asked whether you want to stop the script after a few seconds. If that fails, you will have to close the tab that you're working in to recover.
+Se isso acontecer nos exemplos, o navegador pode oferecer interromper o script.
 
 if}}
 
 {{index "continue keyword"}}
 
-The `continue` keyword is similar to `break` in that it influences the progress of a loop. When `continue` is encountered in a loop body, control jumps out of the body and continues with the loop's next iteration.
+O `continue` pula para a próxima iteração do loop.
 
-## Updating bindings succinctly
+## Atualizando ligações de forma concisa
 
 {{index assignment, "+= operator", "-= operator", "/= operator", "*= operator", [state, in binding], "side effect"}}
 
-Especially when looping, a program often needs to "update" a binding to hold a value based on that binding's previous value.
+É comum atualizar uma ligação com base no valor anterior:
 
 ```{test: no}
 counter = counter + 1;
 ```
 
-JavaScript provides a shortcut for this:
+Forma curta:
 
 ```{test: no}
 counter += 1;
 ```
 
-Similar shortcuts work for many other operators, such as `result *= 2` to double `result` or `counter -= 1` to count downward.
-
-This allows us to further shorten our counting example:
+Também existem `*=`, `-=`, etc.
 
 ```
 for (let number = 0; number <= 12; number += 2) {
@@ -520,13 +518,13 @@ for (let number = 0; number <= 12; number += 2) {
 
 {{index "++ operator", "-- operator"}}
 
-For `counter += 1` and `counter -= 1`, there are even shorter equivalents: `counter++` and `counter--`.
+E ainda mais curto: `counter++` e `counter--`.
 
-## Dispatching on a value with switch
+## Dispatch com switch
 
 {{index [syntax, statement], "conditional execution", dispatch, ["if keyword", chaining]}}
 
-It is not uncommon for code to look like this:
+Código como:
 
 ```{test: no}
 if (x == "value1") action1();
@@ -535,9 +533,7 @@ else if (x == "value3") action3();
 else defaultAction();
 ```
 
-{{index "colon character", "switch keyword"}}
-
-There is a construct called `switch` that is intended to express such a "dispatch" in a more direct way. Unfortunately, the syntax JavaScript uses for this (which it inherited from the C/Java line of programming languages) is somewhat awkward—a chain of `if` statements may look better. Here is an example:
+pode ser escrito com `switch`:
 
 ```
 switch (prompt("What is the weather like?")) {
@@ -557,13 +553,13 @@ switch (prompt("What is the weather like?")) {
 
 {{index fallthrough, "break keyword", "case keyword", "default keyword"}}
 
-You may put any number of `case` labels inside the block opened by `switch`. The program will start executing at the label that corresponds to the value that `switch` was given, or at `default` if no matching value is found. It will continue executing, even across other labels, until it reaches a `break` statement. In some cases, such as the `"sunny"` case in the example, this can be used to share some code between cases (it recommends going outside for both sunny and cloudy weather). Be careful, though—it is easy to forget such a `break`, which will cause the program to execute code you do not want executed.
+O programa começa no `case` correspondente e continua até encontrar `break`. Cuidado para não esquecer o `break`.
 
-## Capitalization
+## Uso de maiúsculas
 
 {{index capitalization, [binding, naming], [whitespace, syntax]}}
 
-Binding names may not contain spaces, yet it is often helpful to use multiple words to clearly describe what the binding represents. These are pretty much your choices for writing a binding name with several words in it:
+Nomes não podem ter espaços, então usamos:
 
 ```{lang: null}
 fuzzylittleturtle
@@ -574,21 +570,21 @@ fuzzyLittleTurtle
 
 {{index "camel case", "programming style", "underscore character"}}
 
-The first style can be hard to read. I rather like the look of the underscores, though that style is a little painful to type. The ((standard)) JavaScript functions, and most JavaScript programmers, follow the final style—they capitalize every word except the first. It is not hard to get used to little things like that, and code with mixed naming styles can be jarring to read, so we follow this ((convention)).
+O padrão em JavaScript é `fuzzyLittleTurtle` (camelCase). Seguiremos essa ((convenção)).
 
 {{index "Number function", constructor}}
 
-In a few cases, such as the `Number` function, the first letter of a binding is also capitalized. This was done to mark this function as a constructor. It will become clear what a constructor is in [Chapter ?](object#constructors). For now, the important thing is to not be bothered by this apparent lack of ((consistency)).
+Às vezes a primeira letra é maiúscula (`Number`), indicando um construtor. Veremos depois. Por enquanto, ignore a aparente falta de ((consistência)).
 
-## Comments
+## Comentários
 
 {{index readability}}
 
-Often, raw code does not convey all the information you want a program to convey to human readers, or it conveys it in such a cryptic way that people might not understand it. At other times, you might just want to include some related thoughts as part of your program. This is what _((comment))s_ are for.
+Comentários são textos ignorados pelo computador.
 
 {{index "slash character", "line comment"}}
 
-A comment is a piece of text that is part of a program but is completely ignored by the computer. JavaScript has two ways of writing comments. To write a single-line comment, you can use two slash characters (`//`) and then the comment text after it:
+Comentário de uma linha com `//`:
 
 ```{test: no}
 let accountBalance = calculateBalance(account);
@@ -603,41 +599,40 @@ addToReport(accountBalance, report);
 
 {{index "block comment"}}
 
-A `//` comment goes only to the end of the line. A section of text between `/*` and `*/` will be ignored in its entirety, regardless of whether it contains line breaks. This is useful for adding blocks of information about a file or a chunk of program:
+Comentários de bloco usam `/* */`:
 
 ```
 /*
-  I first found this number scrawled on the back of an old
-  notebook. Since then, it has often dropped by, showing up in
-  phone numbers and the serial numbers of products that I've
-  bought. It obviously likes me, so I've decided to keep it.
+  Eu encontrei esse número pela primeira vez rabiscado atrás de um
+  caderno antigo. Desde então, ele aparece em números de telefone
+  e códigos de produtos. Parece gostar de mim, então decidi ficar com ele.
 */
 const myNumber = 11213;
 ```
 
-## Summary
+## Resumo
 
-You now know that a program is built out of statements, which themselves sometimes contain more statements. Statements tend to contain expressions, which themselves can be built out of smaller expressions.
+Um programa é feito de instruções, que contêm expressões. Instruções são executadas de cima para baixo.
 
-Putting statements after one another gives you a program that is executed from top to bottom. You can introduce disturbances in the flow of control by using conditional (`if`, `else`, and `switch`) and looping (`while`, `do`, and `for`) statements.
+Você pode alterar o fluxo com condicionais (`if`, `else`, `switch`) e loops (`while`, `do`, `for`).
 
-Bindings can be used to file pieces of data under a name, and they are useful for tracking state in your program. The environment is the set of bindings that are defined. JavaScript systems always put a number of useful standard bindings into your environment.
+Ligações armazenam dados e ajudam a manter estado. O ambiente é o conjunto dessas ligações.
 
-Functions are special values that encapsulate a piece of program. You can invoke them by writing `functionName(argument1, argument2)`. Such a function call is an expression and may produce a value.
+Funções são valores que encapsulam código e podem ser chamadas com `nome(arg1, arg2)`.
 
-## Exercises
+## Exercícios
 
 {{index exercises}}
 
-If you are unsure how to test your solutions to the exercises, refer to the [introduction](intro).
+Se você não tiver certeza de como testar suas soluções para os exercícios, consulte a [introdução](intro).
 
-Each exercise starts with a problem description. Read this description and try to solve the exercise. If you run into problems, consider reading the hints [after the exercise]{if interactive}[at the [end of the book](hints)]{if book}. You can find full solutions to the exercises online at [_https://eloquentjavascript.net/code_](https://eloquentjavascript.net/code#2). If you want to learn something from the exercises, I recommend looking at the solutions only after you've solved the exercise, or at least after you've attacked it long and hard enough to have a slight headache.
+Cada exercício começa com uma descrição do problema. Leia essa descrição e tente resolver o exercício. Se você tiver dificuldades, considere ler as dicas [após o exercício]{if interactive}[no [final do livro](hints)]{if book}. Você pode encontrar soluções completas para os exercícios online em [*https://eloquentjavascript.net/code*](https://eloquentjavascript.net/code#2). Se quiser aprender algo com os exercícios, recomendo olhar as soluções apenas depois de resolvê-los, ou pelo menos depois de ter tentado bastante a ponto de ficar com uma leve dor de cabeça.
 
-### Looping a triangle
+### Fazendo loop em um triângulo
 
 {{index "triangle (exercise)"}}
 
-Write a ((loop)) that makes seven calls to `console.log` to output the following triangle:
+Escreva um ((loop)) que faça sete chamadas a `console.log` para gerar o seguinte triângulo:
 
 ```{lang: null}
 #
@@ -651,7 +646,7 @@ Write a ((loop)) that makes seven calls to `console.log` to output the following
 
 {{index [string, length]}}
 
-It may be useful to know that you can find the length of a string by writing `.length` after it.
+Pode ser útil saber que você pode obter o comprimento de uma string escrevendo `.length` após ela.
 
 ```
 let abc = "abc";
@@ -661,20 +656,21 @@ console.log(abc.length);
 
 {{if interactive
 
-Most exercises contain a piece of code that you can modify to solve the exercise. Remember that you can click code blocks to edit them.
+A maioria dos exercícios contém um trecho de código que você pode modificar para resolver o exercício. Lembre-se de que você pode clicar nos blocos de código para editá-los.
 
 ```
-// Your code here.
+// Seu código aqui.
 ```
+
 if}}
 
 {{hint
 
 {{index "triangle (exercise)"}}
 
-You can start with a program that prints out the numbers 1 to 7, which you can derive by making a few modifications to the [even number printing example](program_structure#loops) given earlier in the chapter, where the `for` loop was introduced.
+Você pode começar com um programa que imprime os números de 1 a 7, o que pode ser obtido fazendo algumas modificações no [exemplo de impressão de números pares](program_structure#loops) apresentado anteriormente no capítulo, onde o loop `for` foi introduzido.
 
-Now consider the equivalence between numbers and strings of hash characters. You can go from 1 to 2 by adding 1 (`+= 1`). You can go from `"#"` to `"##"` by adding a character (`+= "#"`). Thus, your solution can closely follow the number-printing program.
+Agora considere a equivalência entre números e strings de caracteres cerquilha. Você pode ir de 1 para 2 adicionando 1 (`+= 1`). Você pode ir de `"#"` para `"##"` adicionando um caractere (`+= "#"`). Assim, sua solução pode seguir de perto o programa de impressão de números.
 
 hint}}
 
@@ -682,73 +678,77 @@ hint}}
 
 {{index "FizzBuzz (exercise)", loop, "conditional execution"}}
 
-Write a program that uses `console.log` to print all the numbers from 1 to 100, with two exceptions. For numbers divisible by 3, print `"Fizz"` instead of the number, and for numbers divisible by 5 (and not 3), print `"Buzz"` instead.
+Escreva um programa que use `console.log` para imprimir todos os números de 1 a 100, com duas exceções. Para números divisíveis por 3, imprima `"Fizz"` em vez do número, e para números divisíveis por 5 (e não por 3), imprima `"Buzz"` em vez dele.
 
-When you have that working, modify your program to print `"FizzBuzz"` for numbers that are divisible by both 3 and 5 (and still print `"Fizz"` or `"Buzz"` for numbers divisible by only one of those).
+Quando isso estiver funcionando, modifique seu programa para imprimir `"FizzBuzz"` para números que sejam divisíveis por 3 e por 5 (e ainda imprimir `"Fizz"` ou `"Buzz"` para números divisíveis apenas por um deles).
 
-(This is actually an ((interview question)) that has been claimed to weed out a significant percentage of programmer candidates. So if you solved it, your labor market value just went up.)
+(Isso é, na verdade, uma ((pergunta de entrevista)) que já foi usada para eliminar uma porcentagem significativa de candidatos a programador. Então, se você resolveu, seu valor no mercado de trabalho acabou de subir.)
 
 {{if interactive
+
 ```
-// Your code here.
+// Seu código aqui.
 ```
+
 if}}
 
 {{hint
 
 {{index "FizzBuzz (exercise)", "remainder operator", "% operator"}}
 
-Going over the numbers is clearly a looping job, and selecting what to print is a matter of conditional execution. Remember the trick of using the remainder (`%`) operator for checking whether a number is divisible by another number (has a remainder of zero).
+Percorrer os números é claramente um trabalho de loop, e decidir o que imprimir é uma questão de execução condicional. Lembre-se do truque de usar o operador de resto (`%`) para verificar se um número é divisível por outro (ou seja, se o resto é zero).
 
-In the first version, there are three possible outcomes for every number, so you'll have to create an `if`/`else if`/`else` chain.
+Na primeira versão, há três resultados possíveis para cada número, então você terá que criar uma cadeia de `if`/`else if`/`else`.
 
 {{index "|| operator", ["if keyword", chaining]}}
 
-The second version of the program has a straightforward solution and a clever one. The simple solution is to add another conditional "branch" to precisely test the given condition. For the clever solution, build up a string containing the word or words to output and print either this word or the number if there is no word, potentially by making good use of the `||` operator.
+A segunda versão do programa tem uma solução direta e uma mais esperta. A solução simples é adicionar outro “ramo” condicional para testar exatamente a condição dada. Para a solução mais esperta, construa uma string contendo a(s) palavra(s) a serem exibidas e imprima essa string ou o número caso não haja palavra, possivelmente fazendo bom uso do operador `||`.
 
 hint}}
 
-### Chessboard
+### Tabuleiro de xadrez
 
 {{index "chessboard (exercise)", loop, [nesting, "of loops"], "newline character"}}
 
-Write a program that creates a string that represents an 8×8 grid, using newline characters to separate lines. At each position of the grid there is either a space or a "#" character. The characters should form a chessboard.
+Escreva um programa que crie uma string que represente uma grade 8×8, usando caracteres de nova linha para separar as linhas. Em cada posição da grade há um espaço ou um caractere "#". Os caracteres devem formar um tabuleiro de xadrez.
 
-Passing this string to `console.log` should show something like this:
+Passar essa string para `console.log` deve mostrar algo como isto:
 
 ```{lang: null}
  # # # #
-# # # # 
+# # # #
  # # # #
-# # # # 
+# # # #
  # # # #
-# # # # 
+# # # #
  # # # #
-# # # # 
+# # # #
 ```
 
-When you have a program that generates this pattern, define a binding `size = 8` and change the program so that it works for any `size`, outputting a grid of the given width and height.
+Quando você tiver um programa que gere esse padrão, defina uma variável `size = 8` e altere o programa para que funcione para qualquer valor de `size`, gerando uma grade com a largura e altura informadas.
 
 {{if interactive
+
 ```
-// Your code here.
+// Seu código aqui.
 ```
+
 if}}
 
 {{hint
 
 {{index "chess board (exercise)"}}
 
-You can build the string by starting with an empty one (`""`) and repeatedly adding characters. A newline character is written `"\n"`.
+Você pode construir a string começando com uma string vazia (`""`) e adicionando caracteres repetidamente. Um caractere de nova linha é escrito como `"\n"`.
 
 {{index [nesting, "of loops"], [braces, "block"]}}
 
-To work with two ((dimensions)), you will need a ((loop)) inside of a loop. Put braces around the bodies of both loops to make it easy to see where they start and end. Try to properly indent these bodies. The order of the loops must follow the order in which we build up the string (line by line, left to right, top to bottom). So the outer loop handles the lines, and the inner loop handles the characters on a line.
+Para trabalhar com duas ((dimensões)), você precisará de um ((loop)) dentro de outro loop. Coloque chaves ao redor dos corpos de ambos os loops para facilitar a visualização de onde começam e terminam. Tente identar corretamente esses blocos. A ordem dos loops deve seguir a ordem em que construímos a string (linha por linha, da esquerda para a direita, de cima para baixo). Assim, o loop externo trata das linhas, e o loop interno trata dos caracteres de cada linha.
 
 {{index "counter variable", "remainder operator", "% operator"}}
 
-You'll need two bindings to track your progress. To know whether to put a space or a hash sign at a given position, you could test whether the sum of the two counters is even (`% 2`).
+Você precisará de duas variáveis para acompanhar o progresso. Para saber se deve colocar um espaço ou um caractere de cerquilha em uma determinada posição, você pode testar se a soma dos dois contadores é par (`% 2`).
 
-Terminating a line by adding a newline character must happen after the line has been built up, so do this after the inner loop but inside the outer loop.
+Finalizar uma linha adicionando um caractere de nova linha deve acontecer após a linha ter sido construída, então faça isso depois do loop interno, mas ainda dentro do loop externo.
 
 hint}}

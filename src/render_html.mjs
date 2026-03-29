@@ -179,7 +179,7 @@ let renderer = {
   meta_keyname_open() { return "<span class=\"keyname\">" },
   meta_keyname_close() { return "</span>" },
 
-  meta_hint_open() { return "\n\n<details class=\"solution\"><summary>Display hints...</summary><div class=\"solution-text\">" },
+  meta_hint_open() { return "\n\n<details class=\"solution\"><summary>Mostrar dicas...</summary><div class=\"solution-text\">" },
   meta_hint_close() { return "\n\n</div></details>" }
 }
 

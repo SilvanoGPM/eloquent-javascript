@@ -1,44 +1,44 @@
 {{meta {load_files: ["code/chapter/08_error.js"]}}}
 
-# Bugs and Errors
+# Bugs e Erros
 
 {{quote {author: "Brian Kernighan and P.J. Plauger", title: "The Elements of Programming Style", chapter: true}
 
-Debugging is twice as hard as writing the code in the first place. Therefore, if you write the code as cleverly as possible, you are, by definition, not smart enough to debug it.
+Depurar é duas vezes mais difícil do que escrever o código em primeiro lugar. Portanto, se você escreve o código da forma mais esperta possível, você, por definição, não é inteligente o suficiente para depurá-lo.
 
 quote}}
 
-{{figure {url: "img/chapter_picture_8.jpg", alt: "Illustration showing various insects and a centipede", chapter: framed}}}
+{{figure {url: "img/chapter_picture_8.jpg", alt: "Ilustração mostrando vários insetos e uma centopeia", chapter: framed}}}
 
 {{index "Kernighan, Brian", "Plauger, P.J.", debugging, "error handling"}}
 
-Flaws in computer programs are usually called _((bug))s_. It makes programmers feel good to imagine them as little things that just happen to crawl into our work. In reality, of course, we put them there ourselves.
+Falhas em programas de computador são geralmente chamadas de _((bug))s_. Isso faz os programadores se sentirem bem ao imaginá-las como pequenas coisas que simplesmente entram rastejando no nosso trabalho. Na realidade, é claro, nós mesmos as colocamos lá.
 
-If a program is crystallized thought, we can roughly categorize bugs into those caused by the thoughts being confused and those caused by mistakes introduced while converting a thought to code. The former type is generally harder to diagnose and fix than the latter.
+Se um programa é pensamento cristalizado, podemos categorizar aproximadamente os bugs entre aqueles causados por pensamentos confusos e aqueles causados por erros introduzidos ao converter um pensamento em código. O primeiro tipo geralmente é mais difícil de diagnosticar e corrigir do que o segundo.
 
-## Language
+## Linguagem
 
 {{index parsing, analysis}}
 
-Many mistakes could be pointed out to us automatically by the computer if it knew enough about what we're trying to do. But here, JavaScript's looseness is a hindrance. Its concept of bindings and properties is vague enough that it will rarely catch ((typo))s before actually running the program. Even then, it allows you to do some clearly nonsensical things without complaint, such as computing `true * "monkey"`.
+Muitos erros poderiam ser apontados automaticamente pelo computador se ele soubesse o suficiente sobre o que estamos tentando fazer. Mas aqui, a flexibilidade do JavaScript é um obstáculo. Seu conceito de bindings e propriedades é vago o bastante para que ele raramente detecte ((erro de digitação))s antes de realmente executar o programa. Mesmo assim, ele permite que você faça algumas coisas claramente sem sentido sem reclamar, como calcular `true * "monkey"`.
 
 {{index [syntax, error], [property, access]}}
 
-There are some things that JavaScript does complain about. Writing a program that does not follow the language's ((grammar)) will immediately make the computer complain. Other things, such as calling something that's not a function or looking up a property on an ((undefined)) value, will cause an error to be reported when the program tries to perform the action.
+Há algumas coisas das quais o JavaScript reclama. Escrever um programa que não segue a ((gramática)) da linguagem fará o computador reclamar imediatamente. Outras coisas, como chamar algo que não é uma função ou acessar uma propriedade em um valor ((undefined)), causarão um erro quando o programa tentar realizar a ação.
 
 {{index NaN, error}}
 
-Often, however, your nonsense computation will merely produce `NaN` (not a number) or an undefined value, while the program happily continues, convinced that it's doing something meaningful. The mistake will manifest itself only later, after the bogus value has traveled through several functions. It might not trigger an error at all, but silently cause the program's output to be wrong. Finding the source of such problems can be difficult.
+Muitas vezes, porém, seu cálculo sem sentido apenas produzirá `NaN` (not a number) ou um valor undefined, enquanto o programa continua feliz, convencido de que está fazendo algo significativo. O erro só se manifestará mais tarde, depois que o valor incorreto tiver passado por várias funções. Pode nem gerar um erro, mas causar silenciosamente uma saída incorreta do programa. Encontrar a origem desses problemas pode ser difícil.
 
-The process of finding mistakes—bugs—in programs is called _((debugging))_.
+O processo de encontrar erros—bugs—em programas é chamado de _((debugging))_.
 
-## Strict mode
+## Modo estrito
 
 {{index "strict mode", [syntax, error], function}}
 
 {{indexsee "use strict", "strict mode"}}
 
-JavaScript can be made a _little_ stricter by enabling _strict mode_. This can done by putting the string `"use strict"` at the top of a file or a function body. Here's an example:
+O JavaScript pode se tornar um _pouco_ mais rigoroso ao habilitar o _strict mode_. Isso pode ser feito colocando a string `"use strict"` no topo de um arquivo ou do corpo de uma função. Veja um exemplo:
 
 ```{test: "error \"ReferenceError: counter is not defined\""}
 function canYouSpotTheProblem() {
@@ -54,17 +54,17 @@ canYouSpotTheProblem();
 
 {{index ECMAScript, compatibility}}
 
-Code inside classes and modules (which we will discuss in [Chapter ?](modules)) is automatically strict. The old nonstrict behavior still exists only because some old code might depend on it, and the language designers work hard to avoid breaking any existing programs.
+Código dentro de classes e módulos (que discutiremos no [Capítulo ?](modules)) é automaticamente estrito. O comportamento antigo não estrito ainda existe apenas porque códigos antigos podem depender dele, e os designers da linguagem trabalham duro para evitar quebrar programas existentes.
 
 {{index "let keyword", [binding, global]}}
 
-Normally, when you forget to put `let` in front of your binding, as with `counter` in the example, JavaScript quietly creates a global binding and uses that. In strict mode, an ((error)) is reported instead. This is very helpful. It should be noted, though, that this doesn't work when the binding in question already exists somewhere in scope. In that case, the loop will still quietly overwrite the value of the binding.
+Normalmente, quando você esquece de colocar `let` antes do seu binding, como com `counter` no exemplo, o JavaScript cria silenciosamente um binding global e o usa. No modo estrito, um ((erro)) é reportado. Isso é muito útil. Vale notar, porém, que isso não funciona quando o binding já existe em algum escopo. Nesse caso, o loop ainda sobrescreverá silenciosamente o valor do binding.
 
 {{index "this binding", "global object", undefined, "strict mode"}}
 
-Another change in strict mode is that the `this` binding holds the value `undefined` in functions that are not called as ((method))s. When making such a call outside of strict mode, `this` refers to the global scope object, which is an object whose properties are the global bindings. So if you accidentally call a method or constructor incorrectly in strict mode, JavaScript will produce an error as soon as it tries to read something from `this`, rather than happily writing to the global scope.
+Outra mudança no modo estrito é que o binding `this` contém o valor `undefined` em funções que não são chamadas como ((método))s. Fora do modo estrito, `this` se refere ao objeto de escopo global, cujas propriedades são os bindings globais. Portanto, se você chamar um método ou construtor incorretamente no modo estrito, o JavaScript produzirá um erro assim que tentar ler algo de `this`, em vez de escrever no escopo global.
 
-For example, consider the following code, which calls a ((constructor)) function without the `new` keyword so that its `this` will _not_ refer to a newly constructed object:
+Por exemplo, considere o código a seguir, que chama uma função ((construtor)) sem a palavra-chave `new`, de modo que seu `this` _não_ se refere a um objeto recém-criado:
 
 ```
 function Person(name) { this.name = name; }
@@ -75,7 +75,7 @@ console.log(name);
 
 {{index error}}
 
-The bogus call to `Person` succeeded, but returned an undefined value and created the global binding `name`. In strict mode, the result is different.
+A chamada incorreta a `Person` funcionou, mas retornou um valor undefined e criou o binding global `name`. No modo estrito, o resultado é diferente.
 
 ```{test: "error \"TypeError: Cannot set properties of undefined (setting 'name')\""}
 "use strict";
@@ -84,25 +84,25 @@ let ferdinand = Person("Ferdinand"); // forgot new
 // → TypeError: Cannot set property 'name' of undefined
 ```
 
-We are immediately told that something is wrong. This is helpful.
+Somos informados imediatamente de que algo está errado. Isso é útil.
 
-Fortunately, constructors created with the `class` notation will always complain if they are called without `new`, making this less of a problem even in nonstrict mode.
+Felizmente, construtores criados com a notação `class` sempre reclamarão se forem chamados sem `new`, tornando isso um problema menor mesmo fora do modo estrito.
 
 {{index parameter, [binding, naming], "with statement"}}
 
-Strict mode does a few more things. It disallows giving a function multiple parameters with the same name and removes certain problematic language features entirely (such as the `with` statement, which is so wrong it is not further discussed in this book).
+O modo estrito faz mais algumas coisas. Ele proíbe funções com múltiplos parâmetros com o mesmo nome e remove completamente certos recursos problemáticos da linguagem (como a instrução `with`, que é tão ruim que não será discutida neste livro).
 
 {{index debugging}}
 
-In short, putting `"use strict"` at the top of your program rarely hurts and might help you spot a problem.
+Em resumo, colocar `"use strict"` no topo do seu programa raramente prejudica e pode ajudar a detectar problemas.
 
-## Types
+## Tipos
 
-Some languages want to know the types of all your bindings and expressions before even running a program. They will tell you right away when a type is used in an inconsistent way. JavaScript considers types only when actually running the program, and even there often tries to implicitly convert values to the type it expects, so it's not much help.
+Algumas linguagens querem saber os tipos de todos os seus bindings e expressões antes mesmo de executar um programa. Elas informarão imediatamente quando um tipo for usado de maneira inconsistente. O JavaScript considera tipos apenas durante a execução do programa e, mesmo assim, frequentemente tenta converter valores implicitamente para o tipo esperado, então não ajuda muito.
 
-Still, types provide a useful framework for talking about programs. A lot of mistakes come from being confused about the kind of value that goes into or comes out of a function. If you have that information written down, you're less likely to get confused.
+Ainda assim, tipos fornecem uma estrutura útil para falar sobre programas. Muitos erros vêm de confusão sobre o tipo de valor que entra ou sai de uma função. Se você tiver essa informação anotada, é menos provável que se confunda.
 
-You could add a comment like the following before the `findRoute` function from the previous chapter to describe its type:
+Você poderia adicionar um comentário como o seguinte antes da função `findRoute` do capítulo anterior para descrever seu tipo:
 
 ```
 // (graph: Object, from: string, to: string) => string[]
@@ -111,31 +111,31 @@ function findRoute(graph, from, to) {
 }
 ```
 
-There are a number of different conventions for annotating JavaScript programs with types.
+Existem várias convenções diferentes para anotar programas JavaScript com tipos.
 
-One thing about types is that they need to introduce their own complexity to be able to describe enough code to be useful. What do you think would be the type of the `randomPick` function that returns a random element from an array? You'd need to introduce a _((type variable))_, _T_, which can stand in for any type, so that you can give `randomPick` a type like `(T[]) → T` (function from an array of *T*s to a *T*).
+Uma coisa sobre tipos é que eles precisam introduzir sua própria complexidade para conseguir descrever código suficiente e serem úteis. Qual você acha que seria o tipo da função `randomPick`, que retorna um elemento aleatório de um array? Você precisaria introduzir uma _((variável de tipo))_, _T_, que pode representar qualquer tipo, para então dar a `randomPick` um tipo como `(T[]) → T` (função de um array de *T*s para um *T*).
 
 {{index "type checking", TypeScript}}
 
 {{id typing}}
 
-When the types of a program are known, it is possible for the computer to _check_ them for you, pointing out mistakes before the program is run. There are several JavaScript dialects that add types to the language and check them. The most popular one is called [TypeScript](https://www.typescriptlang.org/). If you are interested in adding more rigor to your programs, I recommend you give it a try.
+Quando os tipos de um programa são conhecidos, é possível que o computador os _verifique_ para você, apontando erros antes da execução. Existem vários dialetos de JavaScript que adicionam tipos à linguagem e os verificam. O mais popular se chama [TypeScript](https://www.typescriptlang.org/). Se você tiver interesse em adicionar mais rigor aos seus programas, recomendo experimentar.
 
-In this book, we will continue using raw, dangerous, untyped JavaScript code.
+Neste livro, continuaremos usando código JavaScript puro, perigoso e sem tipagem.
 
-## Testing
+## Testes
 
 {{index "test suite", "run-time error", automation, testing}}
 
-If the language is not going to do much to help us find mistakes, we'll have to find them the hard way: by running the program and seeing whether it does the right thing.
+Se a linguagem não vai nos ajudar muito a encontrar erros, teremos que encontrá-los da maneira difícil: executando o programa e verificando se ele faz a coisa certa.
 
-Doing this by hand, again and again, is a really bad idea. Not only is it annoying but it also tends to be ineffective, since it takes too much time to exhaustively test everything every time you make a change.
+Fazer isso manualmente, repetidas vezes, é uma péssima ideia. Além de ser irritante, tende a ser ineficaz, já que leva muito tempo testar tudo exaustivamente a cada mudança.
 
-Computers are good at repetitive tasks, and testing is the ideal repetitive task. Automated testing is the process of writing a program that tests another program. Writing tests is a bit more work than testing manually, but once you've done it, you gain a kind of superpower: it takes you only a few seconds to verify that your program still behaves properly in all the situations you wrote tests for. When you break something, you'll immediately notice rather than randomly running into it at some later time.
+Computadores são bons em tarefas repetitivas, e testes são o exemplo ideal disso. Testes automatizados são o processo de escrever um programa que testa outro programa. Escrever testes dá um pouco mais de trabalho do que testar manualmente, mas, depois de feito, você ganha uma espécie de superpoder: leva apenas alguns segundos para verificar se seu programa ainda se comporta corretamente em todas as situações para as quais você escreveu testes. Quando algo quebra, você percebe imediatamente, em vez de descobrir por acaso mais tarde.
 
 {{index "toUpperCase method"}}
 
-Tests usually take the form of little labeled programs that verify some aspect of your code. For example, a set of tests for the (standard, probably already tested by someone else) `toUpperCase` method might look like this:
+Testes geralmente assumem a forma de pequenos programas rotulados que verificam algum aspecto do seu código. Por exemplo, um conjunto de testes para o método (padrão, provavelmente já testado por alguém) `toUpperCase` poderia ser assim:
 
 ```
 function test(label, body) {
@@ -155,27 +155,27 @@ test("don't convert case-less characters", () => {
 
 {{index "domain-specific language"}}
 
-Writing tests like this tends to produce rather repetitive, awkward code. Fortunately, there exist pieces of software that help you build and run collections of tests (_((test suites))_) by providing a language (in the form of functions and methods) suited to expressing tests and by outputting informative information when a test fails. These are usually called _((test runners))_.
+Escrever testes assim tende a produzir código repetitivo e meio desajeitado. Felizmente, existem ferramentas que ajudam a construir e executar coleções de testes (_((suítes de teste))_), fornecendo uma linguagem (na forma de funções e métodos) adequada para expressar testes e exibindo informações úteis quando um teste falha. Essas ferramentas são geralmente chamadas de _((test runners))_.
 
 {{index "persistent data structure"}}
 
-Some code is easier to test than other code. Generally, the more external objects that the code interacts with, the harder it is to set up the context in which to test it. The style of programming shown in the [previous chapter](robot), which uses self-contained persistent values rather than changing objects, tends to be easy to test.
+Alguns códigos são mais fáceis de testar do que outros. Em geral, quanto mais objetos externos o código manipula, mais difícil é configurar o contexto para testá-lo. O estilo de programação mostrado no [capítulo anterior](robot), que usa valores persistentes e autocontidos em vez de modificar objetos, tende a ser fácil de testar.
 
-## Debugging
+## Depuração
 
 {{index debugging}}
 
-Once you notice there is something wrong with your program because it misbehaves or produces errors, the next step is to figure out _what_ the problem is.
+Assim que você percebe que há algo errado com seu programa—porque ele se comporta mal ou produz erros—o próximo passo é descobrir _qual_ é o problema.
 
-Sometimes it is obvious. The ((error)) message will point at a specific line of your program, and if you look at the error description and that line of code, you can often see the problem.
+Às vezes é óbvio. A mensagem de ((erro)) apontará para uma linha específica do programa, e ao olhar a descrição do erro e essa linha, muitas vezes você consegue ver o problema.
 
 {{index "run-time error"}}
 
-But not always. Sometimes the line that triggered the problem is simply the first place where a flaky value produced elsewhere gets used in an invalid way. If you have been solving the ((exercises)) in earlier chapters, you will probably have already experienced such situations.
+Mas nem sempre. Às vezes, a linha que disparou o problema é apenas o primeiro lugar onde um valor defeituoso produzido em outro ponto é usado de maneira inválida. Se você fez os ((exercícios)) dos capítulos anteriores, provavelmente já passou por situações assim.
 
 {{index "decimal number", "binary number"}}
 
-The following example program tries to convert a whole number to a string in a given base (decimal, binary, and so on) by repeatedly picking out the last ((digit)) and then dividing the number to get rid of this digit. But the strange output that it currently produces suggests that it has a ((bug)).
+O programa a seguir tenta converter um número inteiro em uma string em uma base dada (decimal, binária etc.) pegando repetidamente o último ((dígito)) e depois dividindo o número para removê-lo. Mas a saída estranha que ele produz sugere que há um ((bug)).
 
 ```
 function numberToString(n, base = 10) {
@@ -196,15 +196,15 @@ console.log(numberToString(13, 10));
 
 {{index analysis}}
 
-Even if you see the problem already, pretend for a moment that you don't. We know that our program is malfunctioning, and we want to find out why.
+Mesmo que você já veja o problema, finja por um momento que não. Sabemos que o programa está com defeito e queremos descobrir por quê.
 
 {{index "trial and error"}}
 
-This is where you must resist the urge to start making random changes to the code to see whether that makes it better. Instead, _think_. Analyze what is happening and come up with a ((theory)) of why it might be happening. Then make additional observations to test this theory—or, if you don't yet have a theory, make additional observations to help you come up with one.
+Aqui você deve resistir à vontade de fazer mudanças aleatórias no código para ver se melhora. Em vez disso, _pense_. Analise o que está acontecendo e formule uma ((teoria)) sobre por que isso pode estar ocorrendo. Depois, faça observações adicionais para testar essa teoria—ou, se ainda não tiver uma, faça observações para ajudar a formulá-la.
 
 {{index "console.log", output, debugging, logging}}
 
-Putting a few strategic `console.log` calls into the program is a good way to get additional information about what the program is doing. In this case, we want `n` to take the values `13`, `1`, and then `0`. Let's write out its value at the start of the loop.
+Inserir algumas chamadas estratégicas de `console.log` no programa é uma boa forma de obter mais informações sobre o que ele está fazendo. Neste caso, queremos que `n` assuma os valores `13`, `1` e depois `0`. Vamos imprimir seu valor no início do loop.
 
 ```{lang: null}
 13
@@ -217,31 +217,31 @@ Putting a few strategic `console.log` calls into the program is a good way to ge
 
 {{index rounding}}
 
-_Right_. Dividing 13 by 10 does not produce a whole number. Instead of `n /= base`, what we actually want is `n = Math.floor(n / base)` so that the number is properly "shifted" to the right.
+_Certo_. Dividir 13 por 10 não produz um número inteiro. Em vez de `n /= base`, o que queremos é `n = Math.floor(n / base)` para que o número seja corretamente “deslocado” para a direita.
 
 {{index "JavaScript console", "debugger statement"}}
 
-An alternative to using `console.log` to peek into the program's behavior is to use the _debugger_ capabilities of your browser. Browsers come with the ability to set a _((breakpoint))_ on a specific line of your code. When the execution of the program reaches a line with a breakpoint, it is paused, and you can inspect the values of bindings at that point. I won't go into details, as debuggers differ from browser to browser, but look in your browser's ((developer tools)) or search the web for instructions.
+Uma alternativa ao uso de `console.log` para inspecionar o comportamento do programa é usar os recursos de _debugger_ do navegador. Navegadores permitem definir um _((breakpoint))_ em uma linha específica do código. Quando a execução atinge essa linha, ela é pausada, e você pode inspecionar os valores dos bindings naquele ponto. Não entrarei em detalhes, pois os debuggers variam entre navegadores, mas procure nas ((ferramentas de desenvolvedor)) do seu navegador ou busque instruções na web.
 
-Another way to set a breakpoint is to include a `debugger` statement (consisting simply of that keyword) in your program. If the ((developer tools)) of your browser are active, the program will pause whenever it reaches such a statement.
+Outra forma de definir um breakpoint é incluir uma instrução `debugger` (composta apenas por essa palavra-chave) no programa. Se as ((ferramentas de desenvolvedor)) estiverem ativas, o programa pausará ao atingir essa instrução.
 
-## Error propagation
+## Propagação de erros
 
 {{index input, output, "run-time error", error, validation}}
 
-Not all problems can be prevented by the programmer, unfortunately. If your program communicates with the outside world in any way, it is possible to get malformed input, to become overloaded with work, or to have the network fail.
+Nem todos os problemas podem ser prevenidos pelo programador. Se seu programa se comunica com o mundo externo de alguma forma, é possível receber entradas malformadas, ficar sobrecarregado ou ter falhas de rede.
 
 {{index "error recovery"}}
 
-If you're programming only for yourself, you can afford to just ignore such problems until they occur. But if you build something that is going to be used by anybody else, you usually want the program to do better than just crash. Sometimes the right thing to do is take the bad input in stride and continue running. In other cases, it is better to report to the user what went wrong and then give up. In either situation the program has to actively do something in response to the problem.
+Se você programa apenas para si mesmo, pode ignorar esses problemas até que ocorram. Mas se está construindo algo para outras pessoas usarem, geralmente é melhor que o programa faça algo melhor do que simplesmente travar. Às vezes, o certo é lidar com a entrada ruim e continuar executando. Em outros casos, é melhor informar ao usuário o que deu errado e então encerrar. Em qualquer situação, o programa precisa reagir ativamente ao problema.
 
 {{index "promptNumber function", validation}}
 
-Say you have a function `promptNumber` that asks the user for a number and returns it. What should it return if the user inputs "orange"?
+Suponha que você tenha uma função `promptNumber` que pede um número ao usuário e o retorna. O que ela deve retornar se o usuário digitar "orange"?
 
 {{index null, undefined, "return value", "special return value"}}
 
-One option is to make it return a special value. Common choices for such values are `null`, `undefined`, or `-1`.
+Uma opção é retornar um valor especial. Escolhas comuns são `null`, `undefined` ou `-1`.
 
 ```{test: no}
 function promptNumber(question) {
@@ -253,11 +253,11 @@ function promptNumber(question) {
 console.log(promptNumber("How many trees do you see?"));
 ```
 
-Now any code that calls `promptNumber` must check whether an actual number was read and, failing that, must somehow recover—maybe by asking again or by filling in a default value. Or it could again return a special value to _its_ caller to indicate that it failed to do what it was asked.
+Agora, qualquer código que chame `promptNumber` deve verificar se um número real foi lido e, caso contrário, tentar se recuperar—talvez perguntando novamente ou usando um valor padrão. Ou pode retornar outro valor especial para seu próprio chamador, indicando falha.
 
 {{index "error handling"}}
 
-In many situations, mostly when ((error))s are common and the caller should be explicitly taking them into account, returning a special value is a good way to indicate an error. It does, however, have its downsides. First, what if the function can already return every possible kind of value? In such a function, you'll have to do something like wrap the result in an object to be able to distinguish success from failure, the way the `next` method on the iterator interface does.
+Em muitas situações, principalmente quando ((erro))s são comuns e o chamador deve tratá-los explicitamente, retornar um valor especial é uma boa forma de indicar erro. Mas isso tem desvantagens. Primeiro, e se a função já puder retornar todos os tipos possíveis de valores? Nesse caso, você terá que encapsular o resultado em um objeto para distinguir sucesso de falha, como o método `next` dos iteradores faz.
 
 ```
 function lastElement(array) {
@@ -271,23 +271,23 @@ function lastElement(array) {
 
 {{index "special return value", readability}}
 
-The second issue with returning special values is that it can lead to awkward code. If a piece of code calls `promptNumber` 10 times, it has to check 10 times whether `null` was returned. If its response to finding `null` is to simply return `null` itself, callers of the function will in turn have to check for it, and so on.
+O segundo problema é que isso pode levar a código desajeitado. Se um trecho chama `promptNumber` 10 vezes, precisa verificar 10 vezes se retornou `null`. Se a resposta for apenas retornar `null` novamente, os chamadores dessa função também terão que verificar, e assim por diante.
 
-## Exceptions
+## Exceções
 
 {{index "error handling"}}
 
-When a function cannot proceed normally, what we would often _like_ to do is just stop what we are doing and immediately jump to a place that knows how to handle the problem. This is what _((exception handling))_ does.
+Quando uma função não pode continuar normalmente, muitas vezes gostaríamos de simplesmente parar tudo e saltar imediatamente para um ponto que saiba lidar com o problema. É isso que o _((tratamento de exceções))_ faz.
 
 {{index ["control flow", exceptions], "raising (exception)", "throw keyword", "call stack"}}
 
-Exceptions are a mechanism that makes it possible for code that runs into a problem to _raise_ (or _throw_) an exception. An exception can be any value. Raising one somewhat resembles a super-charged return from a function: it jumps out of not just the current function but also its callers, all the way down to the first call that started the current execution. This is called _((unwinding the stack))_. You may remember the stack of function calls mentioned in [Chapter ?](functions#stack). An exception zooms down this stack, throwing away all the call contexts it encounters.
+Exceções são um mecanismo que permite que um código que encontra um problema _lance_ (ou _throw_) uma exceção. Uma exceção pode ser qualquer valor. Lançá-la se parece com um retorno superpoderoso de uma função: ela sai não apenas da função atual, mas também de todas as chamadas até chegar à chamada inicial da execução. Isso é chamado de _((desenrolar da pilha))_. Você deve lembrar da pilha de chamadas do [Capítulo ?](functions#stack). Uma exceção percorre essa pilha, descartando todos os contextos de chamada.
 
 {{index "error handling", [syntax, statement], "catch keyword"}}
 
-If exceptions always zoomed right down to the bottom of the stack, they would not be of much use. They'd just provide a novel way to blow up your program. Their power lies in the fact that you can set "obstacles" along the stack to _catch_ the exception as it is zooming down. Once you've caught an exception, you can do something with it to address the problem and then continue to run the program.
+Se exceções sempre fossem até o fim da pilha, não seriam muito úteis. Elas apenas fariam seu programa explodir de forma diferente. O poder delas está no fato de que você pode colocar “obstáculos” na pilha para _capturá-las_ com `catch`. Depois de capturar, você pode tratar o problema e continuar a execução.
 
-Here's an example:
+Exemplo:
 
 {{id look}}
 ```
@@ -315,29 +315,29 @@ try {
 
 {{index "exception handling", block, "throw keyword", "try keyword", "catch keyword"}}
 
-The `throw` keyword is used to raise an exception. Catching one is done by wrapping a piece of code in a `try` block, followed by the keyword `catch`. When the code in the `try` block causes an exception to be raised, the `catch` block is evaluated, with the name in parentheses bound to the exception value. After the `catch` block finishes—or if the `try` block finishes without problems—the program proceeds beneath the entire `try/catch` statement.
+A palavra-chave `throw` lança uma exceção. Capturá-la é feito com um bloco `try`, seguido de `catch`. Quando o código em `try` lança uma exceção, o bloco `catch` é executado, com o nome entre parênteses ligado ao valor da exceção. Depois disso—ou se não houver erro—o programa continua após o `try/catch`.
 
 {{index debugging, "call stack", "Error type"}}
 
-In this case, we used the `Error` ((constructor)) to create our exception value. This is a ((standard)) JavaScript constructor that creates an object with a `message` property. Instances of `Error` also gather information about the call stack that existed when the exception was created, a so-called _((stack trace))_. This information is stored in the `stack` property and can be helpful when trying to debug a problem: it tells us the function where the problem occurred and which functions made the failing call.
+Neste caso, usamos o ((construtor)) `Error` para criar a exceção. Ele cria um objeto com propriedade `message`. Instâncias de `Error` também armazenam informações sobre a pilha de chamadas no momento da exceção—um _((stack trace))_. Isso fica na propriedade `stack` e ajuda na depuração.
 
 {{index "exception handling"}}
 
-Note that the `look` function completely ignores the possibility that `promptDirection` might go wrong. This is the big advantage of exceptions: error-handling code is necessary only at the point where the error occurs and at the point where it is handled. The functions in between can forget all about it.
+Note que `look` ignora totalmente a possibilidade de erro em `promptDirection`. Essa é a vantagem: o tratamento só precisa existir onde o erro ocorre e onde é tratado.
 
-Well, almost...
+Bem, quase...
 
-## Cleaning up after exceptions
+## Limpando após exceções
 
 {{index "exception handling", "cleaning up", ["control flow", exceptions]}}
 
-The effect of an exception is another kind of control flow. Every action that might cause an exception, which is pretty much every function call and property access, might cause control to suddenly leave your code.
+O efeito de uma exceção é outro tipo de fluxo de controle. Qualquer operação pode fazer o controle sair abruptamente do seu código.
 
-This means when code has several side effects, even if its "regular" control flow looks like they'll always all happen, an exception might prevent some of them from taking place.
+Isso significa que, mesmo que o fluxo “normal” garanta várias ações, uma exceção pode impedir que algumas aconteçam.
 
 {{index "banking example"}}
 
-Here is some really bad banking code:
+Exemplo ruim de código bancário:
 
 ```{includeCode: true}
 const accounts = {
@@ -361,17 +361,17 @@ function transfer(from, amount) {
 }
 ```
 
-The `transfer` function transfers a sum of money from a given account to another, asking for the name of the other account in the process. If given an invalid account name, `getAccount` throws an exception.
+A função `transfer` move dinheiro entre contas. Se o nome for inválido, `getAccount` lança uma exceção.
 
-But `transfer` _first_ removes the money from the account and _then_ calls `getAccount` before it adds it to another account. If it is broken off by an exception at that point, it'll just make the money disappear.
+Mas `transfer` remove o dinheiro _antes_ de validar o destino. Se a exceção ocorrer, o dinheiro “some”.
 
-That code could have been written a little more intelligently, for example by calling `getAccount` before it starts moving money around. But often problems like this occur in more subtle ways. Even functions that don't look like they will throw an exception might do so in exceptional circumstances or when they contain a programmer mistake.
+Uma solução seria validar antes. Mas problemas assim podem ser sutis.
 
-One way to address this is to use fewer side effects. Again, a programming style that computes new values instead of changing existing data helps. If a piece of code stops running in the middle of creating a new value, no existing data structures were damaged, making it easier to recover.
+Uma abordagem é reduzir efeitos colaterais. Estilos que criam novos valores em vez de modificar existentes ajudam.
 
 {{index block, "try keyword", "finally keyword"}}
 
-Since that isn't always practical, `try` statements have another feature: they may be followed by a `finally` block either instead of or in addition to a `catch` block. A `finally` block says "no matter _what_ happens, run this code after trying to run the code in the `try` block."
+Como isso nem sempre é possível, `try` pode ter um bloco `finally`, que roda _sempre_ após o `try`.
 
 ```{includeCode: true}
 function transfer(from, amount) {
@@ -390,43 +390,43 @@ function transfer(from, amount) {
 }
 ```
 
-This version of the function tracks its progress, and if, when leaving, it notices that it was aborted at a point where it had created an inconsistent program state, it repairs the damage it did.
+Isso garante consistência mesmo com falhas.
 
-Note that even though the `finally` code is run when an exception is thrown in the `try` block, it does not interfere with the exception. After the `finally` block runs, the stack continues unwinding.
+Mesmo com `finally`, a exceção continua sendo propagada.
 
 {{index "exception safety"}}
 
-Writing programs that operate reliably even when exceptions pop up in unexpected places is hard. Many people simply don't bother, and because exceptions are typically reserved for exceptional circumstances, the problem may occur so rarely that it is never even noticed. Whether that is a good thing or a really bad thing depends on how much damage the software will do when it fails.
+Escrever código robusto contra exceções é difícil. Muitas vezes é ignorado—e pode nunca dar problema… até dar.
 
-## Selective catching
+## Captura seletiva
 
 {{index "uncaught exception", "exception handling", "JavaScript console", "developer tools", "call stack", error}}
 
-When an exception makes it all the way to the bottom of the stack without being caught, it gets handled by the environment. What this means differs between environments. In browsers, a description of the error typically gets written to the JavaScript console (reachable through the browser's Tools or Developer menu). Node.js, the browserless JavaScript environment we will discuss in [Chapter ?](node), is more careful about data corruption. It aborts the whole process when an unhandled exception occurs.
+Se uma exceção chega ao fim da pilha sem ser capturada, o ambiente a trata. No navegador, aparece no console. No Node.js, o processo é encerrado.
 
 {{index crash, "error handling"}}
 
-For programmer mistakes, just letting the error go through is often the best you can do. An unhandled exception is a reasonable way to signal a broken program, and the JavaScript console will, on modern browsers, provide you with some information about which function calls were on the stack when the problem occurred.
+Para erros de programação, deixar falhar costuma ser o melhor.
 
 {{index "user interface"}}
 
-For problems that are _expected_ to happen during routine use, crashing with an unhandled exception is a terrible strategy.
+Para erros esperados, isso é péssimo.
 
 {{index [function, application], "exception handling", "Error type", [binding, undefined]}}
 
-Invalid uses of the language, such as referencing a nonexistent binding, looking up a property on `null`, or calling something that's not a function, will also result in exceptions being raised. Such exceptions can also be caught.
+Erros como acessar `null` ou chamar algo que não é função também geram exceções.
 
 {{index "catch keyword"}}
 
-When a `catch` body is entered, all we know is that _something_ in our `try` body caused an exception. But we don't know _what_ did or _which_ exception it caused.
+Ao entrar em `catch`, sabemos apenas que algo falhou—não o quê.
 
 {{index "exception handling"}}
 
-JavaScript (in a rather glaring omission) doesn't provide direct support for selectively catching exceptions: either you catch them all or you don't catch any. This makes it tempting to _assume_ that the exception you get is the one you were thinking about when you wrote the `catch` block.
+JavaScript não tem suporte direto para capturar exceções específicas. Isso leva a suposições perigosas.
 
 {{index "promptDirection function"}}
 
-But it might not be. Some other ((assumption)) might be violated, or you might have introduced a bug that is causing an exception. Here is an example that _attempts_ to keep on calling `promptDirection` until it gets a valid answer:
+Exemplo problemático:
 
 ```{test: no}
 for (;;) {
@@ -440,21 +440,15 @@ for (;;) {
 }
 ```
 
-{{index "infinite loop", "for loop", "catch keyword", debugging}}
+Erro de digitação gera loop infinito e esconde o erro real.
 
-The `for (;;)` construct is a way to intentionally create a loop that doesn't terminate on its own. We break out of the loop only when a valid direction is given. Unfortunately, we misspelled `promptDirection`, which will result in an "undefined variable" error. Because the `catch` block completely ignores its exception value (`e`), assuming it knows what the problem is, it wrongly treats the binding error as indicating bad input. Not only does this cause an infinite loop but it also "buries" the useful error message about the misspelled binding.
+Regra geral: não capture tudo cegamente.
 
-As a general rule, don't blanket-catch exceptions unless it is for the purpose of "routing" them somewhere—for example, over the network to tell another system that our program crashed. And even then, think carefully about how you might be hiding information.
+Queremos capturar apenas exceções específicas.
 
-{{index "exception handling"}}
-
-We want to catch a _specific_ kind of exception. We can do this by checking in the `catch` block whether the exception we got is the one we are interested in, and if not, rethrow it. But how do we recognize an exception?
-
-We could compare its `message` property against the ((error)) message we happen to expect. But that's a shaky way to write code—we'd be using information that's intended for human consumption (the message) to make a programmatic decision. As soon as someone changes (or translates) the message, the code will stop working.
+Comparar `message` é frágil. Melhor usar tipos.
 
 {{index "Error type", "instanceof operator", "promptDirection function"}}
-
-Rather, let's define a new type of error and use `instanceof` to identify it.
 
 ```{includeCode: true}
 class InputError extends Error {}
@@ -469,11 +463,11 @@ function promptDirection(question) {
 
 {{index "throw keyword", inheritance}}
 
-The new error class extends `Error`. It doesn't define its own constructor, which means that it inherits the `Error` constructor, which expects a string message as argument. In fact, it doesn't define anything at all—the class is empty. `InputError` objects behave like `Error` objects, except that they have a different class by which we can recognize them.
+Classe simples que herda de `Error`.
 
 {{index "exception handling"}}
 
-Now the loop can catch these more carefully.
+Agora:
 
 ```{test: no}
 for (;;) {
@@ -491,17 +485,13 @@ for (;;) {
 }
 ```
 
-{{index debugging}}
+Agora só captura o que interessa.
 
-This will catch only instances of `InputError` and let unrelated exceptions through. If you reintroduce the typo, the undefined binding error will be properly reported.
-
-## Assertions
+## Asserções
 
 {{index "assert function", assertion, debugging}}
 
-_Assertions_ are checks inside a program that verify that something is the way it is supposed to be. They are used not to handle situations that can come up in normal operation but to find programmer mistakes.
-
-If, for example, `firstElement` is described as a function that should never be called on empty arrays, we might write it like this:
+_Assertions_ verificam suposições no código.
 
 ```
 function firstElement(array) {
@@ -514,29 +504,29 @@ function firstElement(array) {
 
 {{index validation, "run-time error", crash, assumption}}
 
-Now, instead of silently returning undefined (which you get when reading an array property that does not exist), this will loudly blow up your program as soon as you misuse it. This makes it less likely for such mistakes to go unnoticed and easier to find their cause when they occur.
+Melhor falhar alto do que retornar undefined silenciosamente.
 
-I do not recommend trying to write assertions for every possible kind of bad input. That'd be a lot of work and would lead to very noisy code. You'll want to reserve them for mistakes that are easy to make (or that you find yourself making).
+Não exagere—use onde faz sentido.
 
-## Summary
+## Resumo
 
-An important part of programming is finding, diagnosing, and fixing bugs. Problems can become easier to notice if you have an automated test suite or add assertions to your programs.
+Encontrar e corrigir bugs é essencial. Testes automatizados e assertions ajudam.
 
-Problems caused by factors outside the program's control should usually be actively planned for. Sometimes, when the problem can be handled locally, special return values are a good way to track them. Otherwise, exceptions may be preferable.
+Problemas externos devem ser previstos. Valores especiais ou exceções podem ser usados.
 
-Throwing an exception causes the call stack to be unwound until the next enclosing `try/catch` block or until the bottom of the stack. The exception value will be given to the `catch` block that catches it, which should verify that it is actually the expected kind of exception and then do something with it. To help address the unpredictable control flow caused by exceptions, `finally` blocks can be used to ensure that a piece of code _always_ runs when a block finishes.
+Exceções percorrem a pilha até um `try/catch`. `finally` garante execução.
 
-## Exercises
+## Exercícios
 
 ### Retry
 
 {{index "primitiveMultiply (exercise)", "exception handling", "throw keyword"}}
 
-Say you have a function `primitiveMultiply` that in 20 percent of cases multiplies two numbers and in the other 80 percent of cases raises an exception of type `MultiplicatorUnitFailure`. Write a function that wraps this clunky function and just keeps trying until a call succeeds, after which it returns the result.
+Suponha que você tenha uma função `primitiveMultiply` que, em 20% dos casos, multiplica dois números e, nos outros 80%, lança uma exceção do tipo `MultiplicatorUnitFailure`. Escreva uma função que envolva essa função problemática e simplesmente continue tentando até que uma chamada tenha sucesso, momento em que deve retornar o resultado.
 
 {{index "catch keyword"}}
 
-Make sure you handle only the exceptions you are trying to handle.
+Certifique-se de tratar apenas as exceções que você pretende tratar.
 
 {{if interactive
 
@@ -552,29 +542,30 @@ function primitiveMultiply(a, b) {
 }
 
 function reliableMultiply(a, b) {
-  // Your code here.
+  // Seu código aqui.
 }
 
 console.log(reliableMultiply(8, 8));
 // → 64
 ```
+
 if}}
 
 {{hint
 
 {{index "primitiveMultiply (exercise)", "try keyword", "catch keyword", "throw keyword"}}
 
-The call to `primitiveMultiply` should definitely happen in a `try` block. The corresponding `catch` block should rethrow the exception when it is not an instance of `MultiplicatorUnitFailure` and ensure the call is retried when it is.
+A chamada para `primitiveMultiply` deve acontecer dentro de um bloco `try`. O bloco `catch` correspondente deve relançar a exceção quando ela não for uma instância de `MultiplicatorUnitFailure` e garantir que a chamada seja repetida quando for.
 
-To do the retrying, you can either use a loop that stops only when a call succeeds—as in the [`look` example](error#look) earlier in this chapter—or use ((recursion)) and hope you don't get a string of failures so long that it overflows the stack (which is a pretty safe bet).
+Para fazer as tentativas, você pode usar um loop que só pare quando uma chamada tiver sucesso — como no exemplo [`look`](error#look) visto anteriormente neste capítulo — ou usar ((recursion)) e torcer para não obter uma sequência de falhas tão longa que estoure a pilha (o que é bem improvável).
 
 hint}}
 
-### The locked box
+### A caixa trancada
 
 {{index "locked box (exercise)"}}
 
-Consider the following (rather contrived) object:
+Considere o seguinte objeto (um tanto artificial):
 
 ```
 const box = new class {
@@ -592,11 +583,11 @@ const box = new class {
 
 {{index "private property", "access control"}}
 
-It is a ((box)) with a lock. There is an array in the box, but you can get at it only when the box is unlocked.
+É uma ((caixa)) com uma trava. Há um array dentro dela, mas você só pode acessá-lo quando a caixa estiver destrancada.
 
 {{index "finally keyword", "exception handling"}}
 
-Write a function called `withBoxUnlocked` that takes a function value as argument, unlocks the box, runs the function, and then ensures that the box is locked again before returning, regardless of whether the argument function returned normally or threw an exception.
+Escreva uma função chamada `withBoxUnlocked` que receba uma função como argumento, destranque a caixa, execute a função e, em seguida, garanta que a caixa seja trancada novamente antes de retornar, independentemente de a função ter retornado normalmente ou lançado uma exceção.
 
 {{if interactive
 
@@ -614,7 +605,7 @@ const box = new class {
 };
 
 function withBoxUnlocked(body) {
-  // Your code here.
+  // Seu código aqui.
 }
 
 withBoxUnlocked(() => {
@@ -634,14 +625,14 @@ console.log(box.locked);
 
 if}}
 
-For extra points, make sure that if you call `withBoxUnlocked` when the box is already unlocked, the box stays unlocked.
+Para pontos extras, garanta que, se você chamar `withBoxUnlocked` quando a caixa já estiver destrancada, ela permaneça destrancada.
 
 {{hint
 
 {{index "locked box (exercise)", "finally keyword", "try keyword"}}
 
-This exercise calls for a `finally` block. Your function should first unlock the box and then call the argument function from inside a `try` body. The `finally` block after it should lock the box again.
+Este exercício pede um bloco `finally`. Sua função deve primeiro destrancar a caixa e então chamar a função passada como argumento dentro de um bloco `try`. O bloco `finally` depois disso deve trancar a caixa novamente.
 
-To make sure we don't lock the box when it wasn't already locked, check its lock at the start of the function and unlock and lock it only when it started out locked.
+Para garantir que não trancaremos a caixa quando ela não estava trancada inicialmente, verifique o estado da trava no início da função e só destranque/tranque quando ela começou trancada.
 
 hint}}

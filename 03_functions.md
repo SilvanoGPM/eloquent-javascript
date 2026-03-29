@@ -1,30 +1,30 @@
-# Functions
+# Funções
 
 {{quote {author: "Donald Knuth", chapter: true}
 
-People think that computer science is the art of geniuses but the actual reality is the opposite, just many people doing things that build on each other, like a wall of mini stones.
+As pessoas pensam que ciência da computação é a arte de gênios, mas a realidade é o oposto: muitas pessoas fazendo coisas que se constroem umas sobre as outras, como uma parede de pedrinhas.
 
 quote}}
 
 {{index "Knuth, Donald"}}
 
-{{figure {url: "img/chapter_picture_3.jpg", alt: "Illustration of fern leaves with a fractal shape, bees in the background", chapter: framed}}}
+{{figure {url: "img/chapter_picture_3.jpg", alt: "Ilustração de folhas de samambaia com formato fractal, abelhas ao fundo", chapter: framed}}}
 
 {{index function, [code, "structure of"]}}
 
-Functions are one of the most central tools in JavaScript programming. The concept of wrapping a piece of program in a value has many uses. It gives us a way to structure larger programs, to reduce repetition, to associate names with subprograms, and to isolate these subprograms from each other.
+Funções são uma das ferramentas mais centrais na programação em JavaScript. O conceito de encapsular um pedaço do programa em um valor tem muitos usos. Ele nos dá uma forma de estruturar programas maiores, reduzir repetição, associar nomes a subprogramas e isolar esses subprogramas uns dos outros.
 
-The most obvious application of functions is defining new ((vocabulary)). Creating new words in prose is usually bad style, but in programming, it is indispensable.
+A aplicação mais óbvia das funções é definir novo ((vocabulário)). Criar novas palavras em prosa geralmente é um mau estilo, mas em programação é indispensável.
 
 {{index abstraction, vocabulary}}
 
-Typical adult English speakers have some 20,000 words in their vocabulary. Few programming languages come with 20,000 commands built in. And the vocabulary that _is_ available tends to be more precisely defined, and thus less flexible, than in human language. Therefore, we _have_ to introduce new words to avoid excessive verbosity.
+Falantes adultos de inglês normalmente têm cerca de 20.000 palavras em seu vocabulário. Poucas linguagens de programação vêm com 20.000 comandos embutidos. E o vocabulário que _existe_ tende a ser mais precisamente definido e, portanto, menos flexível do que na linguagem humana. Portanto, nós _precisamos_ introduzir novas palavras para evitar verbosidade excessiva.
 
-## Defining a function
+## Definindo uma função
 
 {{index "square example", [function, definition], [binding, definition]}}
 
-A function definition is a regular binding where the value of the binding is a function. For example, this code defines `square` to refer to a function that produces the square of a given number:
+Uma definição de função é um binding comum em que o valor do binding é uma função. Por exemplo, este código define `square` para se referir a uma função que produz o quadrado de um número dado:
 
 ```
 const square = function(x) {
@@ -38,11 +38,11 @@ console.log(square(12));
 {{indexsee "curly braces", braces}}
 {{index [braces, "function body"], block, [syntax, function], "function keyword", [function, body], [function, "as value"], [parentheses, arguments]}}
 
-A function is created with an expression that starts with the keyword `function`. Functions have a set of _((parameter))s_ (in this case, only `x`) and a _body_, which contains the statements that are to be executed when the function is called. The body of a function created this way must always be wrapped in braces, even when it consists of only a single ((statement)).
+Uma função é criada com uma expressão que começa com a palavra-chave `function`. Funções têm um conjunto de _((parâmetro))s_ (neste caso, apenas `x`) e um _corpo_, que contém as instruções que devem ser executadas quando a função é chamada. O corpo de uma função criada dessa forma deve sempre ser envolvido por chaves, mesmo quando consiste em apenas uma única ((instrução)).
 
 {{index "roundTo example"}}
 
-A function can have multiple parameters or no parameters at all. In the following example, `makeNoise` does not list any parameter names, whereas `roundTo` (which rounds `n` to the nearest multiple of `step`) lists two:
+Uma função pode ter múltiplos parâmetros ou nenhum parâmetro. No exemplo a seguir, `makeNoise` não lista nenhum nome de parâmetro, enquanto `roundTo` (que arredonda `n` para o múltiplo mais próximo de `step`) lista dois:
 
 ```
 const makeNoise = function() {
@@ -63,38 +63,38 @@ console.log(roundTo(23, 10));
 
 {{index "return value", "return keyword", undefined}}
 
-Some functions, such as `roundTo` and `square`, produce a value, and some don't, such as `makeNoise`, whose only result is a ((side effect)). A `return` statement determines the value the function returns. When control comes across such a statement, it immediately jumps out of the current function and gives the returned value to the code that called the function. A `return` keyword without an expression after it will cause the function to return `undefined`. Functions that don't have a `return` statement at all, such as `makeNoise`, similarly return `undefined`.
+Algumas funções, como `roundTo` e `square`, produzem um valor, e outras não, como `makeNoise`, cujo único resultado é um ((efeito colateral)). Uma instrução `return` determina o valor que a função retorna. Quando a execução encontra essa instrução, ela sai imediatamente da função atual e entrega o valor retornado ao código que chamou a função. Uma palavra-chave `return` sem uma expressão após ela fará a função retornar `undefined`. Funções que não têm nenhuma instrução `return`, como `makeNoise`, também retornam `undefined`.
 
 {{index parameter, [function, application], [binding, "from parameter"]}}
 
-Parameters to a function behave like regular bindings, but their initial values are given by the _caller_ of the function, not the code in the function itself.
+Parâmetros de uma função se comportam como bindings comuns, mas seus valores iniciais são fornecidos por quem _chama_ a função, não pelo código dentro da própria função.
 
-## Bindings and scopes
+## Bindings e escopos
 
 {{indexsee "top-level scope", "global scope"}}
 {{index "var keyword", "global scope", [binding, global], [binding, "scope of"]}}
 
-Each binding has a _((scope))_, which is the part of the program in which the binding is visible. For bindings defined outside of any function, block, or module (see [Chapter ?](modules)), the scope is the whole program—you can refer to such bindings wherever you want. These are called _global_.
+Cada binding tem um _((escopo))_, que é a parte do programa na qual o binding é visível. Para bindings definidos fora de qualquer função, bloco ou módulo (veja [Capítulo ?](modules)), o escopo é o programa inteiro — você pode se referir a esses bindings em qualquer lugar. Eles são chamados de _globais_.
 
 {{index "local scope", [binding, local]}}
 
-Bindings created for function ((parameter))s or declared inside a function can be referenced only in that function, so they are known as _local_ bindings. Every time the function is called, new instances of these bindings are created. This provides some isolation between functions—each function call acts in its own little world (its local environment) and can often be understood without knowing a lot about what's going on in the global environment.
+Bindings criados para ((parâmetro))s de função ou declarados dentro de uma função só podem ser referenciados dentro dessa função, então são conhecidos como bindings _locais_. Cada vez que a função é chamada, novas instâncias desses bindings são criadas. Isso fornece algum isolamento entre funções — cada chamada de função atua em seu próprio pequeno mundo (seu ambiente local) e frequentemente pode ser entendida sem saber muito sobre o que está acontecendo no ambiente global.
 
 {{index "let keyword", "const keyword", "var keyword"}}
 
-Bindings declared with `let` and `const` are in fact local to the _((block))_ in which they are declared, so if you create one of those inside of a loop, the code before and after the loop cannot "see" it. In pre-2015 JavaScript, only functions created new scopes, so old-style bindings, created with the `var` keyword, are visible throughout the whole function in which they appear—or throughout the global scope, if they are not in a function.
+Bindings declarados com `let` e `const` são, na verdade, locais ao _((bloco))_ em que são declarados, então, se você criar um deles dentro de um loop, o código antes e depois do loop não pode "vê-lo". No JavaScript anterior a 2015, apenas funções criavam novos escopos, então bindings no estilo antigo, criados com a palavra-chave `var`, são visíveis em toda a função em que aparecem — ou em todo o escopo global, se não estiverem dentro de uma função.
 
 ```
 let x = 10;   // global
 if (true) {
-  let y = 20; // local to block
-  var z = 30; // also global
+  let y = 20; // local ao bloco
+  var z = 30; // também global
 }
 ```
 
 {{index [binding, visibility]}}
 
-Each ((scope)) can "look out" into the scope around it, so `x` is visible inside the block in the example. The exception is when multiple bindings have the same name—in that case, code can see only the innermost one. For example, when the code inside the `halve` function refers to `n`, it is seeing its _own_ `n`, not the global `n`.
+Cada ((escopo)) pode "enxergar para fora" no escopo ao seu redor, então `x` é visível dentro do bloco no exemplo. A exceção é quando múltiplos bindings têm o mesmo nome — nesse caso, o código só pode ver o mais interno. Por exemplo, quando o código dentro da função `halve` se refere a `n`, ele está vendo o _seu próprio_ `n`, não o `n` global.
 
 ```
 const halve = function(n) {
@@ -110,15 +110,15 @@ console.log(n);
 
 {{id scoping}}
 
-## Nested scope
+## Escopo aninhado
 
 {{index [nesting, "of functions"], [nesting, "of scope"], scope, "inner function", "lexical scoping"}}
 
-JavaScript distinguishes not just global and local bindings. Blocks and functions can be created inside other blocks and functions, producing multiple degrees of locality.
+JavaScript distingue não apenas bindings globais e locais. Blocos e funções podem ser criados dentro de outros blocos e funções, produzindo múltiplos graus de localidade.
 
 {{index "landscape example"}}
 
-For example, this function—which outputs the ingredients needed to make a batch of hummus—has another function inside it:
+Por exemplo, esta função — que imprime os ingredientes necessários para fazer uma porção de homus — tem outra função dentro dela:
 
 ```
 const hummus = function(factor) {
@@ -140,19 +140,19 @@ const hummus = function(factor) {
 
 {{index [function, scope], scope}}
 
-The code inside the `ingredient` function can see the `factor` binding from the outer function, but its local bindings, such as `unit` or `ingredientAmount`, are not visible in the outer function.
+O código dentro da função `ingredient` pode ver o binding `factor` da função externa, mas seus bindings locais, como `unit` ou `ingredientAmount`, não são visíveis na função externa.
 
-The set of bindings visible inside a block is determined by the place of that block in the program text. Each local scope can also see all the local scopes that contain it, and all scopes can see the global scope. This approach to binding visibility is called _((lexical scoping))_.
+O conjunto de bindings visíveis dentro de um bloco é determinado pela posição desse bloco no texto do programa. Cada escopo local também pode ver todos os escopos locais que o contêm, e todos os escopos podem ver o escopo global. Essa abordagem para visibilidade de bindings é chamada de _((escopo léxico))_.
 
-## Functions as values
+## Funções como valores
 
 {{index [function, "as value"], [binding, definition]}}
 
-A function binding usually simply acts as a name for a specific piece of the program. Such a binding is defined once and never changed. This makes it easy to confuse the function and its name.
+Um binding de função geralmente atua simplesmente como um nome para uma parte específica do programa. Esse binding é definido uma vez e nunca é alterado. Isso facilita confundir a função com seu nome.
 
 {{index [binding, assignment]}}
 
-But the two are different. A function value can do all the things that other values can do—you can use it in arbitrary ((expression))s, not just call it. It is possible to store a function value in a new binding, pass it as an argument to a function, and so on. Similarly, a binding that holds a function is still just a regular binding and can, if not constant, be assigned a new value, like so:
+Mas os dois são diferentes. Um valor de função pode fazer todas as coisas que outros valores fazem — você pode usá-lo em ((expressão))s arbitrárias, não apenas chamá-lo. É possível armazenar um valor de função em um novo binding, passá-lo como argumento para uma função e assim por diante. Da mesma forma, um binding que contém uma função ainda é apenas um binding comum e pode, se não for constante, receber um novo valor, assim:
 
 ```{test: no}
 let launchMissiles = function() {
@@ -165,13 +165,13 @@ if (safeMode) {
 
 {{index [function, "higher-order"]}}
 
-In [Chapter ?](higher_order), we'll discuss the interesting things that we can do by passing function values to other functions.
+No [Capítulo ?](higher_order), discutiremos coisas interessantes que podemos fazer ao passar valores de função para outras funções.
 
-## Declaration notation
+## Notação de declaração
 
 {{index [syntax, function], "function keyword", "square example", [function, definition], [function, declaration]}}
 
-There is a slightly shorter way to create a function binding. When the `function` keyword is used at the start of a statement, it works differently:
+Há uma forma um pouco mais curta de criar um binding de função. Quando a palavra-chave `function` é usada no início de uma instrução, ela funciona de maneira diferente:
 
 ```{test: wrap}
 function square(x) {
@@ -181,9 +181,9 @@ function square(x) {
 
 {{index future, "execution order"}}
 
-This is a function _declaration_. The statement defines the binding `square` and points it at the given function. It is slightly easier to write and doesn't require a semicolon after the function.
+Isso é uma _declaração_ de função. A instrução define o binding `square` e o aponta para a função dada. É um pouco mais fácil de escrever e não requer ponto e vírgula após a função.
 
-There is one subtlety with this form of function definition.
+Há uma sutileza nessa forma de definição de função.
 
 ```
 console.log("The future says:", future());
@@ -193,13 +193,13 @@ function future() {
 }
 ```
 
-The preceding code works, even though the function is defined _below_ the code that uses it. Function declarations are not part of the regular top-to-bottom flow of control. They are conceptually moved to the top of their scope and can be used by all the code in that scope. This is sometimes useful because it offers the freedom to order code in a way that seems the clearest, without worrying about having to define all functions before they are used.
+O código acima funciona, mesmo que a função seja definida _abaixo_ do código que a usa. Declarações de função não fazem parte do fluxo normal de execução de cima para baixo. Elas são conceitualmente movidas para o topo de seu escopo e podem ser usadas por todo o código nesse escopo. Isso às vezes é útil porque oferece a liberdade de organizar o código da forma que parecer mais clara, sem se preocupar em definir todas as funções antes de usá-las.
 
 ## Arrow functions
 
 {{index function, "arrow function"}}
 
-There's a third notation for functions, which looks very different from the others. Instead of the `function` keyword, it uses an arrow (`=>`) made up of an equal sign and a greater-than character (not to be confused with the greater-than-or-equal operator, which is written `>=`):
+Há uma terceira notação para funções, que parece bem diferente das outras. Em vez da palavra-chave `function`, ela usa uma seta (`=>`) formada por um sinal de igual e um sinal de maior (não confundir com o operador maior ou igual, que é escrito `>=`):
 
 ```{test: wrap}
 const roundTo = (n, step) => {
@@ -210,11 +210,11 @@ const roundTo = (n, step) => {
 
 {{index [function, body]}}
 
-The arrow comes _after_ the list of parameters and is followed by the function's body. It expresses something like "this input (the ((parameter))s) produces this result (the body)".
+A seta vem _depois_ da lista de parâmetros e é seguida pelo corpo da função. Ela expressa algo como "esta entrada (os ((parâmetro))s) produz este resultado (o corpo)".
 
 {{index [braces, "function body"], "square example", [parentheses, arguments]}}
 
-When there is only one parameter name, you can omit the parentheses around the parameter list. If the body is a single expression rather than a ((block)) in braces, that expression will be returned from the function. So, these two definitions of `square` do the same thing:
+Quando há apenas um nome de parâmetro, você pode omitir os parênteses ao redor da lista de parâmetros. Se o corpo for uma única expressão, em vez de um ((bloco)) entre chaves, essa expressão será retornada pela função. Assim, estas duas definições de `square` fazem a mesma coisa:
 
 ```
 const square1 = (x) => { return x * x; };
@@ -223,7 +223,7 @@ const square2 = x => x * x;
 
 {{index [parentheses, arguments]}}
 
-When an arrow function has no parameters at all, its parameter list is just an empty set of parentheses.
+Quando uma arrow function não tem parâmetros, sua lista de parâmetros é apenas um conjunto vazio de parênteses.
 
 ```
 const horn = () => {
@@ -233,16 +233,16 @@ const horn = () => {
 
 {{index verbosity}}
 
-There's no deep reason to have both arrow functions and `function` expressions in the language. Apart from a minor detail, which we'll discuss in [Chapter ?](object), they do the same thing. Arrow functions were added in 2015, mostly to make it possible to write small function expressions in a less verbose way. We'll use them often in [Chapter ?](higher_order).
+Não há um motivo profundo para termos tanto arrow functions quanto expressões com `function` na linguagem. Exceto por um pequeno detalhe, que veremos no [Capítulo ?](object), elas fazem a mesma coisa. Arrow functions foram adicionadas em 2015, principalmente para permitir escrever pequenas expressões de função de forma menos verbosa. Vamos usá-las com frequência no [Capítulo ?](higher_order).
 
 {{id stack}}
 
-## The call stack
+## A pilha de chamadas
 
 {{indexsee stack, "call stack"}}
 {{index "call stack", [function, application]}}
 
-The way control flows through functions is somewhat involved. Let's take a closer look at it. Here is a simple program that makes a few function calls:
+A forma como o controle flui através das funções é um pouco complexa. Vamos olhar mais de perto. Aqui está um programa simples que faz algumas chamadas de função:
 
 ```
 function greet(who) {
@@ -254,9 +254,9 @@ console.log("Bye");
 
 {{index ["control flow", functions], "execution order", "console.log"}}
 
-A run through this program goes roughly like this: the call to `greet` causes control to jump to the start of that function (line 2). The function calls `console.log`, which takes control, does its job, and then returns control to line 2. There, it reaches the end of the `greet` function, so it returns to the place that called it—line 4. The line after that calls `console.log` again. After that returns, the program reaches its end.
+Uma execução desse programa acontece mais ou menos assim: a chamada de `greet` faz o controle pular para o início dessa função (linha 2). A função chama `console.log`, que assume o controle, faz seu trabalho e então devolve o controle à linha 2. Lá, ela chega ao fim da função `greet`, então retorna ao lugar que a chamou — linha 4. A linha seguinte chama `console.log` novamente. Depois que isso retorna, o programa chega ao fim.
 
-We could show the flow of control schematically like this:
+Podemos mostrar o fluxo de controle esquematicamente assim:
 
 ```{lang: null}
 not in function
@@ -270,13 +270,13 @@ not in function
 
 {{index "return keyword", [memory, call stack]}}
 
-Because a function has to jump back to the place that called it when it returns, the computer must remember the context from which the call happened. In one case, `console.log` has to return to the `greet` function when it is done. In the other case, it returns to the end of the program.
+Como uma função precisa voltar ao lugar que a chamou quando retorna, o computador precisa lembrar o contexto de onde a chamada aconteceu. Em um caso, `console.log` precisa retornar para a função `greet` quando termina. No outro, ele retorna para o fim do programa.
 
-The place where the computer stores this context is the _((call stack))_. Every time a function is called, the current context is stored on top of this stack. When a function returns, it removes the top context from the stack and uses that context to continue execution.
+O lugar onde o computador armazena esse contexto é a _((pilha de chamadas))_. Cada vez que uma função é chamada, o contexto atual é armazenado no topo dessa pilha. Quando uma função retorna, ela remove o contexto do topo da pilha e usa esse contexto para continuar a execução.
 
 {{index "infinite loop", "stack overflow", recursion}}
 
-Storing this stack requires space in the computer's memory. When the stack grows too big, the computer will fail with a message like "out of stack space" or "too much recursion". The following code illustrates this by asking the computer a really hard question that causes an infinite back-and-forth between two functions. Or rather, it _would_ be infinite, if the computer had an infinite stack. As it is, we will run out of space, or "blow the stack".
+Armazenar essa pilha requer espaço na memória do computador. Quando a pilha cresce demais, o computador falha com uma mensagem como "out of stack space" ou "too much recursion". O código a seguir ilustra isso ao fazer ao computador uma pergunta muito difícil que causa um vai-e-vem infinito entre duas funções. Ou melhor, _seria_ infinito, se o computador tivesse uma pilha infinita. Como não tem, ficaremos sem espaço, ou "estouraremos a pilha".
 
 ```{test: no}
 function chicken() {
@@ -289,11 +289,11 @@ console.log(chicken() + " came first.");
 // → ??
 ```
 
-## Optional Arguments
+## Argumentos opcionais
 
 {{index argument, [function, application]}}
 
-The following code is allowed and executes without any problem:
+O código a seguir é permitido e executa sem problemas:
 
 ```
 function square(x) { return x * x; }
@@ -301,13 +301,13 @@ console.log(square(4, true, "hedgehog"));
 // → 16
 ```
 
-We defined `square` with only one ((parameter)). Yet when we call it with three, the language doesn't complain. It ignores the extra arguments and computes the square of the first one.
+Definimos `square` com apenas um ((parâmetro)). Ainda assim, quando a chamamos com três, a linguagem não reclama. Ela ignora os argumentos extras e calcula o quadrado do primeiro.
 
 {{index undefined}}
 
-JavaScript is extremely broad-minded about the number of arguments you can pass to a function. If you pass too many, the extra ones are ignored. If you pass too few, the missing parameters are assigned the value `undefined`.
+JavaScript é extremamente flexível quanto ao número de argumentos que você pode passar para uma função. Se você passar argumentos demais, os extras são ignorados. Se passar de menos, os parâmetros faltantes recebem o valor `undefined`.
 
-The downside of this is that it is possible—likely, even—that you'll accidentally pass the wrong number of arguments to functions. And no one will tell you about it. The upside is that you can use this behavior to allow a function to be called with different numbers of arguments. For example, this `minus` function tries to imitate the `-` operator by acting on either one or two arguments:
+A desvantagem disso é que é possível — até provável — que você passe acidentalmente o número errado de argumentos para funções. E ninguém vai te avisar. A vantagem é que você pode usar esse comportamento para permitir que uma função seja chamada com diferentes números de argumentos. Por exemplo, esta função `minus` tenta imitar o operador `-` agindo sobre um ou dois argumentos:
 
 ```
 function minus(a, b) {
@@ -324,7 +324,7 @@ console.log(minus(10, 5));
 {{id roundTo}}
 {{index "optional argument", "default value", parameter, ["= operator", "for default value"] "roundTo example"}}
 
-If you write an `=` operator after a parameter, followed by an expression, the value of that expression will replace the argument when it is not given. For example, this version of `roundTo` makes its second argument optional. If you don't provide it or pass the value `undefined`, it will default to one:
+Se você escrever um operador `=` após um parâmetro, seguido por uma expressão, o valor dessa expressão substituirá o argumento quando ele não for fornecido. Por exemplo, esta versão de `roundTo` torna seu segundo argumento opcional. Se você não o fornecer ou passar `undefined`, ele terá valor padrão 1:
 
 ```{test: wrap}
 function roundTo(n, step = 1) {
@@ -340,7 +340,7 @@ console.log(roundTo(4.5, 2));
 
 {{index "console.log"}}
 
-The [next chapter](data#rest_parameters) will introduce a way in which a function body can get at the whole list of arguments it was passed. This is helpful because it allows a function to accept any number of arguments. For example, `console.log` does this, outputting all the values it is given:
+O [próximo capítulo](data#rest_parameters) apresentará uma forma de o corpo de uma função acessar a lista completa de argumentos recebidos. Isso é útil porque permite que uma função aceite qualquer número de argumentos. Por exemplo, `console.log` faz isso, exibindo todos os valores que recebe:
 
 ```
 console.log("C", "O", 2);
@@ -351,9 +351,9 @@ console.log("C", "O", 2);
 
 {{index "call stack", "local binding", [function, "as value"], scope}}
 
-The ability to treat functions as values, combined with the fact that local bindings are re-created every time a function is called, brings up an interesting question: What happens to local bindings when the function call that created them is no longer active?
+A capacidade de tratar funções como valores, combinada com o fato de que bindings locais são recriados toda vez que uma função é chamada, levanta uma questão interessante: o que acontece com bindings locais quando a chamada de função que os criou não está mais ativa?
 
-The following code shows an example of this. It defines a function, `wrapValue`, that creates a local binding. It then returns a function that accesses and returns this local binding.
+O código a seguir mostra um exemplo disso. Ele define uma função, `wrapValue`, que cria um binding local. Em seguida, retorna uma função que acessa e retorna esse binding local.
 
 ```
 function wrapValue(n) {
@@ -369,13 +369,13 @@ console.log(wrap2());
 // → 2
 ```
 
-This is allowed and works as you'd hope—both instances of the binding can still be accessed. This situation is a good demonstration of the fact that local bindings are created anew for every call, and different calls don't affect each other's local bindings.
+Isso é permitido e funciona como esperado — ambas as instâncias do binding ainda podem ser acessadas. Essa situação demonstra bem o fato de que bindings locais são criados novamente a cada chamada, e chamadas diferentes não afetam os bindings locais umas das outras.
 
-This feature—being able to reference a specific instance of a local binding in an enclosing scope—is called _((closure))_. A function that references bindings from local scopes around it is called _a_ closure. This behavior not only frees you from having to worry about the lifetimes of bindings but also makes it possible to use function values in some creative ways.
+Esse recurso — ser capaz de referenciar uma instância específica de um binding local em um escopo externo — é chamado de _((closure))_. Uma função que referencia bindings de escopos locais ao seu redor é chamada de _closure_. Esse comportamento não apenas livra você de se preocupar com o tempo de vida dos bindings, como também possibilita usar valores de função de formas criativas.
 
 {{index "multiplier function"}}
 
-With a slight change, we can turn the previous example into a way to create functions that multiply by an arbitrary amount.
+Com uma pequena mudança, podemos transformar o exemplo anterior em uma forma de criar funções que multiplicam por uma quantidade arbitrária.
 
 ```
 function multiplier(factor) {
@@ -389,19 +389,19 @@ console.log(twice(5));
 
 {{index [binding, "from parameter"]}}
 
-The explicit `local` binding from the `wrapValue` example isn't really needed since a parameter is itself a local binding.
+O binding explícito `local` do exemplo `wrapValue` não é realmente necessário, já que um parâmetro já é um binding local.
 
 {{index [function, "model of"]}}
 
-Thinking about programs like this takes some practice. A good mental model is to think of function values as containing both the code in their body and the environment in which they are created. When called, the function body sees the environment in which it was created, not the environment in which it is called.
+Pensar em programas assim exige alguma prática. Um bom modelo mental é pensar nos valores de função como contendo tanto o código em seu corpo quanto o ambiente em que foram criados. Quando chamada, a função enxerga o ambiente em que foi criada, não o ambiente em que é chamada.
 
-In the previous example, `multiplier` is called and creates an environment in which its `factor` parameter is bound to 2. The function value it returns, which is stored in `twice`, remembers this environment so that when that is called, it multiplies its argument by 2.
+No exemplo anterior, `multiplier` é chamada e cria um ambiente em que seu parâmetro `factor` está ligado a 2. O valor de função que ela retorna, armazenado em `twice`, lembra desse ambiente, de modo que quando é chamado, multiplica seu argumento por 2.
 
-## Recursion
+## Recursão
 
 {{index "power example", "stack overflow", recursion, [function, application]}}
 
-It is perfectly okay for a function to call itself, as long as it doesn't do it so often that it overflows the stack. A function that calls itself is called _recursive_. Recursion allows some functions to be written in a different style. Take, for example, this `power` function, which does the same as the `**` (exponentiation) operator:
+É perfeitamente aceitável que uma função chame a si mesma, desde que não faça isso tantas vezes a ponto de estourar a pilha. Uma função que chama a si mesma é chamada de _recursiva_. A recursão permite que algumas funções sejam escritas em um estilo diferente. Veja, por exemplo, esta função `power`, que faz o mesmo que o operador `**` (exponenciação):
 
 ```{test: wrap}
 function power(base, exponent) {
@@ -418,36 +418,36 @@ console.log(power(2, 3));
 
 {{index loop, readability, mathematics}}
 
-This is rather close to the way mathematicians define exponentiation and arguably describes the concept more clearly than the loop we used in [Chapter ?](program_structure). The function calls itself multiple times with ever smaller exponents to achieve the repeated multiplication.
+Isso é bastante próximo da forma como matemáticos definem exponenciação e, possivelmente, descreve o conceito com mais clareza do que o loop que usamos no [Capítulo ?](program_structure). A função chama a si mesma várias vezes com expoentes cada vez menores para realizar a multiplicação repetida.
 
 {{index [function, application], efficiency}}
 
-However, this implementation has one problem: in typical JavaScript implementations, it's about three times slower than a version using a `for` loop. Running through a simple loop is generally cheaper than calling a function multiple times.
+No entanto, essa implementação tem um problema: em implementações típicas de JavaScript, ela é cerca de três vezes mais lenta do que uma versão usando um loop `for`. Executar um loop simples geralmente é mais barato do que chamar uma função várias vezes.
 
 {{index optimization}}
 
-The dilemma of speed versus ((elegance)) is an interesting one. You can see it as a kind of continuum between human-friendliness and machine-friendliness. Almost any program can be made faster by making it bigger and more convoluted. The programmer has to find an appropriate balance.
+O dilema entre velocidade e ((elegância)) é interessante. Você pode vê-lo como um tipo de continuum entre facilidade para humanos e facilidade para máquinas. Quase qualquer programa pode ser tornado mais rápido tornando-o maior e mais complicado. O programador precisa encontrar um equilíbrio adequado.
 
-In the case of the `power` function, an inelegant (looping) version is still fairly simple and easy to read. It doesn't make much sense to replace it with a recursive function. Often, though, a program deals with such complex concepts that giving up some efficiency in order to make the program more straightforward is helpful.
+No caso da função `power`, uma versão menos elegante (com loop) ainda é bastante simples e fácil de ler. Não faz muito sentido substituí-la por uma função recursiva. Muitas vezes, porém, um programa lida com conceitos tão complexos que abrir mão de alguma eficiência para torná-lo mais direto é útil.
 
 {{index profiling}}
 
-Worrying about efficiency can be a distraction. It's yet another factor that complicates program design, and when you're doing something that's already difficult, that extra thing to worry about can be paralyzing.
+Preocupar-se com eficiência pode ser uma distração. É mais um fator que complica o design de programas, e quando você já está fazendo algo difícil, essa preocupação extra pode ser paralisante.
 
 {{index "premature optimization"}}
 
-Therefore, you should generally start by writing something that's correct and easy to understand. If you're worried that it's too slow—which it usually isn't since most code simply isn't executed often enough to take any significant amount of time—you can measure afterward and improve it if necessary.
+Portanto, geralmente você deve começar escrevendo algo que seja correto e fácil de entender. Se estiver preocupado com a lentidão — o que geralmente não é o caso, já que a maior parte do código simplesmente não é executada com frequência suficiente para consumir muito tempo — você pode medir depois e melhorar, se necessário.
 
 {{index "branching recursion"}}
 
-Recursion is not always just an inefficient alternative to looping. Some problems really are easier to solve with recursion than with loops. Most often these are problems that require exploring or processing several "branches", each of which might branch out again into even more branches.
+Recursão nem sempre é apenas uma alternativa ineficiente a loops. Alguns problemas realmente são mais fáceis de resolver com recursão do que com loops. Na maioria das vezes, são problemas que exigem explorar ou processar vários "ramos", cada um dos quais pode se ramificar ainda mais.
 
 {{id recursive_puzzle}}
 {{index recursion, "number puzzle example"}}
 
-Consider this puzzle: by starting from the number 1 and repeatedly either adding 5 or multiplying by 3, an infinite set of numbers can be produced. How would you write a function that, given a number, tries to find a sequence of such additions and multiplications that produces that number? For example, the number 13 could be reached by first multiplying by 3 and then adding 5 twice, whereas the number 15 cannot be reached at all.
+Considere este quebra-cabeça: começando pelo número 1 e repetidamente somando 5 ou multiplicando por 3, pode-se produzir um conjunto infinito de números. Como você escreveria uma função que, dado um número, tenta encontrar uma sequência dessas somas e multiplicações que produza esse número? Por exemplo, o número 13 pode ser alcançado multiplicando por 3 e depois somando 5 duas vezes, enquanto o número 15 não pode ser alcançado.
 
-Here is a recursive solution:
+Aqui está uma solução recursiva:
 
 ```
 function findSolution(target) {
@@ -468,19 +468,19 @@ console.log(findSolution(24));
 // → (((1 * 3) + 5) * 3)
 ```
 
-Note that this program doesn't necessarily find the _shortest_ sequence of operations. It is satisfied when it finds any sequence at all.
+Note que este programa não necessariamente encontra a sequência _mais curta_ de operações. Ele fica satisfeito ao encontrar qualquer sequência.
 
-It's okay if you don't see how this code works right away. Let's work through it since it makes for a great exercise in recursive thinking.
+Tudo bem se você não entender imediatamente como esse código funciona. Vamos analisá-lo, pois é um ótimo exercício de pensamento recursivo.
 
-The inner function `find` does the actual recursing. It takes two ((argument))s: the current number and a string that records how we reached this number. If it finds a solution, it returns a string that shows how to get to the target. If it can find no solution starting from this number, it returns `null`.
+A função interna `find` faz a recursão de fato. Ela recebe dois ((argumento))s: o número atual e uma string que registra como chegamos a esse número. Se encontrar uma solução, retorna uma string que mostra como chegar ao alvo. Se não puder encontrar solução a partir desse número, retorna `null`.
 
 {{index null, "?? operator", "short-circuit evaluation"}}
 
-To do this, the function performs one of three actions. If the current number is the target number, the current history is a way to reach that target, so it is returned. If the current number is greater than the target, there's no sense in further exploring this branch because both adding and multiplying will only make the number bigger, so it returns `null`. Finally, if we're still below the target number, the function tries both possible paths that start from the current number by calling itself twice, once for addition and once for multiplication. If the first call returns something that is not `null`, it is returned. Otherwise, the second call is returned, regardless of whether it produces a string or `null`.
+Para isso, a função executa uma de três ações. Se o número atual for o número alvo, o histórico atual é uma forma de chegar lá, então ele é retornado. Se o número atual for maior que o alvo, não faz sentido continuar explorando esse ramo, pois tanto somar quanto multiplicar só aumentariam o número, então retorna `null`. Por fim, se ainda estivermos abaixo do alvo, a função tenta ambos os caminhos possíveis a partir do número atual chamando a si mesma duas vezes, uma para soma e outra para multiplicação. Se a primeira chamada retornar algo diferente de `null`, esse valor é retornado. Caso contrário, retorna-se o resultado da segunda chamada, seja ele uma string ou `null`.
 
 {{index "call stack"}}
 
-To better understand how this function produces the effect we're looking for, let's look at all the calls to `find` that are made when searching for a solution for the number 13:
+Para entender melhor como essa função produz o efeito desejado, vejamos todas as chamadas a `find` ao buscar uma solução para o número 13:
 
 ```{lang: null}
 find(1, "1")
@@ -498,34 +498,34 @@ find(1, "1")
         found!
 ```
 
-The indentation indicates the depth of the call stack. The first time `find` is called, the function starts by calling itself to explore the solution that starts with `(1 + 5)`. That call will further recurse to explore _every_ continued solution that yields a number less than or equal to the target number. Since it doesn't find one that hits the target, it returns `null` back to the first call. There the `??` operator causes the call that explores `(1 * 3)` to happen. This search has more luck—its first recursive call, through yet _another_ recursive call, hits upon the target number. That innermost call returns a string, and each of the `??` operators in the intermediate calls passes that string along, ultimately returning the solution.
+A indentação indica a profundidade da pilha de chamadas. Na primeira vez que `find` é chamada, a função começa chamando a si mesma para explorar a solução que começa com `(1 + 5)`. Essa chamada continuará recursivamente para explorar _todas_ as continuações possíveis que resultem em um número menor ou igual ao alvo. Como não encontra uma que atinja o alvo, retorna `null` para a primeira chamada. Lá, o operador `??` faz com que a chamada que explora `(1 * 3)` aconteça. Essa busca tem mais sorte — sua primeira chamada recursiva, por meio de _outra_ chamada recursiva, chega ao número alvo. Essa chamada mais interna retorna uma string, e cada um dos operadores `??` nas chamadas intermediárias repassa essa string, retornando por fim a solução.
 
-## Growing functions
+## Fazendo funções crescerem
 
 {{index [function, definition]}}
 
-There are two more or less natural ways for functions to be introduced into programs.
+Existem duas maneiras mais ou menos naturais de introduzir funções em programas.
 
 {{index repetition}}
 
-The first occurs when you find yourself writing similar code multiple times. You'd prefer not to do that, as having more code means more space for mistakes to hide and more material to read for people trying to understand the program. So you take the repeated functionality, find a good name for it, and put it into a function.
+A primeira ocorre quando você se pega escrevendo código semelhante várias vezes. Você preferiria não fazer isso, já que mais código significa mais espaço para erros se esconderem e mais material para quem tenta entender o programa. Então você pega a funcionalidade repetida, encontra um bom nome para ela e a coloca em uma função.
 
-The second way is that you find you need some functionality that you haven't written yet and that sounds like it deserves its own function. You start by naming the function, and then write its body. You might even start writing code that uses the function before you actually define the function itself.
+A segunda maneira é quando você percebe que precisa de alguma funcionalidade que ainda não escreveu e que parece merecer sua própria função. Você começa nomeando a função e depois escreve seu corpo. Você pode até começar a escrever código que usa a função antes mesmo de defini-la.
 
 {{index [function, naming], [binding, naming]}}
 
-How difficult it is to find a good name for a function is a good indication of how clear a concept it is that you're trying to wrap. Let's go through an example.
+O quão difícil é encontrar um bom nome para uma função é um bom indicativo de quão claro é o conceito que você está tentando encapsular. Vamos ver um exemplo.
 
 {{index "farm example"}}
 
-We want to write a program that prints two numbers: the numbers of cows and chickens on a farm, with the words `Cows` and `Chickens` after them and zeros padded before both numbers so that they are always three digits long:
+Queremos escrever um programa que imprima dois números: o número de vacas e de galinhas em uma fazenda, com as palavras `Cows` e `Chickens` depois deles e zeros preenchidos antes dos números para que tenham sempre três dígitos:
 
 ```{lang: null}
 007 Cows
 011 Chickens
 ```
 
-This asks for a function of two arguments—the number of cows and the number of chickens. Let's get coding.
+Isso pede uma função de dois argumentos — o número de vacas e o número de galinhas. Vamos programar.
 
 ```
 function printFarmInventory(cows, chickens) {
@@ -545,13 +545,13 @@ printFarmInventory(7, 11);
 
 {{index ["length property", "for string"], "while loop"}}
 
-Writing `.length` after a string expression will give us the length of that string. Thus, the `while` loops keep adding zeros in front of the number strings until they are at least three characters long.
+Escrever `.length` após uma string nos dá o comprimento dessa string. Assim, os loops `while` continuam adicionando zeros à frente até que tenham pelo menos três caracteres.
 
-Mission accomplished! But just as we are about to send the farmer the code (along with a hefty invoice), she calls and tells us she's also started keeping pigs, and couldn't we please extend the software to also print pigs?
+Missão cumprida! Mas, quando estamos prestes a enviar o código ao fazendeiro (junto com uma bela fatura), ela liga dizendo que também começou a criar porcos e pergunta se podemos estender o software para imprimi-los também.
 
 {{index "copy-paste programming"}}
 
-We sure can. But just as we're in the process of copying and pasting those four lines one more time, we stop and reconsider. There has to be a better way. Here's a first attempt:
+Claro que podemos. Mas, no momento em que estamos prestes a copiar e colar aquelas quatro linhas mais uma vez, paramos e reconsideramos. Deve haver uma forma melhor. Aqui vai uma primeira tentativa:
 
 ```
 function printZeroPaddedWithLabel(number, label) {
@@ -573,11 +573,11 @@ printFarmInventory(7, 11, 3);
 
 {{index [function, naming]}}
 
-It works! But that name, `printZeroPaddedWithLabel`, is a little awkward. It conflates three things—printing, zero-padding, and adding a label—into a single function.
+Funciona! Mas esse nome, `printZeroPaddedWithLabel`, é meio estranho. Ele mistura três coisas — imprimir, preencher com zeros e adicionar um rótulo — em uma única função.
 
 {{index "zeroPad function"}}
 
-Instead of lifting out the repeated part of our program wholesale, let's try to pick out a single _concept_:
+Em vez de extrair a parte repetida do programa como um todo, vamos tentar identificar um único _conceito_:
 
 ```
 function zeroPad(number, width) {
@@ -599,68 +599,68 @@ printFarmInventory(7, 16, 3);
 
 {{index readability, "pure function"}}
 
-A function with a nice, obvious name like `zeroPad` makes it easier for someone who reads the code to figure out what it does. Such a function is also useful in more situations than just this specific program. For example, you could use it to help print nicely aligned tables of numbers.
+Uma função com um nome claro como `zeroPad` facilita para quem lê o código entender o que ela faz. Essa função também é útil em mais situações do que apenas neste programa específico. Por exemplo, você pode usá-la para ajudar a imprimir tabelas de números bem alinhadas.
 
 {{index [interface, design]}}
 
-How smart and versatile _should_ our function be? We could write anything, from a terribly simple function that can only pad a number to be three characters wide to a complicated generalized number-formatting system that handles fractional numbers, negative numbers, alignment of decimal dots, padding with different characters, and so on.
+Quão inteligente e versátil _deve_ ser nossa função? Podemos escrever qualquer coisa, desde uma função muito simples que apenas preenche um número até três caracteres até um sistema complexo de formatação numérica que lide com números fracionários, negativos, alinhamento de casas decimais, preenchimento com diferentes caracteres e assim por diante.
 
-A useful principle is to refrain from adding cleverness unless you are absolutely sure you're going to need it. It can be tempting to write general "((framework))s" for every bit of functionality you come across. Resist that urge. You won't get any real work done—you'll be too busy writing code that you never use.
+Um princípio útil é evitar adicionar complexidade a menos que você tenha certeza de que vai precisar. Pode ser tentador escrever "((framework))s" gerais para cada pedacinho de funcionalidade. Resista a isso. Você não vai fazer trabalho real — vai ficar ocupado escrevendo código que nunca usa.
 
 {{id pure}}
-## Functions and side effects
+## Funções e efeitos colaterais
 
 {{index "side effect", "pure function", [function, purity]}}
 
-Functions can be roughly divided into those that are called for their side effects and those that are called for their return value (though it is also possible to both have side effects and return a value).
+Funções podem ser divididas, de forma geral, entre aquelas chamadas por seus efeitos colaterais e aquelas chamadas por seu valor de retorno (embora também seja possível ter ambos).
 
 {{index reuse}}
 
-The first helper function in the ((farm example)), `printZeroPaddedWithLabel`, is called for its side effect: it prints a line. The second version, `zeroPad`, is called for its return value. It is no coincidence that the second is useful in more situations than the first. Functions that create values are easier to combine in new ways than functions that directly perform side effects.
+A primeira função auxiliar no ((exemplo da fazenda)), `printZeroPaddedWithLabel`, é chamada por seu efeito colateral: ela imprime uma linha. A segunda versão, `zeroPad`, é chamada por seu valor de retorno. Não é coincidência que a segunda seja útil em mais situações do que a primeira. Funções que criam valores são mais fáceis de combinar de novas maneiras do que funções que executam efeitos colaterais diretamente.
 
 {{index substitution}}
 
-A _pure_ function is a specific kind of value-producing function that not only has no side effects but also doesn't rely on side effects from other code—for example, it doesn't read global bindings whose value might change. A pure function has the pleasant property that, when called with the same arguments, it always produces the same value (and doesn't do anything else). A call to such a function can be substituted by its return value without changing the meaning of the code. When you are not sure that a pure function is working correctly, you can test it by simply calling it and know that if it works in that context, it will work in any context. Nonpure functions tend to require more scaffolding to test.
+Uma função _pura_ é um tipo específico de função que produz valores e que não apenas não tem efeitos colaterais, mas também não depende de efeitos colaterais de outros códigos — por exemplo, não lê bindings globais cujo valor pode mudar. Uma função pura tem a propriedade agradável de que, quando chamada com os mesmos argumentos, sempre produz o mesmo valor (e não faz mais nada). Uma chamada a essa função pode ser substituída por seu valor de retorno sem alterar o significado do código. Quando você não tem certeza de que uma função pura está funcionando corretamente, pode testá-la simplesmente chamando-a e saber que, se funciona nesse contexto, funcionará em qualquer contexto. Funções impuras tendem a exigir mais estrutura para serem testadas.
 
 {{index optimization, "console.log"}}
 
-Still, there's no need to feel bad when writing functions that are not pure. Side effects are often useful. There's no way to write a pure version of `console.log`, for example, and `console.log` is good to have. Some operations are also easier to express in an efficient way when we use side effects.
+Ainda assim, não há motivo para se sentir mal ao escrever funções que não são puras. Efeitos colaterais costumam ser úteis. Não há como escrever uma versão pura de `console.log`, por exemplo, e `console.log` é algo bom de se ter. Algumas operações também são mais fáceis de expressar de forma eficiente quando usamos efeitos colaterais.
 
-## Summary
+## Resumo
 
-This chapter taught you how to write your own functions. The `function` keyword, when used as an expression, can create a function value. When used as a statement, it can be used to declare a binding and give it a function as its value. Arrow functions are yet another way to create functions.
+Este capítulo ensinou como escrever suas próprias funções. A palavra-chave `function`, quando usada como expressão, pode criar um valor de função. Quando usada como instrução, pode declarar um binding e atribuir a ele uma função como valor. Arrow functions são outra forma de criar funções.
 
 ```
-// Define f to hold a function value
+// Define f para conter um valor de função
 const f = function(a) {
   console.log(a + 2);
 };
 
-// Declare g to be a function
+// Declara g como uma função
 function g(a, b) {
   return a * b * 3.5;
 }
 
-// A less verbose function value
+// Um valor de função menos verboso
 let h = a => a % 3;
 ```
 
-A key part of understanding functions is understanding scopes. Each block creates a new scope. Parameters and bindings declared in a given scope are local and not visible from the outside. Bindings declared with `var` behave differently—they end up in the nearest function scope or the global scope.
+Uma parte fundamental para entender funções é compreender escopos. Cada bloco cria um novo escopo. Parâmetros e bindings declarados em um determinado escopo são locais e não visíveis de fora. Bindings declarados com `var` se comportam de forma diferente — eles acabam no escopo da função mais próxima ou no escopo global.
 
-Separating the tasks your program performs into different functions is helpful. You won't have to repeat yourself as much, and functions can help organize a program by grouping code into pieces that do specific things.
+Separar as tarefas que seu programa realiza em diferentes funções é útil. Você não precisará se repetir tanto, e as funções podem ajudar a organizar um programa agrupando o código em partes que fazem coisas específicas.
 
-## Exercises
+## Exercícios
 
-### Minimum
+### Mínimo
 
 {{index "Math object", "minimum (exercise)", "Math.min function", minimum}}
 
-The [previous chapter](program_structure#return_values) introduced the standard function `Math.min` that returns its smallest argument. We can write a function like that ourselves now. Define the function `min` that takes two arguments and returns their minimum.
+O [capítulo anterior](program_structure#return_values) apresentou a função padrão `Math.min`, que retorna o menor argumento. Agora podemos escrever uma função assim por conta própria. Defina a função `min` que recebe dois argumentos e retorna o menor deles.
 
 {{if interactive
 
 ```{test: no}
-// Your code here.
+// Seu código aqui.
 
 console.log(min(0, 10));
 // → 0
@@ -673,36 +673,36 @@ if}}
 
 {{index "minimum (exercise)"}}
 
-If you have trouble putting braces and parentheses in the right place to get a valid function definition, start by copying one of the examples in this chapter and modifying it.
+Se tiver dificuldade em colocar chaves e parênteses nos lugares certos para obter uma definição de função válida, comece copiando um dos exemplos deste capítulo e modificando-o.
 
 {{index "return keyword"}}
 
-A function may contain multiple `return` statements.
+Uma função pode conter várias instruções `return`.
 
 hint}}
 
-### Recursion
+### Recursão
 
 {{index recursion, "isEven (exercise)", "even number"}}
 
-We've seen that we can use `%` (the remainder operator) to test whether a number is even or odd by using `% 2` to see whether it's divisible by two. Here's another way to define whether a positive whole number is even or odd:
+Vimos que podemos usar `%` (o operador de resto) para testar se um número é par ou ímpar usando `% 2` para ver se ele é divisível por dois. Aqui vai outra forma de definir se um número inteiro positivo é par ou ímpar:
 
-- Zero is even.
+- Zero é par.
 
-- One is odd.
+- Um é ímpar.
 
-- For any other number _N_, its evenness is the same as _N_ - 2.
+- Para qualquer outro número _N_, sua paridade é a mesma de _N_ - 2.
 
-Define a recursive function `isEven` corresponding to this description. The function should accept a single parameter (a positive, whole number) and return a Boolean.
+Defina uma função recursiva `isEven` correspondente a essa descrição. A função deve aceitar um único parâmetro (um número inteiro positivo) e retornar um Boolean.
 
 {{index "stack overflow"}}
 
-Test it on 50 and 75. See how it behaves on -1. Why? Can you think of a way to fix this?
+Teste-a com 50 e 75. Veja como ela se comporta com -1. Por quê? Consegue pensar em uma forma de corrigir isso?
 
 {{if interactive
 
 ```{test: no}
-// Your code here.
+// Seu código aqui.
 
 console.log(isEven(50));
 // → true
@@ -718,28 +718,28 @@ if}}
 
 {{index "isEven (exercise)", ["if keyword", chaining], recursion}}
 
-Your function will likely look somewhat similar to the inner `find` function in the recursive `findSolution` [example](functions#recursive_puzzle) in this chapter, with an `if`/`else if`/`else` chain that tests which of the three cases applies. The final `else`, corresponding to the third case, makes the recursive call. Each of the branches should contain a `return` statement or in some other way arrange for a specific value to be returned.
+Sua função provavelmente se parecerá um pouco com a função interna `find` no exemplo recursivo `findSolution` [exemplo](functions#recursive_puzzle) deste capítulo, com uma cadeia `if`/`else if`/`else` que testa qual dos três casos se aplica. O `else` final, correspondente ao terceiro caso, faz a chamada recursiva. Cada um dos ramos deve conter uma instrução `return` ou, de alguma outra forma, garantir que um valor específico seja retornado.
 
 {{index "stack overflow"}}
 
-When given a negative number, the function will recurse again and again, passing itself an ever more negative number, thus getting further and further away from returning a result. It will eventually run out of stack space and abort.
+Quando recebe um número negativo, a função continuará recursivamente, passando para si mesma números cada vez mais negativos, afastando-se cada vez mais de um resultado. Eventualmente, ela ficará sem espaço na pilha e abortará.
 
 hint}}
 
-### Bean counting
+### Contagem de letras
 
 {{index "bean counting (exercise)", [string, indexing], "zero-based counting", ["length property", "for string"]}}
 
-You can get the *N*th character, or letter, from a string by writing `[N]` after the string (for example, `string[2]`). The resulting value will be a string containing only one character (for example, `"b"`). The first character has position 0, which causes the last one to be found at position `string.length - 1`. In other words, a two-character string has length 2, and its characters have positions 0 and 1.
+Você pode obter o *N*-ésimo caractere, ou letra, de uma string escrevendo `[N]` após a string (por exemplo, `string[2]`). O valor resultante será uma string contendo apenas um caractere (por exemplo, `"b"`). O primeiro caractere tem posição 0, o que faz com que o último esteja na posição `string.length - 1`. Em outras palavras, uma string de dois caracteres tem comprimento 2, e seus caracteres têm posições 0 e 1.
 
-Write a function called `countBs` that takes a string as its only argument and returns a number that indicates how many uppercase B characters there are in the string.
+Escreva uma função chamada `countBs` que recebe uma string como único argumento e retorna um número que indica quantos caracteres "B" maiúsculos existem na string.
 
-Next, write a function called `countChar` that behaves like `countBs`, except it takes a second argument that indicates the character that is to be counted (rather than counting only uppercase B characters). Rewrite `countBs` to make use of this new function.
+Em seguida, escreva uma função chamada `countChar` que se comporta como `countBs`, exceto que recebe um segundo argumento que indica qual caractere deve ser contado (em vez de contar apenas "B" maiúsculos). Reescreva `countBs` para usar essa nova função.
 
 {{if interactive
 
 ```{test: no}
-// Your code here.
+// Seu código aqui.
 
 console.log(countBs("BOB"));
 // → 2
@@ -753,10 +753,10 @@ if}}
 
 {{index "bean counting (exercise)", ["length property", "for string"], "counter variable"}}
 
-Your function will need a ((loop)) that looks at every character in the string. It can run an index from zero to one below its length (`< string.length`). If the character at the current position is the same as the one the function is looking for, it adds 1 to a counter variable. Once the loop has finished, the counter can be returned.
+Sua função precisará de um ((loop)) que examine cada caractere da string. Ele pode usar um índice de zero até um a menos que seu comprimento (`< string.length`). Se o caractere na posição atual for igual ao que a função procura, ela adiciona 1 a uma variável contadora. Quando o loop terminar, o contador pode ser retornado.
 
 {{index "local binding"}}
 
-Take care to make all the bindings used in the function _local_ to the function by properly declaring them with the `let` or `const` keyword.
+Certifique-se de tornar todos os bindings usados na função _locais_ à função, declarando-os corretamente com `let` ou `const`.
 
 hint}}
