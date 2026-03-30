@@ -1,5 +1,6 @@
 import {EditorView, keymap, lineNumbers} from "@codemirror/view"
 import {EditorState, Compartment} from "@codemirror/state"
+import {indentWithTab} from "@codemirror/commands"
 import {minimalSetup} from "codemirror"
 import {html} from "@codemirror/lang-html"
 import {javascript} from "@codemirror/lang-javascript"
@@ -15,6 +16,7 @@ export function createState(code, mode, extensions = []) {
       extensions,
       modeCompartment.of(mode == "html" ? html() : javascript()),
       minimalSetup,
+      keymap.of([indentWithTab]),
       syntaxHighlighting(classHighlighter),
       bracketMatching(),
       lineNumbers(),

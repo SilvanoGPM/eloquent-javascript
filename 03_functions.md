@@ -18,13 +18,13 @@ A aplicação mais óbvia das funções é definir novo ((vocabulário)). Criar 
 
 {{index abstraction, vocabulary}}
 
-Falantes adultos de inglês normalmente têm cerca de 20.000 palavras em seu vocabulário. Poucas linguagens de programação vêm com 20.000 comandos embutidos. E o vocabulário que _existe_ tende a ser mais precisamente definido e, portanto, menos flexível do que na linguagem humana. Portanto, nós _precisamos_ introduzir novas palavras para evitar verbosidade excessiva.
+Falantes adultos de inglês normalmente têm cerca de 20.000 palavras em seu vocabulário. Poucas linguagens de programação vêm com 20.000 comandos embutidos. E o vocabulário que _existe_ tende a ser mais precisamente definido e, portanto, menos flexível do que na linguagem humana. Consequentemente, nós _precisamos_ introduzir novas palavras para evitar verbosidade excessiva.
 
 ## Definindo uma função
 
 {{index "square example", [function, definition], [binding, definition]}}
 
-Uma definição de função é um binding comum em que o valor do binding é uma função. Por exemplo, este código define `square` para se referir a uma função que produz o quadrado de um número dado:
+Uma definição de função é uma ligação comum em que o valor da ligação é uma função. Por exemplo, este código define `square` para se referir a uma função que produz o quadrado de um número dado:
 
 ```
 const square = function(x) {
@@ -67,22 +67,22 @@ Algumas funções, como `roundTo` e `square`, produzem um valor, e outras não, 
 
 {{index parameter, [function, application], [binding, "from parameter"]}}
 
-Parâmetros de uma função se comportam como bindings comuns, mas seus valores iniciais são fornecidos por quem _chama_ a função, não pelo código dentro da própria função.
+Parâmetros de uma função se comportam como ligações comuns, mas seus valores iniciais são fornecidos por quem _chama_ a função, não pelo código dentro da própria função.
 
-## Bindings e escopos
+## Ligações e escopos
 
 {{indexsee "top-level scope", "global scope"}}
 {{index "var keyword", "global scope", [binding, global], [binding, "scope of"]}}
 
-Cada binding tem um _((escopo))_, que é a parte do programa na qual o binding é visível. Para bindings definidos fora de qualquer função, bloco ou módulo (veja [Capítulo ?](modules)), o escopo é o programa inteiro — você pode se referir a esses bindings em qualquer lugar. Eles são chamados de _globais_.
+Cada ligação tem um _((escopo))_, que é a parte do programa na qual a ligação é visível. Para ligações definidas fora de qualquer função, bloco ou módulo (veja [Capítulo ?](modules)), o escopo é o programa inteiro — você pode se referir a essas ligações em qualquer lugar. Eles são chamados de _globais_.
 
 {{index "local scope", [binding, local]}}
 
-Bindings criados para ((parâmetro))s de função ou declarados dentro de uma função só podem ser referenciados dentro dessa função, então são conhecidos como bindings _locais_. Cada vez que a função é chamada, novas instâncias desses bindings são criadas. Isso fornece algum isolamento entre funções — cada chamada de função atua em seu próprio pequeno mundo (seu ambiente local) e frequentemente pode ser entendida sem saber muito sobre o que está acontecendo no ambiente global.
+Ligações criadas para ((parâmetro))s de função ou declarados dentro de uma função só podem ser referenciados dentro dessa função, então são conhecidos como ligações _locais_. Cada vez que a função é chamada, novas instâncias dessas ligações são criadas. Isso fornece algum isolamento entre funções — cada chamada de função atua em seu próprio pequeno mundo (seu ambiente local) e frequentemente pode ser entendida sem saber muito sobre o que está acontecendo no ambiente global.
 
 {{index "let keyword", "const keyword", "var keyword"}}
 
-Bindings declarados com `let` e `const` são, na verdade, locais ao _((bloco))_ em que são declarados, então, se você criar um deles dentro de um loop, o código antes e depois do loop não pode "vê-lo". No JavaScript anterior a 2015, apenas funções criavam novos escopos, então bindings no estilo antigo, criados com a palavra-chave `var`, são visíveis em toda a função em que aparecem — ou em todo o escopo global, se não estiverem dentro de uma função.
+Ligações declaradas com `let` e `const` são, na verdade, locais ao _((bloco))_ em que são declaradas, então, se você criar uma deles dentro de um loop, o código antes e depois do loop não pode "vê-la". No JavaScript anterior a 2015, apenas funções criavam novos escopos, então ligações no estilo antigo, criadas com a palavra-chave `var`, são visíveis em toda a função em que aparecem — ou em todo o escopo global, se não estiverem dentro de uma função.
 
 ```
 let x = 10;   // global
@@ -94,7 +94,7 @@ if (true) {
 
 {{index [binding, visibility]}}
 
-Cada ((escopo)) pode "enxergar para fora" no escopo ao seu redor, então `x` é visível dentro do bloco no exemplo. A exceção é quando múltiplos bindings têm o mesmo nome — nesse caso, o código só pode ver o mais interno. Por exemplo, quando o código dentro da função `halve` se refere a `n`, ele está vendo o _seu próprio_ `n`, não o `n` global.
+Cada ((escopo)) pode "enxergar para fora" no escopo ao seu redor, então `x` é visível dentro do bloco no exemplo. A exceção é quando múltiplas ligações têm o mesmo nome — nesse caso, o código só pode ver o mais interno. Por exemplo, quando o código dentro da função `halve` se refere a `n`, ele está vendo o _seu próprio_ `n`, não o `n` global.
 
 ```
 const halve = function(n) {
@@ -114,7 +114,7 @@ console.log(n);
 
 {{index [nesting, "of functions"], [nesting, "of scope"], scope, "inner function", "lexical scoping"}}
 
-JavaScript distingue não apenas bindings globais e locais. Blocos e funções podem ser criados dentro de outros blocos e funções, produzindo múltiplos graus de localidade.
+JavaScript distingue não apenas ligações globais e locais. Blocos e funções podem ser criados dentro de outros blocos e funções, produzindo múltiplos graus de localidade.
 
 {{index "landscape example"}}
 
@@ -140,19 +140,19 @@ const hummus = function(factor) {
 
 {{index [function, scope], scope}}
 
-O código dentro da função `ingredient` pode ver o binding `factor` da função externa, mas seus bindings locais, como `unit` ou `ingredientAmount`, não são visíveis na função externa.
+O código dentro da função `ingredient` pode ver a ligação `factor` da função externa, mas suas ligações locais, como `unit` ou `ingredientAmount`, não são visíveis na função externa.
 
-O conjunto de bindings visíveis dentro de um bloco é determinado pela posição desse bloco no texto do programa. Cada escopo local também pode ver todos os escopos locais que o contêm, e todos os escopos podem ver o escopo global. Essa abordagem para visibilidade de bindings é chamada de _((escopo léxico))_.
+O conjunto de ligações visíveis dentro de um bloco é determinado pela posição desse bloco no texto do programa. Cada escopo local também pode ver todos os escopos locais que o contêm, e todos os escopos podem ver o escopo global. Essa abordagem para visibilidade de ligações é chamada de _((escopo léxico))_.
 
 ## Funções como valores
 
 {{index [function, "as value"], [binding, definition]}}
 
-Um binding de função geralmente atua simplesmente como um nome para uma parte específica do programa. Esse binding é definido uma vez e nunca é alterado. Isso facilita confundir a função com seu nome.
+Uma ligação de função geralmente atua simplesmente como um nome para uma parte específica do programa. Essa ligação é definida uma vez e nunca é alterado. Isso facilita confundir a função com seu nome.
 
 {{index [binding, assignment]}}
 
-Mas os dois são diferentes. Um valor de função pode fazer todas as coisas que outros valores fazem — você pode usá-lo em ((expressão))s arbitrárias, não apenas chamá-lo. É possível armazenar um valor de função em um novo binding, passá-lo como argumento para uma função e assim por diante. Da mesma forma, um binding que contém uma função ainda é apenas um binding comum e pode, se não for constante, receber um novo valor, assim:
+Mas os dois são diferentes. Um valor de função pode fazer todas as coisas que outros valores fazem — você pode usá-lo em ((expressão))s arbitrárias, não apenas chamá-lo. É possível armazenar um valor de função em um nova ligação, passá-lo como argumento para uma função e assim por diante. Da mesma forma, uma ligação que contém uma função ainda é apenas uma ligação comum e pode, se não for constante, receber um novo valor, assim:
 
 ```{test: no}
 let launchMissiles = function() {
@@ -171,7 +171,7 @@ No [Capítulo ?](higher_order), discutiremos coisas interessantes que podemos fa
 
 {{index [syntax, function], "function keyword", "square example", [function, definition], [function, declaration]}}
 
-Há uma forma um pouco mais curta de criar um binding de função. Quando a palavra-chave `function` é usada no início de uma instrução, ela funciona de maneira diferente:
+Há uma forma um pouco mais curta de criar uma ligação de função. Quando a palavra-chave `function` é usada no início de uma instrução, ela funciona de maneira diferente:
 
 ```{test: wrap}
 function square(x) {
@@ -181,7 +181,7 @@ function square(x) {
 
 {{index future, "execution order"}}
 
-Isso é uma _declaração_ de função. A instrução define o binding `square` e o aponta para a função dada. É um pouco mais fácil de escrever e não requer ponto e vírgula após a função.
+Isso é uma _declaração_ de função. A instrução define a ligação `square` e a aponta para a função dada. É um pouco mais fácil de escrever e não requer ponto e vírgula após a função.
 
 Há uma sutileza nessa forma de definição de função.
 
@@ -351,9 +351,9 @@ console.log("C", "O", 2);
 
 {{index "call stack", "local binding", [function, "as value"], scope}}
 
-A capacidade de tratar funções como valores, combinada com o fato de que bindings locais são recriados toda vez que uma função é chamada, levanta uma questão interessante: o que acontece com bindings locais quando a chamada de função que os criou não está mais ativa?
+A capacidade de tratar funções como valores, combinada com o fato de que ligações locais são recriados toda vez que uma função é chamada, levanta uma questão interessante: o que acontece com ligações locais quando a chamada de função que os criou não está mais ativa?
 
-O código a seguir mostra um exemplo disso. Ele define uma função, `wrapValue`, que cria um binding local. Em seguida, retorna uma função que acessa e retorna esse binding local.
+O código a seguir mostra um exemplo disso. Ele define uma função, `wrapValue`, que cria uma ligação local. Em seguida, retorna uma função que acessa e retorna essa ligação local.
 
 ```
 function wrapValue(n) {
@@ -369,9 +369,9 @@ console.log(wrap2());
 // → 2
 ```
 
-Isso é permitido e funciona como esperado — ambas as instâncias do binding ainda podem ser acessadas. Essa situação demonstra bem o fato de que bindings locais são criados novamente a cada chamada, e chamadas diferentes não afetam os bindings locais umas das outras.
+Isso é permitido e funciona como esperado — ambas as instâncias da ligação ainda podem ser acessadas. Essa situação demonstra bem o fato de que ligações locais são criadas novamente a cada chamada, e chamadas diferentes não afetam as ligações locais umas das outras.
 
-Esse recurso — ser capaz de referenciar uma instância específica de um binding local em um escopo externo — é chamado de _((closure))_. Uma função que referencia bindings de escopos locais ao seu redor é chamada de _closure_. Esse comportamento não apenas livra você de se preocupar com o tempo de vida dos bindings, como também possibilita usar valores de função de formas criativas.
+Esse recurso — ser capaz de referenciar uma instância específica de uma ligação local em um escopo externo — é chamado de _((closure))_. Uma função que referencia ligações de escopos locais ao seu redor é chamada de _closure_. Esse comportamento não apenas livra você de se preocupar com o tempo de vida das ligações, como também possibilita usar valores de função de formas criativas.
 
 {{index "multiplier function"}}
 
@@ -389,7 +389,7 @@ console.log(twice(5));
 
 {{index [binding, "from parameter"]}}
 
-O binding explícito `local` do exemplo `wrapValue` não é realmente necessário, já que um parâmetro já é um binding local.
+A ligação explícita `local` do exemplo `wrapValue` não é realmente necessário, já que um parâmetro já é uma ligação local.
 
 {{index [function, "model of"]}}
 
@@ -426,7 +426,7 @@ No entanto, essa implementação tem um problema: em implementações típicas d
 
 {{index optimization}}
 
-O dilema entre velocidade e ((elegância)) é interessante. Você pode vê-lo como um tipo de continuum entre facilidade para humanos e facilidade para máquinas. Quase qualquer programa pode ser tornado mais rápido tornando-o maior e mais complicado. O programador precisa encontrar um equilíbrio adequado.
+O dilema entre velocidade e ((elegância)) é interessante. Você pode vê-lo como algo que varia entre facilidade para humanos e facilidade para máquinas. Quase qualquer programa pode ser tornado mais rápido tornando-o maior e mais complicado. O programador precisa encontrar um equilíbrio adequado.
 
 No caso da função `power`, uma versão menos elegante (com loop) ainda é bastante simples e fácil de ler. Não faz muito sentido substituí-la por uma função recursiva. Muitas vezes, porém, um programa lida com conceitos tão complexos que abrir mão de alguma eficiência para torná-lo mais direto é útil.
 
@@ -620,7 +620,7 @@ A primeira função auxiliar no ((exemplo da fazenda)), `printZeroPaddedWithLabe
 
 {{index substitution}}
 
-Uma função _pura_ é um tipo específico de função que produz valores e que não apenas não tem efeitos colaterais, mas também não depende de efeitos colaterais de outros códigos — por exemplo, não lê bindings globais cujo valor pode mudar. Uma função pura tem a propriedade agradável de que, quando chamada com os mesmos argumentos, sempre produz o mesmo valor (e não faz mais nada). Uma chamada a essa função pode ser substituída por seu valor de retorno sem alterar o significado do código. Quando você não tem certeza de que uma função pura está funcionando corretamente, pode testá-la simplesmente chamando-a e saber que, se funciona nesse contexto, funcionará em qualquer contexto. Funções impuras tendem a exigir mais estrutura para serem testadas.
+Uma função _pura_ é um tipo específico de função que produz valores e que não apenas não tem efeitos colaterais, mas também não depende de efeitos colaterais de outros códigos — por exemplo, não lê ligações globais cujo valor pode mudar. Uma função pura tem a propriedade agradável de que, quando chamada com os mesmos argumentos, sempre produz o mesmo valor (e não faz mais nada). Uma chamada a essa função pode ser substituída por seu valor de retorno sem alterar o significado do código. Quando você não tem certeza de que uma função pura está funcionando corretamente, pode testá-la simplesmente chamando-a e saber que, se funciona nesse contexto, funcionará em qualquer contexto. Funções impuras tendem a exigir mais estrutura para serem testadas.
 
 {{index optimization, "console.log"}}
 
@@ -628,7 +628,7 @@ Ainda assim, não há motivo para se sentir mal ao escrever funções que não s
 
 ## Resumo
 
-Este capítulo ensinou como escrever suas próprias funções. A palavra-chave `function`, quando usada como expressão, pode criar um valor de função. Quando usada como instrução, pode declarar um binding e atribuir a ele uma função como valor. Arrow functions são outra forma de criar funções.
+Este capítulo ensinou como escrever suas próprias funções. A palavra-chave `function`, quando usada como expressão, pode criar um valor de função. Quando usada como instrução, pode declarar uma ligação e atribuir a ele uma função como valor. Arrow functions são outra forma de criar funções.
 
 ```
 // Define f para conter um valor de função
@@ -645,7 +645,7 @@ function g(a, b) {
 let h = a => a % 3;
 ```
 
-Uma parte fundamental para entender funções é compreender escopos. Cada bloco cria um novo escopo. Parâmetros e bindings declarados em um determinado escopo são locais e não visíveis de fora. Bindings declarados com `var` se comportam de forma diferente — eles acabam no escopo da função mais próxima ou no escopo global.
+Uma parte fundamental para entender funções é compreender escopos. Cada bloco cria um novo escopo. Parâmetros e ligações declaradas em um determinado escopo são locais e não visíveis de fora. Ligações declaradas com `var` se comportam de forma diferente — eles acabam no escopo da função mais próxima ou no escopo global.
 
 Separar as tarefas que seu programa realiza em diferentes funções é útil. Você não precisará se repetir tanto, e as funções podem ajudar a organizar um programa agrupando o código em partes que fazem coisas específicas.
 
@@ -757,6 +757,6 @@ Sua função precisará de um ((loop)) que examine cada caractere da string. Ele
 
 {{index "local binding"}}
 
-Certifique-se de tornar todos os bindings usados na função _locais_ à função, declarando-os corretamente com `let` ou `const`.
+Certifique-se de tornar todas as ligações usadas na função _locais_ à função, declarando-os corretamente com `let` ou `const`.
 
 hint}}
