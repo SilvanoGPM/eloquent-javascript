@@ -54,3 +54,10 @@ the internet.)
 
 I am not interested in machine translations. Please only ask me to
 link your translation when it was done by actual people.
+
+## Revisões
+
+    - [X] Introdução
+    - [X] Capítulo 1: Valores, Tipos e Operadores
+    - [X] Capítulo 2: Estrutura do Programa
+    - [ ] Capítulo 3: Funções

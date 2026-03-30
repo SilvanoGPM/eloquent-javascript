@@ -35,6 +35,7 @@ Your task: translate a CHUNK of an Eloquent JavaScript Markdown chapter from Eng
 - Do NOT merge lines, split lines, summarize, abbreviate, or omit ANY content.
 - Do NOT add extra blank lines or remove existing ones.
 - If the input has N lines, the output MUST have exactly N lines.
+- DONT translate {{index}} blocs.
 
 ## TRANSLATION RULES
 

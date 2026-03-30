@@ -161,7 +161,7 @@ console.log(sum(range(1, 10)));
 
 {{index readability}}
 
-A moral da história é que o mesmo programa pode ser expresso de formas longas e curtas, ilegíveis e legíveis. A primeira versão do programa era extremamente obscura, enquanto esta última é quase inglês: registrar (`log`) a `sum` da `range` de números de 1 a 10. (Veremos em [capítulos posteriores](data) como definir operações como `sum` e `range`.)
+A moral da história é que o mesmo programa pode ser expresso de formas longas e curtas, ilegíveis e legíveis. A primeira versão do programa era extremamente obscura, enquanto esta última é quase inglês: `log` the `sum` of the `range` of numbers from 1 to 10 (`imprimir` a `soma` do `intervalo` de números de 1 a 10). (Veremos em [capítulos posteriores](data) como definir operações como `sum` e `range`.)
 
 {{index ["programming language", "power of"], composability}}
 
