@@ -204,11 +204,11 @@ Existe um método embutido de array, `forEach`, que fornece algo parecido com um
 
 {{id scripts}}
 
-## Conjunto de dados de scripts
+## Dataset de sistemas de escrita
 
-Uma área onde funções de ordem superior brilham é no processamento de dados. Para processar dados, precisaremos de alguns dados de exemplo reais. Este capítulo usará um ((dataset)) sobre scripts—((sistemas de escrita)) como latino, cirílico ou árabe.
+Uma área onde funções de ordem superior brilham é no processamento de dados. Para processar dados, precisaremos de alguns dados de exemplo reais. Este capítulo usará um ((dataset)) (conjunto de dados) sobre sistemas de escrita como latino, cirílico ou árabe.
 
-Lembre-se do ((Unicode)), o sistema que atribui um número a cada caractere na linguagem escrita, do [Capítulo ?](values#unicode)? A maioria desses caracteres está associada a um script específico. O padrão contém 140 scripts diferentes, dos quais 81 ainda estão em uso hoje e 59 são históricos.
+Lembre-se do ((Unicode)), o sistema que atribui um número a cada caractere na linguagem escrita, do [Capítulo ?](values#unicode)? A maioria desses caracteres está associada a um sistema de escrita específico. O padrão contém 140 sistemas de escrita diferentes, dos quais 81 ainda estão em uso hoje e 59 são históricos.
 
 Embora eu consiga ler fluentemente apenas caracteres latinos, aprecio o fato de que as pessoas escrevem textos em pelo menos 80 outros sistemas de escrita, muitos dos quais eu nem reconheceria. Por exemplo, aqui está uma amostra de escrita à mão em ((Tamil)):
 
@@ -216,7 +216,7 @@ Embora eu consiga ler fluentemente apenas caracteres latinos, aprecio o fato de 
 
 {{index "SCRIPTS dataset"}}
 
-O ((dataset)) de exemplo contém algumas informações sobre os 140 scripts definidos no Unicode. Ele está disponível no [ambiente de código](https://eloquentjavascript.net/code#5) para este capítulo[ ([_https://eloquentjavascript.net/code#5_](https://eloquentjavascript.net/code#5))]{if book} como o vínculo `SCRIPTS`. O vínculo contém um array de objetos, cada um descrevendo um script.
+O ((dataset)) de exemplo contém algumas informações sobre os 140 sistemas de escrita definidos no Unicode. Ele está disponível no [ambiente de código](https://eloquentjavascript.net/code#5) para este capítulo[ ([_https://eloquentjavascript.net/code#5_](https://eloquentjavascript.net/code#5))]{if book} como a ligação `SCRIPTS`. A ligação contém um array de objetos, cada um descrevendo um sistema de escrita.
 
 ```{lang: "json"}
 {
@@ -229,17 +229,17 @@ O ((dataset)) de exemplo contém algumas informações sobre os 140 scripts defi
 }
 ```
 
-Esse objeto nos informa o nome do script, os intervalos Unicode atribuídos a ele, a direção em que é escrito, o tempo de origem (aproximado), se ainda está em uso e um link para mais informações. A direção pode ser `"ltr"` (da esquerda para a direita), `"rtl"` (da direita para a esquerda, como nos textos em árabe e hebraico) ou `"ttb"` (de cima para baixo, como na escrita mongol).
+Esse objeto nos informa o nome do sistema de escrita, os intervalos Unicode atribuídos a ele, a direção em que é escrito, o tempo de origem (aproximado), se ainda está em uso e um link para mais informações. A direção pode ser `"ltr"` (da esquerda para a direita), `"rtl"` (da direita para a esquerda, como nos textos em árabe e hebraico) ou `"ttb"` (de cima para baixo, como na escrita mongol).
 
 {{index "slice method"}}
 
-A propriedade `ranges` contém um array de ((intervalo))s de caracteres Unicode, cada um sendo um array de dois elementos contendo um limite inferior e um limite superior. Qualquer código de caractere dentro desses intervalos é atribuído ao script. O ((limite)) inferior é inclusivo (o código 994 é um caractere copta) e o limite superior não é inclusivo (o código 1008 não é).
+A propriedade `ranges` contém um array de ((intervalo))s de caracteres Unicode, cada um sendo um array de dois elementos contendo um limite inferior e um limite superior. Qualquer código de caractere dentro desses intervalos é atribuído ao sistema de escrita. O ((limite)) inferior é inclusivo (o código 994 é um caractere copta) e o limite superior não é inclusivo (o código 1008 não é).
 
 ## Filtrando arrays
 
 {{index [array, methods], [array, filtering], "filter method", [function, "higher-order"], "predicate function"}}
 
-Se quisermos encontrar os scripts no dataset que ainda estão em uso, a seguinte função pode ser útil. Ela filtra elementos em um array que não passam em um teste.
+Se quisermos encontrar os sistemas de escrita no dataset que ainda estão em uso, a seguinte função pode ser útil. Ela filtra elementos em um array que não passam em um teste.
 
 ```
 function filter(array, test) {
@@ -277,7 +277,7 @@ console.log(SCRIPTS.filter(s => s.direction == "ttb"));
 
 {{index [array, methods], "map method"}}
 
-Digamos que temos um array de objetos representando scripts, produzido ao filtrar o array `SCRIPTS` de alguma forma. Queremos um array de nomes em vez disso, que seja mais fácil de inspecionar.
+Digamos que temos um array de objetos representando sistemas de escrita, produzido ao filtrar o array `SCRIPTS` de alguma forma. Queremos um array de nomes em vez disso, que seja mais fácil de inspecionar.
 
 {{index [function, "higher-order"]}}
 
@@ -303,7 +303,7 @@ Assim como `forEach` e `filter`, `map` é um método padrão de array.
 
 {{index [array, methods], "summing example", "reduce method"}}
 
-Outra coisa comum a fazer com arrays é calcular um único valor a partir deles. Nosso exemplo recorrente, somar uma coleção de números, é um caso disso. Outro exemplo é encontrar o script com mais caracteres.
+Outra coisa comum a fazer com arrays é calcular um único valor a partir deles. Nosso exemplo recorrente, somar uma coleção de números, é um caso disso. Outro exemplo é encontrar o sistema de escrita com mais caracteres.
 
 {{indexsee "fold", "reduce method"}}
 
@@ -337,7 +337,7 @@ console.log([1, 2, 3, 4].reduce((a, b) => a + b));
 
 {{index maximum, "characterCount function"}}
 
-Para usar `reduce` (duas vezes) para encontrar o script com mais caracteres, podemos escrever algo assim:
+Para usar `reduce` (duas vezes) para encontrar o sistema de escrita com mais caracteres, podemos escrever algo assim:
 
 ```
 function characterCount(script) {
@@ -352,15 +352,15 @@ console.log(SCRIPTS.reduce((a, b) => {
 // → {name: "Han", …}
 ```
 
-A função `characterCount` reduz os intervalos atribuídos a um script somando seus tamanhos. Observe o uso de destructuring na lista de parâmetros da função redutora. A segunda chamada a `reduce` então usa isso para encontrar o maior script, comparando repetidamente dois scripts e retornando o maior.
+A função `characterCount` reduz os intervalos atribuídos a um sistema de escrita somando seus tamanhos. Observe o uso de destructuring na lista de parâmetros da função redutora. A segunda chamada a `reduce` então usa isso para encontrar o maior sistema de escrita, comparando repetidamente dois sistemas de escrita e retornando o maior.
 
-O script Han tem mais de 89.000 caracteres atribuídos a ele no padrão Unicode, tornando-o de longe o maior sistema de escrita no dataset. Han é um script às vezes usado para textos em chinês, japonês e coreano. Esses idiomas compartilham muitos caracteres, embora tendam a escrevê-los de forma diferente. O Unicode Consortium (com sede nos EUA) decidiu tratá-los como um único sistema de escrita para economizar códigos de caracteres. Isso é chamado de _unificação Han_ e ainda deixa algumas pessoas bastante irritadas.
+O sistema de escrita Han tem mais de 89.000 caracteres atribuídos a ele no padrão Unicode, tornando-o de longe o maior sistema de escrita no dataset. Han é um sistema de escrita às vezes usado para textos em chinês, japonês e coreano. Esses idiomas compartilham muitos caracteres, embora tendam a escrevê-los de forma diferente. O Unicode Consortium (com sede nos EUA) decidiu tratá-los como um único sistema de escrita para economizar códigos de caracteres. Isso é chamado de _unificação Han_ e ainda deixa algumas pessoas bastante irritadas.
 
 ## Componibilidade
 
 {{index loop, maximum}}
 
-Considere como teríamos escrito o exemplo anterior (encontrar o maior script) sem funções de ordem superior. O código não é tão pior assim.
+Considere como teríamos escrito o exemplo anterior (encontrar o maior sistema de escrita) sem funções de ordem superior. O código não é tão pior assim.
 
 ```{test: no}
 let biggest = null;
@@ -380,7 +380,7 @@ Há algumas variáveis a mais, e o programa é quatro linhas mais longo, mas ain
 
 {{id average_function}}
 
-As abstrações que essas funções fornecem realmente brilham quando você precisa _compor_ operações. Como exemplo, vamos escrever código que encontra o ano médio de origem para scripts vivos e mortos no dataset.
+As abstrações que essas funções fornecem realmente brilham quando você precisa _compor_ operações. Como exemplo, vamos escrever código que encontra o ano médio de origem para sistemas de escrita vivos e mortos no dataset.
 
 ```
 function average(array) {
@@ -395,7 +395,7 @@ console.log(Math.round(average(
 // → 204
 ```
 
-Como você pode ver, os scripts mortos no Unicode são, em média, mais antigos do que os vivos. Essa não é uma estatística muito significativa ou surpreendente. Mas espero que você concorde que o código usado para calculá-la não é difícil de ler. Você pode enxergá-lo como um pipeline: começamos com todos os scripts, filtramos os vivos (ou mortos), pegamos os anos deles, calculamos a média e arredondamos o resultado.
+Como você pode ver, os sistemas de escrita mortos no Unicode são, em média, mais antigos do que os vivos. Essa não é uma estatística muito significativa ou surpreendente. Mas espero que você concorde que o código usado para calculá-la não é difícil de ler. Você pode enxergá-lo como um pipeline: começamos com todos os sistemas de escrita, filtramos os vivos (ou mortos), pegamos os anos deles, calculamos a média e arredondamos o resultado.
 
 Você certamente também poderia escrever esse cálculo como um único ((loop)) grande.
 
@@ -421,9 +421,9 @@ Em termos do que o computador realmente está fazendo, essas duas abordagens tam
 
 {{index "SCRIPTS dataset"}}
 
-Um uso interessante desse dataset seria descobrir qual script um pedaço de texto está usando. Vamos percorrer um programa que faz isso.
+Um uso interessante desse dataset seria descobrir qual sistema de escrita um pedaço de texto está usando. Vamos percorrer um programa que faz isso.
 
-Lembre-se de que cada script tem um array de intervalos de códigos de caracteres associado a ele. Dado um código de caractere, poderíamos usar uma função como esta para encontrar o script correspondente (se houver):
+Lembre-se de que cada sistema de escrita tem um array de intervalos de códigos de caracteres associado a ele. Dado um código de caractere, poderíamos usar uma função como esta para encontrar o sistema de escrita correspondente (se houver):
 
 {{index "some method", "predicate function", [array, methods]}}
 
@@ -495,7 +495,7 @@ Se você tem um caractere (que será uma string de uma ou duas unidades de códi
 
 {{index "SCRIPTS dataset", "countBy function", [array, counting]}}
 
-Temos uma função `characterScript` e uma maneira de iterar corretamente sobre caracteres. O próximo passo é contar os caracteres que pertencem a cada script. A seguinte abstração de contagem será útil aqui:
+Temos uma função `characterScript` e uma maneira de iterar corretamente sobre caracteres. O próximo passo é contar os caracteres que pertencem a cada sistema de escrita. A seguinte abstração de contagem será útil aqui:
 
 ```{includeCode: strip_log}
 function countBy(items, groupName) {
@@ -524,7 +524,7 @@ Ela usa outro método de array, `find`, que percorre os elementos do array e ret
 
 {{index "textScripts function", "Chinese characters"}}
 
-Usando `countBy`, podemos escrever a função que nos diz quais scripts são usados em um pedaço de texto.
+Usando `countBy`, podemos escrever a função que nos diz quais sistemas de escrita são usados em um pedaço de texto.
 
 ```{includeCode: strip_log, startCode: true}
 function textScripts(text) {
@@ -547,11 +547,11 @@ console.log(textScripts('英国的狗说"woof", 俄罗斯的狗说"тяв"'));
 
 {{index "characterScript function", "filter method"}}
 
-A função primeiro conta os caracteres por nome, usando `characterScript` para atribuir um nome a eles e usando a string `"none"` como fallback para caracteres que não pertencem a nenhum script. A chamada a `filter` remove a entrada `"none"` do array resultante, já que não estamos interessados nesses caracteres.
+A função primeiro conta os caracteres por nome, usando `characterScript` para atribuir um nome a eles e usando a string `"none"` como fallback para caracteres que não pertencem a nenhum sistema de escrita. A chamada a `filter` remove a entrada `"none"` do array resultante, já que não estamos interessados nesses caracteres.
 
 {{index "reduce method", "map method", "join method", [array, methods]}}
 
-Para poder calcular ((percentual))s, primeiro precisamos do número total de caracteres que pertencem a um script, o que podemos calcular com `reduce`. Se não encontrarmos tais caracteres, a função retorna uma string específica. Caso contrário, transforma as entradas de contagem em strings legíveis com `map` e depois as combina com `join`.
+Para poder calcular ((percentuais)), primeiro precisamos do número total de caracteres que pertencem a um sistema de escrita, o que podemos calcular com `reduce`. Se não encontrarmos tais caracteres, a função retorna uma string específica. Caso contrário, transforma as entradas de contagem em strings legíveis com `map` e depois as combina com `join`.
 
 ## Resumo
 
@@ -636,11 +636,11 @@ hint}}
 
 {{index "SCRIPTS dataset", "direction (writing)", "groupBy function", "dominant direction (exercise)"}}
 
-Escreva uma função que calcule a direção de escrita dominante em uma string de texto. Lembre-se de que cada objeto de script tem uma propriedade `direction` que pode ser `"ltr"` (da esquerda para a direita), `"rtl"` (da direita para a esquerda) ou `"ttb"` (de cima para baixo).
+Escreva uma função que calcule a direção de escrita dominante em uma string de texto. Lembre-se de que cada objeto de sistema de escrita tem uma propriedade `direction` que pode ser `"ltr"` (da esquerda para a direita), `"rtl"` (da direita para a esquerda) ou `"ttb"` (de cima para baixo).
 
 {{index "characterScript function", "countBy function"}}
 
-A direção dominante é a direção da maioria dos caracteres que têm um script associado. As funções `characterScript` e `countBy` definidas anteriormente no capítulo provavelmente serão úteis aqui.
+A direção dominante é a direção da maioria dos caracteres que têm um sistema de escrita associado. As funções `characterScript` e `countBy` definidas anteriormente no capítulo provavelmente serão úteis aqui.
 
 {{if interactive
 
@@ -660,10 +660,10 @@ if}}
 
 {{index "dominant direction (exercise)", "textScripts function", "filter method", "characterScript function"}}
 
-Sua solução pode se parecer bastante com a primeira metade do exemplo `textScripts`. Novamente, você precisa contar caracteres com base em um critério derivado de `characterScript` e então filtrar a parte do resultado que se refere a caracteres sem script (irrelevantes).
+Sua solução pode se parecer bastante com a primeira metade do exemplo `textScripts`. Novamente, você precisa contar caracteres com base em um critério derivado de `characterScript` e então filtrar a parte do resultado que se refere a caracteres sem sistema de escrita (irrelevantes).
 
 {{index "reduce method"}}
 
-Encontrar a direção com a maior contagem de caracteres pode ser feito com `reduce`. Se não estiver claro como, consulte o exemplo anterior no capítulo, onde `reduce` foi usado para encontrar o script com mais caracteres.
+Encontrar a direção com a maior contagem de caracteres pode ser feito com `reduce`. Se não estiver claro como, consulte o exemplo anterior no capítulo, onde `reduce` foi usado para encontrar o sistema de escrita com mais caracteres.
 
 hint}}
