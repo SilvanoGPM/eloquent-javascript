@@ -14,11 +14,11 @@ quote}}
 
 {{index object, "estrutura de dados"}}
 
-Números, valores booleanos e strings são os átomos a partir dos quais as estruturas de ((dados)) são construídas. Muitos tipos de informação exigem mais de um átomo, porém. _Objetos_ nos permitem agrupar valores—including outros objetos—para construir estruturas mais complexas.
+Números, valores booleanos e strings são os átomos a partir dos quais as estruturas de ((dados)) são construídas. No entanto, muitos tipos de informação exigem mais de um átomo. _Objetos_ nos permitem agrupar valores—incluíndo outros objetos—para construir estruturas mais complexas.
 
 Os programas que construímos até agora foram limitados pelo fato de operarem apenas sobre tipos de dados simples. Depois de aprender os fundamentos de estruturas de dados neste capítulo, você saberá o suficiente para começar a escrever programas úteis.
 
-O capítulo percorre um exemplo de programação mais ou menos realista, introduzindo conceitos conforme se aplicam ao problema em questão. O código de exemplo frequentemente se baseará em funções e vínculos apresentados anteriormente no livro.
+O capítulo percorre um exemplo de programação mais ou menos realista, introduzindo conceitos conforme se aplicam ao problema em questão. O código de exemplo frequentemente se baseará nos conceitos de funções e ligações apresentados anteriormente no livro.
 
 {{if book
 
@@ -30,7 +30,7 @@ if}}
 
 {{index "weresquirrel example", licantropia}}
 
-De vez em quando, geralmente entre 20h e 22h, ((Jacques)) se vê se transformando em um pequeno roedor peludo com um rabo espesso.
+De vez em quando, geralmente entre oito e dez horas da noite, ((Jacques)) se transforma em um pequeno roedor peludo com um rabo espesso.
 
 Por um lado, Jacques fica bastante feliz por não ter a licantropia clássica. Transformar-se em um esquilo causa menos problemas do que virar um lobo. Em vez de ter que se preocupar em comer acidentalmente o vizinho (_isso_ seria constrangedor), ele se preocupa em ser comido pelo gato do vizinho. Após duas ocasiões em que acordou em um galho perigosamente fino no topo de um carvalho, nu e desorientado, ele passou a trancar portas e janelas do quarto à noite e colocar algumas nozes no chão para se manter ocupado.
 
@@ -44,7 +44,7 @@ A primeira coisa de que ele precisa é uma estrutura de dados para armazenar ess
 
 ## Conjuntos de dados
 
-{{index ["estrutura de dados", coleção], [memória, organização]}}
+{{index ["estrutura de dados", "coleção"], ["memória", "organização"]}}
 
 Para trabalhar com um pedaço de dados digitais, primeiro precisamos encontrar uma maneira de representá-los na memória da máquina. Digamos, por exemplo, que queremos representar uma ((coleção)) dos números 2, 3, 5, 7 e 11.
 
@@ -52,7 +52,7 @@ Para trabalhar com um pedaço de dados digitais, primeiro precisamos encontrar u
 
 Poderíamos ser criativos com strings—afinal, strings podem ter qualquer tamanho, então podemos colocar muitos dados nelas—e usar `"2 3 5 7 11"` como nossa representação. Mas isso é estranho. Teríamos que extrair os dígitos de alguma forma e convertê-los de volta para números para acessá-los.
 
-{{index [array, criação], "[] (array)"}}
+{{index [array, "criação"], "[] (array)"}}
 
 Felizmente, o JavaScript fornece um tipo de dado específico para armazenar sequências de valores. Ele é chamado de _array_ e é escrito como uma lista de valores entre ((colchetes)), separados por vírgulas.
 
@@ -66,7 +66,7 @@ console.log(listOfNumbers[2 - 1]);
 // → 3
 ```
 
-{{index "[] (subscript)", [array, indexação]}}
+{{index "[] (subscript)", [array, "indexação"]}}
 
 A notação para acessar os elementos dentro de um array também usa ((colchetes)). Um par de colchetes imediatamente após uma expressão, com outra expressão dentro deles, irá buscar o elemento na expressão à esquerda que corresponde ao _((índice))_ dado pela expressão entre os colchetes.
 
@@ -204,7 +204,7 @@ Ler uma propriedade que não existe retorna o valor `undefined`.
 
 {{index "tentacle (analogy)", [property, "model of"], [binding, "model of"]}}
 
-Voltando brevemente ao nosso modelo de tentáculos para ((vínculo))s—vínculos de propriedades são semelhantes. Eles _agarram_ valores, mas outros vínculos e propriedades podem estar segurando esses mesmos valores. Você pode pensar em objetos como polvos com qualquer número de tentáculos, cada um com um nome escrito nele.
+Voltando brevemente ao nosso modelo de tentáculos para ((ligações))—ligações de propriedades são semelhantes. Eles _agarram_ valores, mas outras ligações e propriedades podem estar segurando esses mesmos valores. Você pode pensar em objetos como polvos com qualquer número de tentáculos, cada um com um nome escrito nele.
 
 {{index "delete operator", [property, deletion]}}
 
@@ -301,11 +301,11 @@ console.log(object3.value);
 
 {{index "tentacle (analogy)", [binding, "model of"]}}
 
-Os vínculos `object1` e `object2` apontam para o _mesmo_ objeto, por isso alterar `object1` também altera o valor visto por `object2`. Dizemos que eles têm a mesma _identidade_. O vínculo `object3` aponta para um objeto diferente, que inicialmente contém as mesmas propriedades que `object1`, mas vive uma vida separada.
+As ligações `object1` e `object2` apontam para o _mesmo_ objeto, por isso alterar `object1` também altera o valor visto por `object2`. Dizemos que eles têm a mesma _identidade_. A ligação `object3` aponta para um objeto diferente, que inicialmente contém as mesmas propriedades que `object1`, mas vive uma vida separada.
 
 {{index "const keyword", "let keyword", [binding, "as state"]}}
 
-Vínculos também podem ser mutáveis ou constantes, mas isso é separado da forma como seus valores se comportam. Mesmo que valores numéricos não mudem, você pode usar um vínculo `let` para acompanhar um número que muda, alterando o valor ao qual o vínculo aponta. Da mesma forma, embora um vínculo `const` para um objeto não possa ser alterado e continuará apontando para o mesmo objeto, o _conteúdo_ desse objeto pode mudar.
+Ligações também podem ser mutáveis ou constantes, mas isso é separado da forma como seus valores se comportam. Mesmo que valores numéricos não mudem, você pode usar uma ligação `let` para acompanhar um número que muda, alterando o valor ao qual a ligação aponta. Da mesma forma, embora uma ligação `const` para um objeto não possa ser alterado e continuará apontando para o mesmo objeto, o _conteúdo_ desse objeto pode mudar.
 
 ```{test: no}
 const score = {visitors: 0, home: 0};
@@ -335,7 +335,7 @@ function addEntry(events, squirrel) {
 
 {{index [braces, object], "{} (object)", [property, definition]}}
 
-Note que o objeto adicionado ao diário parece um pouco estranho. Em vez de declarar propriedades como `events: events`, ele apenas fornece o nome da propriedade: `events`. Isso é uma forma abreviada que significa a mesma coisa—se um nome de propriedade na notação com chaves não for seguido de um valor, seu valor é obtido do vínculo com o mesmo nome.
+Note que o objeto adicionado ao diário parece um pouco estranho. Em vez de declarar propriedades como `events: events`, ele apenas fornece o nome da propriedade: `events`. Isso é uma forma abreviada que significa a mesma coisa—se um nome de propriedade na notação com chaves não for seguido de um valor, seu valor é obtido da ligação com o mesmo nome.
 
 Todas as noites às 22h—ou às vezes na manhã seguinte, depois de descer do topo da estante—Jacques registra o dia:
 
@@ -417,7 +417,7 @@ Esta é uma tradução direta da fórmula de _ϕ_ para JavaScript. `Math.sqrt` �
 
 {{index "JOURNAL dataset"}}
 
-Jacques mantém seu diário por três meses. O ((conjunto de dados)) resultante está disponível no [sandbox de código](https://eloquentjavascript.net/code#4) deste capítulo[ ([_https://eloquentjavascript.net/code#4_](https://eloquentjavascript.net/code#4))]{if book}, onde está armazenado no vínculo `JOURNAL`, e também em um [arquivo](https://eloquentjavascript.net/code/journal.js) para download.
+Jacques mantém seu diário por três meses. O ((conjunto de dados)) resultante está disponível no [sandbox de código](https://eloquentjavascript.net/code#4) deste capítulo[ ([_https://eloquentjavascript.net/code#4_](https://eloquentjavascript.net/code#4))]{if book}, onde está armazenado na ligação `JOURNAL`, e também em um [arquivo](https://eloquentjavascript.net/code/journal.js) para download.
 
 {{index "tableFor function"}}
 
@@ -785,15 +785,15 @@ Como vimos, `Math` é um conjunto de funções utilitárias relacionadas a núme
 
 {{id namespace_pollution}}
 
-O objeto `Math` é usado como um contêiner para agrupar várias funcionalidades relacionadas. Existe apenas um objeto `Math`, e raramente ele é útil como valor. Em vez disso, ele fornece um _namespace_ para que todas essas funções e valores não precisem ser vínculos globais.
+O objeto `Math` é usado como um contêiner para agrupar várias funcionalidades relacionadas. Existe apenas um objeto `Math`, e raramente ele é útil como valor. Em vez disso, ele fornece um _namespace_ para que todas essas funções e valores não precisem ser ligações globais.
 
 {{index [binding, naming]}}
 
-Ter muitos vínculos globais “polui” o namespace. Quanto mais nomes já estiverem em uso, maior a chance de você sobrescrever acidentalmente o valor de algum vínculo existente. Por exemplo, não é improvável que você queira nomear algo como `max` em um de seus programas. Como a função `max` do JavaScript está protegida dentro do objeto `Math`, você não precisa se preocupar em sobrescrevê-la.
+Ter muitoas ligações globais “polui” o namespace. Quanto mais nomes já estiverem em uso, maior a chance de você sobrescrever acidentalmente o valor de alguma ligação existente. Por exemplo, não é improvável que você queira nomear algo como `max` em um de seus programas. Como a função `max` do JavaScript está protegida dentro do objeto `Math`, você não precisa se preocupar em sobrescrevê-la.
 
 {{index "let keyword", "const keyword"}}
 
-Muitas linguagens impedem você, ou pelo menos avisam, quando você define um vínculo com um nome já utilizado. JavaScript faz isso para vínculos declarados com `let` ou `const`, mas—de forma curiosa—não para vínculos padrão nem para aqueles declarados com `var` ou `function`.
+Muitas linguagens impedem você, ou pelo menos avisam, quando você define uma ligação com um nome já utilizado. JavaScript faz isso para ligações declaradas com `let` ou `const`, mas—de forma curiosa—não para ligações padrão nem para aquelas declaradas com `var` ou `function`.
 
 {{index "Math.cos function", "Math.sin function", "Math.tan function", "Math.acos function", "Math.asin function", "Math.atan function", "Math.PI constant", cosine, sine, tangent, "PI constant", pi}}
 
@@ -861,7 +861,7 @@ function phi(table) {
 
 {{index "destructuring binding", parameter}}
 
-Um dos motivos pelos quais essa função é difícil de ler é que temos um vínculo apontando para nosso array, mas preferiríamos ter vínculos para os _elementos_ do array—isto é, `let n00 = table[0]` e assim por diante. Felizmente, há uma maneira concisa de fazer isso em JavaScript:
+Um dos motivos pelos quais essa função é difícil de ler é que temos uma vinculação apontanda para nosso array, mas preferiríamos ter ligações para os _elementos_ do array—isto é, `let n00 = table[0]` e assim por diante. Felizmente, há uma maneira concisa de fazer isso em JavaScript:
 
 ```
 function phi([n00, n01, n10, n11]) {
@@ -873,7 +873,7 @@ function phi([n00, n01, n10, n11]) {
 
 {{index "let keyword", "var keyword", "const keyword", [binding, destructuring]}}
 
-Isso também funciona para vínculos criados com `let`, `var` ou `const`. Se você sabe que o valor que está sendo atribuído é um array, pode usar ((colchetes)) para “olhar dentro” dele e associar seu conteúdo.
+Isso também funciona para ligações criadas com `let`, `var` ou `const`. Se você sabe que o valor que está sendo atribuído é um array, pode usar ((colchetes)) para “olhar dentro” dele e associar seu conteúdo.
 
 {{index [object, property], [braces, object]}}
 
@@ -932,7 +932,7 @@ O que podemos fazer é _serializar_ os dados. Isso significa convertê-los em um
 
 {{index [array, notation], [object, creation], [quoting, "in JSON"], comment}}
 
-JSON se parece com a forma de escrever arrays e objetos em JavaScript, com algumas restrições. Todos os nomes de propriedades devem estar entre aspas duplas, e apenas expressões de dados simples são permitidas—nenhuma chamada de função, vínculos ou qualquer coisa que envolva computação. Comentários não são permitidos em JSON.
+JSON se parece com a forma de escrever arrays e objetos em JavaScript, com algumas restrições. Todos os nomes de propriedades devem estar entre aspas duplas, e apenas expressões de dados simples são permitidas—nenhuma chamada de função, ligações ou qualquer coisa que envolva computação. Comentários não são permitidos em JSON.
 
 Uma entrada do diário pode se parecer com isto quando representada em JSON:
 
