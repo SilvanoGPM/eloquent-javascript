@@ -63,3 +63,4 @@ link your translation when it was done by actual people.
     - [X] Capítulo 3: Funções
     - [X] Capítulo 4: Estruturas de Dados: Objetos e Arrays
     - [X] Capítulo 5: Funções de Ordem Superior
+    - [ ] Capítulo 6: A Vida Secreta dos Objetos

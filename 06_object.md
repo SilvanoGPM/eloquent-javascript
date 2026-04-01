@@ -60,7 +60,7 @@ hungryRabbit.speak("Got any carrots?");
 
 {{index "this binding", "method call"}}
 
-Normalmente, um método precisa fazer algo com o objeto sobre o qual foi chamado. Quando uma função é chamada como método — buscada como propriedade e imediatamente chamada, como em `object.method()` — o vínculo chamado `this` em seu corpo aponta automaticamente para o objeto sobre o qual foi chamada.
+Normalmente, um método precisa fazer algo com o objeto sobre o qual foi chamado. Quando uma função é chamada como método — buscada como propriedade e imediatamente chamada, como em `object.method()` — a ligação chamada `this` em seu corpo aponta automaticamente para o objeto sobre o qual foi chamada.
 
 {{id call_method}}
 
@@ -73,7 +73,7 @@ speak.call(whiteRabbit, "Hurry");
 // → The white rabbit says 'Hurry'
 ```
 
-Como cada função tem seu próprio vínculo `this`, cujo valor depende da forma como é chamada, você não pode se referir ao `this` do escopo externo em uma função comum definida com a palavra-chave `function`.
+Como cada função tem sua própria ligação `this`, cujo valor depende da forma como é chamada, você não pode se referir ao `this` do escopo externo em uma função comum definida com a palavra-chave `function`.
 
 {{index "this binding", "arrow function"}}
 
@@ -208,7 +208,7 @@ class Rabbit {
 
 {{index "prototype property", [braces, class]}}
 
-A palavra-chave `class` inicia uma ((declaração de classe)), que nos permite definir um construtor e um conjunto de métodos juntos. Qualquer número de métodos pode ser escrito dentro das chaves da declaração. Esse código tem o efeito de definir um vínculo chamado `Rabbit`, que contém uma função que executa o código em `constructor` e possui uma propriedade `prototype` que contém o método `speak`.
+A palavra-chave `class` inicia uma ((declaração de classe)), que nos permite definir um construtor e um conjunto de métodos juntos. Qualquer número de métodos pode ser escrito dentro das chaves da declaração. Esse código tem o efeito de definir uma ligação chamada `Rabbit`, que contém uma função que executa o código em `constructor` e possui uma propriedade `prototype` que contém o método `speak`.
 
 {{index "new operator", "this binding", [object, creation]}}
 
@@ -262,7 +262,7 @@ class Particle {
 }
 ```
 
-Assim como `function`, `class` pode ser usado tanto em instruções quanto em expressões. Quando usado como expressão, ele não define um vínculo, mas apenas produz o construtor como valor. Você pode omitir o nome da classe em uma expressão de classe.
+Assim como `function`, `class` pode ser usado tanto em instruções quanto em expressões. Quando usado como expressão, ele não define uma ligação, mas apenas produz o construtor como valor. Você pode omitir o nome da classe em uma expressão de classe.
 
 ```
 let object = new class { getWord() { return "hello"; } };
@@ -371,7 +371,7 @@ Vimos a palavra _map_ usada no [capítulo anterior](higher_order#map) para uma o
 
 {{index "map (data structure)", "ages example", ["data structure", map]}}
 
-Um _map_ (substantivo) é uma estrutura de dados que associa valores (as chaves) a outros valores. Por exemplo, você pode querer mapear nomes para idades. É possível usar objetos para isso.
+Um _map_ é uma estrutura de dados que associa valores (as chaves) a outros valores. Por exemplo, você pode querer mapear nomes para idades. É possível usar objetos para isso.
 
 ```
 let ages = {
@@ -778,7 +778,7 @@ Ao implementar várias classes que diferem apenas em alguns detalhes, pode ser �
 
 {{id exercise_vector}}
 
-### Um tipo vector
+### Um tipo de Vetor
 
 {{index dimensions, "Vec class", coordinates, "vector (exercise)"}}
 
