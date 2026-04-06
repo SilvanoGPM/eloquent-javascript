@@ -74,7 +74,7 @@ Nosso ((robô)) estará se movendo pela vila. Há encomendas em vários lugares,
 
 O autômato deve decidir, em cada ponto, para onde ir a seguir. Ele termina sua tarefa quando todas as encomendas foram entregues.
 
-{{index simulação, "mundo virtual"}}
+{{index "simulação", "mundo virtual"}}
 
 Para podermos simular esse processo, precisamos definir um mundo virtual que possa descrevê-lo. Esse modelo nos diz onde o robô está e onde as encomendas estão. Quando o robô decide se mover para algum lugar, precisamos atualizar o modelo para refletir a nova situação.
 
@@ -140,7 +140,7 @@ O movimento faz com que a encomenda seja entregue, o que se reflete no próximo 
 
 ## Dados persistentes
 
-{{index "estrutura de dados persistente", mutabilidade, ["estrutura de dados", imutável]}}
+{{index "estrutura de dados persistente", mutabilidade, ["estrutura de dados", "imutável"]}}
 
 Estruturas de dados que não mudam são chamadas de _((imutáveis))_ ou _persistentes_. Elas se comportam muito como strings e números, no sentido de que são o que são e permanecem assim, em vez de conter coisas diferentes em momentos diferentes.
 
@@ -161,7 +161,7 @@ Infelizmente, embora entender um sistema baseado em estruturas de dados persiste
 
 ## Simulação
 
-{{index simulação, "mundo virtual"}}
+{{index "simulação", "mundo virtual"}}
 
 Um ((robô)) de entrega observa o mundo e decide em qual direção quer se mover. Portanto, podemos dizer que um robô é uma função que recebe um objeto `VillageState` e retorna o nome de um lugar próximo.
 
@@ -470,7 +470,7 @@ console.log(b.has("a"));
 
 if}}
 
-{{index "mapa persistente (exercício)", "classe Set", [array, criação], "classe PGroup"}}
+{{index "mapa persistente (exercício)", "classe Set", [array, "criação"], "classe PGroup"}}
 
 {{hint
 
