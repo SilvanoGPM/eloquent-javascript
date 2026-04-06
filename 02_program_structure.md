@@ -12,7 +12,7 @@ quote}}
 
 Neste capítulo, começaremos a fazer coisas que realmente podem ser chamadas de _programação_. Vamos expandir nosso domínio da linguagem JavaScript além dos substantivos e fragmentos de frases que vimos até agora, até o ponto em que possamos expressar uma prosa significativa.
 
-## Expressões e sentenças
+## Expressões e instruções
 
 {{index grammar, [syntax, expression], [code, "structure of"], grammar, [JavaScript, syntax]}}
 
@@ -28,22 +28,22 @@ Isso mostra parte da beleza de uma interface baseada em linguagem. Expressões p
 
 {{index statement, semicolon, program}}
 
-Se uma expressão corresponde a um fragmento de frase, uma _sentença_ JavaScript corresponde a uma frase completa. Um programa é uma lista de sentenças.
+Se uma expressão corresponde a um fragmento de frase, uma _instrução_ JavaScript corresponde a uma frase completa. Um programa é uma lista de instruções.
 
 {{index [syntax, statement]}}
 
-O tipo mais simples de sentença é uma expressão com um ponto e vírgula depois. Este é um programa:
+O tipo mais simples de instrução é uma expressão com um ponto e vírgula depois. Este é um programa:
 
 ```
 1;
 !false;
 ```
 
-No entanto, é um programa inútil. Uma ((expressão)) pode se contentar em apenas produzir um valor, que pode então ser usado pelo código que a envolve. Porém, uma ((sentença)) existe por si só, então se ela não afeta o mundo, é inútil. Pode exibir algo na tela, como com `console.log`, ou alterar o estado da máquina de uma forma que influencie as sentenças que vierem depois. Essas mudanças são chamadas de _((efeitos colaterais))_. As sentenças no exemplo anterior apenas produzem os valores `1` e `true` e então os descartam imediatamente. Isso não deixa nenhuma impressão no mundo. Quando você executa esse programa, nada observável acontece.
+No entanto, é um programa inútil. Uma ((expressão)) pode se contentar em apenas produzir um valor, que pode então ser usado pelo código que a envolve. Porém, uma ((instrução)) existe por si só, então se ela não afeta o mundo, é inútil. Pode exibir algo na tela, como com `console.log`, ou alterar o estado da máquina de uma forma que influencie as instruções que vierem depois. Essas mudanças são chamadas de _((efeitos colaterais))_. As instruções no exemplo anterior apenas produzem os valores `1` e `true` e então os descartam imediatamente. Isso não deixa nenhuma impressão no mundo. Quando você executa esse programa, nada observável acontece.
 
 {{index "programming style", "automatic semicolon insertion", semicolon}}
 
-Em alguns casos, o JavaScript permite que você omita o ponto e vírgula no final de uma sentença. Em outros casos, ele precisa estar lá, ou a próxima ((linha)) será tratada como parte da mesma sentença. As regras para quando pode ser omitido com segurança são um pouco complexas e propensas a erros. Então, neste livro, toda sentença que precisar de ponto e vírgula sempre terá um. Recomendo que você faça o mesmo, pelo menos até aprender mais sobre as sutilezas dos pontos e vírgulas ausentes.
+Em alguns casos, o JavaScript permite que você omita o ponto e vírgula no final de uma instrução. Em outros casos, ele precisa estar lá, ou a próxima ((linha)) será tratada como parte da mesma instrução. As regras para quando pode ser omitido com segurança são um pouco complexas e propensas a erros. Então, neste livro, toda instrução que precisar de ponto e vírgula sempre terá um. Recomendo que você faça o mesmo, pelo menos até aprender mais sobre as sutilezas dos pontos e vírgulas ausentes.
 
 ## Ligações
 
@@ -58,7 +58,7 @@ let caught = 5 * 5;
 
 {{index "let keyword"}}
 
-Isso nos dá um segundo tipo de ((sentença)). A palavra especial (_((keyword))_) `let` indica que esta sentença vai definir uma ligação. Ela é seguida pelo nome da ligação e, se quisermos dar imediatamente um valor, por um operador `=` e uma expressão.
+Isso nos dá um segundo tipo de ((instrução)). A palavra especial (_((keyword))_) `let` indica que esta instrução vai definir uma ligação. Ela é seguida pelo nome da ligação e, se quisermos dar imediatamente um valor, por um operador `=` e uma expressão.
 
 O exemplo cria uma ligação chamada `caught` e a usa para segurar o número que é produzido ao multiplicar 5 por 5.
 

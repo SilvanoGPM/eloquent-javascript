@@ -14,13 +14,13 @@ quote}}
 
 Falhas em programas de computador são geralmente chamadas de _((bug))s_. Isso faz os programadores se sentirem bem ao imaginá-las como pequenas coisas que simplesmente entram rastejando no nosso trabalho. Na realidade, é claro, nós mesmos as colocamos lá.
 
-Se um programa é pensamento cristalizado, podemos categorizar aproximadamente os bugs entre aqueles causados por pensamentos confusos e aqueles causados por erros introduzidos ao converter um pensamento em código. O primeiro tipo geralmente é mais difícil de diagnosticar e corrigir do que o segundo.
+Se um programa é pensamento "cristalizado", podemos categorizar aproximadamente os bugs entre aqueles causados por pensamentos confusos e aqueles causados por erros introduzidos ao converter um pensamento em código. O primeiro tipo geralmente é mais difícil de diagnosticar e corrigir do que o segundo.
 
 ## Linguagem
 
 {{index parsing, analysis}}
 
-Muitos erros poderiam ser apontados automaticamente pelo computador se ele soubesse o suficiente sobre o que estamos tentando fazer. Mas aqui, a flexibilidade do JavaScript é um obstáculo. Seu conceito de bindings e propriedades é vago o bastante para que ele raramente detecte ((erro de digitação))s antes de realmente executar o programa. Mesmo assim, ele permite que você faça algumas coisas claramente sem sentido sem reclamar, como calcular `true * "monkey"`.
+Muitos erros poderiam ser apontados automaticamente pelo computador se ele soubesse o suficiente sobre o que estamos tentando fazer. Mas aqui, a flexibilidade do JavaScript é um obstáculo. Seu conceito de ligações e propriedades é vago o bastante para que ele raramente detecte ((erro de digitação))s antes de realmente executar o programa. Mesmo assim, ele permite que você faça algumas coisas claramente sem sentido sem reclamar, como calcular `true * "monkey"`.
 
 {{index [syntax, error], [property, access]}}
 
@@ -58,13 +58,13 @@ Código dentro de classes e módulos (que discutiremos no [Capítulo ?](modules)
 
 {{index "let keyword", [binding, global]}}
 
-Normalmente, quando você esquece de colocar `let` antes do seu binding, como com `counter` no exemplo, o JavaScript cria silenciosamente um binding global e o usa. No modo estrito, um ((erro)) é reportado. Isso é muito útil. Vale notar, porém, que isso não funciona quando o binding já existe em algum escopo. Nesse caso, o loop ainda sobrescreverá silenciosamente o valor do binding.
+Normalmente, quando você esquece de colocar `let` antes de sua ligação, como com `counter` no exemplo, o JavaScript cria silenciosamente uma ligação global e a usa. No modo estrito, um ((erro)) é reportado. Isso é muito útil. Vale notar, porém, que isso não funciona quando a ligação já existe em algum escopo. Nesse caso, o loop ainda sobrescreverá silenciosamente o valor da ligação.
 
 {{index "this binding", "global object", undefined, "strict mode"}}
 
-Outra mudança no modo estrito é que o binding `this` contém o valor `undefined` em funções que não são chamadas como ((método))s. Fora do modo estrito, `this` se refere ao objeto de escopo global, cujas propriedades são os bindings globais. Portanto, se você chamar um método ou construtor incorretamente no modo estrito, o JavaScript produzirá um erro assim que tentar ler algo de `this`, em vez de escrever no escopo global.
+Outra mudança no modo estrito é que a ligação `this` contém o valor `undefined` em funções que não são chamadas como ((método))s. Fora do modo estrito, `this` se refere ao objeto de escopo global, cujas propriedades são as ligações globais. Portanto, se você chamar um método ou construtor incorretamente no modo estrito, o JavaScript produzirá um erro assim que tentar ler algo de `this`, em vez de escrever no escopo global.
 
-Por exemplo, considere o código a seguir, que chama uma função ((construtor)) sem a palavra-chave `new`, de modo que seu `this` _não_ se refere a um objeto recém-criado:
+Por exemplo, considere o código a seguir, que chama uma função ((construtora)) sem a palavra-chave `new`, de modo que seu `this` _não_ se refere a um objeto recém-criado:
 
 ```
 function Person(name) { this.name = name; }
@@ -75,7 +75,7 @@ console.log(name);
 
 {{index error}}
 
-A chamada incorreta a `Person` funcionou, mas retornou um valor undefined e criou o binding global `name`. No modo estrito, o resultado é diferente.
+A chamada incorreta a `Person` funcionou, mas retornou um valor undefined e criou a ligação global `name`. No modo estrito, o resultado é diferente.
 
 ```{test: "error \"TypeError: Cannot set properties of undefined (setting 'name')\""}
 "use strict";
@@ -98,7 +98,7 @@ Em resumo, colocar `"use strict"` no topo do seu programa raramente prejudica e 
 
 ## Tipos
 
-Algumas linguagens querem saber os tipos de todos os seus bindings e expressões antes mesmo de executar um programa. Elas informarão imediatamente quando um tipo for usado de maneira inconsistente. O JavaScript considera tipos apenas durante a execução do programa e, mesmo assim, frequentemente tenta converter valores implicitamente para o tipo esperado, então não ajuda muito.
+Algumas linguagens querem saber os tipos de todos as suas ligações e expressões antes mesmo de executar um programa. Elas informarão imediatamente quando um tipo for usado de maneira inconsistente. O JavaScript considera tipos apenas durante a execução do programa e, mesmo assim, frequentemente tenta converter valores implicitamente para o tipo esperado, então não ajuda muito.
 
 Ainda assim, tipos fornecem uma estrutura útil para falar sobre programas. Muitos erros vêm de confusão sobre o tipo de valor que entra ou sai de uma função. Se você tiver essa informação anotada, é menos provável que se confunda.
 
@@ -221,7 +221,7 @@ _Certo_. Dividir 13 por 10 não produz um número inteiro. Em vez de `n /= base`
 
 {{index "JavaScript console", "debugger statement"}}
 
-Uma alternativa ao uso de `console.log` para inspecionar o comportamento do programa é usar os recursos de _debugger_ do navegador. Navegadores permitem definir um _((breakpoint))_ em uma linha específica do código. Quando a execução atinge essa linha, ela é pausada, e você pode inspecionar os valores dos bindings naquele ponto. Não entrarei em detalhes, pois os debuggers variam entre navegadores, mas procure nas ((ferramentas de desenvolvedor)) do seu navegador ou busque instruções na web.
+Uma alternativa ao uso de `console.log` para inspecionar o comportamento do programa é usar os recursos de _debugger_ do navegador. Navegadores permitem definir um _((breakpoint))_ em uma linha específica do código. Quando a execução atinge essa linha, ela é pausada, e você pode inspecionar os valores das ligações naquele ponto. Não entrarei em detalhes, pois os debuggers variam entre navegadores, mas procure nas ((ferramentas de desenvolvedor)) do seu navegador ou busque instruções na web.
 
 Outra forma de definir um breakpoint é incluir uma instrução `debugger` (composta apenas por essa palavra-chave) no programa. Se as ((ferramentas de desenvolvedor)) estiverem ativas, o programa pausará ao atingir essa instrução.
 
@@ -331,13 +331,13 @@ Bem, quase...
 
 {{index "exception handling", "cleaning up", ["control flow", exceptions]}}
 
-O efeito de uma exceção é outro tipo de fluxo de controle. Qualquer operação pode fazer o controle sair abruptamente do seu código.
+O efeito de uma exceção é outro tipo de fluxo de controle. Toda ação que possa causar uma exceção — o que inclui praticamente toda chamada de função e acesso a propriedade — pode fazer com que o controle saia subitamente do seu código.
 
-Isso significa que, mesmo que o fluxo “normal” garanta várias ações, uma exceção pode impedir que algumas aconteçam.
+Isso significa que, quando um código possui vários efeitos colaterais, mesmo que seu fluxo de controle “normal” sugira que todos eles sempre ocorrerão, uma exceção pode impedir que alguns aconteçam.
 
 {{index "banking example"}}
 
-Exemplo ruim de código bancário:
+Aqui está um código bancário realmente ruim:
 
 ```{includeCode: true}
 const accounts = {
@@ -361,17 +361,17 @@ function transfer(from, amount) {
 }
 ```
 
-A função `transfer` move dinheiro entre contas. Se o nome for inválido, `getAccount` lança uma exceção.
+A função `transfer` transfere uma quantia de dinheiro de uma conta para outra, pedindo o nome da outra conta no processo. Se for fornecido um nome de conta inválido, `getAccount` lança uma exceção.
 
-Mas `transfer` remove o dinheiro _antes_ de validar o destino. Se a exceção ocorrer, o dinheiro “some”.
+Mas `transfer` *primeiro* remove o dinheiro da conta e *depois* chama `getAccount` antes de adicioná-lo a outra conta. Se for interrompida por uma exceção nesse ponto, o dinheiro simplesmente desaparecerá.
 
-Uma solução seria validar antes. Mas problemas assim podem ser sutis.
+Esse código poderia ter sido escrito de forma um pouco mais inteligente, por exemplo, chamando `getAccount` antes de começar a mover o dinheiro. Mas frequentemente problemas como esse ocorrem de maneiras mais sutis. Até mesmo funções que não parecem lançar exceções podem fazê-lo em circunstâncias excepcionais ou quando contêm um erro de programação.
 
-Uma abordagem é reduzir efeitos colaterais. Estilos que criam novos valores em vez de modificar existentes ajudam.
+Uma forma de lidar com isso é usar menos efeitos colaterais. Novamente, um estilo de programação que calcula novos valores em vez de modificar dados existentes ajuda. Se um trecho de código para no meio da criação de um novo valor, nenhuma estrutura de dados existente foi danificada, facilitando a recuperação.
 
 {{index block, "try keyword", "finally keyword"}}
 
-Como isso nem sempre é possível, `try` pode ter um bloco `finally`, que roda _sempre_ após o `try`.
+Como isso nem sempre é prático, instruções `try` possuem outro recurso: elas podem ser seguidas por um bloco `finally`, seja em vez de ou além de um bloco `catch`. Um bloco `finally` diz: “não importa *o que* aconteça, execute este código após tentar executar o código no bloco `try`.”
 
 ```{includeCode: true}
 function transfer(from, amount) {
@@ -390,43 +390,43 @@ function transfer(from, amount) {
 }
 ```
 
-Isso garante consistência mesmo com falhas.
+Esta versão da função acompanha seu progresso e, ao sair, se perceber que foi interrompida em um ponto onde deixou o programa em um estado inconsistente, repara o dano causado.
 
-Mesmo com `finally`, a exceção continua sendo propagada.
+Note que, embora o código em `finally` seja executado quando uma exceção é lançada no bloco `try`, ele não interfere na exceção. Após a execução do bloco `finally`, a pilha continua sendo desempilhada.
 
 {{index "exception safety"}}
 
-Escrever código robusto contra exceções é difícil. Muitas vezes é ignorado—e pode nunca dar problema… até dar.
+Escrever programas que funcionem de forma confiável mesmo quando exceções surgem em lugares inesperados é difícil. Muitas pessoas simplesmente não se preocupam com isso e, como exceções normalmente são reservadas para situações excepcionais, o problema pode ocorrer tão raramente que nunca é percebido. Se isso é bom ou ruim depende de quanto dano o software causa quando falha.
 
 ## Captura seletiva
 
 {{index "uncaught exception", "exception handling", "JavaScript console", "developer tools", "call stack", error}}
 
-Se uma exceção chega ao fim da pilha sem ser capturada, o ambiente a trata. No navegador, aparece no console. No Node.js, o processo é encerrado.
+Quando uma exceção chega até o fim da pilha sem ser capturada, ela é tratada pelo ambiente. O que isso significa varia entre ambientes. Em navegadores, uma descrição do erro geralmente é exibida no console do JavaScript (acessível pelo menu de ferramentas ou desenvolvedor do navegador). O Node.js, o ambiente JavaScript sem navegador que veremos no [Capítulo ?](node), é mais cuidadoso com corrupção de dados. Ele encerra todo o processo quando ocorre uma exceção não tratada.
 
 {{index crash, "error handling"}}
 
-Para erros de programação, deixar falhar costuma ser o melhor.
+Para erros de programação, simplesmente deixar o erro acontecer geralmente é o melhor que você pode fazer. Uma exceção não tratada é uma forma razoável de sinalizar um programa quebrado, e o console JavaScript, em navegadores modernos, fornecerá informações sobre quais chamadas de função estavam na pilha quando o problema ocorreu.
 
 {{index "user interface"}}
 
-Para erros esperados, isso é péssimo.
+Para problemas que são *esperados* durante o uso normal, encerrar com uma exceção não tratada é uma péssima estratégia.
 
 {{index [function, application], "exception handling", "Error type", [binding, undefined]}}
 
-Erros como acessar `null` ou chamar algo que não é função também geram exceções.
+Usos inválidos da linguagem, como referenciar uma ligação inexistente, acessar uma propriedade em `null` ou chamar algo que não é uma função, também resultarão em exceções. Essas exceções também podem ser capturadas.
 
 {{index "catch keyword"}}
 
-Ao entrar em `catch`, sabemos apenas que algo falhou—não o quê.
+Quando um bloco `catch` é executado, tudo que sabemos é que *algo* dentro do bloco `try` causou uma exceção. Mas não sabemos *o que* foi ou *qual* exceção foi gerada.
 
 {{index "exception handling"}}
 
-JavaScript não tem suporte direto para capturar exceções específicas. Isso leva a suposições perigosas.
+JavaScript (em uma omissão bastante evidente) não fornece suporte direto para captura seletiva de exceções: ou você captura todas ou não captura nenhuma. Isso torna tentador *assumir* que a exceção recebida é exatamente aquela que você tinha em mente ao escrever o bloco `catch`.
 
 {{index "promptDirection function"}}
 
-Exemplo problemático:
+Mas pode não ser. Alguma outra ((suposição)) pode ter sido violada, ou você pode ter introduzido um bug que está causando uma exceção. Aqui está um exemplo que *tenta* continuar chamando `promptDirection` até obter uma resposta válida:
 
 ```{test: no}
 for (;;) {
@@ -440,15 +440,21 @@ for (;;) {
 }
 ```
 
-Erro de digitação gera loop infinito e esconde o erro real.
+{{index "infinite loop", "for loop", "catch keyword", debugging}}
 
-Regra geral: não capture tudo cegamente.
+A construção `for (;;)` é uma forma de criar intencionalmente um loop que não termina por conta própria. Saímos do loop apenas quando uma direção válida é fornecida. Infelizmente, escrevemos `promptDirection` errado, o que resultará em um erro de "variável indefinida". Como o bloco `catch` ignora completamente o valor da exceção (`e`), assumindo que sabe qual é o problema, ele trata incorretamente o erro de ligação como se fosse entrada inválida. Isso não só causa um loop infinito, como também “esconde” a mensagem de erro útil sobre o nome incorreto.
 
-Queremos capturar apenas exceções específicas.
+Como regra geral, não capture exceções de forma genérica, a menos que seja para "encaminhá-las" para outro lugar — por exemplo, pela rede para avisar outro sistema que seu programa falhou. E mesmo assim, pense cuidadosamente sobre como você pode estar escondendo informações.
 
-Comparar `message` é frágil. Melhor usar tipos.
+{{index "exception handling"}}
+
+Queremos capturar um tipo *específico* de exceção. Podemos fazer isso verificando, no bloco `catch`, se a exceção recebida é aquela que nos interessa e, caso contrário, relançá-la. Mas como reconhecemos uma exceção?
+
+Poderíamos comparar a propriedade `message` com a mensagem de ((erro)) esperada. Mas essa é uma forma frágil de escrever código — estaríamos usando uma informação destinada a humanos (a mensagem) para tomar uma decisão programática. Assim que alguém alterar (ou traduzir) a mensagem, o código deixará de funcionar.
 
 {{index "Error type", "instanceof operator", "promptDirection function"}}
+
+Em vez disso, vamos definir um novo tipo de erro e usar `instanceof` para identificá-lo.
 
 ```{includeCode: true}
 class InputError extends Error {}
@@ -463,11 +469,11 @@ function promptDirection(question) {
 
 {{index "throw keyword", inheritance}}
 
-Classe simples que herda de `Error`.
+A nova classe de erro estende `Error`. Ela não define seu próprio construtor, o que significa que herda o construtor de `Error`, que espera uma string como argumento. Na verdade, ela não define nada — a classe é vazia. Objetos `InputError` se comportam como objetos `Error`, exceto pelo fato de terem uma classe diferente, pela qual podemos identificá-los.
 
 {{index "exception handling"}}
 
-Agora:
+Agora o loop pode capturar essas exceções com mais cuidado.
 
 ```{test: no}
 for (;;) {
@@ -485,13 +491,17 @@ for (;;) {
 }
 ```
 
-Agora só captura o que interessa.
+{{index debugging}}
+
+Isso capturará apenas instâncias de `InputError` e deixará outras exceções passarem. Se você reintroduzir o erro de digitação, o erro de ligação indefinida será corretamente exibido.
 
 ## Asserções
 
 {{index "assert function", assertion, debugging}}
 
-_Assertions_ verificam suposições no código.
+*Asserções* são verificações dentro de um programa que confirmam que algo está da forma como deveria estar. Elas são usadas não para tratar situações que podem ocorrer no uso normal, mas para encontrar erros de programação.
+
+Se, por exemplo, `firstElement` é descrita como uma função que nunca deve ser chamada com arrays vazios, podemos escrevê-la assim:
 
 ```
 function firstElement(array) {
@@ -504,21 +514,21 @@ function firstElement(array) {
 
 {{index validation, "run-time error", crash, assumption}}
 
-Melhor falhar alto do que retornar undefined silenciosamente.
+Agora, em vez de retornar silenciosamente undefined (o que acontece ao acessar uma propriedade inexistente de um array), o programa falhará imediatamente ao ser usado incorretamente. Isso torna menos provável que esses erros passem despercebidos e mais fácil encontrar sua causa quando ocorrerem.
 
-Não exagere—use onde faz sentido.
+Não recomendo tentar escrever asserções para todo tipo possível de entrada inválida. Isso daria muito trabalho e deixaria o código muito poluído. O ideal é reservá-las para erros fáceis de cometer (ou que você percebe que comete com frequência).
 
 ## Resumo
 
-Encontrar e corrigir bugs é essencial. Testes automatizados e assertions ajudam.
+Uma parte importante da programação é encontrar, diagnosticar e corrigir bugs. Problemas podem se tornar mais fáceis de perceber se você tiver uma suíte de testes automatizados ou adicionar asserções aos seus programas.
 
-Problemas externos devem ser previstos. Valores especiais ou exceções podem ser usados.
+Problemas causados por fatores fora do controle do programa geralmente devem ser previstos. Às vezes, quando o problema pode ser tratado localmente, valores de retorno especiais são uma boa forma de acompanhá-los. Caso contrário, exceções podem ser preferíveis.
 
-Exceções percorrem a pilha até um `try/catch`. `finally` garante execução.
+Lançar uma exceção faz com que a pilha de chamadas seja desempilhada até o próximo bloco `try/catch` ou até o fim da pilha. O valor da exceção será passado para o bloco `catch` que a capturar, o qual deve verificar se ela é realmente do tipo esperado e então agir sobre ela. Para ajudar a lidar com o fluxo de controle imprevisível causado por exceções, blocos `finally` podem ser usados para garantir que um trecho de código *sempre* seja executado quando um bloco termina.
 
 ## Exercícios
 
-### Retry
+### Tentar novamente
 
 {{index "primitiveMultiply (exercise)", "exception handling", "throw keyword"}}
 
@@ -542,7 +552,7 @@ function primitiveMultiply(a, b) {
 }
 
 function reliableMultiply(a, b) {
-  // Seu código aqui.
+  // Your code here.
 }
 
 console.log(reliableMultiply(8, 8));
@@ -557,7 +567,7 @@ if}}
 
 A chamada para `primitiveMultiply` deve acontecer dentro de um bloco `try`. O bloco `catch` correspondente deve relançar a exceção quando ela não for uma instância de `MultiplicatorUnitFailure` e garantir que a chamada seja repetida quando for.
 
-Para fazer as tentativas, você pode usar um loop que só pare quando uma chamada tiver sucesso — como no exemplo [`look`](error#look) visto anteriormente neste capítulo — ou usar ((recursion)) e torcer para não obter uma sequência de falhas tão longa que estoure a pilha (o que é bem improvável).
+Para fazer as tentativas, você pode usar um loop que só pare quando uma chamada tiver sucesso — como no exemplo [`look`](error#look) visto anteriormente neste capítulo — ou usar ((recursão)) e torcer para não obter uma sequência de falhas tão longa que estoure a pilha (o que é bem improvável).
 
 hint}}
 
@@ -605,7 +615,7 @@ const box = new class {
 };
 
 function withBoxUnlocked(body) {
-  // Seu código aqui.
+  // Your code here.
 }
 
 withBoxUnlocked(() => {
