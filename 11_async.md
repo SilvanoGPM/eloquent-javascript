@@ -53,7 +53,7 @@ Outra forma de descrever a diferença é que esperar ações terminarem é _impl
 
 Assincronicidade tem seus prós e contras. Facilita expressar programas que não cabem no modelo linear de controle, mas também pode tornar mais complicado expressar programas que seguem uma linha reta. Veremos algumas formas de reduzir essa dificuldade mais adiante no capítulo.
 
-Ambas as plataformas promissoras de programação em JavaScript—((browser))s e ((Node.js))—fazem operações que podem levar algum tempo como assíncronas, em vez de confiar em ((thread))s. Como programar com threads é notoriamente difícil (entender o que um programa faz fica muito mais complicado quando ele está fazendo múltiplas coisas ao mesmo tempo), isso é geralmente considerado algo positivo.
+Ambas as plataformas promissoras de programação em JavaScript—((browser))s e ((Node.js))—tornam operações que podem demorar um pouco assíncronas, em vez de confiar em ((thread))s. Como programar com threads é notoriamente difícil (entender o que um programa faz fica muito mais complicado quando ele está fazendo múltiplas coisas ao mesmo tempo), isso é geralmente considerado algo positivo.
 
 ## Callbacks
 
@@ -247,7 +247,7 @@ Assim como uma exceção não capturada é tratada pelo ambiente, ambientes Java
 
 {{index "Carla the crow"}}
 
-É um dia ensolarado em Berlim. A pista do antigo aeroporto desativado está cheia de ciclistas e patinadores inline. Na grama perto de uma lixeira, um bando de corvos tagarela espalha-se tentando convencer um grupo de turistas a entregar seus sanduíches.
+É um dia ensolarado em Berlim. A pista do antigo aeroporto desativado está cheia de ciclistas e patinadores. Na grama perto de uma lixeira, um bando de corvos tagarela espalha-se tentando convencer um grupo de turistas a entregar seus sanduíches.
 
 Um dos corvos se destaca — uma grande fêmea desgrenhada com algumas penas brancas na asa direita. Ela provoca as pessoas com uma habilidade e confiança que sugerem que faz isso há muito tempo. Quando um senhor idoso se distrai com as travessuras de outro corvo, ela casualmente mergulha, rouba seu pão meio comido da mão e voa embora.
 
@@ -255,7 +255,7 @@ Ao contrário do resto do grupo, que parece feliz em passar o dia brincando ali,
 
 Dentro do prédio, você pode ouvir um som estranho de batidas — suave, mas persistente. Vem de um espaço estreito sob o teto de uma escada inacabada. O corvo está ali sentado, cercado pelos lanches roubados, meia dúzia de smartphones (vários ligados) e uma bagunça de cabos. Ela toca rapidamente a tela de um dos telefones com o bico. Palavras estão aparecendo na tela. Se você não visse, pensaria que estava digitando.
 
-Esse corvo é conhecido pelos pares como “cāāw-krö”. Mas, como esses sons são inadequados para as cordas vocais humanas, nós a chamaremos de Carla.
+Esse corvo é conhecido pelos seus pares como “cāāw-krö”. Mas, como esses sons são inadequados para as cordas vocais humanas, nós a chamaremos de Carla.
 
 Carla é uma corvo um tanto peculiar. Na juventude, ela se fascinou pela linguagem humana, bisbilhotando pessoas até entender bem o que elas diziam. Mais tarde, seu interesse mudou para tecnologia humana, e ela começou a roubar telefones para estudá-los. Seu projeto atual é aprender a programar. O texto que ela está digitando em seu laboratório oculto é, na verdade, um código assíncrono em JavaScript.
 
@@ -327,7 +327,7 @@ O que a função de descobrir a senha realmente faz é completamente linear—el
 
 {{index "async function", "await keyword"}}
 
-A boa notícia é que o JavaScript permite escrever código pseudo-síncrono para descrever computação assíncrona. Uma função `async` retorna implicitamente uma promise e pode, em seu corpo, `await` outras promises de uma forma que _parece_ síncrona.
+A boa notícia é que o JavaScript permite escrever código pseudo-síncrono para descrever computação assíncrona. Uma função `async` retorna implicitamente uma promise e pode, em seu corpo, esperar (`await`) outras promises de uma forma que _parece_ síncrona.
 
 {{index "findInStorage function"}}
 
@@ -843,7 +843,7 @@ A função passada para o construtor `Promise` terá que chamar `then` em cada u
 
 {{index "variável contador"}}
 
-Isso último pode ser feito com um contador que é inicializado com o comprimento do array de entrada e do qual subtraímos 1 toda vez que uma promise obtém sucesso. Quando chega a 0, terminamos. Certifique-se de levar em conta a situação em que o array de entrada está vazio (e portanto nenhuma promise será resolvida).
+Esse último pode ser feito com um contador que é inicializado com o comprimento do array de entrada e do qual subtraímos 1 toda vez que uma promise obtém sucesso. Quando chega a 0, terminamos. Certifique-se de levar em conta a situação em que o array de entrada está vazio (e portanto nenhuma promise será resolvida).
 
 Lidar com falhas requer alguma reflexão, mas acaba sendo extremamente simples. Basta passar a função `reject` da promise envolvente para cada uma das promises no array como um manipulador `catch` ou como segundo argumento para `then` para que uma falha em qualquer uma delas acione a rejeição da promise principal.
 
