@@ -22,15 +22,15 @@ if}}
 
 {{index evolution, adoption, integration}}
 
-Ferramentas e técnicas de programação ((tool))s sobrevivem e se espalham de forma caótica e evolutiva. Nem sempre são as melhores ou mais brilhantes que vencem, mas sim aquelas que funcionam bem o suficiente dentro do nicho certo ou que acabam sendo integradas a outra tecnologia bem-sucedida.
+Ferramentas e técnicas de programação sobrevivem e se espalham de forma caótica e evolutiva. Nem sempre são as melhores ou mais brilhantes que vencem, mas sim aquelas que funcionam bem o suficiente dentro do nicho certo ou que acabam sendo integradas a outra tecnologia bem-sucedida.
 
 {{index "domain-specific language"}}
 
-Neste capítulo, vou discutir uma dessas ferramentas, _((expressão regular))s_. Expressões regulares são uma forma de descrever ((padrão))s em dados de string. Elas formam uma pequena linguagem separada que faz parte do JavaScript e de muitas outras linguagens e sistemas.
+Neste capítulo, vou discutir uma dessas ferramentas, _((expressões regulares))_. Expressões regulares são uma forma de descrever ((padrões)) em dados de string. Elas formam uma pequena linguagem separada que faz parte do JavaScript e de muitas outras linguagens e sistemas.
 
 {{index [interface, design]}}
 
-Expressões regulares são ao mesmo tempo terrivelmente desajeitadas e extremamente úteis. Sua sintaxe é críptica e a interface de programação que o JavaScript fornece para elas é desajeitada. Mas elas são uma poderosa ((tool)) para inspecionar e processar strings. Compreender corretamente expressões regulares fará de você um programador mais eficaz.
+Expressões regulares são ao mesmo tempo terrivelmente desajeitadas e extremamente úteis. Sua sintaxe é críptica e a interface de programação que o JavaScript fornece para elas é desajeitada. Mas ela é uma poderosa ferramenta para inspecionar e processar strings. Compreender corretamente expressões regulares fará de você um programador mais eficaz.
 
 ## Criando uma expressão regular
 
@@ -77,7 +77,7 @@ Uma ((expressão regular)) composta apenas por caracteres não especiais simples
 ## Conjuntos de caracteres
 
 {{index "regular expression", "indexOf method"}}
-Descobrir se uma string contém _abc_ poderia igualmente ser feito com uma chamada a `indexOf`. Expressões regulares são úteis porque nos permitem descrever ((padrão))s mais complicados.
+Descobrir se uma string contém _abc_ poderia igualmente ser feito com uma chamada a `indexOf`. Expressões regulares são úteis porque nos permitem descrever ((padrões)) mais complicados.
 
 Digamos que queremos corresponder a qualquer ((número)). Em uma expressão regular, colocar um ((conjunto)) de caracteres entre colchetes faz com que essa parte da expressão corresponda a qualquer um dos caracteres entre os colchetes.
 
@@ -390,9 +390,10 @@ Se quisermos impor que a correspondência cubra toda a string, podemos adicionar
 Também existe um marcador `\b` que corresponde a _limites de palavra_, posições que têm um caractere de palavra de um lado e um caractere que não é de palavra do outro. Infelizmente, eles usam o mesmo conceito simplista de caracteres de palavra que `\w` e, portanto, não são muito confiáveis.
 
 Observe que esses marcadores de limite não correspondem a nenhum caractere real. Eles apenas garantem que uma determinada condição seja satisfeita no local onde aparecem no padrão.
+
 {{index "look-ahead"}}
 
-_Testes de look-ahead_ fazem algo semelhante. Eles fornecem um padrão e fazem a correspondência falhar se a entrada não corresponder a esse padrão, mas não avançam de fato a posição da correspondência. Eles são escritos entre `(?=` e `)`.
+_Testes de look-ahead (antecipação)_ fazem algo semelhante. Eles fornecem um padrão e fazem a correspondência falhar se a entrada não corresponder a esse padrão, mas não avançam de fato a posição da correspondência. Eles são escritos entre `(?=` e `)`.
 
 ```
 console.log(/a(?=e)/.exec("braeburn"));
@@ -509,7 +510,7 @@ console.log(
 
 O `$1` e `$2` na string de substituição referem-se aos grupos entre parênteses no padrão. `$1` é substituído pelo texto que correspondeu ao primeiro grupo, `$2` pelo segundo, e assim por diante, até `$9`. A correspondência completa pode ser referida com `$&`.
 
-{{index [função, "ordem superior"], agrupamento, "grupo de captura"}}
+{{index ["função", "ordem superior"], agrupamento, "grupo de captura"}}
 
 É possível passar uma função—em vez de uma string—como o segundo argumento para `replace`. Para cada substituição, a função será chamada com os grupos correspondentes (bem como a correspondência completa) como argumentos, e seu valor de retorno será inserido na nova string.
 
@@ -534,9 +535,9 @@ Este código pega uma string, encontra todas as ocorrências de um número segui
 
 O grupo `(\d+)` acaba sendo passado como o argumento `amount` para a função, e o grupo `(\p{L}+)` é associado a `unit`. A função converte `amount` em número—o que sempre funciona, já que ele correspondeu a `\d+` anteriormente—e faz alguns ajustes caso reste apenas um ou zero.
 
-## Ganância
+## Guloso
 
-{{index ganância, "expressão regular"}}
+{{index "guloso", "expressão regular"}}
 
 Podemos usar `replace` para escrever uma função que remove todos os ((comentário))s de um trecho de ((código)) JavaScript. Aqui está uma primeira tentativa:
 ```{test: wrap}
@@ -561,7 +562,7 @@ Mas a saída da última linha parece ter dado errado. Por quê?
 
 A parte `[^]*` da expressão, como descrevi na seção sobre backtracking, primeiro vai corresponder ao máximo que puder. Se isso fizer com que a próxima parte do padrão falhe, o mecanismo de correspondência volta um caractere e tenta novamente a partir daí. No exemplo, o mecanismo primeiro tenta corresponder a todo o restante da string e então começa a voltar. Ele encontrará uma ocorrência de `*/` depois de voltar quatro caracteres e fará a correspondência ali. Isso não é o que queríamos—a intenção era corresponder a um único comentário, não ir até o final do código e encontrar o fim do último comentário de bloco.
 
-Por causa desse comportamento, dizemos que os operadores de repetição (`+`, `*`, `?` e `{}`) são _((ganancios))os_, o que significa que eles correspondem ao máximo que puderem e depois fazem backtracking. Se você colocar um ((ponto de interrogação)) depois deles (`+?`, `*?`, `??`, `{}?`), eles se tornam não gananciosos e começam correspondendo ao mínimo possível, correspondendo mais apenas quando o restante do padrão não se encaixa na correspondência menor.
+Por causa desse comportamento, dizemos que os operadores de repetição (`+`, `*`, `?` e `{}`) são _gulosos_, o que significa que eles correspondem ao máximo que puderem e depois fazem backtracking. Se você colocar um ((ponto de interrogação)) depois deles (`+?`, `*?`, `??`, `{}?`), eles se tornam não gulosos e começam correspondendo ao mínimo possível, correspondendo mais apenas quando o restante do padrão não se encaixa na correspondência menor.
 
 E é exatamente isso que queremos neste caso. Fazendo o asterisco corresponder ao menor trecho de caracteres que nos leve a um `*/`, consumimos um comentário de bloco e nada mais.
 
@@ -573,7 +574,7 @@ console.log(stripComments("1 /* a */+/* b */ 1"));
 // → 1 + 1
 ```
 
-Muitos ((bug))s em programas com ((regular expression)) podem ser rastreados até o uso não intencional de um operador ganancioso onde um não ganancioso funcionaria melhor. Ao usar um operador de ((repetição)), prefira a variante não gananciosa.
+Muitos ((bug))s em programas com expressão regular podem ser rastreados até o uso não intencional de um operador guloso onde um não guloso funcionaria melhor. Ao usar um operador de ((repetição)), prefira a variante não gulosa.
 
 ## Criando objetos RegExp dinamicamente
 
@@ -687,7 +688,7 @@ Portanto, tenha cuidado com expressões regulares globais. Os casos em que elas 
 {{index "lastIndex property", "exec method", loop}}
 
 Uma coisa comum a fazer é encontrar todas as correspondências de uma expressão regular em uma string. Podemos fazer isso usando o método `matchAll`.
-```
+
 ```
 let input = "A string with 3 numbers in it... 42 and 88.";
 let matches = input.matchAll(/\d+/g);
@@ -762,7 +763,7 @@ function parseINI(string) {
   };
   return result;
 }
-```
+
 console.log(parseINI(`
 name=Vasilis
 [address]
@@ -942,7 +943,7 @@ if}}
 
 A solução mais óbvia é substituir apenas aspas com um caractere não alfabético em pelo menos um dos lados—algo como `/\P{L}'|'\P{L}/u`. Mas você também precisa levar em conta o início e o fim da linha.
 
-{{index agrupamento, "método replace", [parênteses, "em expressões regulares"]}}
+{{index agrupamento, "método replace", ["parênteses", "em expressões regulares"]}}
 
 Além disso, você deve garantir que a substituição também inclua os caracteres que foram correspondidos pelo padrão `\P{L}`, para que eles não sejam removidos. Isso pode ser feito envolvendo-os em parênteses e incluindo seus grupos na string de substituição (`$1`, `$2`). Grupos que não forem correspondidos serão substituídos por nada.
 
@@ -950,7 +951,7 @@ hint}}
 
 ### Números novamente
 
-{{index sinal, "número fracionário", [sintaxe, número], menos, "caractere de mais", expoente, "notação científica", "caractere de ponto"}}
+{{index sinal, "número fracionário", [sintaxe, "número"], menos, "caractere de mais", expoente, "notação científica", "caractere de ponto"}}
 
 Escreva uma expressão que corresponda apenas a ((número))s no estilo JavaScript. Ela deve suportar um sinal de menos _ou_ mais opcional na frente do número, o ponto decimal e a notação de expoente—`5e-3` ou `1E10`—novamente com um sinal opcional na frente do expoente. Observe também que não é necessário haver dígitos antes ou depois do ponto, mas o número não pode ser apenas um ponto. Ou seja, `.5` e `5.` são números JavaScript válidos, mas um ponto isolado não é.
 

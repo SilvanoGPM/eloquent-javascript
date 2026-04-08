@@ -65,4 +65,5 @@ link your translation when it was done by actual people.
     - [X] Capítulo 5: Funções de Ordem Superior
     - [X] Capítulo 6: A Vida Secreta dos Objetos
     - [X] Capítulo 7: Projeto: Um Robô
-    - [ ] Capítulo 8: Bugs e Erros
+    - [X] Capítulo 8: Bugs e Erros
+    - [X] Capítulo 9: Expressões Regulares
