@@ -48,11 +48,11 @@ Quando as formas como os módulos interagem entre si são explícitas, um sistem
 
 {{index "global scope", [binding, global]}}
 
-A linguagem JavaScript original não tinha nenhum conceito de módulo. Todos os scripts rodavam no mesmo escopo, e acessar uma função definida em outro script era feito referenciando os bindings globais criados por esse script. Isso incentivava ativamente o entrelaçamento acidental e difícil de perceber do código e gerava problemas como scripts não relacionados tentando usar o mesmo nome de binding.
+A linguagem JavaScript original não tinha nenhum conceito de módulo. Todos os scripts rodavam no mesmo escopo, e acessar uma função definida em outro script era feito referenciando as ligações globais criadas por esse script. Isso incentivava ativamente o entrelaçamento acidental e difícil de perceber do código e gerava problemas como scripts não relacionados tentando usar o mesmo nome de ligação.
 
 {{index "ES modules"}}
 
-Desde o ECMAScript 2015, o JavaScript suporta dois tipos diferentes de programas. _Scripts_ se comportam da maneira antiga: seus bindings são definidos no escopo global, e eles não têm como referenciar diretamente outros scripts. _Módulos_ têm seu próprio escopo separado e suportam as palavras-chave `import` e `export`, que não estão disponíveis em scripts, para declarar suas dependências e interface. Esse sistema de módulos é geralmente chamado de _módulos ES_ (onde _ES_ significa ECMAScript).
+Desde o ECMAScript 2015, o JavaScript suporta dois tipos diferentes de programas. _Scripts_ se comportam da maneira antiga: suas ligações são definidas no escopo global, e eles não têm como referenciar diretamente outros scripts. _Módulos_ têm seu próprio escopo separado e suportam as palavras-chave `import` e `export`, que não estão disponíveis em scripts, para declarar suas dependências e interface. Esse sistema de módulos é geralmente chamado de _módulos ES_ (onde _ES_ significa ECMAScript).
 
 Um programa modular é composto por vários desses módulos, conectados por meio de seus imports e exports.
 
@@ -72,7 +72,7 @@ export function dayNumber(name) {
 }
 ```
 
-A palavra-chave `export` pode ser colocada antes da definição de uma função, classe ou binding para indicar que aquele binding faz parte da interface do módulo. Isso permite que outros módulos usem esse binding ao importá-lo.
+A palavra-chave `export` pode ser colocada antes da definição de uma função, classe ou ligação para indicar que aquela ligação faz parte da interface do módulo. Isso permite que outros módulos usem essa ligação ao importá-lo.
 
 ```{test: no}
 import {dayName} from "./dayname.js";
@@ -83,15 +83,15 @@ console.log(`Today is ${dayName(now.getDay())}`);
 
 {{index "import keyword", dependency, "ES modules"}}
 
-A palavra-chave `import`, seguida por uma lista de nomes de bindings entre chaves, torna bindings de outro módulo disponíveis no módulo atual. Os módulos são identificados por strings entre aspas.
+A palavra-chave `import`, seguida por uma lista de nomes de ligações entre chaves, torna ligações de outro módulo disponíveis no módulo atual. Os módulos são identificados por strings entre aspas.
 
 {{index [module, resolution], resolution}}
 
-A forma como esse nome de módulo é resolvido para um programa real varia conforme a plataforma. O browser os trata como endereços web, enquanto o Node.js os resolve como arquivos. Quando você executa um módulo, todos os outros módulos dos quais ele depende — e os módulos dos quais _estes_ dependem — são carregados, e os bindings exportados são disponibilizados aos módulos que os importam.
+A forma como esse nome de módulo é resolvido para um programa real varia conforme a plataforma. O browser os trata como endereços web, enquanto o Node.js os resolve como arquivos. Quando você executa um módulo, todos os outros módulos dos quais ele depende — e os módulos dos quais _estes_ dependem — são carregados, e as ligações exportadas são disponibilizadas aos módulos que os importam.
 
 Declarações de import e export não podem aparecer dentro de funções, loops ou outros blocos. Elas são resolvidas imediatamente quando o módulo é carregado, independentemente de como o código dentro do módulo é executado. Por isso, devem aparecer apenas no corpo externo do módulo.
 
-A interface de um módulo, portanto, consiste em uma coleção de bindings nomeados que outros módulos que dependem dele podem acessar. Bindings importados podem ser renomeados para receber um novo nome local usando `as` após seu nome.
+A interface de um módulo, portanto, consiste em uma coleção de ligações nomeadas que outros módulos que dependem dele podem acessar. Ligações importadas podem ser renomeados para receber um novo nome local usando `as` após seu nome.
 
 ```
 import {dayName as nomDeJour} from "./dayname.js";
@@ -99,19 +99,19 @@ console.log(nomDeJour(3));
 // → Wednesday
 ```
 
-Um módulo também pode ter uma exportação especial chamada `default`, frequentemente usada para módulos que exportam apenas um único binding. Para definir uma exportação padrão, você escreve `export default` antes de uma expressão, declaração de função ou declaração de classe.
+Um módulo também pode ter uma exportação especial chamada `default`, frequentemente usada para módulos que exportam apenas uma única ligação. Para definir uma exportação padrão, você escreve `export default` antes de uma expressão, declaração de função ou declaração de classe.
 
 ```
 export default ["Winter", "Spring", "Summer", "Autumn"];
 ```
 
-Esse binding é importado omitindo as chaves ao redor do nome do import.
+Essa ligação é importada omitindo as chaves ao redor do nome do import.
 
 ```
 import seasonNames from "./seasonname.js";
 ```
 
-Para importar todos os bindings de um módulo de uma só vez, você pode usar `import *`. Você fornece um nome, e esse nome será associado a um objeto contendo todas as exportações do módulo. Isso pode ser útil quando você usa muitas exportações diferentes.
+Para importar todas as ligações de um módulo de uma só vez, você pode usar `import *`. Você fornece um nome, e esse nome será associado a um objeto contendo todas as exportações do módulo. Isso pode ser útil quando você usa muitas exportações diferentes.
 
 ```
 import * as dayName from "./dayname.js";
@@ -210,7 +210,7 @@ Se implementarmos nosso próprio carregador de módulos, podemos fazer melhor. A
 
 {{index "require function", [interface, module], "exports object"}}
 
-Um módulo CommonJS parece um script comum, mas tem acesso a dois bindings que usa para interagir com outros módulos. O primeiro é uma função chamada `require`. Quando você a chama com o nome do módulo da sua dependência, ela garante que o módulo seja carregado e retorna sua interface. O segundo é um objeto chamado `exports`, que é o objeto de interface do módulo. Ele começa vazio, e você adiciona propriedades a ele para definir valores exportados.
+Um módulo CommonJS parece um script comum, mas tem acesso a duas ligações que usa para interagir com outros módulos. A primeira é uma função chamada `require`. Quando você a chama com o nome do módulo da sua dependência, ela garante que o módulo seja carregado e retorna sua interface. A segunda é um objeto chamado `exports`, que é o objeto de interface do módulo. Ele começa vazio, e você adiciona propriedades a ele para definir valores exportados.
 
 {{index "formatDate module", "Date class", "ordinal package", "date-names package"}}
 
@@ -236,7 +236,7 @@ exports.formatDate = function(date, format) {
 
 {{index "destructuring binding"}}
 
-A interface de `ordinal` é uma única função, enquanto `date-names` exporta um objeto contendo várias coisas — `days` e `months` são arrays de nomes. Destructuring é muito conveniente ao criar bindings para interfaces importadas.
+A interface de `ordinal` é uma única função, enquanto `date-names` exporta um objeto contendo várias coisas — `days` e `months` são arrays de nomes. Desestruturação é muito conveniente ao criar ligações para interfaces importadas.
 
 O módulo adiciona sua função de interface a `exports` para que módulos que dependem dele tenham acesso a ela. Podemos usar o módulo assim:
 
@@ -248,7 +248,7 @@ console.log(formatDate(new Date(2017, 9, 13),
 // → Friday the 13th
 ```
 
-CommonJS é implementado com um carregador de módulos que, ao carregar um módulo, envolve seu código em uma função (dando a ele seu próprio escopo local) e passa os bindings `require` e `exports` para essa função como argumentos.
+CommonJS é implementado com um carregador de módulos que, ao carregar um módulo, envolve seu código em uma função (dando a ele seu próprio escopo local) e passa as ligações `require` e `exports` para essa função como argumentos.
 
 {{id require}}
 
@@ -283,7 +283,7 @@ Para evitar carregar o mesmo módulo várias vezes, `require` mantém um armazen
 
 {{index "ordinal package", "exports object", "module object", [interface, module]}}
 
-Ao definir `require` e `exports` como ((parâmetro))s da função wrapper gerada (e passando os valores apropriados ao chamá-la), o carregador garante que esses bindings estejam disponíveis no ((escopo)) do módulo.
+Ao definir `require` e `exports` como ((parâmetro))s da função wrapper gerada (e passando os valores apropriados ao chamá-la), o carregador garante que essas ligações estejam disponíveis no ((escopo)) do módulo.
 
 Uma diferença importante entre esse sistema e os módulos ES é que as importações de módulos ES acontecem antes que o script do módulo comece a executar, enquanto `require` é uma função normal, chamada quando o módulo já está em execução. Diferentemente das declarações `import`, chamadas a `require` _podem_ aparecer dentro de funções, e o nome da dependência pode ser qualquer expressão que resulte em uma string, enquanto `import` permite apenas strings literais.
 
@@ -297,11 +297,11 @@ Muitos pacotes JavaScript não são tecnicamente escritos em JavaScript. Extens�
 
 {{index latency, performance, [file, access], [network, speed]}}
 
-Incluir um programa modular composto por 200 arquivos diferentes em uma ((página web)) traz seus próprios problemas. Se buscar um único arquivo pela rede leva 50 milissegundos, carregar o programa inteiro leva 10 segundos, ou talvez metade disso se você puder carregar vários arquivos simultaneamente. Isso é muito tempo desperdiçado. Como buscar um único arquivo grande tende a ser mais rápido do que buscar muitos pequenos, programadores web começaram a usar ferramentas que combinam seus programas (que foram cuidadosamente divididos em módulos) em um único arquivo grande antes de publicá-los na web. Essas ferramentas são chamadas de _((bundler))s_.
+Incluir um programa modular composto por 200 arquivos diferentes em uma ((página web)) traz seus próprios problemas. Se buscar um único arquivo pela rede leva 50 milissegundos, carregar o programa inteiro leva 10 segundos, ou talvez metade disso se você puder carregar vários arquivos simultaneamente. Isso é muito tempo desperdiçado. Como buscar um único arquivo grande tende a ser mais rápido do que buscar muitos pequenos, programadores web começaram a usar ferramentas que combinam seus programas (que foram cuidadosamente divididos em módulos) em um único arquivo grande antes de publicá-los na web. Essas ferramentas são chamadas de _((bundler))s (empacotadores)_.
 
 {{index "file size"}}
 
-E podemos ir além. Além do número de arquivos, o _tamanho_ dos arquivos também determina a velocidade com que podem ser transferidos pela rede. Assim, a comunidade JavaScript inventou os _((minifier))s_. São ferramentas que pegam um programa JavaScript e o tornam menor removendo automaticamente comentários e espaços em branco, renomeando bindings e substituindo trechos de código por equivalentes que ocupam menos espaço.
+E podemos ir além. Além do número de arquivos, o _tamanho_ dos arquivos também determina a velocidade com que podem ser transferidos pela rede. Assim, a comunidade JavaScript inventou os _((minifier))s (minificadores)_. São ferramentas que pegam um programa JavaScript e o tornam menor removendo automaticamente comentários e espaços em branco, renomeando ligações e substituindo trechos de código por equivalentes que ocupam menos espaço.
 
 {{index pipeline, tool}}
 
@@ -384,7 +384,7 @@ Um pacote é um bloco de código que pode ser distribuído de forma independente
 
 {{id modular_robot}}
 
-Estes são os bindings que o projeto do [Capítulo ?](robot) cria:
+Estas são as ligações que o projeto do [Capítulo ?](robot) cria:
 
 ```{lang: "null"}
 roads
@@ -414,7 +414,7 @@ Aqui está o que eu faria (mas, novamente, não existe uma única forma _correta
 
 O código usado para construir o grafo das estradas ficaria no módulo `graph.js`. Como eu prefiro usar `dijkstrajs` do NPM em vez do nosso próprio código de busca de caminho, faremos com que ele construa o tipo de estrutura de grafo que o `dijkstrajs` espera. Esse módulo exporta uma única função, `buildGraph`. Eu faria `buildGraph` aceitar um array de arrays de dois elementos, em vez de strings contendo hífens, para tornar o módulo menos dependente do formato de entrada.
 
-O módulo `roads.js` contém os dados brutos das estradas (o array `roads`) e o binding `roadGraph`. Esse módulo depende de `./graph.js` e exporta o grafo das estradas.
+O módulo `roads.js` contém os dados brutos das estradas (o array `roads`) e a ligação `roadGraph`. Esse módulo depende de `./graph.js` e exporta o grafo das estradas.
 
 {{index "random-item package"}}
 
@@ -460,7 +460,7 @@ if}}
 
 {{index "roads module (exercise)", "destructuring binding", "exports object"}}
 
-Como este é um módulo ES, você deve usar `import` para acessar o módulo de grafo. Ele foi descrito como exportando uma função `buildGraph`, que você pode extrair de seu objeto de interface usando uma declaração `const` com destructuring.
+Como este é um módulo ES, você deve usar `import` para acessar o módulo de grafo. Ele foi descrito como exportando uma função `buildGraph`, que você pode extrair de seu objeto de interface usando uma declaração `const` com desestruturação.
 
 Para exportar `roadGraph`, você coloca a palavra-chave `export` antes de sua definição. Como `buildGraph` recebe uma estrutura de dados que não corresponde exatamente a `roads`, a divisão das strings de estradas deve acontecer no seu módulo.
 

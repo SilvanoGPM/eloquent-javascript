@@ -67,3 +67,4 @@ link your translation when it was done by actual people.
     - [X] Capítulo 7: Projeto: Um Robô
     - [X] Capítulo 8: Bugs e Erros
     - [X] Capítulo 9: Expressões Regulares
+    - [X] Capítulo 10: Módulos
