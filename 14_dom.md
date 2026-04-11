@@ -1,4 +1,4 @@
-# O Modelo de Objeto do Documento
+# O Modelo de Objeto de Documentos (DOM)
 
 {{quote {author: "Friedrich Nietzsche", title: "Beyond Good and Evil", chapter: true}
 
@@ -55,11 +55,11 @@ A variável global `document` nos dá acesso a esses objetos. Sua propriedade `d
 
 Lembre-se por um momento das ((árvore sintática))s do [Capítulo ?](language#parsing). Suas estruturas são surpreendentemente semelhantes à estrutura de um documento no browser. Cada _((nó))_ pode se referir a outros nós, chamados _filhos_, que por sua vez podem ter seus próprios filhos. Esse formato é típico de estruturas aninhadas, em que elementos podem conter subelementos semelhantes a eles mesmos.
 
-{{index "propriedade documentElement", [DOM, árvore]}}
+{{index "propriedade documentElement", [DOM, "árvore"]}}
 
 Chamamos uma estrutura de dados de _((árvore))_ quando ela tem uma estrutura ramificada, sem ((ciclo))s (um nó não pode conter a si mesmo, direta ou indiretamente), e uma única _((raiz))_ bem definida. No caso do DOM, `document.documentElement` serve como a raiz.
 
-{{index ordenação, ["estrutura de dados", "árvore"], "árvore sintática"}}
+{{index "ordenação", ["estrutura de dados", "árvore"], "árvore sintática"}}
 
 Árvores aparecem muito na ciência da computação. Além de representar estruturas recursivas como documentos HTML ou programas, elas são frequentemente usadas para manter ((conjunto))s de dados ordenados, pois os elementos geralmente podem ser encontrados ou inseridos com mais eficiência em uma árvore do que em um array simples.
 
@@ -89,7 +89,7 @@ As folhas são nós de texto, e as setas indicam as relações de pai e filho en
 
 Usar códigos numéricos enigmáticos para representar tipos de nó não é algo muito característico de JavaScript. Mais adiante neste capítulo, veremos que outras partes da interface do DOM também parecem pesadas e estranhas. Isso acontece porque a interface do DOM não foi projetada apenas para JavaScript. Na verdade, ela tenta ser uma interface neutra em relação à linguagem, que pode ser usada em outros sistemas também—não apenas para HTML, mas também para ((XML)), que é um ((formato de dados)) genérico com sintaxe semelhante ao HTML.
 
-{{index consistência, integração}}
+{{index "consistência", "integração"}}
 
 Isso é um pouco infeliz. Padrões costumam ser úteis. Mas neste caso, a vantagem (consistência entre linguagens) não é tão convincente. Ter uma interface bem integrada com a linguagem que você está usando economiza mais tempo do que ter uma interface familiar entre linguagens.
 
@@ -97,7 +97,7 @@ Isso é um pouco infeliz. Padrões costumam ser úteis. Mas neste caso, a vantag
 
 Como exemplo dessa má integração, considere a propriedade `childNodes` que os nós de elemento no DOM possuem. Essa propriedade guarda um objeto semelhante a um array, com uma propriedade `length` e propriedades numeradas para acessar os nós filhos. Mas ele é uma instância do tipo `NodeList`, não um array real, então não possui métodos como `slice` e `map`.
 
-{{index [interface, design], [DOM, construção], "efeito colateral"}}
+{{index [interface, design], [DOM, "construção"], "efeito colateral"}}
 
 Também há problemas que são simplesmente causados por um design ruim. Por exemplo, não há uma forma de criar um novo nó e imediatamente adicionar filhos ou ((atributo))s a ele. Em vez disso, você precisa primeiro criá-lo e depois adicionar os filhos e atributos um por um, usando efeitos colaterais. Código que interage muito com o DOM tende a ficar longo, repetitivo e feio.
 
@@ -125,7 +125,7 @@ Em teoria, você poderia navegar por toda a árvore usando apenas essas ligaçõ
 
 Há também a propriedade `children`, que é como `childNodes`, mas contém apenas filhos que são elementos (tipo 1), não outros tipos de nós. Isso pode ser útil quando você não está interessado em nós de texto.
 
-{{index "função talksAbout", recursão, [aninhamento, "de objetos"]}}
+{{index "função talksAbout", "recursão", [aninhamento, "de objetos"]}}
 
 Ao lidar com uma estrutura de dados aninhada como essa, funções recursivas costumam ser úteis. A função a seguir percorre um documento em busca de ((nó de texto))s contendo uma string específica e retorna `true` quando encontra um:
 
@@ -192,7 +192,7 @@ Um terceiro método semelhante é `getElementsByClassName`, que, assim como `get
 
 ## Alterando o documento
 
-{{index "efeito colateral", "método removeChild", "método appendChild", "método insertBefore", [DOM, construção], [DOM, modificação]}}
+{{index "efeito colateral", "método removeChild", "método appendChild", "método insertBefore", [DOM, "construção"], [DOM, "modificação"]}}
 
 Quase tudo na estrutura de dados do DOM pode ser alterado. A forma da árvore do documento pode ser modificada alterando relações de pai e filho. Nós têm um método `remove` para removê-los de seu nó pai atual. Para adicionar um nó filho a um nó de elemento, podemos usar `appendChild`, que o coloca no final da lista de filhos, ou `insertBefore`, que insere o nó dado como primeiro argumento antes do nó dado como segundo argumento.
 
@@ -262,7 +262,7 @@ console.log(array.map(s => s.toUpperCase()));
 
 Para criar nós de ((elemento)), você pode usar o método `document.createElement`. Esse método recebe um nome de tag e retorna um novo nó vazio do tipo especificado.
 
-{{index "Popper, Karl", [DOM, construção], "função elt"}}
+{{index "Popper, Karl", [DOM, "construção"], "função elt"}}
 
 {{id elt}}
 
@@ -342,7 +342,7 @@ Você pode ter notado que diferentes tipos de elementos são organizados de mane
 
 Para qualquer documento, os browsers são capazes de calcular um layout, que dá a cada elemento um tamanho e uma posição com base em seu tipo e conteúdo. Esse layout é então usado para realmente desenhar o documento.
 
-{{index "border (CSS)", "propriedade offsetWidth", "propriedade offsetHeight", "propriedade clientWidth", "propriedade clientHeight", dimensões}}
+{{index "border (CSS)", "propriedade offsetWidth", "propriedade offsetHeight", "propriedade clientWidth", "propriedade clientHeight", "dimensões"}}
 
 O tamanho e a posição de um elemento podem ser acessados a partir do JavaScript. As propriedades `offsetWidth` e `offsetHeight` fornecem o espaço que o elemento ocupa em _((pixel))s_. Um pixel é a unidade básica de medida no browser. Tradicionalmente, corresponde ao menor ponto que a tela pode desenhar, mas em telas modernas, que conseguem desenhar pontos _muito_ pequenos, isso pode não ser mais o caso, e um pixel do browser pode abranger vários pontos físicos da tela.
 
@@ -370,17 +370,17 @@ Adicionar uma borda a um parágrafo faz com que um retângulo seja desenhado ao 
 
 if}}
 
-{{index "método getBoundingClientRect", posição, "propriedade pageXOffset", "propriedade pageYOffset"}}
+{{index "método getBoundingClientRect", "posição", "propriedade pageXOffset", "propriedade pageYOffset"}}
 
 {{id boundingRect}}
 
 A maneira mais eficaz de encontrar a posição precisa de um elemento na tela é o método `getBoundingClientRect`. Ele retorna um objeto com propriedades `top`, `bottom`, `left` e `right`, indicando as posições em pixels dos lados do elemento em relação ao canto superior esquerdo da tela. Se você quiser posições em pixels relativas ao documento inteiro, deve adicionar a posição atual de rolagem, que pode ser encontrada nas variáveis `pageXOffset` e `pageYOffset`.
 
-{{index "propriedade offsetHeight", "método getBoundingClientRect", desenho, preguiça, performance, eficiência}}
+{{index "propriedade offsetHeight", "método getBoundingClientRect", desenho, "preguiça", performance, "eficiência"}}
 
 Organizar o layout de um documento pode dar bastante trabalho. Por questão de velocidade, os motores de browser não recalculam imediatamente o layout toda vez que você altera o documento, mas esperam o máximo possível antes de fazê-lo. Quando um programa JavaScript que alterou o documento termina de executar, o browser terá que calcular um novo layout para desenhar o documento atualizado na tela. Quando um programa _solicita_ a posição ou o tamanho de algo lendo propriedades como `offsetHeight` ou chamando `getBoundingClientRect`, fornecer essa informação também exige calcular o ((layout)).
 
-{{index "efeito colateral", otimização, benchmark}}
+{{index "efeito colateral", "otimização", benchmark}}
 
 Um programa que alterna repetidamente entre ler informações de layout do DOM e modificar o DOM força muitos cálculos de layout e, consequentemente, será muito lento. O código a seguir é um exemplo disso. Ele contém dois programas diferentes que constroem uma linha de caracteres _X_ com 2.000 pixels de largura e mede o tempo que cada um leva.
 
@@ -476,7 +476,7 @@ Código JavaScript pode manipular diretamente o estilo de um elemento por meio d
 </script>
 ```
 
-{{index "camel case", capitalização, "hífen", "font-family (CSS)"}}
+{{index "camel case", "capitalização", "hífen", "font-family (CSS)"}}
 
 Alguns nomes de propriedades de estilo contêm hífens, como `font-family`. Como esses nomes são inconvenientes em JavaScript (você teria que usar `style["font-family"]`), no objeto `style` os hífens são removidos e as letras seguintes são capitalizadas (`style.fontFamily`).
 
@@ -499,7 +499,7 @@ O sistema de estilização do HTML é chamado _((CSS))_, de _Cascading Style She
 <p>Now <strong>strong text</strong> is italic and gray.</p>
 ```
 
-{{index "regra (CSS)", "font-weight (CSS)", sobreposição}}
+{{index "regra (CSS)", "font-weight (CSS)", "sobreposição"}}
 
 O termo _((cascading))_ no nome refere-se ao fato de que múltiplas regras são combinadas para produzir o estilo final de um elemento. No exemplo, o estilo padrão das tags `<strong>`, que define `font-weight: bold`, é sobreposto pela regra na tag `<style>`, que adiciona `font-style` e `color`.
 
@@ -583,7 +583,7 @@ O método `querySelector` (sem o `All`) funciona de forma semelhante. Ele é út
 
 A propriedade de estilo `position` influencia o layout de forma poderosa. Ela tem valor padrão `static`, significando que o elemento fica em sua posição normal no documento. Quando definida como `relative`, o elemento ainda ocupa espaço no documento, mas agora as propriedades `top` e `left` podem ser usadas para movê-lo em relação a essa posição normal. Quando `position` é definida como `absolute`, o elemento é removido do fluxo normal do documento—ou seja, deixa de ocupar espaço e pode sobrepor outros elementos. Suas propriedades `top` e `left` podem ser usadas para posicioná-lo em relação ao canto superior esquerdo do elemento pai mais próximo cujo `position` não seja `static`, ou em relação ao documento se não houver tal elemento.
 
-{{index [animação, "gato girando"]}}
+{{index ["animação", "gato girando"]}}
 
 Podemos usar isso para criar uma animação. O documento a seguir exibe uma imagem de um gato que se move em uma ((elipse)):
 
@@ -614,11 +614,11 @@ A seta cinza mostra o caminho ao longo do qual a imagem se move.
 
 if}}
 
-{{index "top (CSS)", "left (CSS)", centralização, "posicionamento relativo"}}
+{{index "top (CSS)", "left (CSS)", "centralização", "posicionamento relativo"}}
 
 Nossa imagem está centralizada na página e recebe `position: relative`. Vamos atualizar repetidamente os estilos `top` e `left` dessa imagem para movê-la.
 
-{{index "função requestAnimationFrame", desenho, animação}}
+{{index "função requestAnimationFrame", desenho, "animação"}}
 
 {{id animationFrame}}
 
@@ -745,11 +745,11 @@ hint}}
 
 ### Elementos por nome de tag
 
-{{index "método getElementsByTagName", recursão}}
+{{index "método getElementsByTagName", "recursão"}}
 
 O método `document.getElementsByTagName` retorna todos os elementos filhos com um determinado nome de tag. Implemente sua própria versão disso como uma função que recebe um nó e uma string (o nome da tag) como argumentos e retorna um array contendo todos os nós de elemento descendentes com esse nome de tag. Sua função deve percorrer o próprio documento. Ela não pode usar um método como `querySelectorAll` para fazer o trabalho.
 
-{{index "propriedade nodeName", capitalização, "método toLowerCase", "método toUpperCase"}}
+{{index "propriedade nodeName", "capitalização", "método toLowerCase", "método toUpperCase"}}
 
 Para encontrar o nome da tag de um elemento, use sua propriedade `nodeName`. Mas observe que ela retorna o nome da tag em letras maiúsculas. Use os métodos de string `toLowerCase` ou `toUpperCase` para lidar com isso.
 
@@ -778,11 +778,11 @@ if}}
 
 {{hint
 
-{{index "método getElementsByTagName", recursão}}
+{{index "método getElementsByTagName", "recursão"}}
 
 A solução é mais facilmente expressa com uma função recursiva, semelhante à função [`talksAbout`](dom#talksAbout) definida anteriormente neste capítulo.
 
-{{index concatenação, "método concat", closure}}
+{{index "concatenação", "método concat", closure}}
 
 Você pode chamar `byTagname` recursivamente, concatenando os arrays resultantes para produzir a saída. Ou pode criar uma função interna que chama a si mesma recursivamente e que tem acesso a um array definido na função externa, ao qual pode adicionar os elementos correspondentes que encontrar. Não se esqueça de chamar a ((função interna)) uma vez a partir da função externa para iniciar o processo.
 
@@ -794,7 +794,7 @@ hint}}
 
 ### O chapéu do gato
 
-{{index "chapéu do gato (exercício)", [animação, "gato girando"]}}
+{{index "chapéu do gato (exercício)", ["animação", "gato girando"]}}
 
 Estenda a animação do gato definida [anteriormente](dom#animation) para que tanto o gato quanto seu chapéu (`<img src="img/hat.png">`) orbitem em lados opostos da elipse.
 

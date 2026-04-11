@@ -69,4 +69,6 @@ link your translation when it was done by actual people.
     - [X] Capítulo 9: Expressões Regulares
     - [X] Capítulo 10: Módulos
     - [X] Capítulo 11: Programação Assíncrona
-    - [ ] Capítulo 12: Projeto: Uma Linguagem de Programação
+    - [X] Capítulo 12: Projeto: Uma Linguagem de Programação
+    - [X] Capítulo 13: JavaScript e o Browser
+    - [X] Capítulo 14: O Modelo de Objeto de Documentos (DOM)
