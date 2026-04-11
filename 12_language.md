@@ -486,7 +486,7 @@ application = expr '(' (expr (',' expr)*)? ')'
 
 {{index expressivity}}
 
-Isso é o que geralmente se chama de _((linguagem específica de domínio))_, uma linguagem adaptada para expressar um domínio restrito de conhecimento. Tal linguagem pode ser mais expressiva do que uma linguagem de propósito geral porque é projetada para descrever exatamente as coisas que precisam ser descritas em seu domínio e nada mais.
+Isso é o que geralmente se chama de _((linguagem específica de domínio)) (DSL)_, uma linguagem adaptada para expressar um domínio restrito de conhecimento. Tal linguagem pode ser mais expressiva do que uma linguagem de propósito geral porque é projetada para descrever exatamente as coisas que precisam ser descritas em seu domínio e nada mais.
 
 ## Exercícios
 
