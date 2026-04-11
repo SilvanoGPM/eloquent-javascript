@@ -16,11 +16,11 @@ Os próximos capítulos deste livro irão discutir browsers. Sem ((browser))s, n
 
 A tecnologia da web foi descentralizada desde o início, não apenas tecnicamente, mas também em termos da forma como evoluiu. Vários fornecedores de browser adicionaram novas funcionalidades de maneiras ad hoc e, às vezes, mal planejadas, que depois—às vezes—eram adotadas por outros e, por fim, estabelecidas em ((padrões)).
 
-Isso é ao mesmo tempo uma bênção e uma maldição. Por um lado, é empoderador não ter uma parte central controlando um sistema, mas sim vê-lo sendo melhorado por várias partes trabalhando em ((colaboração)) frouxa (ou, ocasionalmente, em hostilidade aberta). Por outro lado, a maneira desordenada com que a web foi desenvolvida significa que o sistema resultante não é exatamente um exemplo brilhante de ((consistência)) interna. Algumas partes são francamente confusas e mal projetadas.
+Isso é ao mesmo tempo uma bênção e uma maldição. Por um lado, é empoderador não ter uma parte central controlando um sistema, mas sim vê-lo sendo melhorado por várias partes trabalhando com pouca ((colaboração)) (ou, ocasionalmente, em hostilidade aberta). Por outro lado, a maneira desordenada com que a web foi desenvolvida significa que o sistema resultante não é exatamente um exemplo brilhante de ((consistência)) interna. Algumas partes são francamente confusas e mal projetadas.
 
 ## Redes e a Internet
 
-((rede))s de computadores existem desde a década de 1950. Se você conectar cabos entre dois ou mais computadores e permitir que eles enviem dados de um lado para o outro por esses cabos, é possível fazer todo tipo de coisas maravilhosas.
+((Rede))s de computadores existem desde a década de 1950. Se você conectar cabos entre dois ou mais computadores e permitir que eles enviem dados de um lado para o outro por esses cabos, é possível fazer todo tipo de coisas maravilhosas.
 
 Se conectar duas máquinas no mesmo prédio já nos permite fazer coisas incríveis, conectar máquinas ao redor de todo o planeta deve ser ainda melhor. A tecnologia para começar a implementar essa visão foi desenvolvida nos anos 1980, e a rede resultante é chamada de _((internet))_. Ela cumpriu sua promessa.
 
@@ -150,7 +150,7 @@ Para poder incluir ((colchetes angulares)) no texto de um documento, mesmo que e
 
 {{index ["backslash character", "in strings"], "ampersand character", "double-quote character"}}
 
-Isso é análogo à forma como barras invertidas são usadas em strings JavaScript. Como esse mecanismo também dá um significado especial ao caractere E comercial, ele precisa ser escapado como `&amp;`. Dentro de valores de atributos, que são delimitados por aspas duplas, `&quot;` pode ser usado para inserir um caractere de aspas literal.
+Isso é análogo à forma como barras invertidas são usadas em strings JavaScript. Como esse mecanismo também dá um significado especial ao caractere E comercial (`&`), ele precisa ser escapado como `&amp;`. Dentro de valores de atributos, que são delimitados por aspas duplas, `&quot;` pode ser usado para inserir um caractere de aspas literal.
 
 {{index "error tolerance", parsing}}
 
