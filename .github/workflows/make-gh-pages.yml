@@ -43,6 +43,10 @@ jobs:
       - name: Build HTML
         run: make html
 
+      # 🧹 Remover symlinks quebrados (livros PDF/EPUB/MOBI não são gerados aqui)
+      - name: Remove dangling symlinks
+        run: find html -xtype l -delete
+
       # 📦 Upload para Pages
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v4
