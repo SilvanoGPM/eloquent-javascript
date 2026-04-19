@@ -10,7 +10,7 @@ quote}}
 
 {{figure {url: "img/chapter_picture_15.jpg", alt: "Ilustração mostrando uma máquina de Rube Goldberg envolvendo uma bola, uma gangorra, uma tesoura e um martelo, que afetam uns aos outros em uma reação em cadeia que acende uma lâmpada.", chapter: "framed"}}}
 
-Alguns programas trabalham com entrada direta do usuário, como ações de mouse e teclado. Esse tipo de entrada não está disponível заранее como uma estrutura de dados bem organizada—ela chega aos poucos, em tempo real, e o programa precisa reagir a ela conforme acontece.
+Alguns programas trabalham com entrada direta do usuário, como ações de mouse e teclado. Esse tipo de entrada não está disponível previamente como uma estrutura de dados bem organizada—ela chega aos poucos, em tempo real, e o programa precisa reagir a ela conforme acontece.
 
 ## Manipuladores de eventos
 
@@ -39,7 +39,7 @@ Um mecanismo melhor é o sistema notificar ativamente o código quando um evento
 
 {{index "click event", "addEventListener method", "window object", [browser, window]}}
 
-O binding `window` se refere a um objeto embutido fornecido pelo browser. Ele representa a janela do browser que contém o documento. Chamar seu método `addEventListener` registra o segundo argumento para ser chamado sempre que o evento descrito pelo primeiro argumento ocorrer.
+A ligação `window` se refere a um objeto embutido fornecido pelo browser. Ele representa a janela do browser que contém o documento. Chamar seu método `addEventListener` registra o segundo argumento para ser chamado sempre que o evento descrito pelo primeiro argumento ocorrer.
 
 ## Eventos e nós do DOM
 
@@ -451,7 +451,7 @@ Dar a um elemento um `position` de `fixed` funciona de forma semelhante a `absol
 
 {{index "innerHeight property", "innerWidth property", "pageYOffset property"}}
 
-O binding global `innerHeight` nos dá a altura da janela, que devemos subtrair da altura total rolável—você não pode continuar rolando quando chega ao fim do documento. Também existe `innerWidth` para a largura da janela. Dividindo `pageYOffset`, a posição atual de rolagem, pela posição máxima de rolagem e multiplicando por 100, obtemos a porcentagem para a barra de progresso.
+A ligação global `innerHeight` nos dá a altura da janela, que devemos subtrair da altura total rolável—você não pode continuar rolando quando chega ao fim do documento. Também existe `innerWidth` para a largura da janela. Dividindo `pageYOffset`, a posição atual de rolagem, pela posição máxima de rolagem e multiplicando por 100, obtemos a porcentagem para a barra de progresso.
 
 {{index "preventDefault method"}}
 
@@ -686,7 +686,7 @@ if}}
 
 Você vai querer registrar um handler para o evento `"keydown"` e olhar `event.key` para descobrir se a seta para cima ou para baixo foi pressionada.
 
-O tamanho atual pode ser mantido em um binding para que você possa basear o novo tamanho nele. Será útil definir uma função que atualize o tamanho—tanto o binding quanto o estilo do balão no DOM—para que você possa chamá-la no handler e possivelmente também uma vez no início, para definir o tamanho inicial.
+O tamanho atual pode ser mantido em uma ligação para que você possa basear o novo tamanho nele. Será útil definir uma função que atualize o tamanho—tanto a ligação quanto o estilo do balão no DOM—para que você possa chamá-la no handler e possivelmente também uma vez no início, para definir o tamanho inicial.
 
 {{index "replaceChild method", "textContent property"}}
 
@@ -742,7 +742,7 @@ Alternar entre eles pode ser feito mantendo uma ((variável contadora)) e adicio
 
 {{index simulation, "requestAnimationFrame function"}}
 
-Outro efeito interessante pode ser obtido modelando um sistema simples de ((física)). Use o evento `"mousemove"` apenas para atualizar um par de bindings que acompanham a posição do mouse. Em seguida, use `requestAnimationFrame` para simular os elementos do rastro sendo atraídos para a posição do ponteiro. A cada passo da animação, atualize a posição deles com base na posição relativa ao ponteiro (e, opcionalmente, uma velocidade armazenada para cada elemento). Encontrar uma boa forma de fazer isso fica a seu critério.
+Outro efeito interessante pode ser obtido modelando um sistema simples de ((física)). Use o evento `"mousemove"` apenas para atualizar um par de ligações que acompanham a posição do mouse. Em seguida, use `requestAnimationFrame` para simular os elementos do rastro sendo atraídos para a posição do ponteiro. A cada passo da animação, atualize a posição deles com base na posição relativa ao ponteiro (e, opcionalmente, uma velocidade armazenada para cada elemento). Encontrar uma boa forma de fazer isso fica a seu critério.
 
 hint}}
 
