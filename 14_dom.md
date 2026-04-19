@@ -670,6 +670,8 @@ A forma como um documento é exibido pode ser influenciada por _estilo_, tanto a
 
 ### Construindo uma tabela
 
+<!-- solution: 14_1_build_a_table -->
+
 {{index "table (HTML tag)"}}
 
 Uma tabela HTML é construída com a seguinte estrutura de tags:
@@ -745,6 +747,8 @@ hint}}
 
 ### Elementos por nome de tag
 
+<!-- solution: 14_2_elements_by_tag_name -->
+
 {{index "método getElementsByTagName", "recursão"}}
 
 O método `document.getElementsByTagName` retorna todos os elementos filhos com um determinado nome de tag. Implemente sua própria versão disso como uma função que recebe um nó e uma string (o nome da tag) como argumentos e retorna um array contendo todos os nós de elemento descendentes com esse nome de tag. Sua função deve percorrer o próprio documento. Ela não pode usar um método como `querySelectorAll` para fazer o trabalho.
@@ -793,6 +797,8 @@ A função recursiva deve verificar o tipo do nó. Aqui estamos interessados ape
 hint}}
 
 ### O chapéu do gato
+
+<!-- solution: 14_3_the_cats_hat -->
 
 {{index "chapéu do gato (exercício)", ["animação", "gato girando"]}}
 

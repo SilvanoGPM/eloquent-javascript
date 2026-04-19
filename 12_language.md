@@ -492,6 +492,8 @@ Isso é o que geralmente se chama de _((linguagem específica de domínio)) (DSL
 
 ### Arrays
 
+<!-- solution: 12_1_arrays -->
+
 {{index "Egg language", "arrays in egg (exercise)", [array, "in Egg"]}}
 
 Adicione suporte a arrays em Egg adicionando as três funções a seguir ao escopo superior: `array(...values)` para construir um array contendo os valores dos argumentos, `length(array)` para obter o comprimento de um array e `element(array, n)` para buscar o *n*-ésimo elemento de um array.
@@ -566,6 +568,8 @@ hint}}
 
 ### Comentários
 
+<!-- solution: 12_3_comments -->
+
 {{index "hash character", "Egg language", "comments in egg (exercise)"}}
 
 Seria bom se pudéssemos escrever ((comentário))s em Egg. Por exemplo, sempre que encontrarmos um símbolo de hash (`#`), poderíamos tratar o restante da linha como um comentário e ignorá-lo, de forma semelhante a `//` em JavaScript.
@@ -605,6 +609,8 @@ Uma ((expressão regular)) provavelmente é a maneira mais fácil de resolver is
 hint}}
 
 ### Corrigindo o escopo
+
+<!-- solution: 12_4_fixing_scope -->
 
 {{index [binding, definition], assignment, "fixing scope (exercise)"}}
 

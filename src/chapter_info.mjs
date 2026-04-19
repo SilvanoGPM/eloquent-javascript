@@ -49,8 +49,8 @@ for (let file of fs.readdirSync(".").sort()) {
     });
   }
 
-  let exerciseSection = text.indexOf("\n## Exercises\n");
-  let exerciseBlock = exerciseSection >= 0 ? text.slice(exerciseSection) : "";
+  let exerciseMatch = /\n## (?:Exercises|Exercícios)\n/.exec(text);
+  let exerciseBlock = exerciseMatch ? text.slice(exerciseMatch.index) : "";
   let header = /\n### (.*?)\n/g, nextHeader = /\n##+ \w/g;
   let num = 1;
 
@@ -58,6 +58,9 @@ for (let file of fs.readdirSync(".").sort()) {
     nextHeader.lastIndex = header.lastIndex
     let foundNext = nextHeader.exec(exerciseBlock)
     let nextsection = foundNext ? foundNext.index : -1
+    let sectionEnd = nextsection > 0 ? nextsection : exerciseBlock.length;
+    let sectionText = exerciseBlock.slice(header.lastIndex, sectionEnd);
+    let slugOverride = sectionText.match(/<!--\s*solution:\s*([\w\-]+)\s*-->/);
     for (let pos = header.lastIndex;;) {
       let ifdef = exerciseBlock.indexOf("{{if interactive", pos);
       if (ifdef == -1 || nextsection > 0 && nextsection < ifdef) break;
@@ -65,8 +68,9 @@ for (let file of fs.readdirSync(".").sort()) {
       let sourceBlock = indef.match(/```(.*)\n([^]+?)\n```/);
       if (!sourceBlock || sourceBlock[1].indexOf("null") > -1) continue;
       let type = sourceBlock[1].indexOf("html") > -1 ? "html" : "js";
-      let file = chapNum + "_" + num + "_" + match[1].toLowerCase().replace(/[^\-\s\w]/g, "").replace(/\s/g, "_") + "." + type;
-      addSolution(match[1], file, type, num, sourceBlock[2]);
+      let slug = slugOverride ? slugOverride[1]
+        : chapNum + "_" + num + "_" + match[1].toLowerCase().replace(/[^\-\s\w]/g, "").replace(/\s/g, "_");
+      addSolution(match[1], slug + "." + type, type, num, sourceBlock[2]);
     }
     ++num;
   }

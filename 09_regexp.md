@@ -854,6 +854,8 @@ Expressões regulares são uma ((ferramenta)) poderosa com um cabo estranho. Ela
 
 ### Golfe de regexp
 
+<!-- solution: 09_1_regexp_golf -->
+
 {{index "program size", "code golf", "regexp golf (exercise)"}}
 
 _Code golf_ é um termo usado para o jogo de tentar expressar um programa específico com o menor número possível de caracteres. Da mesma forma, _regexp golf_ é a prática de escrever a menor expressão regular possível para corresponder a um padrão dado e _apenas_ a esse padrão.
@@ -920,6 +922,9 @@ function verify(regexp, yes, no) {
 if}}
 
 ### Estilo de citação
+
+<!-- solution: 09_2_quoting_style -->
+
 {{index "estilo de citação (exercício)", "caractere de aspas simples", "caractere de aspas duplas"}}
 
 Imagine que você escreveu uma história e usou ((aspas)) simples ao longo de todo o texto para marcar trechos de diálogo. Agora você quer substituir todas as aspas de diálogo por aspas duplas, mantendo as aspas simples usadas em contrações como _aren't_.
@@ -950,6 +955,8 @@ Além disso, você deve garantir que a substituição também inclua os caracter
 hint}}
 
 ### Números novamente
+
+<!-- solution: 09_3_numbers_again -->
 
 {{index sinal, "número fracionário", [sintaxe, "número"], menos, "caractere de mais", expoente, "notação científica", "caractere de ponto"}}
 

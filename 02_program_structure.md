@@ -629,6 +629,8 @@ Cada exercício começa com uma descrição do problema. Leia essa descrição e
 
 ### Fazendo um triângulo com loop
 
+<!-- solution: 02_1_looping_a_triangle -->
+
 {{index "triangle (exercise)"}}
 
 Escreva um ((loop)) que faça sete chamadas para `console.log` para imprimir o seguinte triângulo:
@@ -674,6 +676,8 @@ hint}}
 
 ### FizzBuzz
 
+<!-- solution: 02_2_fizzbuzz -->
+
 {{index "FizzBuzz (exercise)", loop, "conditional execution"}}
 
 Escreva um programa que use `console.log` para imprimir todos os números de 1 a 100, com duas exceções. Para números divisíveis por 3, imprima `"Fizz"` em vez do número, e para números divisíveis por 5 (e não por 3), imprima `"Buzz"`.
@@ -703,6 +707,8 @@ A segunda versão do programa tem uma solução direta e uma inteligente. A solu
 hint}}
 
 ### Tabuleiro de xadrez
+
+<!-- solution: 02_3_chessboard -->
 
 {{index "tabuleiro de xadrez (exercício)", loop, [aninhamento, "de loops"], "caractere de nova linha"}}
 

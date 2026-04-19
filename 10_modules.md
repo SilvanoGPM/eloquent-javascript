@@ -434,6 +434,8 @@ hint}}
 
 ### Módulo de estradas
 
+<!-- solution: 10_2_roads_module -->
+
 {{index "roads module (exercise)"}}
 
 Escreva um módulo ES baseado no exemplo do [Capítulo ?](robot) que contenha o array de estradas e exporte a estrutura de dados de grafo que as representa como `roadGraph`. Ele depende de um módulo `./graph.js` que exporta uma função `buildGraph`, usada para construir o grafo. Essa função espera um array de arrays de dois elementos (os pontos inicial e final das estradas).

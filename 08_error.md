@@ -530,6 +530,8 @@ Lançar uma exceção faz com que a pilha de chamadas seja desempilhada até o p
 
 ### Tentar novamente
 
+<!-- solution: 08_1_retry -->
+
 {{index "primitiveMultiply (exercise)", "exception handling", "throw keyword"}}
 
 Suponha que você tenha uma função `primitiveMultiply` que, em 20% dos casos, multiplica dois números e, nos outros 80%, lança uma exceção do tipo `MultiplicatorUnitFailure`. Escreva uma função que envolva essa função problemática e simplesmente continue tentando até que uma chamada tenha sucesso, momento em que deve retornar o resultado.
@@ -572,6 +574,8 @@ Para fazer as tentativas, você pode usar um loop que só pare quando uma chamad
 hint}}
 
 ### A caixa trancada
+
+<!-- solution: 08_2_the_locked_box -->
 
 {{index "locked box (exercise)"}}
 

@@ -653,6 +653,8 @@ Separar as tarefas que seu programa realiza em diferentes funções é útil. Vo
 
 ### Mínimo
 
+<!-- solution: 03_1_minimum -->
+
 {{index "Math object", "minimum (exercise)", "Math.min function", minimum}}
 
 O [capítulo anterior](program_structure#return_values) apresentou a função padrão `Math.min`, que retorna o menor argumento. Agora podemos escrever uma função assim por conta própria. Defina a função `min` que recebe dois argumentos e retorna o menor deles.
@@ -682,6 +684,8 @@ Uma função pode conter várias instruções `return`.
 hint}}
 
 ### Recursão
+
+<!-- solution: 03_2_recursion -->
 
 {{index recursion, "isEven (exercise)", "even number"}}
 
@@ -727,6 +731,8 @@ Quando recebe um número negativo, a função continuará recursivamente, passan
 hint}}
 
 ### Contagem de letras
+
+<!-- solution: 03_3_bean_counting -->
 
 {{index "bean counting (exercise)", [string, indexing], "zero-based counting", ["length property", "for string"]}}
 

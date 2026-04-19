@@ -563,6 +563,8 @@ Arrays fornecem vários métodos úteis de ordem superior. Você pode usar `forE
 
 ### Achatando
 
+<!-- solution: 05_1_flattening -->
+
 {{index "flattening (exercise)", "reduce method", "concat method", [array, flattening]}}
 
 Use o método `reduce` em combinação com o método `concat` para “achatar” um array de arrays em um único array que contém todos os elementos dos arrays originais.
@@ -577,6 +579,8 @@ let arrays = [[1, 2, 3], [4, 5], [6]];
 if}}
 
 ### Seu próprio loop
+
+<!-- solution: 05_2_your_own_loop -->
 
 {{index "your own loop (example)", "for loop"}}
 
@@ -598,6 +602,8 @@ loop(3, n => n > 0, n => n - 1, console.log);
 if}}
 
 ### Tudo
+
+<!-- solution: 05_3_everything -->
 
 {{index "predicate function", "everything (exercise)", "every method", "some method", [array, methods], "&& operator", "|| operator"}}
 
@@ -633,6 +639,8 @@ Para construir `every` a partir de `some`, podemos aplicar as _((leis de De Morg
 hint}}
 
 ### Direção dominante de escrita
+
+<!-- solution: 05_4_dominant_writing_direction -->
 
 {{index "SCRIPTS dataset", "direction (writing)", "groupBy function", "dominant direction (exercise)"}}
 

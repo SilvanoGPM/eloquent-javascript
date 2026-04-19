@@ -780,6 +780,8 @@ Ao implementar várias classes que diferem apenas em alguns detalhes, pode ser �
 
 ### Um tipo de Vetor
 
+<!-- solution: 06_1_a_vector_type -->
+
 {{index dimensions, "Vec class", coordinates, "vector (exercise)"}}
 
 Escreva uma ((classe)) `Vec` que represente um vetor em um espaço bidimensional. Ela recebe parâmetros `x` e `y` (números), que são armazenados em propriedades com os mesmos nomes.
@@ -817,6 +819,8 @@ Adicionar uma propriedade getter ao construtor pode ser feito colocando a palavr
 hint}}
 
 ### Grupos
+
+<!-- solution: 06_2_groups -->
 
 {{index "groups (exercise)", "Set class", "Group class", "set (data structure)"}}
 
@@ -877,6 +881,8 @@ O método `from` pode usar um loop `for`/`of` para obter os valores do objeto it
 hint}}
 
 ### Grupos iteráveis
+
+<!-- solution: 06_3_iterable_groups -->
 
 {{index "groups (exercise)", [interface, object], "iterator interface", "Group class"}}
 

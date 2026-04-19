@@ -374,6 +374,8 @@ Esse robô geralmente termina a tarefa de entregar 5 encomendas em cerca de 16 t
 
 ### Medindo um robô
 
+<!-- solution: 07_1_measuring_a_robot -->
+
 {{index "medindo um robô (exercício)", testing, automation, "função compareRobots"}}
 
 É difícil comparar ((robô))s objetivamente apenas deixando-os resolver alguns cenários. Talvez um robô tenha recebido tarefas mais fáceis ou o tipo de tarefa em que ele é bom, enquanto o outro não.
@@ -405,6 +407,8 @@ hint}}
 
 ### Eficiência do robô
 
+<!-- solution: 07_2_robot_efficiency -->
+
 {{index "eficiência do robô (exercício)"}}
 
 Você consegue escrever um robô que termine a tarefa de entrega mais rápido que `goalOrientedRobot`? Se você observar o comportamento desse robô, que coisas obviamente burras ele faz? Como isso poderia ser melhorado?
@@ -432,6 +436,8 @@ Uma possível solução seria calcular rotas para todos os pacotes e então esco
 hint}}
 
 ### Grupo persistente
+
+<!-- solution: 07_3_persistent_group -->
 
 {{index "grupo persistente (exercício)", "estrutura de dados persistente", "classe Set", "set (estrutura de dados)", "classe Group", "classe PGroup"}}
 

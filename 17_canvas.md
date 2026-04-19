@@ -890,6 +890,8 @@ Ao mostrar uma animação em um canvas, o método `clearRect` pode ser usado par
 
 ### Formas
 
+<!-- solution: 17_1_shapes -->
+
 {{index "shapes (exercise)"}}
 
 Escreva um programa que desenhe as seguintes ((formas)) em um ((canvas)):
@@ -954,6 +956,8 @@ hint}}
 
 ### O gráfico de pizza
 
+<!-- solution: 17_2_the_pie_chart -->
+
 {{index label, text, "exemplo de gráfico de pizza"}}
 
 [Anteriormente](canvas#pie_chart) no capítulo, vimos um programa de exemplo que desenhou um gráfico de pizza. Modifique este programa para que o nome de cada categoria seja mostrado próximo à fatia que a representa. Tente encontrar uma forma visualmente agradável de posicionar automaticamente esse texto que funcione para outros conjuntos de dados também. Você pode supor que as categorias são grandes o suficiente para deixar espaço suficiente para seus rótulos.
@@ -1011,6 +1015,8 @@ Se você não tem certeza de como descobrir em qual lado do círculo um dado ân
 hint}}
 
 ### Uma bola quicando
+
+<!-- solution: 17_3_a_bouncing_ball -->
 
 {{index [animação, "bola quicando"], "função requestAnimationFrame", quicando}}
 

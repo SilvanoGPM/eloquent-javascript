@@ -764,6 +764,8 @@ Ainda há espaço para melhorar nosso programa. Vamos adicionar alguns recursos 
 
 ### Atalhos de teclado
 
+<!-- solution: 19_1_keyboard_bindings -->
+
 {{index "keyboard bindings (exercise)"}}
 
 Adicione atalhos de ((teclado)) à aplicação. A primeira letra do nome de uma ferramenta seleciona a ferramenta, e [ctrl]{keyname}-Z ou [command]{keyname}-Z ativa desfazer.
@@ -832,6 +834,8 @@ hint}}
 
 ### Desenho eficiente
 
+<!-- solution: 19_2_efficient_drawing -->
+
 {{index "efficient drawing (exercise)", "canvas (HTML tag)", efficiency}}
 
 Durante o desenho, a maior parte do trabalho que nossa aplicação faz acontece em `drawPicture`. Criar um novo estado e atualizar o restante do DOM não é muito caro, mas redesenhar todos os pixels no canvas dá bastante trabalho.
@@ -899,6 +903,8 @@ hint}}
 
 ### Círculos
 
+<!-- solution: 19_3_circles -->
+
 {{index "circles (exercise)", dragging}}
 
 Defina uma ((ferramenta)) chamada `circle` que desenha um círculo preenchido quando você arrasta. O centro do círculo fica no ponto onde o gesto de arrastar ou toque começa, e seu ((raio)) é determinado pela distância arrastada.
@@ -934,6 +940,8 @@ Certifique-se de não tentar colorir pixels fora dos limites da imagem.
 hint}}
 
 ### Linhas adequadas
+
+<!-- solution: 19_4_proper_lines -->
 
 {{index "proper lines (exercise)", "line drawing"}}
 

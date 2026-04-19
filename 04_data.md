@@ -970,6 +970,8 @@ Você pode iterar sobre arrays usando um tipo especial de loop `for`: `for (let 
 
 ### A soma de um intervalo
 
+<!-- solution: 04_1_the_sum_of_a_range -->
+
 {{index "summing (exercise)"}}
 
 A [introdução](intro) deste livro mencionou o seguinte como uma boa forma de calcular a soma de um intervalo de números:
@@ -1025,6 +1027,8 @@ hint}}
 
 ### Invertendo um array
 
+<!-- solution: 04_2_reversing_an_array -->
+
 {{index "reversing (exercise)", "reverse method", [array, methods]}}
 
 Arrays possuem um método `reverse` que altera o array invertendo a ordem de seus elementos. Para este exercício, escreva duas funções, `reverseArray` e `reverseArrayInPlace`. A primeira deve receber um array como argumento e produzir um *novo* array com os mesmos elementos em ordem inversa. A segunda deve fazer o que o método `reverse` faz: *modificar* o array recebido invertendo seus elementos. Nenhuma das duas pode usar o método padrão `reverse`.
@@ -1068,6 +1072,8 @@ hint}}
 {{id list}}
 
 ### Uma lista
+
+<!-- solution: 04_3_a_list -->
 
 {{index ["data structure", list], "list (exercise)", "linked list", array, collection}}
 
@@ -1142,6 +1148,8 @@ hint}}
 {{id exercise_deep_compare}}
 
 ### Comparação profunda
+
+<!-- solution: 04_4_deep_comparison -->
 
 {{index "deep comparison (exercise)", [comparison, deep], "deep comparison", "== operator"}}
 

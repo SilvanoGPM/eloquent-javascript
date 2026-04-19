@@ -656,6 +656,8 @@ A rolagem pode ser detectada com o evento `"scroll"`, e mudanças de foco com `"
 
 ### Balão
 
+<!-- solution: 15_1_balloon -->
+
 {{index "balloon (exercise)", "arrow key"}}
 
 Escreva uma página que exiba um ((balão)) (usando o emoji de balão, 🎈). Quando você pressionar a seta para cima, ele deve inflar (crescer) 10%. Quando pressionar a seta para baixo, deve esvaziar (encolher) 10%.
@@ -695,6 +697,8 @@ Você pode transformar o balão em uma explosão substituindo o nó de texto por
 hint}}
 
 ### Rastro do mouse
+
+<!-- solution: 15_2_mouse_trail -->
 
 {{index animation, "mouse trail (exercise)"}}
 
@@ -747,6 +751,8 @@ Outro efeito interessante pode ser obtido modelando um sistema simples de ((fís
 hint}}
 
 ### Abas
+
+<!-- solution: 15_3_tabs -->
 
 {{index "tabbed interface (exercise)"}}
 

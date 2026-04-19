@@ -666,6 +666,8 @@ Programar assincronamente é facilitado por promises, objetos que representam a�
 
 ### Quiet Times
 
+<!-- solution: 11_1_quiet_times -->
+
 {{index "quiet times (exercise)", "security camera", "Carla the crow", "async function"}}
 
 Há uma câmera de segurança perto do laboratório da Carla que é ativada por um sensor de movimento. Ela está conectada à rede e começa a transmitir um fluxo de vídeo quando está ativa. Como ela prefere não ser descoberta, Carla configurou um sistema que percebe esse tipo de tráfego de rede sem fio e acende uma luz em seu esconderijo sempre que há atividade do lado de fora, assim ela sabe quando deve ficar quieta.
@@ -720,6 +722,8 @@ hint}}
 
 
 ### Promises Reais
+
+<!-- solution: 11_2_real_promises -->
 
 {{index "real promises (exercise)", "Promise class"}}
 
@@ -792,6 +796,8 @@ Quando um arquivo na lista não existe, a promise retornada por `textFile` será
 hint}}
 
 ### Construindo Promise.all
+
+<!-- solution: 11_3_building_promiseall -->
 
 {{index "Promise class", "Promise.all function", "building Promise.all (exercise)"}}
 

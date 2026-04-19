@@ -875,6 +875,8 @@ if}}
 
 ### Fim de jogo
 
+<!-- solution: 16_1_game_over -->
+
 {{index "lives (exercise)", game}}
 
 É tradicional que ((platform game))s comecem com um número limitado de _vidas_ e que se subtraia uma vida a cada morte. Quando o jogador ficar sem vidas, o jogo reinicia desde o começo.
@@ -907,6 +909,8 @@ Ajuste `runGame` para implementar vidas. Faça o jogador começar com três. Exi
 if}}
 
 ### Pausando o jogo
+
+<!-- solution: 16_2_pausing_the_game -->
 
 {{index "pausing (exercise)", "escape key", keyboard, "runLevel function", "event handling"}}
 
@@ -975,6 +979,8 @@ Você pode adicionar uma propriedade ao objeto retornado por `trackKeys`, conten
 hint}}
 
 ### Um monstro
+
+<!-- solution: 16_3_a_monster -->
 
 {{index "monster (exercise)"}}
 
