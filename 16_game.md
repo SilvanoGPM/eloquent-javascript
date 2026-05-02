@@ -8,7 +8,7 @@ Toda a realidade é um jogo.
 
 quote}}
 
-{{index "Banks, Iain", "projeto capítulo", simulação}}
+{{index "Banks, Iain", "projeto capítulo", "simulação"}}
 
 {{figure {url: "img/chapter_picture_16.jpg", alt: "Ilustração mostrando um personagem de jogo de computador pulando sobre lava em um mundo bidimensional", chapter: "framed"}}}
 
@@ -16,7 +16,7 @@ Grande parte da minha fascinação inicial com computadores, como a de muitas cr
 
 Eu não desejo uma ((carreira)) em programação de jogos para ninguém. Assim como na indústria da ((música)), a discrepância entre o número de jovens entusiasmados querendo trabalhar nela e a demanda real por essas pessoas cria um ambiente bastante pouco saudável. Mas escrever jogos para diversão é divertido.
 
-{{index "jogo de plataforma", dimensões}}
+{{index "jogo de plataforma", "dimensões"}}
 
 Este capítulo irá guiar pela implementação de um pequeno ((jogo de plataforma)). Jogos de plataforma (ou "jump and run") são jogos que esperam que o ((jogador)) mova uma figura através de um ((mundo)), que geralmente é bidimensional e visto de lado, pulando sobre e em cima das coisas.
 
@@ -36,17 +36,17 @@ A caixa escura representa o ((jogador)), cuja tarefa é coletar as caixas amarel
 
 O jogador pode andar com as setas esquerda e direita e pode pular com a seta para cima. Pular é a especialidade deste personagem de jogo. Ele pode alcançar várias vezes sua própria altura e pode mudar de direção no ar. Isso pode não ser totalmente realista, mas ajuda a dar ao jogador a sensação de estar no controle direto do ((avatar)) na tela.
 
-{{index "número fracionário", discretização, "vida artificial", "vida eletrônica"}}
+{{index "número fracionário", "discretização", "vida artificial", "vida eletrônica"}}
 
 O ((jogo)) consiste de um ((fundo)) estático, organizado como uma ((grade)), com os elementos móveis sobrepostos a esse fundo. Cada campo na grade é vazio, sólido ou ((lava)). Os elementos móveis são o jogador, moedas e certas partes de lava. As posições desses elementos não estão restritas à grade — suas coordenadas podem ser fracionárias, permitindo um ((movimento)) suave.
 
 ## A tecnologia
 
-{{index "tratamento de eventos", teclado, [DOM, gráficos]}}
+{{index "tratamento de eventos", teclado, [DOM, "gráficos"]}}
 
 Usaremos o DOM do ((browser)) para exibir o jogo, e leremos a entrada do usuário tratando os eventos de tecla.
 
-{{index retângulo, "fundo (CSS)", "posição (CSS)", gráficos}}
+{{index "retângulo", "fundo (CSS)", "posição (CSS)", "gráficos"}}
 
 O código relacionado à tela e ao teclado é apenas uma pequena parte do trabalho que precisamos fazer para construir este ((jogo)). Como tudo parece caixas coloridas, desenhar é simples: criamos elementos DOM e usamos estilo para dar a eles cor de fundo, tamanho e posição.
 
@@ -54,17 +54,17 @@ O código relacionado à tela e ao teclado é apenas uma pequena parte do trabal
 
 Podemos representar o fundo como uma tabela, já que é uma ((grade)) inalterada de quadrados. Os elementos livres para movimentar podem ser sobrepostos usando elementos posicionados absolutamente.
 
-{{index desempenho, [DOM, gráficos]}}
+{{index desempenho, [DOM, "gráficos"]}}
 
 Em jogos e outros programas que devem animar ((gráficos)) e responder à ((entrada)) do usuário sem atraso perceptível, a ((eficiência)) é importante. Embora o DOM não tenha sido originalmente projetado para gráficos de alto desempenho, ele é na verdade melhor nisso do que você imagina. Você viu algumas ((animações)) no [Capítulo ?](dom#animation). Em uma máquina moderna, um jogo simples assim funciona bem, mesmo se não nos preocuparmos demais com ((otimização)).
 
-{{index canvas, [DOM, gráficos]}}
+{{index canvas, [DOM, "gráficos"]}}
 
 No [próximo capítulo](canvas), exploraremos outra tecnologia do ((browser)), a tag `<canvas>`, que fornece uma forma mais tradicional de desenhar gráficos, trabalhando em termos de formas e ((pixels)) em vez de elementos DOM.
 
 ## Níveis
 
-{{index dimensões}}
+{{index "dimensões"}}
 
 Queremos uma forma legível para humanos, editável por humanos, para especificar níveis. Como tudo pode começar em uma grade, poderíamos usar grandes strings nas quais cada caractere representa um elemento — seja uma parte da grade de fundo ou um elemento móvel.
 
@@ -308,7 +308,7 @@ Isso nos fornece todas as partes necessárias para criar uma instância de `Leve
 ```{includeCode: strip_log}
 let simpleLevel = new Level(simpleLevelPlan);
 console.log(`${simpleLevel.width} por ${simpleLevel.height}`);
-// → 22 by 9
+// → 22 por 9
 ```
 
 A tarefa à frente é exibir esses níveis na tela e modelar o tempo e o movimento dentro deles.
@@ -317,7 +317,7 @@ A tarefa à frente é exibir esses níveis na tela e modelar o tempo e o movimen
 
 ## Desenho
 
-{{index gráficos, encapsulação, "classe DOMDisplay", [DOM, gráficos]}}
+{{index "gráficos", "encapsulação", "classe DOMDisplay", [DOM, "gráficos"]}}
 
 No [próximo capítulo](canvas#canvasdisplay), vamos ((exibir)) o mesmo jogo de uma forma diferente. Para possibilitar isso, colocamos a lógica de desenho atrás de uma interface e a passamos para o jogo como um argumento. Dessa forma, podemos usar o mesmo programa do jogo com diferentes novos ((módulos)) de exibição.
 
@@ -462,6 +462,7 @@ Adicionando o status atual do nível como nome de classe ao container, podemos e
 {{index player, "box shadow (CSS)"}}
 
 Depois de tocar na ((lava)), o jogador fica vermelho escuro, sugerindo queimadura. Quando a última moeda é coletada, adicionamos duas sombras brancas esmaecidas — uma no canto superior esquerdo e outra no canto superior direito — para criar um efeito de halo branco.
+
 {{id viewport}}
 
 {{index "position (CSS)", "max-width (CSS)", "overflow (CSS)", "max-height (CSS)", viewport, scrolling, [DOM, graphics]}}
@@ -510,7 +511,7 @@ DOMDisplay.prototype.scrollPlayerIntoView = function(state) {
 
 {{index center, coordinates, readability}}
 
-A forma como o centro do jogador é encontrado mostra como os métodos no nosso tipo `Vec` permitem que cálculos com objetos sejam escritos de uma maneira relativamente legível. Para encontrar o centro do ator, somamos sua posição (seu canto superior esquerdo) e metade do seu tamanho. Esse é o centro em coordenadas do nível, mas precisamos dele em coordenadas de pixel, então multiplicamos o vetor resultante pela escala da nossa display.
+A forma como o centro do jogador é encontrado mostra como os métodos no nosso tipo `Vec` permitem que cálculos com objetos sejam escritos de uma maneira relativamente legível. Para encontrar o centro do ator, somamos sua posição (seu canto superior esquerdo) e metade do seu tamanho. Esse é o centro em coordenadas do nível, mas precisamos dele em coordenadas de pixel, então multiplicamos o vetor resultante pela escala do nosso display.
 
 {{index validation}}
 

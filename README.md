@@ -72,4 +72,5 @@ link your translation when it was done by actual people.
     - [X] Capítulo 12: Projeto: Uma Linguagem de Programação
     - [X] Capítulo 13: JavaScript e o Browser
     - [X] Capítulo 14: O Modelo de Objeto de Documentos (DOM)
-    - [ ] Capítulo 15: Lidando com Eventos
+    - [X] Capítulo 15: Lidando com Eventos
+    - [X] Capítulo 16: Projeto: Um Jogo de Plataforma
