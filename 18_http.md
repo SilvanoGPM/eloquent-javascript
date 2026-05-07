@@ -95,17 +95,17 @@ O client e o server são livres para decidir quais ((header))s incluir em seus (
 
 Após os headers, tanto requests quanto responses podem incluir uma linha em branco seguida de um body, que contém o documento real enviado. Requests `GET` e `DELETE` não enviam dados, mas requests `PUT` e `POST` enviam. Alguns tipos de response, como responses de erro, também não requerem body.
 
-## Browsers and HTTP
+## Browsers e HTTP
 
 {{index HTTP, [file, resource]}}
 
-Como vimos, um ((browser)) fará um request quando inserirmos um ((URL)) em sua ((address bar)). Quando a página HTML resultante referencia outros arquivos, como ((image))s e arquivos JavaScript, ele também os buscará.
+Como vimos, um ((browser)) fará um request quando inserirmos uma ((URL)) em sua ((barra de endereços)). Quando a página HTML resultante referencia outros arquivos, como ((image))s e arquivos JavaScript, ele também os buscará.
 
 {{index parallelism, "GET method"}}
 
-Um ((website)) moderadamente complicado pode facilmente incluir de 10 a 200 ((resource))s. Para conseguir buscar esses rapidamente, browsers farão vários requests `GET` simultaneamente, ao invés de esperar pelas respostas uma a uma.
+Um ((website)) moderadamente complicado pode facilmente incluir de 10 a 200 ((recurso))s. Para conseguir buscar esses rapidamente, browsers farão vários requests `GET` simultaneamente, ao invés de esperar pelas respostas uma a uma.
 
-Páginas HTML podem incluir _((form))s_, que permitem ao usuário preencher informações e enviá-las ao server. Este é um exemplo de um form:
+Páginas HTML podem incluir _((formulário))s_, que permitem ao usuário preencher informações e enviá-las ao servidor. Este é um exemplo de um formulário:
 
 ```{lang: html}
 <form method="GET" action="example/message.html">
@@ -117,7 +117,7 @@ Páginas HTML podem incluir _((form))s_, que permitem ao usuário preencher info
 
 {{index form, "method attribute", "GET method"}}
 
-Este código descreve um form com dois ((field))s: um pequeno pedindo um nome e um maior para escrever uma mensagem. Quando você clica no ((button)) Send, o form é _submitted_, significando que o conteúdo de seus campos é empacotado num request HTTP e o browser navega para o resultado desse request.
+Este código descreve um formulário com dois ((campo))s: um pequeno pedindo um nome e um maior para escrever uma mensagem. Quando você clica no ((botão)) Send, o formulário é _enviado_, significando que o conteúdo de seus campos é empacotado num request HTTP e o browser navega para o resultado desse request.
 
 Quando o atributo `method` do elemento `<form>` é `GET` (ou omitido), a informação do form é adicionada ao fim da URL do `action` como uma _((query string))_. O browser pode fazer um request para esta URL:
 
@@ -127,11 +127,11 @@ GET /example/message.html?name=Jean&message=Yes%3F HTTP/1.1
 
 {{index "ampersand character"}}
 
-O ((question mark)) indica o fim da parte do caminho do URL e o início da query. Ele é seguido por pares de nomes e valores, correspondendo ao atributo `name` nos elementos dos campos do form e ao conteúdo desses elementos, respectivamente. Um caractere e comercial (`&`) é usado para separar os pares.
+A interrogação indica o fim da parte do caminho do URL e o início da query. Ele é seguido por pares de nomes e valores, correspondendo ao atributo `name` nos elementos dos campos do form e ao conteúdo desses elementos, respectivamente. Um caractere e comercial (`&`) é usado para separar os pares.
 
 {{index [escaping, "in URLs"], "hexadecimal number", "encodeURIComponent function", "decodeURIComponent function"}}
 
-A mensagem real codificada na URL é "Yes?" mas o ponto de interrogação é substituído por um código estranho. Alguns caracteres em query strings precisam ser escapados. O ponto de interrogação, representado como `%3F`, é um desses. Parece haver uma regra não escrita de que cada formato precisa de sua própria forma de escapar caracteres. Este, chamado _((URL encoding))_, usa um ((percent sign)) seguido por dois dígitos hexadecimais (base 16) que codificam o código do caractere. Neste caso, 3F, que é 63 em notação decimal, é o código do caractere ponto de interrogação. JavaScript fornece as funções `encodeURIComponent` e `decodeURIComponent` para codificar e decodificar esse formato.
+A mensagem real codificada na URL é "Yes?" mas o ponto de interrogação é substituído por um código estranho. Alguns caracteres em query strings precisam ser escapados. O ponto de interrogação, representado como `%3F`, é um desses. Parece haver uma regra não escrita de que cada formato precisa de sua própria forma de escapar caracteres. Este, chamado _((URL encoding))_, usa um símbolo de porcentagem seguido por dois dígitos hexadecimais (base 16) que codificam o código do caractere. Neste caso, 3F, que é 63 em notação decimal, é o código do caractere ponto de interrogação. JavaScript fornece as funções `encodeURIComponent` e `decodeURIComponent` para codificar e decodificar esse formato.
 
 ```
 console.log(encodeURIComponent("Yes?"));
@@ -152,9 +152,10 @@ Content-type: application/x-www-form-urlencoded
 name=Jean&message=Yes%3F
 ```
 
-Requests `GET` devem ser usados para requests que não tenham ((side effect))s mas que apenas solicitem informação. Requests que mudam algo no servidor, por exemplo criar uma nova conta ou postar uma mensagem, devem ser expressos com outros métodos, como `POST`. Software no lado do cliente, como um browser, sabe que não deve fazer requests `POST` cegamente, mas frequentemente fará implicitamente requests `GET` — para prefazer um recurso que acredita que o usuário logo precisará, por exemplo.
+Requests `GET` devem ser usados para requests que não tenham ((side effect))s mas que apenas solicitem informação. Requests que mudam algo no servidor, por exemplo criar uma nova conta ou postar uma mensagem, devem ser expressos com outros métodos, como `POST`. Software no lado do cliente, como um browser, sabe que não deve fazer requests `POST` cegamente, mas frequentemente fará implicitamente requests `GET` — para pré-buscar (*prefetch*) um recurso que acredita que o usuário logo precisará, por exemplo.
 
-Voltaremos aos forms e como interagir com eles a partir do JavaScript [mais adiante no capítulo](http#forms).
+Voltaremos aos formulários e como interagir com eles a partir do JavaScript [mais adiante no capítulo](http#forms).
+
 {{id fetch}}
 
 ## Fetch
@@ -234,6 +235,7 @@ O browser adicionará automaticamente alguns ((header))s de requisição, como "
 Fazer requisições ((HTTP)) em scripts de páginas web novamente levanta preocupações sobre ((segurança)). A pessoa que controla o script pode não ter os mesmos interesses da pessoa cujo computador está rodando o script. Mais especificamente, se eu visito _themafia.org_, eu não quero que seus scripts possam fazer uma requisição para _mybank.com_, usando informações identificadoras do meu browser, com instruções para transferir todo o meu dinheiro.
 
 Por esse motivo, os browsers nos protegem proibindo scripts de fazer requisições HTTP para outros ((domínios)) (nomes como _themafia.org_ e _mybank.com_).
+
 {{index "Access-Control-Allow-Origin header", "cross-domain request"}}
 
 Esse pode ser um problema irritante ao construir sistemas que querem acessar vários domínios por razões legítimas. Felizmente, ((servidores)) podem incluir um ((header)) assim em sua ((response)) para indicar explicitamente ao browser que está tudo bem o pedido ser feito de outro domínio:
@@ -250,13 +252,13 @@ Ao construir um sistema que requer ((comunicação)) entre um programa JavaScrip
 
 {{index [network, abstraction], abstraction}}
 
-Um modelo comumente usado é o de _((remote procedure call))s_. Nesse modelo, a comunicação segue os padrões das chamadas normais de função, exceto que a função está de fato rodando em outra máquina. Chamá-la envolve fazer um pedido ao servidor que inclui o nome da função e os argumentos. A resposta a esse pedido contém o valor retornado.
+Um modelo comumente usado é o de _chamadas remotas de procedimento (rpc)_. Nesse modelo, a comunicação segue os padrões das chamadas normais de função, exceto que a função está de fato rodando em outra máquina. Chamá-la envolve fazer um pedido ao servidor que inclui o nome da função e os argumentos. A resposta a esse pedido contém o valor retornado.
 
 Ao pensar em termos de chamadas remotas de procedimento, HTTP é apenas um veículo para comunicação, e você muito provavelmente escreverá uma camada de abstração que o esconda completamente.
 
 {{index "media type", "document format", [method, HTTP]}}
 
-Outra abordagem é construir sua comunicação em torno do conceito de ((resource))s e métodos ((HTTP)). Em vez de uma função remota chamada `addUser`, você usa um pedido `PUT` para `/users/larry`. Em vez de codificar as propriedades daquele usuário nos argumentos da função, você define um formato de documento JSON (ou usa um formato existente) que representa um usuário. O corpo do pedido `PUT` para criar um novo recurso é então tal documento. Um recurso é buscado fazendo um pedido `GET` para a URL do recurso (por exemplo, `/users/larry`), que novamente retorna o documento representando o recurso.
+Outra abordagem é construir sua comunicação em torno do conceito de ((recurso))s e métodos ((HTTP)). Em vez de uma função remota chamada `addUser`, você usa um pedido `PUT` para `/users/larry`. Em vez de codificar as propriedades daquele usuário nos argumentos da função, você define um formato de documento JSON (ou usa um formato existente) que representa um usuário. O corpo do pedido `PUT` para criar um novo recurso é então tal documento. Um recurso é buscado fazendo um pedido `GET` para a URL do recurso (por exemplo, `/users/larry`), que novamente retorna o documento representando o recurso.
 
 Essa segunda abordagem facilita o uso de algumas das funcionalidades que o HTTP oferece, como suporte a cache de recursos (manter uma cópia de um recurso no cliente para acesso rápido). Os conceitos usados no HTTP, que são bem desenhados, podem fornecer um conjunto útil de princípios para você desenhar a interface do seu servidor ao redor.
 
@@ -274,7 +276,7 @@ Se for importante que algo permaneça secreto, como a ((senha)) da sua conta de 
 
 {{indexsee "Secure HTTP", HTTPS, [browser, security]}}
 
-O protocolo seguro ((HTTP)), usado para ((URL))s que começam com _https://_, encapsula o tráfego HTTP de um jeito que dificulta sua leitura e modificação. Antes de trocar dados, o cliente verifica que o servidor é quem diz ser pedindo que ele prove que tem um ((certificate)) criptográfico emitido por uma autoridade certificadora que o browser reconhece. Depois, todos os dados trafegando pela ((connection)) são criptografados de forma que deve impedir espionagem e adulteração.
+O protocolo seguro ((HTTP)), usado para ((URL))s que começam com _https://_, encapsula o tráfego HTTP de um jeito que dificulta sua leitura e modificação. Antes de trocar dados, o cliente verifica que o servidor é quem diz ser pedindo que ele prove que tem um ((certificado)) criptográfico emitido por uma autoridade certificadora que o browser reconhece. Depois, todos os dados trafegando pela ((conexão)) são criptografados de forma que deve impedir espionagem e adulteração.
 
 Assim, quando funciona direito, ((HTTPS)) impede que outras pessoas se passem pelo site com o qual você quer se comunicar _e_ de bisbilhotar sua comunicação. Não é perfeito, e houve vários incidentes em que o HTTPS falhou por causa de certificados falsificados ou roubados e softwares com problemas, mas é _muito_ mais seguro que o HTTP simples.
 
@@ -286,7 +288,7 @@ Os formulários foram originalmente projetados para a web pré-JavaScript para p
 
 {{index [DOM, fields]}}
 
-No entanto, os elementos de formulário fazem parte do DOM, como o resto da página, e os elementos DOM que representam os ((field))s de formulário suportam várias propriedades e eventos que não estão presentes em outros elementos. Isso torna possível inspecionar e controlar esses campos de entrada com programas JavaScript e fazer coisas como adicionar novas funcionalidades a um formulário ou usar formulários e campos como blocos construtivos em uma aplicação JavaScript.
+No entanto, os elementos de formulário fazem parte do DOM, como o resto da página, e os elementos DOM que representam os ((campo))s de formulário suportam várias propriedades e eventos que não estão presentes em outros elementos. Isso torna possível inspecionar e controlar esses campos de entrada com programas JavaScript e fazer coisas como adicionar novas funcionalidades a um formulário ou usar formulários e campos como blocos construtivos em uma aplicação JavaScript.
 
 {{index "form (HTML tag)"}}
 
@@ -305,12 +307,14 @@ Muitos tipos de campo usam a tag `<input>`. O atributo `type` dessa tag é usado
 | `checkbox` | Um botão liga/desliga
 | `color`    | Uma cor
 | `date`     | Uma data no calendário
-| `radio`    | (Parte de) um campo de ((multiple-choice))
+| `radio`    | (Parte de) um campo de múltipla escolha
 | `file`     | Permite ao usuário escolher um arquivo do computador
 
 {{index "value attribute", "checked attribute", "form (HTML tag)"}}
 
 Campos de formulário não precisam necessariamente aparecer dentro de uma tag `<form>`. Você pode colocá-los em qualquer lugar na página. Esses campos sem formulário não podem ser ((submit))dos (apenas um formulário inteiro pode), mas ao responder a entradas com JavaScript, muitas vezes não queremos submeter nossos campos da forma tradicional mesmo.
+
+```{lang: html}
 <p><input type="text" value="abc"> (texto)</p>
 <p><input type="password" value="abc"> (senha)</p>
 <p><input type="checkbox" checked> (caixa de seleção)</p>
@@ -663,7 +667,7 @@ Um campo de arquivo normalmente se parece com um botão com um rótulo como "esc
 
 {{index "multiple attribute", "files property"}}
 
-A propriedade `files` de um elemento ((file field)) é um ((array-like object)) (mais uma vez, não um array real) contendo os arquivos escolhidos no campo. Inicialmente, ele está vazio. O motivo pelo qual não há simplesmente uma propriedade `file` é que campos de arquivo também suportam o atributo `multiple`, que torna possível selecionar múltiplos arquivos ao mesmo tempo.
+A propriedade `files` de um campo de arquivo é um objeto parecido com um array (mais uma vez, não um array real) contendo os arquivos escolhidos no campo. Inicialmente, ele está vazio. O motivo pelo qual não há simplesmente uma propriedade `file` é que campos de arquivo também suportam o atributo `multiple`, que torna possível selecionar múltiplos arquivos ao mesmo tempo.
 
 {{index "File type"}}
 
@@ -716,11 +720,11 @@ function readFileText(file) {
 
 {{index "web application"}}
 
-Páginas simples de ((HTML)) com um pouco de JavaScript podem ser um ótimo formato para "((mini aplicações))" — pequenos programas auxiliares que automatizam tarefas básicas. Ligando alguns ((field))s de formulário com manipuladores de evento, você pode fazer desde converter entre centímetros e polegadas até gerar senhas a partir de uma senha mestra e o nome de um site.
+Páginas simples de ((HTML)) com um pouco de JavaScript podem ser um ótimo formato para "((mini aplicações))" — pequenos programas auxiliares que automatizam tarefas básicas. Ligando alguns ((campo))s de formulário com manipuladores de evento, você pode fazer desde converter entre centímetros e polegadas até gerar senhas a partir de uma senha mestra e o nome de um site.
 
 {{index persistence, [binding, "as state"], [browser, storage]}}
 
-Quando tal aplicação precisa lembrar algo entre sessões, você não pode usar bindings JavaScript — eles são descartados toda vez que a página é fechada. Você poderia configurar um servidor, conectá-lo à internet e fazer sua aplicação armazenar algo lá (vamos ver como fazer isso no [Capítulo ?](node)). Mas isso é muito trabalho extra e complexidade. Às vezes, basta apenas manter os dados no ((browser)).
+Quando tal aplicação precisa lembrar algo entre sessões, você não pode usar ligações JavaScript — eles são descartados toda vez que a página é fechada. Você poderia configurar um servidor, conectá-lo à internet e fazer sua aplicação armazenar algo lá (vamos ver como fazer isso no [Capítulo ?](node)). Mas isso é muito trabalho extra e complexidade. Às vezes, basta apenas manter os dados no ((browser)).
 
 {{index "localStorage object", "setItem method", "getItem method", "removeItem method"}}
 
@@ -739,11 +743,11 @@ Um valor no `localStorage` permanece até que seja sobrescrito ou removido com `
 
 {{index security}}
 
-Sites de ((domain))s diferentes possuem compartimentos de armazenamento diferentes. Isso significa que dados armazenados em `localStorage` por um dado site podem, em princípio, ser lidos (e sobrescritos) apenas por scripts desse mesmo site.
+Sites com ((domínio))s diferentes possuem compartimentos de armazenamento diferentes. Isso significa que dados armazenados em `localStorage` por um dado site podem, em princípio, ser lidos (e sobrescritos) apenas por scripts desse mesmo site.
 
 {{index "localStorage object"}}
 
-Browsers impõem um limite no tamanho dos dados que um site pode armazenar no `localStorage`. Essa restrição, junto com o fato de que encher o ((hard drive)) das pessoas com lixo não é muito lucrativo, impede que o recurso consuma muito espaço.
+Browsers impõem um limite no tamanho dos dados que um site pode armazenar no `localStorage`. Essa restrição, junto com o fato de que encher o armazenamento das pessoas com lixo não é muito lucrativo, impede que o recurso consuma muito espaço.
 
 {{index "localStorage object", "note-taking example", "select (HTML tag)", "button (HTML tag)", "textarea (HTML tag)"}}
 
@@ -805,7 +809,7 @@ O método `setState` garante que o DOM esteja mostrando um estado dado e armazen
 
 {{index [object, creation], property, "computed property"}}
 
-A sintaxe `...` no exemplo é usada para criar um novo objeto que é um clone do antigo `state.notes`, mas com uma propriedade adicionada ou sobrescrita. Ele usa a sintaxe de ((spread)) para primeiro adicionar as propriedades do objeto antigo e depois definir uma nova propriedade. A notação de ((colchetes)) no literal do objeto é usada para criar uma propriedade cujo nome é baseado em algum valor dinâmico.
+A sintaxe `...` no exemplo é usada para criar um novo objeto que é um clone do antigo `state.notes`, mas com uma propriedade adicionada ou sobrescrita. Ele usa a sintaxe de ((espalhamento)) (*spread*) para primeiro adicionar as propriedades do objeto antigo e depois definir uma nova propriedade. A notação de ((colchetes)) no literal do objeto é usada para criar uma propriedade cujo nome é baseado em algum valor dinâmico.
 
 {{index "sessionStorage object", [browser, storage]}}
 
@@ -813,7 +817,7 @@ Existe outro objeto, semelhante ao `localStorage`, chamado `sessionStorage`. A d
 
 ## Resumo
 
-Neste capítulo, discutimos como o protocolo HTTP funciona. Um _client_ envia uma requisição, que contém um método (geralmente `GET`) e um caminho que identifica um recurso. O _server_ então decide o que fazer com a requisição e responde com um código de status e um corpo de resposta. Ambas as requisições e respostas podem conter cabeçalhos que fornecem informações adicionais.
+Neste capítulo, discutimos como o protocolo HTTP funciona. Um _cliente_ envia uma requisição, que contém um método (geralmente `GET`) e um caminho que identifica um recurso. O _servidor_ então decide o que fazer com a requisição e responde com um código de status e um corpo de resposta. Ambas as requisições e respostas podem conter cabeçalhos que fornecem informações adicionais.
 
 A interface pela qual o JavaScript do browser pode fazer requisições HTTP é chamada `fetch`. Fazer uma requisição é assim:
 
@@ -832,9 +836,12 @@ Quando um formulário é submetido, um evento `"submit"` é disparado nele. Um m
 Quando o usuário seleciona um arquivo do seu sistema local em um campo seletor de arquivos, a interface `FileReader` pode ser usada para acessar o conteúdo desse arquivo a partir de um programa JavaScript.
 
 Os objetos `localStorage` e `sessionStorage` podem ser usados para salvar informações de uma forma que persiste recarregamentos de página. O primeiro objeto salva os dados para sempre (ou até o usuário decidir limpá-los), e o segundo os salva até o browser ser fechado.
-## Exercises
 
-### Content negotiation
+## Exercícios
+
+### Negociação de conteúdo
+
+<!-- solution: 18_1_content_negotiation -->
 
 {{index "Accept header", "media type", "document format", "content negotiation (exercise)"}}
 
@@ -871,6 +878,8 @@ Pedir por um tipo de mídia inválido retornará uma resposta com código 406, "
 hint}}
 
 ### A JavaScript workbench
+
+<!-- solution: 18_2_a_javascript_workbench -->
 
 {{index "JavaScript console", "workbench (exercise)"}}
 
@@ -910,7 +919,10 @@ A propriedade `textContent` do elemento de saída pode ser usada para preenchê-
 
 hint}}
 
-### Conway's Game of Life
+### O Jogo da Vida de Conway
+
+<!-- solution: 18_3_conways_game_of_life -->
+
 {{index "game of life (exercise)", "artificial life", "Conway's Game of Life"}}
 
 O Jogo da Vida de Conway é uma ((simulação)) simples que cria "vida" artificial em uma ((grade)), cada célula da qual está viva ou não. Em cada ((geração)) (turno), as seguintes regras são aplicadas:
@@ -929,7 +941,7 @@ Note que essas regras são aplicadas a toda a grade de uma vez, não um quadrado
 
 {{index "Math.random function"}}
 
-Implemente este jogo usando qualquer ((estrutura de dados)) que você achar apropriada. Use `Math.random` para popular a grade com um padrão aleatório inicialmente. Exiba-a como uma grade de ((checkbox))s ((field))s, com um ((botão)) ao lado para avançar para a próxima ((geração)). Quando o usuário marcar ou desmarcar os checkboxes, suas mudanças devem ser incluídas no cálculo da próxima geração.
+Implemente este jogo usando qualquer ((estrutura de dados)) que você achar apropriada. Use `Math.random` para popular a grade com um padrão aleatório inicialmente. Exiba-a como uma grade de campos de ((checkbox))s, com um ((botão)) ao lado para avançar para a próxima ((geração)). Quando o usuário marcar ou desmarcar os checkboxes, suas mudanças devem ser incluídas no cálculo da próxima geração.
 
 {{if interactive
 
