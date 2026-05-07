@@ -14,7 +14,7 @@ quote}}
 
 {{index CSS, "transform (CSS)", [DOM, graphics]}}
 
-Browsers nos oferecem várias formas de exibir ((gráficos)). A maneira mais simples é usar estilos para posicionar e colorir elementos DOM regulares. Isso pode nos levar bastante longe, como o jogo no [capítulo anterior](game) mostrou. Ao adicionar ((imagens)) de fundo parcialmente transparentes aos nós, podemos fazer com que eles fiquem exatamente do jeito que queremos. É até possível rotacionar ou distorcer nós com o estilo `transform`.
+Navegadores nos oferecem várias formas de exibir ((gráficos)). A maneira mais simples é usar estilos para posicionar e colorir elementos DOM regulares. Isso pode nos levar bastante longe, como o jogo no [capítulo anterior](game) mostrou. Ao adicionar ((imagens)) de fundo parcialmente transparentes aos nós, podemos fazer com que eles fiquem exatamente do jeito que queremos. É até possível rotacionar ou distorcer nós com o estilo `transform`.
 
 Mas estaríamos usando o DOM para algo para o qual ele não foi originalmente projetado. Algumas tarefas, como desenhar uma ((linha)) entre pontos arbitrários, são extremamente difíceis de fazer com elementos HTML comuns.
 
@@ -77,6 +77,7 @@ A tag `<canvas>` foi projetada para permitir diferentes estilos de ((desenho)). 
 {{index rendering, graphics, efficiency}}
 
 Este livro não abordará WebGL ou WebGPU — ficaremos com duas dimensões. Mas se você estiver interessado em gráficos tridimensionais, eu recomendo que explore o WebGPU. Ele fornece uma interface direta para hardware gráfico e permite renderizar até cenas complicadas de forma eficiente, usando JavaScript.
+
 {{index "método getContext", [canvas, contexto]}}
 
 Você cria um ((contexto)) com o método `getContext` no elemento DOM `<canvas>`.
@@ -109,7 +110,7 @@ Assim como em HTML (e SVG), o sistema de coordenadas que o canvas usa coloca (0,
 
 ## Linhas e superfícies
 
-{{index preenchimento, traçado, desenho, SVG}}
+{{index preenchimento, "traçado", desenho, SVG}}
 
 Na interface do ((canvas)), uma forma pode ser _preenchida_, significando que sua área recebe uma cor ou padrão específico, ou pode ser _traçada_, o que significa que uma ((linha)) é desenhada ao longo de sua borda. O SVG usa a mesma terminologia.
 
@@ -125,7 +126,7 @@ Nenhum desses métodos recebe outros parâmetros adicionais. A cor do preenchime
 
 A propriedade `fillStyle` controla a forma como as formas são preenchidas. Ela pode ser definida como uma string que especifica uma ((cor)), utilizando a notação de cor usada pelo ((CSS)).
 
-{{index traçado, "largura da linha", "propriedade strokeStyle", "propriedade lineWidth", canvas}}
+{{index "traçado", "largura da linha", "propriedade strokeStyle", "propriedade lineWidth", canvas}}
 
 A propriedade `strokeStyle` funciona de forma semelhante, mas determina a cor usada para uma linha traçada. A largura dessa linha é determinada pela propriedade `lineWidth`, que pode conter qualquer número positivo.
 
@@ -155,7 +156,7 @@ Quando nenhum atributo `width` ou `height` é especificado, como no exemplo, um 
 ## Caminhos
 
 {{index [caminho, canvas], [interface, design], [canvas, caminho]}}
-Um caminho é uma sequência de ((linha)s). A interface 2D do canvas adota uma abordagem peculiar para descrever tal caminho. Ele é feito inteiramente por meio de ((efeito colateral))s. Caminhos não são valores que podem ser armazenados e passados adiante. Em vez disso, se você quer fazer algo com um caminho, você faz uma sequência de chamadas de método para descrever sua forma.
+Um caminho é uma sequência de linhas. A interface 2D do canvas adota uma abordagem peculiar para descrever tal caminho. Ele é feito inteiramente por meio de efeitos colaterais. Caminhos não são valores que podem ser armazenados e passados adiante. Em vez disso, se você quer fazer algo com um caminho, você faz uma sequência de chamadas de método para descrever sua forma.
 
 ```{lang: html}
 <canvas></canvas>
@@ -214,7 +215,7 @@ Você também pode usar o método `closePath` para fechar explicitamente um cami
 
 {{index [path, canvas], canvas, drawing}}
 
-Um caminho também pode conter ((linha))s ((curva)das). Infelizmente, elas são um pouco mais complexas de desenhar.
+Um caminho também pode conter linhas curvadas. Infelizmente, elas são um pouco mais complexas de desenhar.
 
 {{index "quadraticCurveTo method"}}
 
@@ -377,11 +378,11 @@ Um contexto de desenho 2D de canvas fornece os métodos `fillText` e `strokeText
   let cx = document.querySelector("canvas").getContext("2d");
   cx.font = "28px Georgia";
   cx.fillStyle = "fuchsia";
-  cx.fillText("Eu também sei desenhar texto!", 10, 50);
+  cx.fillText("I can draw text, too!", 10, 50);
 </script>
 ```
 
-Você pode especificar o tamanho, estilo e ((font)) do texto com a propriedade `font`. Este exemplo apenas define um tamanho de fonte e um nome de família. Também é possível adicionar `italic` ou `bold` ao início da string para selecionar um estilo.
+Você pode especificar o tamanho, estilo e ((fonte)) do texto com a propriedade `font`. Este exemplo apenas define um tamanho de fonte e um nome de família. Também é possível adicionar `italic` ou `bold` ao início da string para selecionar um estilo.
 
 {{index "método fillText", "método strokeText", "propriedade textAlign", "propriedade textBaseline"}}
 
@@ -471,6 +472,7 @@ A variável `cycle` monitora nossa posição na animação. Para cada ((frame)),
 {{indexsee flipping, mirroring}}
 
 E se quisermos que nosso personagem ande para a esquerda em vez de para a direita? Poderíamos, claro, desenhar outro conjunto de sprites. Mas também poderíamos instruir o ((canvas)) a desenhar a imagem invertida.
+
 {{index "scale method", scaling}}
 
 Chamar o método `scale` fará com que tudo que for desenhado após ele seja escalonado. Este método aceita dois parâmetros, um para definir a escala horizontal e outro para definir a escala vertical.
@@ -501,7 +503,7 @@ Escalar fará com que tudo sobre a imagem desenhada, incluindo a ((line width)),
 
 {{index "drawImage method"}}
 
-Para virar uma imagem, não podemos simplesmente adicionar `cx.scale(-1, 1)` antes da chamada a `drawImage`. Isso movia nossa imagem para fora do ((canvas)), onde não será visível. Poderíamos ajustar as ((coordinates)) dadas para `drawImage` para compensar isso, desenhando a imagem na posição _x_ -50 em vez de 0. Outra solução, que não exige que o código que faz o desenho saiba sobre a mudança de escala, é ajustar o ((axis)) em torno do qual a escala acontece.
+Para virar uma imagem, não podemos simplesmente adicionar `cx.scale(-1, 1)` antes da chamada a `drawImage`. Isso movia nossa imagem para fora do ((canvas)), onde não será visível. Poderíamos ajustar as ((coordinates)) dadas para `drawImage` para compensar isso, desenhando a imagem na posição _x_ -50 em vez de 0. Outra solução, que não exige que o código que faz o desenho saiba sobre a mudança de escala, é ajustar o eixo em torno do qual a escala acontece.
 
 {{index "rotate method", "translate method", transformation}}
 
@@ -509,13 +511,13 @@ Existem vários outros métodos além de `scale` que influenciam o sistema de co
 
 {{index "rotate method", "translate method"}}
 
-Se traduzirmos 10 pixels horizontais duas vezes, tudo será desenhado 20 pixels para a direita. Se primeiro movermos o centro do sistema de coordenadas para (50, 50) e depois rotacionarmos 20 ((degree))s (aproximadamente 0.1π ((radian))s), essa rotação acontecerá _ao redor_ do ponto (50, 50).
+Se transladarmos 10 pixels horizontais duas vezes, tudo será desenhado 20 pixels para a direita. Se primeiro movermos o centro do sistema de coordenadas para (50, 50) e depois rotacionarmos 20 graus (aproximadamente 0.1π radianos), essa rotação acontecerá _ao redor_ do ponto (50, 50).
 
 {{figure {url: "img/transform.svg", alt: "Diagrama mostrando o resultado do empilhamento de transformações. O primeiro diagrama traduz e depois rotaciona, fazendo com que a tradução aconteça normalmente e a rotação ao redor do destino da tradução. O segundo diagrama primeiro rotaciona, e então traduz, fazendo com que a rotação aconteça em torno da origem e a direção da tradução seja inclinada por essa rotação.", width: "9cm"}}}
 
 {{index coordinates}}
 
-Mas se primeiro rotacionarmos 20 graus e depois traduzirmos por (50, 50), a tradução acontecerá no sistema de coordenadas rotacionado e produzirá uma orientação diferente. A ordem em que as transformações são aplicadas importa.
+Mas se primeiro rotacionarmos 20 graus e depois transladarmos por (50, 50), a translação acontecerá no sistema de coordenadas rotacionado e produzirá uma orientação diferente. A ordem em que as transformações são aplicadas importa.
 
 {{index axis, mirroring}}
 
@@ -531,7 +533,7 @@ function flipHorizontally(context, around) {
 
 {{index "flipHorizontally method"}}
 
-Movemos o ((axis)) y para onde queremos que nosso ((mirror)) fique, aplicamos a inversão e finalmente movemos o eixo y de volta para seu lugar correto no universo espelhado. A imagem a seguir explica por que isso funciona:
+Movemos o eixo y para onde queremos que nosso espelho fique, aplicamos a inversão e finalmente movemos o eixo y de volta para seu lugar correto no universo espelhado. A imagem a seguir explica por que isso funciona:
 
 {{figure {url: "img/mirror.svg", alt: "Diagrama mostrando o efeito da translação e inversão de um triângulo", width: "8cm"}}}
 
@@ -690,7 +692,7 @@ CanvasDisplay.prototype.updateViewport = function(state) {
 
 As chamadas para `Math.max` e `Math.min` garantem que o viewport não termine mostrando espaço fora do nível. `Math.max(x, 0)` assegura que o número resultante não seja menor que zero. `Math.min` garante de forma semelhante que um valor fique abaixo de um limite dado.
 
-Ao ((limpar)) o display, usaremos uma ((color)) um pouco diferente dependendo se o jogo foi ganho (mais clara) ou perdido (mais escura).
+Ao ((limpar)) o display, usaremos uma ((cor)) um pouco diferente dependendo se o jogo foi ganho (mais clara) ou perdido (mais escura).
 ```{sandbox: "game", includeCode: true}
 CanvasDisplay.prototype.clearDisplay = function(status) {
   if (status == "won") {
@@ -751,7 +753,7 @@ Não nos preocupamos em esperar a imagem do sprite carregar. Chamar `drawImage` 
 
 {{index "player", [animation, "platform game"], drawing}}
 
-O personagem ((walking)) mostrado anteriormente será usado para representar o jogador. O código que o desenha precisa escolher o ((sprite)) e a direção corretos com base no movimento atual do jogador. Os primeiros oito sprites contêm a animação de caminhada. Quando o jogador está andando no chão, percorremos eles com base no tempo atual. Queremos trocar de frame a cada 60 milissegundos, então o ((time)) é dividido por 60 primeiro. Quando o jogador está parado, desenhamos o nono sprite. Durante os pulos, que são reconhecidos pelo fato da velocidade vertical não ser zero, usamos o décimo sprite, o mais à direita.
+O personagem andando mostrado anteriormente será usado para representar o jogador. O código que o desenha precisa escolher o ((sprite)) e a direção corretos com base no movimento atual do jogador. Os primeiros oito sprites contêm a animação de caminhada. Quando o jogador está andando no chão, percorremos eles com base no tempo atual. Queremos trocar de frame a cada 60 milissegundos, então o tempo é dividido por 60 primeiro. Quando o jogador está parado, desenhamos o nono sprite. Durante os pulos, que são reconhecidos pelo fato da velocidade vertical não ser zero, usamos o décimo sprite, o mais à direita.
 
 {{index "flipHorizontally function", "CanvasDisplay class"}}
 
@@ -769,7 +771,7 @@ CanvasDisplay.prototype.drawPlayer = function(player, x, y,
   if (player.speed.x != 0) {
     this.flipPlayer = player.speed.x < 0;
   }
-```
+
   let tile = 8;
   if (player.speed.y != 0) {
     tile = 9;
@@ -848,6 +850,7 @@ Quando você precisa gerar gráficos no browser, pode escolher entre HTML simple
 {{index "quebra de texto"}}
 
 HTML simples tem a vantagem de ser simples. Ele também se integra bem com ((texto)). Tanto SVG quanto canvas permitem que você desenhe texto, mas eles não ajudam a posicionar esse texto nem a quebrá-lo quando ocupa mais de uma linha. Em uma imagem baseada em HTML, é muito mais fácil incluir blocos de texto.
+
 {{index zooming, SVG}}
 
 SVG pode ser usado para produzir ((gráficos)) ((nítidos)) que ficam bons em qualquer nível de zoom. Diferente do HTML, ele é projetado para desenho e, portanto, mais adequado para esse propósito.
@@ -934,7 +937,7 @@ if}}
 
 O ((trapézio)) (1) é mais fácil de desenhar usando um path. Escolha coordenadas centrais adequadas e adicione cada um dos quatro cantos ao redor do centro.
 
-{{index "função flipHorizontally", rotação}}
+{{index "função flipHorizontally", "rotação"}}
 
 O ((losango)) (2) pode ser desenhado de duas maneiras: a forma direta, com um path, ou a forma interessante, com uma ((transformação)) `rotate`. Para usar a rotação, você terá que aplicar um truque similar ao que fizemos na função `flipHorizontally`. Porque você quer rotacionar em torno do centro do seu retângulo e não em torno do ponto (0, 0), primeiro deve `translate` para lá, depois rotacionar, e então transladar de volta.
 
@@ -1008,6 +1011,7 @@ let textY = Math.sin(middleAngle) * 120 + centerY;
 ```
 
 Para `textBaseline`, o valor `"middle"` provavelmente é apropriado ao usar essa abordagem. O que usar para `textAlign` depende de qual lado do círculo estamos. No lado esquerdo, deve ser `"right"`, e no lado direito, deve ser `"left"`, para que o texto fique posicionado afastado do gráfico.
+
 {{index "Função Math.cos"}}
 
 Se você não tem certeza de como descobrir em qual lado do círculo um dado ângulo está, veja a explicação de `Math.cos` no [Capítulo ?](dom#sin_cos). O cosseno de um ângulo nos diz qual coordenada x ele corresponde, o que por sua vez nos diz exatamente em qual lado do círculo estamos.
@@ -1018,7 +1022,7 @@ hint}}
 
 <!-- solution: 17_3_a_bouncing_ball -->
 
-{{index [animação, "bola quicando"], "função requestAnimationFrame", quicando}}
+{{index ["animação", "bola quicando"], "função requestAnimationFrame", quicando}}
 
 Use a técnica `requestAnimationFrame` que vimos no [Capítulo ?](dom#animationFrame) e no [Capítulo ?](game#runAnimation) para desenhar uma ((caixa)) com uma ((bola)) quicando dentro dela. A bola se move a uma ((velocidade)) constante e quica nas bordas da caixa quando as toca.
 
@@ -1049,7 +1053,7 @@ if}}
 
 {{hint
 
-{{index "método strokeRect", animação, "método arc"}}
+{{index "método strokeRect", "animação", "método arc"}}
 
 Uma ((caixa)) é fácil de desenhar com `strokeRect`. Defina uma variável que armazene seu tamanho, ou defina duas variáveis se a largura e a altura da caixa forem diferentes. Para criar uma ((bola)) redonda, comece um caminho e chame `arc(x, y, radius, 0, 7)`, que cria um arco indo de zero até mais que um círculo completo. Então preencha o caminho.
 
@@ -1067,7 +1071,7 @@ hint}}
 
 {{index otimizacao, "gráficos bitmap", espelho}}
 
-Uma coisa desagradável sobre ((transformações)) é que elas desaceleram o desenho de bitmaps. A posição e o tamanho de cada ((pixel)) têm que ser transformados, e embora seja possível que ((browsers)) fiquem mais inteligentes sobre transformação no ((futuro)), atualmente elas causam um aumento mensurável no tempo necessário para desenhar um bitmap.
+Uma coisa desagradável sobre ((transformações)) é que elas desaceleram o desenho de bitmaps. A posição e o tamanho de cada ((pixel)) têm que ser transformados, e embora seja possível que ((navegadores)) fiquem mais inteligentes sobre transformação no ((futuro)), atualmente elas causam um aumento mensurável no tempo necessário para desenhar um bitmap.
 
 Em um jogo como o nosso, onde desenhamos apenas um sprite transformado, isso não é um problema. Mas imagine que precisamos desenhar centenas de personagens ou milhares de partículas girando em uma explosão.
 

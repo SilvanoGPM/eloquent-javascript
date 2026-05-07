@@ -74,3 +74,4 @@ link your translation when it was done by actual people.
     - [X] Capítulo 14: O Modelo de Objeto de Documentos (DOM)
     - [X] Capítulo 15: Lidando com Eventos
     - [X] Capítulo 16: Projeto: Um Jogo de Plataforma
+    - [X] Capítulo 17: Desenhando no Canvas
