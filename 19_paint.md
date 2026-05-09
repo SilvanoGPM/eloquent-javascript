@@ -52,7 +52,7 @@ Na prática, cada ((componente)) é configurado de modo que, ao receber um novo 
 
 {{index [state, transitions]}}
 
-Atualizações do estado são representadas como objetos, que chamaremos de _((ação))s_. Componentes podem criar essas ações e _((despachá))_-las — entregá-las a uma função central de gerenciamento de estado. Essa função calcula o próximo estado, após o qual os componentes da interface se atualizam para esse novo estado.
+Atualizações do estado são representadas como objetos, que chamaremos de _ações_. Componentes podem criar essas ações e _((despachá))_-las — entregá-las a uma função central de gerenciamento de estado. Essa função calcula o próximo estado, após o qual os componentes da interface se atualizam para esse novo estado.
 
 {{index [DOM, components]}}
 
@@ -130,7 +130,7 @@ function updateState(state, action) {
 
 {{index "period character"}}
 
-Esse padrão, em que o ((spread)) de objeto é usado primeiro para adicionar as propriedades de um objeto existente e depois sobrescrever algumas delas, é comum em código JavaScript que usa objetos ((imutável))es.
+Esse padrão, em que o ((spread)) de objeto é usado primeiro para adicionar as propriedades de um objeto existente e depois sobrescrever algumas delas, é comum em código JavaScript que usa objetos imutáveis.
 
 ## Construção do DOM
 
@@ -889,7 +889,7 @@ if}}
 
 {{index "efficient drawing (exercise)"}}
 
-Este exercício é um bom exemplo de como estruturas de dados ((imutável))es podem tornar o código _mais rápido_. Como temos tanto a imagem antiga quanto a nova, podemos compará-las e redesenhar apenas os pixels que mudaram de cor, economizando mais de 99% do trabalho de desenho na maioria dos casos.
+Este exercício é um bom exemplo de como estruturas de dados imutáveis podem tornar o código _mais rápido_. Como temos tanto a imagem antiga quanto a nova, podemos compará-las e redesenhar apenas os pixels que mudaram de cor, economizando mais de 99% do trabalho de desenho na maioria dos casos.
 
 {{index "drawPicture function"}}
 

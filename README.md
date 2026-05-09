@@ -76,6 +76,6 @@ link your translation when it was done by actual people.
     - [X] Capítulo 16: Projeto: Um Jogo de Plataforma
     - [X] Capítulo 17: Desenhando no Canvas
     - [X] Capítulo 18: HTTP e Formulários
-    - [ ] Capítulo 19: Projeto: Um Editor de Pixel Art
+    - [X] Capítulo 19: Projeto: Um Editor de Pixel Art
     - [ ] Capítulo 20: Node.js
     - [ ] Capítulo 21: Projeto: Site de Compartilhamento de Habilidades
