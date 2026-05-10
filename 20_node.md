@@ -78,7 +78,7 @@ $
 
 {{index "process object", "global scope", [binding, global], "exit method", "status code"}}
 
-O binding `process`, assim como o `console`, está disponível globalmente no Node. Ele fornece várias formas de inspecionar e manipular o programa atual. O método `exit` encerra o processo e pode receber um código de status de saída, que informa ao programa que iniciou o `node` (neste caso, o shell da linha de comando) se o programa terminou com sucesso (código zero) ou encontrou um erro (qualquer outro código).
+A ligação `process`, assim como o `console`, está disponível globalmente no Node. Ele fornece várias formas de inspecionar e manipular o programa atual. O método `exit` encerra o processo e pode receber um código de status de saída, que informa ao programa que iniciou o `node` (neste caso, o shell da linha de comando) se o programa terminou com sucesso (código zero) ou encontrou um erro (qualquer outro código).
 
 {{index "command line", "argv property"}}
 
@@ -91,13 +91,13 @@ $ node showargv.js one --and two
 
 {{index [binding, global]}}
 
-Todos os bindings globais ((padrão)) do JavaScript, como `Array`, `Math` e `JSON`, também estão presentes no ambiente do Node. Funcionalidades relacionadas ao browser, como `document` ou `prompt`, não estão.
+Todas as ligações globais ((padrão)) do JavaScript, como `Array`, `Math` e `JSON`, também estão presentes no ambiente do Node. Funcionalidades relacionadas ao browser, como `document` ou `prompt`, não estão.
 
 ## Módulos
 
 {{index "Node.js", "global scope", "module loader"}}
 
-Além dos bindings mencionados, como `console` e `process`, o Node coloca poucos bindings adicionais no escopo global. Se você quiser acessar funcionalidades embutidas, precisa solicitá-las ao sistema de módulos.
+Além das ligações mecionadas, como `console` e `process`, o Node coloca poucas ligações adicionais no escopo global. Se você quiser acessar funcionalidades embutidas, precisa solicitá-las ao sistema de módulos.
 
 {{index "require function"}}
 
@@ -140,7 +140,7 @@ export function reverse(string) {
 
 {{index "export keyword", "ES modules", [interface, module]}}
 
-Lembre-se de que `export` é usado para declarar que um binding faz parte da interface do módulo. Isso permite que `main.mjs` importe e use a função.
+Lembre-se de que `export` é usado para declarar que uma ligação faz parte da interface do módulo. Isso permite que `main.mjs` importe e use a função.
 
 Agora podemos chamar nossa ferramenta assim:
 
@@ -226,7 +226,7 @@ Este livro não vai se aprofundar mais nos detalhes de uso do ((NPM)). Consulte 
 
 {{index directory, "node:fs package", "Node.js", [file, access]}}
 
-Um dos módulos embutidos mais usados no Node é o módulo `node:fs`, que significa _((sistema de arquivos))_. Ele exporta funções para trabalhar com arquivos e diretórios.
+Um dos módulos embutidos mais usados no Node é o módulo `node:fs`, que significa _((sistema de arquivos)) (file system)_. Ele exporta funções para trabalhar com arquivos e diretórios.
 
 {{index "readFile function", "callback function"}}
 
@@ -242,7 +242,7 @@ readFile("file.txt", "utf8", (error, text) => {
 
 {{index "Buffer class"}}
 
-O segundo argumento de `readFile` indica a _((codificação de caracteres))_ usada para decodificar o arquivo em uma string. Existem várias formas de codificar ((texto)) em ((dados binários)), mas a maioria dos sistemas modernos usa ((UTF-8)). A menos que você tenha motivos para acreditar que outra codificação está sendo usada, passe `"utf8"` ao ler um arquivo de texto. Se você não passar uma codificação, o Node assumirá que você quer os dados binários e retornará um objeto `Buffer` em vez de uma string. Esse é um ((objeto semelhante a array)) que contém números representando os bytes (pedaços de 8 bits) nos arquivos.
+O segundo argumento de `readFile` indica a _((codificação de caracteres))_ usada para decodificar o arquivo em uma string. Existem várias formas de codificar ((texto)) em ((dados binários)), mas a maioria dos sistemas modernos usa ((UTF-8)). A menos que você tenha motivos para acreditar que outra codificação está sendo usada, passe `"utf8"` ao ler um arquivo de texto. Se você não passar uma codificação, o Node assumirá que você quer os dados binários e retornará um objeto `Buffer` em vez de uma string. Esse é um ((objeto semelhante a um array)) que contém números representando os bytes (pedaços de 8 bits) nos arquivos.
 
 ```
 import {readFile} from "node:fs";
@@ -330,7 +330,7 @@ Se você executar esse script na sua máquina, pode apontar seu browser para [_h
 
 {{index "createServer function", HTTP}}
 
-A função passada como argumento para `createServer` é chamada sempre que um cliente se conecta ao servidor. Os bindings `request` e `response` são objetos que representam os dados de entrada e saída. O primeiro contém informações sobre a ((requisição)), como sua propriedade `url`, que indica a URL para a qual a requisição foi feita.
+A função passada como argumento para `createServer` é chamada sempre que um cliente se conecta ao servidor. As ligações `request` e `response` são objetos que representam os dados de entrada e saída. O primeiro contém informações sobre a ((requisição)), como sua propriedade `url`, que indica a URL para a qual a requisição foi feita.
 
 Quando você abre essa página no browser, ele envia uma requisição para o seu próprio computador. Isso faz com que a função do servidor seja executada e envie uma resposta, que você então vê no browser.
 
@@ -356,7 +356,7 @@ Um ((servidor)) web real geralmente faz mais do que o do exemplo—ele observa o
 
 {{index "node:http package", "request function", "fetch function", [HTTP, client]}}
 
-O módulo `node:http` também fornece uma função `request` que pode ser usada para fazer requisições HTTP. No entanto, ela é bem mais complicada de usar do que `fetch`, que vimos no [Capítulo ?](http). Felizmente, `fetch` também está disponível no Node como binding global. A menos que você queira fazer algo muito específico, como processar o documento de resposta em partes conforme os dados chegam pela rede, recomendo usar `fetch`.
+O módulo `node:http` também fornece uma função `request` que pode ser usada para fazer requisições HTTP. No entanto, ela é bem mais complicada de usar do que `fetch`, que vimos no [Capítulo ?](http). Felizmente, `fetch` também está disponível no Node como ligação global. A menos que você queira fazer algo muito específico, como processar o documento de resposta em partes conforme os dados chegam pela rede, recomendo usar `fetch`.
 
 ## Streams
 
@@ -489,25 +489,25 @@ function urlPath(url) {
 }
 ```
 
-Assim que você permite que um programa aceite requisições de rede, precisa se preocupar com ((segurança)). Nesse caso, se não tomarmos cuidado, podemos expor todo o nosso ((sistema de arquivos)).
+Assim que você configura um programa para aceitar requisições de rede, precisa começar a se preocupar com ((segurança)). Nesse caso, se não tomarmos cuidado, é provável que exponhamos acidentalmente todo o nosso ((sistema de arquivos)) para a rede.
 
-Caminhos de arquivo são strings no Node. Para mapeá-los a arquivos reais, há bastante interpretação envolvida. Caminhos podem incluir `../` para se referir a diretórios pai. Uma fonte óbvia de problemas seria requisições como `/../secret_file`.
+Caminhos de arquivos são strings no Node. Para mapear uma string dessas para um arquivo real, há uma quantidade não trivial de interpretação envolvida. Por exemplo, caminhos podem incluir `../` para se referir a um diretório pai. Uma fonte óbvia de problemas seriam requisições para caminhos como `/../secret_file`.
 
 {{index "node:path package", "resolve function", "cwd function", "process object", "403 (HTTP status code)", "sep binding", ["backslash character", "as path separator"], "slash character"}}
 
-Para evitar isso, `urlPath` usa `resolve` de `node:path`, que resolve caminhos relativos. Depois verifica se o resultado está _dentro_ do diretório de trabalho. A função `process.cwd` retorna esse diretório. O binding `sep` é o separador de caminho do sistema—barra invertida no Windows e barra normal na maioria dos outros. Se o caminho não começa com o diretório base, a função lança um erro com status 403.
+Para evitar esses problemas, `urlPath` usa a função `resolve` do módulo `node:path`, que resolve caminhos relativos. Depois, verifica se o resultado está _abaixo_ do diretório de trabalho. A função `process.cwd` (onde `cwd` significa _current working directory_) pode ser usada para encontrar esse diretório de trabalho. A constante `sep` do pacote `node:path` é o separador de caminho do sistema — uma contrabarra no Windows e uma barra na maioria dos outros sistemas. Quando o caminho não começa com o diretório base, a função lança um objeto de erro como resposta, usando o código HTTP que indica que o acesso ao recurso é proibido.
 
 {{index "file server example", "Node.js", "GET method", [file, resource]}}
 
-Vamos configurar o método `GET` para retornar uma lista de arquivos ao ler um ((diretório)) e o conteúdo do arquivo ao ler um arquivo normal.
+Vamos configurar o método `GET` para retornar uma lista de arquivos ao ler um ((diretório)) e retornar o conteúdo do arquivo ao ler um arquivo regular.
 
 {{index "media type", "Content-Type header", "mime-types package"}}
 
-Uma questão é qual `Content-Type` usar ao retornar arquivos. Como eles podem ser qualquer coisa, não podemos usar um tipo fixo. O ((NPM)) ajuda aqui. O pacote `mime-types` conhece o tipo correto para muitas ((extensão de arquivo))s.
+Uma questão complicada é qual tipo de cabeçalho `Content-Type` devemos definir ao retornar o conteúdo de um arquivo. Como esses arquivos podem ser qualquer coisa, nosso servidor não pode simplesmente retornar o mesmo tipo de conteúdo para todos eles. ((NPM)) pode nos ajudar novamente aqui. O pacote `mime-types` (indicadores de tipo de conteúdo como `text/plain` também são chamados de _((tipos MIME))_) conhece o tipo correto para uma grande quantidade de ((extensões de arquivo)).
 
 {{index "npm program"}}
 
-O seguinte comando instala uma versão específica de `mime`:
+O seguinte comando `npm`, na pasta onde o script do servidor está, instala uma versão específica do pacote `mime`:
 
 ```{lang: null}
 $ npm install mime-types@2.1.0
@@ -515,7 +515,7 @@ $ npm install mime-types@2.1.0
 
 {{index "404 (HTTP status code)", "stat function", [file, resource]}}
 
-Quando um arquivo não existe, o código HTTP correto é 404. Usaremos `stat` para verificar existência e tipo.
+Quando um arquivo solicitado não existe, o código HTTP correto a ser retornado é 404. Usaremos a função `stat`, que obtém informações sobre um arquivo, para descobrir tanto se o arquivo existe quanto se ele é um ((diretório)).
 
 ```{includeCode: ">code/file_server.mjs"}
 import {createReadStream} from "node:fs";
@@ -529,7 +529,7 @@ methods.GET = async function(request) {
     stats = await stat(path);
   } catch (error) {
     if (error.code != "ENOENT") throw error;
-    else return {status: 404, body: "Arquivo não encontrado"};
+    else return {status: 404, body: "File not found"};
   }
   if (stats.isDirectory()) {
     return {body: (await readdir(path)).join("\n")};
@@ -541,22 +541,21 @@ methods.GET = async function(request) {
 ```
 
 {{index "createReadStream function", ["asynchronous programming", "in Node.js"], "error handling", "ENOENT (status code)", "Error type", inheritance}}
+Porque precisa acessar o disco e, portanto, pode demorar um pouco, `stat` é assíncrono. Como estamos usando promises em vez do estilo callback, ele precisa ser importado de `node:fs/promises` em vez de diretamente de `node:fs`.
 
-Como acessa o disco, `stat` é assíncrono. Usamos a versão de `node:fs/promises`.
-
-Quando o arquivo não existe, `stat` lança um erro com `code` `"ENOENT"`.
+Quando o arquivo não existe, `stat` lançará um objeto de erro com uma propriedade `code` igual a `"ENOENT"`. Esses códigos um pouco obscuros, inspirados em ((Unix)), são como você reconhece os tipos de erro no Node.
 
 {{index "Stats type", "stat function", "isDirectory method"}}
 
-O objeto `stats` informa detalhes como tamanho e ((data de modificação)). Aqui usamos `isDirectory`.
+O objeto `stats` retornado por `stat` nos informa várias coisas sobre um ((arquivo)), como seu tamanho (propriedade `size`) e sua ((data de modificação)) (propriedade `mtime`). Aqui estamos interessados na questão de saber se ele é um ((diretório)) ou um arquivo comum, o que o método `isDirectory` nos diz.
 
 {{index "readdir function"}}
 
-Usamos `readdir` para listar arquivos. Para arquivos normais, criamos um stream com `createReadStream` e usamos `mime` para o tipo.
+Usamos `readdir` para ler o array de arquivos em um ((diretório)) e retorná-lo para o cliente. Para arquivos normais, criamos um stream de leitura com `createReadStream` e retornamos isso como corpo, junto com o tipo de conteúdo que o pacote `mime` nos fornece para o nome do arquivo.
 
 {{index "Node.js", "file server example", "DELETE method", "rmdir function", "unlink function"}}
 
-O código para `DELETE`:
+O código para lidar com requisições `DELETE` é um pouco mais simples.
 
 ```{includeCode: ">code/file_server.mjs"}
 import {rmdir, unlink} from "node:fs/promises";
@@ -578,15 +577,15 @@ methods.DELETE = async function(request) {
 
 {{index "204 (HTTP status code)", "body (HTTP)"}}
 
-Quando uma ((resposta)) HTTP não tem corpo, usa-se 204 (“no content”).
+Quando uma ((resposta)) ((HTTP)) não contém dados, o código de status 204 ("sem conteúdo") pode ser usado para indicar isso. Já que a resposta para a deleção não precisa transmitir nenhuma informação além de ter sido bem sucedida, isso faz sentido para ser retornado aqui.
 
 {{index idempotence, "error response"}}
 
-Excluir um arquivo inexistente retorna sucesso para manter idempotência.
+Você pode estar se perguntando por que tentar deletar um arquivo inexistente retorna um código de sucesso em vez de um erro. Quando o arquivo que está sendo deletado não está lá, pode-se dizer que o objetivo da requisição já foi cumprido. O padrão ((HTTP)) nos incentiva a tornar as requisições _idempotentes_, o que significa que fazer a mesma requisição várias vezes produz o mesmo resultado que fazê-la uma única vez. De certa forma, se você tenta deletar algo que já desapareceu, o efeito que você queria criar foi alcançado—o item não está mais lá.
 
 {{index "file server example", "Node.js", "PUT method"}}
 
-Handler de `PUT`:
+Este é o handler para requisições `PUT`:
 
 ```{includeCode: ">code/file_server.mjs"}
 import {createWriteStream} from "node:fs";
@@ -609,40 +608,41 @@ methods.PUT = async function(request) {
 
 {{index overwriting, "204 (HTTP status code)", "error event", "finish event", "createWriteStream function", "pipe method", stream}}
 
-Se existir, o arquivo é sobrescrito. Usamos `pipe` com um wrapper de promise.
+Não precisamos verificar se o arquivo existe desta vez—se existir, simplesmente o sobrescreveremos. Novamente usamos `pipe` para mover dados de um stream legível para um escrevível, neste caso da requisição para o arquivo. Mas como `pipe` não foi escrito para retornar uma promise, temos que escrever um wrapper, `pipeStream`, que cria uma promise em torno do resultado da chamada a `pipe`.
 
 {{index "error event", "finish event"}}
 
-Eventos `"error"` rejeitam a promise; `"finish"` resolve.
+Quando algo dá errado ao abrir o arquivo, `createWriteStream` ainda retornará um stream, mas esse stream disparará um evento `"error"`. O stream da requisição também pode falhar—por exemplo, se a rede cair. Então nós conectamos os eventos `"error"` de ambos os streams para rejeitar a promise. Quando `pipe` termina, ele fecha o stream de saída, o que faz disparar um evento `"finish"`. Esse é o momento em que podemos resolver a promise com sucesso (sem retornar nada).
 
 {{index download, "file server example", "Node.js"}}
 
-Script completo: [_https://eloquentjavascript.net/code/file_server.mjs_](https://eloquentjavascript.net/code/file_server.mjs).
+O script completo do servidor está disponível em [_https://eloquentjavascript.net/code/file_server.mjs_](https://eloquentjavascript.net/code/file_server.mjs). Você pode baixá-lo e, depois de instalar suas dependências, executá-lo com Node para iniciar seu próprio servidor de arquivos. E, claro, você pode modificar e estendê-lo para resolver os exercícios deste capítulo ou para experimentar.
 
 {{index "body (HTTP)", "curl program", [HTTP, client], [method, HTTP]}}
-
-Teste com `curl`:
+A ferramenta de linha de comando `curl`, amplamente disponível em sistemas ((Unix))-like (como macOS e Linux), pode ser usada para fazer ((request))s HTTP. A sessão a seguir testa brevemente nosso servidor. A opção `-X` é usada para definir o método da requisição, e `-d` é usada para incluir um corpo na requisição.
 
 ```{lang: null}
 $ curl http://localhost:8000/file.txt
-Arquivo não encontrado
+File not found
 $ curl -X PUT -d CONTENT http://localhost:8000/file.txt
 $ curl http://localhost:8000/file.txt
 CONTENT
 $ curl -X DELETE http://localhost:8000/file.txt
 $ curl http://localhost:8000/file.txt
-Arquivo não encontrado
+File not found
 ```
+
+A primeira requisição para `file.txt` falha pois o arquivo ainda não existe. A requisição `PUT` cria o arquivo, e veja só, a próxima requisição o recupera com sucesso. Depois de deletá-lo com uma requisição `DELETE`, o arquivo desaparece novamente.
 
 ## Resumo
 
 {{index "Node.js"}}
 
-Node é um sistema simples que permite executar JavaScript fora do browser. Foi projetado para tarefas de rede, mas serve para vários tipos de script. Se você gosta de JavaScript, automatizar tarefas com Node pode ser útil.
+Node é um sistema pequeno e agradável que nos permite rodar JavaScript fora do contexto do browser. Ele foi originalmente projetado para tarefas de rede, para atuar como um nó na rede, mas se adapta a todo tipo de tarefa de script. Se escrever JavaScript é algo que você gosta, automatizar tarefas com Node pode funcionar bem para você.
 
-O NPM fornece pacotes para quase tudo e permite instalá-los com `npm`. Node inclui módulos como `node:fs` (sistema de arquivos) e `node:http` (servidores HTTP).
+O NPM oferece pacotes para tudo que você pode imaginar (e para várias coisas que provavelmente você nunca imaginaria), e permite que você busque e instale esses pacotes com o programa `npm`. O Node vem com vários módulos internos, incluindo o módulo `node:fs` para trabalhar com o sistema de arquivos e o módulo `node:http` para rodar servidores HTTP.
 
-Entrada e saída no Node são assíncronas por padrão, exceto quando se usam variantes síncronas como `readFileSync`. O Node começou com callbacks, mas `node:fs/promises` fornece uma interface baseada em promises.
+Toda entrada e saída no Node é feita assincronamente, a menos que você explicitamente use uma variante síncrona de uma função, como `readFileSync`. O Node originalmente usava callbacks para funcionalidades assíncronas, mas o pacote `node:fs/promises` fornece uma interface baseada em promises para o sistema de arquivos.
 
 ## Exercícios
 
@@ -650,33 +650,35 @@ Entrada e saída no Node são assíncronas por padrão, exceto quando se usam va
 
 {{index grep, "search problem", "search tool (exercise)"}}
 
-Em sistemas ((Unix)), há uma ferramenta chamada `grep` para buscar rapidamente arquivos por uma ((expressão regular)).
+Em sistemas ((Unix)), há uma ferramenta de linha de comando chamada `grep` que pode ser usada para buscar rapidamente arquivos por uma ((expressão regular)).
 
-Escreva um script Node que funcione de forma semelhante. O primeiro argumento é uma expressão regular e os demais são arquivos a buscar. Ele deve mostrar os nomes dos arquivos cujo conteúdo corresponde à expressão.
+Escreva um script Node que possa ser executado a partir da ((linha de comando)) e que funcione de forma semelhante ao `grep`. Ele deve tratar o primeiro argumento da linha de comando como uma expressão regular e os demais argumentos como arquivos a serem buscados. Deve imprimir os nomes de qualquer arquivo cujo conteúdo combine com a expressão regular.
 
-Depois, estenda para que, quando um argumento for um ((diretório)), ele busque em todos os arquivos dentro dele e de seus subdiretórios.
+Quando isso funcionar, estenda para que, quando um dos argumentos for um ((diretório)), ele busque em todos os arquivos desse diretório e seus subdiretórios.
 
 {{index ["asynchronous programming", "in Node.js"], "synchronous programming"}}
 
-Use funções síncronas ou assíncronas como preferir.
+Use funções do sistema de arquivos assíncronas ou síncronas conforme achar melhor. Configurar para que múltiplas ações assíncronas sejam requisitadas simultaneamente pode acelerar um pouco as coisas, mas não muito, já que a maioria dos sistemas de arquivos só consegue ler uma coisa por vez.
 
 {{hint
 
 {{index "RegExp class", "search tool (exercise)"}}
 
-A expressão regular está em `process.argv[2]`. Use `RegExp`.
+Seu primeiro argumento na linha de comando, a ((expressão regular)), pode ser encontrado em `process.argv[2]`. Os arquivos de entrada vêm depois disso. Você pode usar o construtor `RegExp` para transformar uma string em um objeto de expressão regular.
 
 {{index "readFileSync function"}}
 
-`readFileSync` é mais simples, mas `node:fs/promises` também funciona bem com `async`.
+Fazer isso de forma síncrona, com `readFileSync`, é mais direto, mas se você usar `node:fs/promises` para obter funções que retornam promises e escrever uma função `async`, o código fica similar.
 
 {{index "stat function", "statSync function", "isDirectory method"}}
 
-Use `stat`/`statSync` e `isDirectory`.
+Para descobrir se algo é um diretório, você pode usar `stat` (ou `statSync`) e o método `isDirectory` do objeto de estatísticas.
 
 {{index "readdir function", "readdirSync function"}}
 
-Percorrer diretórios pode ser recursivo ou com fila. Use `readdir`. Para montar caminhos, use `sep` ou `join`.
+Explorar um diretório é um processo que ramifica. Você pode fazer isso usando uma função recursiva ou mantendo um array de trabalhos (arquivos que ainda precisam ser explorados). Para encontrar os arquivos em um diretório, você pode chamar `readdir` ou `readdirSync`. Note a estranha capitalização—o nome das funções do sistema de arquivos no Node é vagamente baseado nas funções padrão Unix, como `readdir`, que são todas minúsculas, mas então ele adiciona `Sync` com uma letra maiúscula.
+
+Para ir de um nome de arquivo lido com `readdir` para um nome de caminho completo, você precisa combiná-lo com o nome do diretório, ou colocando `sep` do `node:path` entre eles ou usando a função `join` desse mesmo pacote.
 
 hint}}
 
@@ -684,11 +686,11 @@ hint}}
 
 {{index "file server example", "directory creation (exercise)", "rmdir function"}}
 
-O servidor atual não cria ((diretório))s.
+Embora o método `DELETE` em nosso servidor de arquivos seja capaz de deletar diretórios (usando `rmdir`), o servidor atualmente não oferece nenhuma forma de _criar_ um ((diretório)).
 
 {{index "MKCOL method", "mkdir function"}}
 
-Adicione suporte ao método `MKCOL` usando `mkdir`.
+Adicione suporte ao método `MKCOL` ("make collection"), que deve criar um diretório chamando `mkdir` do módulo `node:fs`. `MKCOL` não é um método HTTP amplamente usado, mas existe para esse mesmo propósito no padrão _((WebDAV))_, que especifica um conjunto de convenções sobre ((HTTP)) que o tornam adequado para criação de documentos.
 
 ```{hidden: true, includeCode: ">code/file_server.mjs"}
 import {mkdir} from "node:fs/promises";
@@ -704,46 +706,48 @@ methods.MKCOL = async function(request) {
     return {status: 204};
   }
   if (stats.isDirectory()) return {status: 204};
-  else return {status: 400, body: "Não é um diretório"};
+  else return {status: 400, body: "Not a directory"};
 };
 ```
 
 {{hint
 
-Use o `DELETE` como base. Se não existir, crie com `mkdir`. Se já for diretório, retorne 204. Caso contrário, erro 400.
+{{index "criação de diretório (exercício)", "exemplo de servidor de arquivos", "método MKCOL", "função mkdir", "idempotência", "400 (código de status HTTP)"}}
+
+Você pode usar a função que implementa o método `DELETE` como modelo para o método `MKCOL`. Quando nenhum arquivo é encontrado, tente criar um diretório com `mkdir`. Quando um diretório existe nesse caminho, você pode retornar uma resposta 204 para que requisições de criação de diretório sejam idempotentes. Se um arquivo que não é diretório existir aqui, retorne um código de erro. O código 400 ("bad request") seria apropriado.
 
 hint}}
 
 ### Um espaço público na web
 
-{{index "public space (exercise)", "file server example", "Content-Type header", website}}
+{{index "espaço público (exercício)", "exemplo de servidor de arquivos", "cabeçalho Content-Type", website}}
 
-Como o servidor serve qualquer arquivo, você pode usá-lo para hospedar um site.
+Como o servidor de arquivos serve qualquer tipo de arquivo e ainda inclui o cabeçalho `Content-Type` correto, você pode usá-lo para servir um website. Considerando que este servidor permite que qualquer pessoa apague e substitua arquivos, isso faria um tipo interessante de site: um que pode ser modificado, melhorado e vandalizado por qualquer pessoa que tenha tempo para fazer a requisição HTTP correta.
 
-Crie uma página ((HTML)) simples com um arquivo JavaScript. Coloque-os no diretório do servidor e abra no browser.
+Escreva uma página básica ((HTML)) que inclua um arquivo JavaScript simples. Coloque os arquivos em um diretório servido pelo servidor de arquivos e abra-os no seu navegador.
 
-Depois, como exercício avançado, construa uma interface para editar o site de dentro dele.
+Em seguida, como um exercício avançado ou até mesmo um ((projeto de final de semana)), combine todo o conhecimento que você adquiriu neste livro para construir uma interface mais amigável para modificar o website — _de dentro_ do próprio website.
 
-Use um ((formulário)) HTML para editar arquivos via requisições HTTP.
+Use um ((formulário)) HTML para editar o conteúdo dos arquivos que compõem o website, permitindo ao usuário atualizá-los no servidor usando requisições HTTP, conforme descrito em [Capítulo ?](http).
 
-Comece com um único arquivo, depois permita escolher qual editar. Use o fato de que o servidor lista arquivos ao ler um diretório.
+Comece tornando apenas um único arquivo editável. Depois, faça com que o usuário possa selecionar qual arquivo deseja editar. Use o fato de que nosso servidor de arquivos retorna listas de arquivos ao ler um diretório.
 
-{{index overwriting}}
+{{index sobrescrever}}
 
-Não trabalhe direto nos arquivos públicos—mantenha uma cópia separada.
+Não trabalhe diretamente no código exposto pelo servidor de arquivos, pois se você cometer um erro, provavelmente danificará os arquivos lá. Em vez disso, mantenha seu trabalho fora do diretório publicamente acessível e copie-o para lá ao testar.
 
 {{hint
 
-{{index "file server example", "textarea (HTML tag)", "fetch function", "relative path", "public space (exercise)"}}
+{{index "exemplo de servidor de arquivos", "textarea (tag HTML)", "função fetch", "caminho relativo", "espaço público (exercício)"}}
 
-Use `<textarea>` para o conteúdo. Use `fetch` com `GET` para carregar.
+Você pode criar um elemento `<textarea>` para conter o conteúdo do arquivo que está sendo editado. Uma requisição `GET`, usando `fetch`, pode recuperar o conteúdo atual do arquivo. Você pode usar URLs relativas como _index.html_, ao invés de [_http://localhost:8000/index.html_](http://localhost:8000/index.html), para referir-se a arquivos no mesmo servidor do script em execução.
 
-{{index "form (HTML tag)", "submit event", "PUT method"}}
+{{index "form (tag HTML)", "evento submit", "método PUT"}}
 
-No envio, faça `PUT` com o conteúdo.
+Então, quando o usuário clicar em um botão (você pode usar um elemento `<form>` e o evento `"submit"`), faça uma requisição `PUT` para a mesma URL, com o conteúdo do `<textarea>` como corpo da requisição, para salvar o arquivo.
 
-{{index "select (HTML tag)", "option (HTML tag)", "change event"}}
+{{index "select (tag HTML)", "option (tag HTML)", "evento change"}}
 
-Use `<select>` para listar arquivos. Ao mudar, carregue o arquivo. Ao salvar, use o selecionado.
+Você pode então adicionar um elemento `<select>` que contenha todos os arquivos na ((raiz do diretório)) do servidor, adicionando elementos `<option>` contendo as linhas retornadas por uma requisição `GET` para a URL `/`. Quando o usuário selecionar outro arquivo (um evento `"change"` no campo), o script deve buscar e exibir esse arquivo. Ao salvar um arquivo, use o nome do arquivo atualmente selecionado.
 
 hint}}
