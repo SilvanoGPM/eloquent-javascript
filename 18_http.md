@@ -44,7 +44,7 @@ O navegador pega a parte da ((resposta)) após a linha em branco, seu _body_ (n�
 
 {{index HTTP}}
 
-A informação enviada pelo cliente é chamada de _((requisição))_. Ela começa com esta linha:
+A informação enviada pelo cliente é chamada de ((requisição)) _(request)_. Ela começa com esta linha:
 
 ```{lang: http}
 GET /18_http.html HTTP/1.1
@@ -77,7 +77,7 @@ Códigos de status que começam com 2 indicam que a requisição foi bem sucedid
 {{index HTTP}}
 
 {{id headers}}
-A primeira linha de um request ou response pode ser seguida por qualquer número de _((header))s_. Essas são linhas no formato `nome: valor` que especificam informações extras sobre o request ou response. Esses headers faziam parte do exemplo de ((response)):
+A primeira linha de um requisição ou response pode ser seguida por qualquer número de _((header))s_. Essas são linhas no formato `nome: valor` que especificam informações extras sobre o requisição ou response. Esses headers faziam parte do exemplo de ((response)):
 
 ```{lang: null}
 Content-Length: 87320
@@ -89,21 +89,21 @@ Last-Modified: Fri, 13 Oct 2023 10:05:41 GMT
 
 Isso nos informa o tamanho e o tipo do documento da response. Neste caso, é um documento HTML de 87.320 bytes. Também nos informa quando esse documento foi modificado pela última vez.
 
-O client e o server são livres para decidir quais ((header))s incluir em seus ((request))s ou ((response))s. Mas alguns deles são necessários para que as coisas funcionem. Por exemplo, sem um header `Content-Type` na response, o navegador não saberá como exibir o documento.
+O client e o server são livres para decidir quais ((header))s incluir em suas requisições ou ((response))s. Mas alguns deles são necessários para que as coisas funcionem. Por exemplo, sem um header `Content-Type` na response, o navegador não saberá como exibir o documento.
 
 {{index "GET method", "DELETE method", "PUT method", "POST method", "body (HTTP)"}}
 
-Após os headers, tanto requests quanto responses podem incluir uma linha em branco seguida de um body, que contém o documento real enviado. Requests `GET` e `DELETE` não enviam dados, mas requests `PUT` e `POST` enviam. Alguns tipos de response, como responses de erro, também não requerem body.
+Após os headers, tanto requisições quanto responses podem incluir uma linha em branco seguida de um body, que contém o documento real enviado. Requisições `GET` e `DELETE` não enviam dados, mas requisições `PUT` e `POST` enviam. Alguns tipos de response, como responses de erro, também não requerem body.
 
 ## Navegadores e HTTP
 
 {{index HTTP, [file, resource]}}
 
-Como vimos, um ((navegador)) fará um request quando inserirmos uma ((URL)) em sua ((barra de endereços)). Quando a página HTML resultante referencia outros arquivos, como ((image))s e arquivos JavaScript, ele também os buscará.
+Como vimos, um ((navegador)) fará uma requisição quando inserirmos uma ((URL)) em sua ((barra de endereços)). Quando a página HTML resultante referencia outros arquivos, como ((image))s e arquivos JavaScript, ele também os buscará.
 
 {{index parallelism, "GET method"}}
 
-Um ((website)) moderadamente complicado pode facilmente incluir de 10 a 200 ((recurso))s. Para conseguir buscar esses rapidamente, navegadores farão vários requests `GET` simultaneamente, ao invés de esperar pelas respostas uma a uma.
+Um ((website)) moderadamente complicado pode facilmente incluir de 10 a 200 ((recurso))s. Para conseguir buscar esses rapidamente, navegadores farão várias requisições `GET` simultaneamente, ao invés de esperar pelas respostas uma a uma.
 
 Páginas HTML podem incluir _((formulário))s_, que permitem ao usuário preencher informações e enviá-las ao servidor. Este é um exemplo de um formulário:
 
@@ -117,9 +117,9 @@ Páginas HTML podem incluir _((formulário))s_, que permitem ao usuário preench
 
 {{index form, "method attribute", "GET method"}}
 
-Este código descreve um formulário com dois ((campo))s: um pequeno pedindo um nome e um maior para escrever uma mensagem. Quando você clica no ((botão)) Send, o formulário é _enviado_, significando que o conteúdo de seus campos é empacotado num request HTTP e o navegador navega para o resultado desse request.
+Este código descreve um formulário com dois ((campo))s: um pequeno pedindo um nome e um maior para escrever uma mensagem. Quando você clica no ((botão)) Send, o formulário é _enviado_, significando que o conteúdo de seus campos é empacotado numa requisição HTTP e o navegador navega para o resultado dessa requisição.
 
-Quando o atributo `method` do elemento `<form>` é `GET` (ou omitido), a informação do form é adicionada ao fim da URL do `action` como uma _((query string))_. O navegador pode fazer um request para esta URL:
+Quando o atributo `method` do elemento `<form>` é `GET` (ou omitido), a informação do form é adicionada ao fim da URL do `action` como uma _((query string))_. O navegador pode fazer uma requisição para esta URL:
 
 ```{lang: null}
 GET /example/message.html?name=Jean&message=Yes%3F HTTP/1.1
@@ -142,7 +142,7 @@ console.log(decodeURIComponent("Yes%3F"));
 
 {{index "body (HTTP)", "POST method"}}
 
-Se mudarmos o atributo `method` do form HTML no exemplo anterior para `POST`, o request ((HTTP)) feito para submeter o ((form)) usará o método `POST` e colocará a ((query string)) no body do request ao invés de adicioná-la à URL.
+Se mudarmos o atributo `method` do form HTML no exemplo anterior para `POST`, a requisição ((HTTP)) feito para submeter o ((form)) usará o método `POST` e colocará a ((query string)) no body da requisição ao invés de adicioná-la à URL.
 
 ```{lang: http}
 POST /example/message.html HTTP/1.1
@@ -152,7 +152,7 @@ Content-type: application/x-www-form-urlencoded
 name=Jean&message=Yes%3F
 ```
 
-Requests `GET` devem ser usados para requests que não tenham ((side effect))s mas que apenas solicitem informação. Requests que mudam algo no servidor, por exemplo criar uma nova conta ou postar uma mensagem, devem ser expressos com outros métodos, como `POST`. Software no lado do cliente, como um navegador, sabe que não deve fazer requests `POST` cegamente, mas frequentemente fará implicitamente requests `GET` — para pré-buscar (*prefetch*) um recurso que acredita que o usuário logo precisará, por exemplo.
+Requisições `GET` devem ser usados para requisições que não tenham ((side effect))s mas que apenas solicitem informação. Requisições que mudam algo no servidor, por exemplo criar uma nova conta ou postar uma mensagem, devem ser expressos com outros métodos, como `POST`. Software no lado do cliente, como um navegador, sabe que não deve fazer requisições `POST` cegamente, mas frequentemente fará implicitamente requisições `GET` — para pré-buscar (_prefetch_) um recurso que acredita que o usuário logo precisará, por exemplo.
 
 Voltaremos aos formulários e como interagir com eles a partir do JavaScript [mais adiante no capítulo](http#forms).
 

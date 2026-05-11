@@ -619,7 +619,7 @@ Quando algo dá errado ao abrir o arquivo, `createWriteStream` ainda retornará 
 O script completo do servidor está disponível em [_https://eloquentjavascript.net/code/file_server.mjs_](https://eloquentjavascript.net/code/file_server.mjs). Você pode baixá-lo e, depois de instalar suas dependências, executá-lo com Node para iniciar seu próprio servidor de arquivos. E, claro, você pode modificar e estendê-lo para resolver os exercícios deste capítulo ou para experimentar.
 
 {{index "body (HTTP)", "curl program", [HTTP, client], [method, HTTP]}}
-A ferramenta de linha de comando `curl`, amplamente disponível em sistemas ((Unix))-like (como macOS e Linux), pode ser usada para fazer ((request))s HTTP. A sessão a seguir testa brevemente nosso servidor. A opção `-X` é usada para definir o método da requisição, e `-d` é usada para incluir um corpo na requisição.
+A ferramenta de linha de comando `curl`, amplamente disponível em sistemas ((Unix))-like (como macOS e Linux), pode ser usada para fazer ((requisições)) HTTP. A sessão a seguir testa brevemente nosso servidor. A opção `-X` é usada para definir o método da requisição, e `-d` é usada para incluir um corpo na requisição.
 
 ```{lang: null}
 $ curl http://localhost:8000/file.txt
