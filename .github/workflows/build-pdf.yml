@@ -38,7 +38,8 @@ jobs:
             texlive-lang-arabic \
             texlive-science \
             fonts-inconsolata \
-            fonts-arphic-uming
+            fonts-arphic-uming \
+            fonts-symbola
 
       - name: Install Cinzel font and generate static Bold instance
         run: |
