@@ -41,9 +41,9 @@ jobs:
       - name: Install Cinzel font and generate static Bold instance
         run: |
           mkdir -p ~/.fonts/cinzel
-          curl -sL -o "$HOME/.fonts/cinzel/Cinzel[wght].ttf" \
+          curl -fsSL -o "$HOME/.fonts/cinzel/Cinzel[wght].ttf" \
             "https://github.com/google/fonts/raw/main/ofl/cinzel/Cinzel%5Bwght%5D.ttf"
-          python3 - <<'EOF'
+          cat > /tmp/make_cinzel_static.py <<'PY'
           from fontTools.ttLib import TTFont
           from fontTools.varLib.instancer import instantiateVariableFont
           import os
@@ -63,12 +63,30 @@ jobs:
               elif r.nameID in (16, 17):
                   name.removeNames(r.nameID)
           inst.save(os.path.expanduser('~/.fonts/cinzel/CinzelStatic-Bold.ttf'))
-          EOF
+          PY
+          python3 /tmp/make_cinzel_static.py
           fc-cache -f ~/.fonts
           fc-list | grep -i cinzel
 
       - name: Build book.pdf
         run: make book.pdf
+
+      - name: Show xelatex log on failure
+        if: failure()
+        run: |
+          echo "=== fatal errors in pdf/book.log ==="
+          grep -B2 -A8 -E '^!|Emergency stop|Fatal error|cannot be found' pdf/book.log || true
+          echo
+          echo "=== pdf/book.log (last 300 lines) ==="
+          tail -n 300 pdf/book.log || true
+
+      - name: Upload xelatex log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xelatex-log
+          path: pdf/book.log
+          if-no-files-found: ignore
 
       - name: Upload book.pdf artifact
         uses: actions/upload-artifact@v4
