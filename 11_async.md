@@ -193,19 +193,19 @@ Essas funções callback devem sempre verificar se receberam uma exceção e gar
 
 {{index "rejecting (a promise)", "resolving (a promise)", "then method"}}
 
-Promises facilitam isso. Elas podem ser resolvidas (a ação terminou com sucesso) ou rejeitadas (falhou). Handlers de resolução (registrados com `then`) são chamados apenas quando a ação é bem-sucedida, e rejeições são propagadas para a nova promessa retornada pelo `then`. Quando um handler lança uma exceção, isso automaticamente faz com que a promessa produzida pela sua chamada de `then` seja rejeitada. Se qualquer elemento em uma cadeia de ações assíncronas falhar, o resultado de toda a cadeia é marcado como rejeitado, e nenhum handler de sucesso é chamado após o ponto da falha.
+Promises facilitam isso. Elas podem ser resolvidas (a ação terminou com sucesso) ou rejeitadas (falhou). Manipuladores de resolução (registrados com `then`) são chamados apenas quando a ação é bem-sucedida, e rejeições são propagadas para a nova promessa retornada pelo `then`. Quando um manipulador lança uma exceção, isso automaticamente faz com que a promessa produzida pela sua chamada de `then` seja rejeitada. Se qualquer elemento em uma cadeia de ações assíncronas falhar, o resultado de toda a cadeia é marcado como rejeitado, e nenhum manipulador de sucesso é chamado após o ponto da falha.
 
 {{index "Promise.reject function", "Promise class"}}
 
-Assim como resolver uma promessa fornece um valor, rejeitá-la também fornece um valor, geralmente chamado de _razão_ da rejeição. Quando uma exceção em um handler causa a rejeição, o valor da exceção é usado como razão. De forma semelhante, quando um handler retorna uma promessa que é rejeitada, essa rejeição flui para a próxima promessa. Há uma função `Promise.reject` que cria uma nova promessa imediatamente rejeitada.
+Assim como resolver uma promessa fornece um valor, rejeitá-la também fornece um valor, geralmente chamado de _razão_ da rejeição. Quando uma exceção em um manipulador causa a rejeição, o valor da exceção é usado como razão. De forma semelhante, quando um manipulador retorna uma promessa que é rejeitada, essa rejeição flui para a próxima promessa. Há uma função `Promise.reject` que cria uma nova promessa imediatamente rejeitada.
 
 {{index "catch method"}}
 
-Para tratar explicitamente tais rejeições, as promises têm um método `catch` que registra um handler para ser chamado quando a promessa for rejeitada, parecido com como handlers `then` lidam com resolução normal. Também é muito parecido com `then`, porque retorna uma nova promessa que resolve para o valor da promessa original quando esta resolve normalmente, e para o resultado do handler `catch` caso contrário. Se o handler `catch` lançar um erro, a nova promessa também será rejeitada.
+Para tratar explicitamente tais rejeições, as promises têm um método `catch` que registra um manipulador para ser chamado quando a promessa for rejeitada, parecido com como manipuladores `then` lidam com resolução normal. Também é muito parecido com `then`, porque retorna uma nova promessa que resolve para o valor da promessa original quando esta resolve normalmente, e para o resultado do manipulador `catch` caso contrário. Se o manipulador `catch` lançar um erro, a nova promessa também será rejeitada.
 
 {{index "then method"}}
 
-Como atalho, `then` também aceita um handler de rejeição como segundo argumento, para que você possa instalar ambos os tipos de handlers em uma única chamada de método: `.then(acceptHandler, rejectHandler)`.
+Como atalho, `then` também aceita um manipulador de rejeição como segundo argumento, para que você possa instalar ambos os tipos de manipuladores em uma única chamada de método: `.then(acceptHandler, rejectHandler)`.
 
 Uma função passada para o construtor `Promise` recebe um segundo argumento, junto com a função resolve, que pode usar para rejeitar a nova promessa.
 
@@ -224,20 +224,20 @@ function textFile(filename) {
 }
 ```
 
-As cadeias de valores de promessa criadas por chamadas a `then` e `catch` formam assim um pipeline pelo qual valores assíncronos ou falhas se movem. Como essas cadeias são criadas registrando handlers, cada elo tem um handler de sucesso ou um handler de rejeição (ou ambos) associados a ele. Handlers que não correspondem ao tipo de resultado (sucesso ou falha) são ignorados. Handlers que correspondem são chamados, e seu resultado determina que tipo de valor vem a seguir — sucesso quando eles retornam um valor não-promessa, rejeição quando lançam uma exceção, e o resultado da promessa quando retornam uma promessa.
+As cadeias de valores de promessa criadas por chamadas a `then` e `catch` formam assim um pipeline pelo qual valores assíncronos ou falhas se movem. Como essas cadeias são criadas registrando manipuladores, cada elo tem um manipulador de sucesso ou um manipulador de rejeição (ou ambos) associados a ele. Manipuladores que não correspondem ao tipo de resultado (sucesso ou falha) são ignorados. Manipuladores que correspondem são chamados, e seu resultado determina que tipo de valor vem a seguir — sucesso quando eles retornam um valor não-promessa, rejeição quando lançam uma exceção, e o resultado da promessa quando retornam uma promessa.
 ```{test: no}
 new Promise((_, reject) => reject(new Error("Falha")))
-  .then(value => console.log("Handler 1:", value))
+  .then(value => console.log("Manipulador 1:", value))
   .catch(reason => {
     console.log("Falha capturada " + reason);
     return "nada";
   })
-  .then(value => console.log("Handler 2:", value));
+  .then(value => console.log("Manipulador 2:", value));
 // → Falha capturada Error: Falha
-// → Handler 2: nada
+// → Manipulador 2: nada
 ```
 
-A primeira função handler do `then` não é chamada porque, naquele ponto da cadeia, a promise está rejeitada. O handler do `catch` trata essa rejeição e retorna um valor, que é passado para a segunda função handler do `then`.
+A primeira função manipuladora do `then` não é chamada porque, naquele ponto da cadeia, a promise está rejeitada. O manipulador do `catch` trata essa rejeição e retorna um valor, que é passado para a segunda função manipuladora do `then`.
 
 {{index "exceção não capturada", "tratamento de exceção"}}
 

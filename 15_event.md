@@ -26,10 +26,10 @@ Claro, o programa precisa se lembrar de verificar a fila, e fazê-lo com frequê
 
 {{index "callback function", "event handling"}}
 
-Um mecanismo melhor é o sistema notificar ativamente o código quando um evento ocorre. Navegadores fazem isso permitindo que registremos funções como _handlers_ para eventos específicos.
+Um mecanismo melhor é o sistema notificar ativamente o código quando um evento ocorre. Navegadores fazem isso permitindo que registremos funções como manipulador (_handlers_) para eventos específicos.
 
 ```{lang: html}
-<p>Clique neste documento para ativar o handler.</p>
+<p>Clique neste documento para ativar o manipulador.</p>
 <script>
   window.addEventListener("click", () => {
     console.log("Você bateu?");
@@ -45,11 +45,11 @@ A ligação `window` se refere a um objeto embutido fornecido pelo navegador. El
 
 {{index "addEventListener method", "event handling", "window object", browser, [DOM, events]}}
 
-Cada handler de evento do navegador é registrado em um contexto. No exemplo anterior, chamamos `addEventListener` no objeto `window` para registrar um handler para toda a janela. Esse método também pode ser encontrado em elementos do DOM e em alguns outros tipos de objetos. Listeners de eventos são chamados apenas quando o evento acontece no contexto do objeto no qual foram registrados.
+Cada manipulador de evento do navegador é registrado em um contexto. No exemplo anterior, chamamos `addEventListener` no objeto `window` para registrar um manipulador para toda a janela. Esse método também pode ser encontrado em elementos do DOM e em alguns outros tipos de objetos. Listeners de eventos são chamados apenas quando o evento acontece no contexto do objeto no qual foram registrados.
 
 ```{lang: html}
 <button>Clique em mim</button>
-<p>Nenhum handler aqui.</p>
+<p>Nenhum manipulador aqui.</p>
 <script>
   let button = document.querySelector("button");
   button.addEventListener("click", () => {
@@ -60,17 +60,17 @@ Cada handler de evento do navegador é registrado em um contexto. No exemplo ant
 
 {{index "click event", "button (HTML tag)"}}
 
-Esse exemplo anexa um handler ao nó do botão. Cliques no botão fazem esse handler rodar, mas cliques no restante do documento não.
+Esse exemplo anexa um manipulador ao nó do botão. Cliques no botão fazem esse manipulador rodar, mas cliques no restante do documento não.
 
 {{index "onclick attribute", encapsulation}}
 
-Dar a um nó um atributo `onclick` tem um efeito semelhante. Isso funciona para a maioria dos tipos de eventos—você pode anexar um handler por meio de um atributo cujo nome é o nome do evento com `on` na frente.
+Dar a um nó um atributo `onclick` tem um efeito semelhante. Isso funciona para a maioria dos tipos de eventos—você pode anexar um manipulador por meio de um atributo cujo nome é o nome do evento com `on` na frente.
 
-Mas um nó pode ter apenas um atributo `onclick`, então você pode registrar apenas um handler por nó dessa forma. O método `addEventListener` permite adicionar qualquer número de handlers, o que significa que é seguro adicionar handlers mesmo se já houver outro handler no elemento.
+Mas um nó pode ter apenas um atributo `onclick`, então você pode registrar apenas um manipulador por nó dessa forma. O método `addEventListener` permite adicionar qualquer número de manipuladores, o que significa que é seguro adicionar manipuladores mesmo se já houver outro manipulador no elemento.
 
 {{index "removeEventListener method"}}
 
-O método `removeEventListener`, chamado com argumentos semelhantes aos de `addEventListener`, remove um handler.
+O método `removeEventListener`, chamado com argumentos semelhantes aos de `addEventListener`, remove um manipulador.
 
 ```{lang: html}
 <button>Botão de uso único</button>
@@ -86,13 +86,13 @@ O método `removeEventListener`, chamado com argumentos semelhantes aos de `addE
 
 {{index [function, "as value"]}}
 
-A função passada para `removeEventListener` precisa ser o mesmo valor de função passado para `addEventListener`. Quando você precisa desregistrar um handler, vai querer dar um nome à função handler (`once`, no exemplo) para poder passar o mesmo valor de função para ambos os métodos.
+A função passada para `removeEventListener` precisa ser o mesmo valor de função passado para `addEventListener`. Quando você precisa desregistrar um manipulador, vai querer dar um nome à função manipuladora (`once`, no exemplo) para poder passar o mesmo valor de função para ambos os métodos.
 
 ## Objetos de evento
 
 {{index "button property", "event handling"}}
 
-Embora tenhamos ignorado isso até agora, funções handler de eventos recebem um argumento: o _((objeto de evento))_. Esse objeto contém informações adicionais sobre o evento. Por exemplo, se quisermos saber _qual_ ((botão do mouse)) foi pressionado, podemos olhar a propriedade `button` do objeto de evento.
+Embora tenhamos ignorado isso até agora, funções manipuladoras de eventos recebem um argumento: o _((objeto de evento))_. Esse objeto contém informações adicionais sobre o evento. Por exemplo, se quisermos saber _qual_ ((botão do mouse)) foi pressionado, podemos olhar a propriedade `button` do objeto de evento.
 
 ```{lang: html}
 <button>Clique em mim como quiser</button>
@@ -122,19 +122,19 @@ As informações armazenadas em um objeto de evento variam conforme o tipo de ev
 
 {{indexsee propagation, "event propagation"}}
 
-Para a maioria dos tipos de eventos, handlers registrados em nós com filhos também receberão eventos que acontecem nos filhos. Se um botão dentro de um parágrafo é clicado, handlers de evento no parágrafo também verão o evento de clique.
+Para a maioria dos tipos de eventos, manipuladores registrados em nós com filhos também receberão eventos que acontecem nos filhos. Se um botão dentro de um parágrafo é clicado, manipuladores de evento no parágrafo também verão o evento de clique.
 
 {{index "event handling"}}
 
-Mas se tanto o parágrafo quanto o botão tiverem um handler, o handler mais específico—o do botão—é executado primeiro. Diz-se que o evento _propaga_ para fora, do nó onde aconteceu para o nó pai e até a raiz do documento. Por fim, depois que todos os handlers registrados em um nó específico tiveram sua vez, handlers registrados no ((window)) inteiro têm a chance de responder ao evento.
+Mas se tanto o parágrafo quanto o botão tiverem um manipulador, o manipulador mais específico—o do botão—é executado primeiro. Diz-se que o evento _propaga_ para fora, do nó onde aconteceu para o nó pai e até a raiz do documento. Por fim, depois que todos os manipuladores registrados em um nó específico tiveram sua vez, manipuladores registrados na janela (`window`) inteira têm a chance de responder ao evento.
 
 {{index "stopPropagation method", "click event"}}
 
-Em qualquer ponto, um handler de evento pode chamar o método `stopPropagation` no objeto de evento para impedir que handlers mais acima recebam o evento. Isso pode ser útil quando, por exemplo, você tem um botão dentro de outro elemento clicável e não quer que cliques no botão ativem o comportamento do elemento externo.
+Em qualquer ponto, um manipulador de evento pode chamar o método `stopPropagation` no objeto de evento para impedir que manipuladores mais acima recebam o evento. Isso pode ser útil quando, por exemplo, você tem um botão dentro de outro elemento clicável e não quer que cliques no botão ativem o comportamento do elemento externo.
 
 {{index "mousedown event", "pointer event"}}
 
-O exemplo a seguir registra handlers `"mousedown"` tanto em um botão quanto no parágrafo ao redor dele. Quando clicado com o botão direito do mouse, o handler do botão chama `stopPropagation`, o que impede o handler do parágrafo de rodar. Quando o botão é clicado com outro ((botão do mouse)), ambos os handlers serão executados.
+O exemplo a seguir registra manipuladores `"mousedown"` tanto em um botão quanto no parágrafo ao redor dele. Quando clicado com o botão direito do mouse, o manipulador do botão chama `stopPropagation`, o que impede o manipulador do parágrafo de rodar. Quando o botão é clicado com outro ((botão do mouse)), ambos os manipuladores serão executados.
 
 ```{lang: html}
 <p>Um parágrafo com um <button>botão</button>.</p>
@@ -142,10 +142,10 @@ O exemplo a seguir registra handlers `"mousedown"` tanto em um botão quanto no 
   let para = document.querySelector("p");
   let button = document.querySelector("button");
   para.addEventListener("mousedown", () => {
-    console.log("Handler do parágrafo.");
+    console.log("Manipulador do parágrafo.");
   });
   button.addEventListener("mousedown", event => {
-    console.log("Handler do botão.");
+    console.log("Manipulador do botão.");
     if (event.button == 2) event.stopPropagation();
   });
 </script>
@@ -155,7 +155,7 @@ O exemplo a seguir registra handlers `"mousedown"` tanto em um botão quanto no 
 
 A maioria dos objetos de evento tem uma propriedade `target` que se refere ao nó onde eles se originaram. Você pode usar essa propriedade para garantir que não está tratando algo que propagou de um nó que você não quer tratar.
 
-Também é possível usar a propriedade `target` para capturar um conjunto amplo de um tipo específico de evento. Por exemplo, se você tem um nó contendo uma longa lista de botões, pode ser mais conveniente registrar um único handler de clique no nó externo e usar a propriedade `target` para descobrir se um botão foi clicado, em vez de registrar handlers individuais em todos os botões.
+Também é possível usar a propriedade `target` para capturar um conjunto amplo de um tipo específico de evento. Por exemplo, se você tem um nó contendo uma longa lista de botões, pode ser mais conveniente registrar um único manipulador de clique no nó externo e usar a propriedade `target` para descobrir se um botão foi clicado, em vez de registrar manipuladores individuais em todos os botões.
 
 ```{lang: html}
 <button>A</button>
@@ -178,7 +178,7 @@ Muitos eventos têm uma ação padrão. Se você clicar em um ((link)), será le
 
 {{index "preventDefault method"}}
 
-Para a maioria dos tipos de eventos, os handlers JavaScript são chamados _antes_ de o comportamento padrão acontecer. Se o handler não quiser que esse comportamento normal aconteça, normalmente porque já tratou o evento, ele pode chamar o método `preventDefault` no objeto de evento.
+Para a maioria dos tipos de eventos, os manipuladores JavaScript são chamados _antes_ de o comportamento padrão acontecer. Se o manipulador não quiser que esse comportamento normal aconteça, normalmente porque já tratou o evento, ele pode chamar o método `preventDefault` no objeto de evento.
 
 {{index expectation}}
 
@@ -316,7 +316,7 @@ Sempre que o ponteiro do mouse se move, um evento `"mousemove"` é disparado. Es
 
 {{index "draggable bar example"}}
 
-Como exemplo, o programa a seguir exibe uma barra e configura handlers para que arrastar para a esquerda ou direita nessa barra a torne mais estreita ou mais larga:
+Como exemplo, o programa a seguir exibe uma barra e configura manipuladores para que arrastar para a esquerda ou direita nessa barra a torne mais estreita ou mais larga:
 
 ```{lang: html, startCode: true}
 <p>Arraste a barra para mudar sua largura:</p>
@@ -356,7 +356,7 @@ if}}
 
 {{index "mouseup event", "mousemove event"}}
 
-Note que o handler `"mousemove"` é registrado no ((window)) inteiro. Mesmo se o mouse sair da barra durante o redimensionamento, enquanto o botão estiver pressionado, ainda queremos atualizar seu tamanho.
+Note que o manipulador `"mousemove"` é registrado na janela inteira. Mesmo se o mouse sair da barra durante o redimensionamento, enquanto o botão estiver pressionado, ainda queremos atualizar seu tamanho.
 
 {{index "buttons property", "button property", "bitfield"}}
 
@@ -372,7 +372,7 @@ O estilo de navegador gráfico que usamos foi projetado pensando em interfaces c
 
 Mas essa ilusão não é muito robusta. Uma tela sensível ao toque não funciona como um mouse: não tem vários botões, você não pode acompanhar o dedo quando ele não está na tela (para simular `"mousemove"`), e permite múltiplos dedos ao mesmo tempo.
 
-Eventos de mouse cobrem interação por toque apenas em casos simples—se você adicionar um handler `"click"` a um botão, usuários de toque ainda conseguirão usá-lo. Mas algo como a barra redimensionável do exemplo anterior não funciona em uma tela sensível ao toque.
+Eventos de mouse cobrem interação por toque apenas em casos simples—se você adicionar um manipulador `"click"` a um botão, usuários de toque ainda conseguirão usá-lo. Mas algo como a barra redimensionável do exemplo anterior não funciona em uma tela sensível ao toque.
 
 {{index "touchstart event", "touchmove event", "touchend event"}}
 
@@ -412,7 +412,7 @@ Você pode fazer algo como isto para mostrar círculos vermelhos ao redor de cad
 
 {{index "preventDefault method"}}
 
-Frequentemente você vai querer chamar `preventDefault` em handlers de eventos de toque para sobrescrever o comportamento padrão do navegador (que pode incluir rolar a página ao deslizar) e evitar que eventos de mouse sejam disparados, para os quais você pode _também_ ter um handler.
+Frequentemente você vai querer chamar `preventDefault` em manipuladores de eventos de toque para sobrescrever o comportamento padrão do navegador (que pode incluir rolar a página ao deslizar) e evitar que eventos de mouse sejam disparados, para os quais você pode _também_ ter um manipulador.
 
 ## Eventos de rolagem
 
@@ -455,7 +455,7 @@ A ligação global `innerHeight` nos dá a altura da janela, que devemos subtrai
 
 {{index "preventDefault method"}}
 
-Chamar `preventDefault` em um evento de rolagem não impede que a rolagem aconteça. Na verdade, o handler é chamado apenas _depois_ que a rolagem ocorre.
+Chamar `preventDefault` em um evento de rolagem não impede que a rolagem aconteça. Na verdade, o manipulador é chamado apenas _depois_ que a rolagem ocorre.
 
 ## Eventos de foco
 
@@ -465,7 +465,7 @@ Quando um elemento ganha ((foco)), o navegador dispara um evento `"focus"` nele.
 
 {{index "event propagation"}}
 
-Diferentemente dos eventos discutidos anteriormente, esses dois não propagam. Um handler em um elemento pai não é notificado quando um elemento filho ganha ou perde foco.
+Diferentemente dos eventos discutidos anteriormente, esses dois não propagam. Um manipulador em um elemento pai não é notificado quando um elemento filho ganha ou perde foco.
 
 {{index "input (HTML tag)", "help text example"}}
 
@@ -523,9 +523,9 @@ Quando você fecha a página ou navega para fora dela (por exemplo, seguindo um 
 
 {{index "requestAnimationFrame function", "event handling", timeline, "script (HTML tag)"}}
 
-No contexto do loop de eventos, como discutido no [Capítulo ?](async), handlers de eventos do navegador se comportam como outras notificações assíncronas. Eles são agendados quando o evento ocorre, mas precisam esperar que outros scripts em execução terminem antes de terem a chance de rodar.
+No contexto do loop de eventos, como discutido no [Capítulo ?](async), manipuladores de eventos do navegador se comportam como outras notificações assíncronas. Eles são agendados quando o evento ocorre, mas precisam esperar que outros scripts em execução terminem antes de terem a chance de rodar.
 
-O fato de que eventos só podem ser processados quando nada mais está em execução significa que, se o loop de eventos estiver ocupado com outro trabalho, qualquer interação com a página (que acontece por meio de eventos) será atrasada até que haja tempo para processá-la. Portanto, se você agendar trabalho demais, seja com handlers longos ou muitos handlers curtos, a página ficará lenta e difícil de usar.
+O fato de que eventos só podem ser processados quando nada mais está em execução significa que, se o loop de eventos estiver ocupado com outro trabalho, qualquer interação com a página (que acontece por meio de eventos) será atrasada até que haja tempo para processá-la. Portanto, se você agendar trabalho demais, seja com manipuladores longos ou muitos manipuladores curtos, a página ficará lenta e difícil de usar.
 
 Para casos em que você _realmente_ quer fazer algo demorado em segundo plano sem travar a página, os navegadores fornecem algo chamado _((web worker))s_. Um worker é um processo JavaScript que roda ao lado do script principal, em sua própria linha do tempo.
 
@@ -594,15 +594,15 @@ let clock = setInterval(() => {
 
 {{index optimization, "mousemove event", "scroll event", blocking}}
 
-Alguns tipos de eventos têm potencial de disparar rapidamente muitas vezes seguidas, como `"mousemove"` e `"scroll"`. Ao lidar com esses eventos, você deve tomar cuidado para não fazer nada muito demorado ou seu handler consumirá tanto tempo que a interação com o documento ficará lenta.
+Alguns tipos de eventos têm potencial de disparar rapidamente muitas vezes seguidas, como `"mousemove"` e `"scroll"`. Ao lidar com esses eventos, você deve tomar cuidado para não fazer nada muito demorado ou seu manipulador consumirá tanto tempo que a interação com o documento ficará lenta.
 
 {{index "setTimeout function"}}
 
-Se você realmente precisar fazer algo não trivial em um handler desses, pode usar `setTimeout` para garantir que não o fará com muita frequência. Isso geralmente é chamado de _((debouncing))_ do evento. Existem várias abordagens ligeiramente diferentes para isso.
+Se você realmente precisar fazer algo não trivial em um manipulador desses, pode usar `setTimeout` para garantir que não o fará com muita frequência. Isso geralmente é chamado de _((debouncing))_ do evento. Existem várias abordagens ligeiramente diferentes para isso.
 
 {{index "textarea (HTML tag)", "clearTimeout function", "keydown event"}}
 
-Por exemplo, suponha que queremos reagir quando o usuário digitou algo, mas não queremos fazer isso imediatamente para cada evento de input. Quando ele está ((digitando)) rapidamente, queremos apenas esperar até que haja uma pausa. Em vez de executar uma ação imediatamente no handler, definimos um timeout. Também limpamos o timeout anterior (se houver) para que, quando eventos ocorram próximos entre si (mais próximos do que nosso atraso), o timeout do evento anterior seja cancelado.
+Por exemplo, suponha que queremos reagir quando o usuário digitou algo, mas não queremos fazer isso imediatamente para cada evento de input. Quando ele está ((digitando)) rapidamente, queremos apenas esperar até que haja uma pausa. Em vez de executar uma ação imediatamente no manipulador, definimos um timeout. Também limpamos o timeout anterior (se houver) para que, quando eventos ocorram próximos entre si (mais próximos do que nosso atraso), o timeout do evento anterior seja cancelado.
 
 ```{lang: html}
 <textarea>Digite algo aqui...</textarea>
@@ -642,11 +642,11 @@ Podemos usar um padrão ligeiramente diferente se quisermos espaçar as resposta
 
 ## Resumo
 
-Handlers de eventos tornam possível detectar e reagir a eventos que acontecem em nossa página web. O método `addEventListener` é usado para registrar esses handlers.
+Manipuladores de eventos tornam possível detectar e reagir a eventos que acontecem em nossa página web. O método `addEventListener` é usado para registrar esses manipuladores.
 
-Cada evento tem um tipo (`"keydown"`, `"focus"` e assim por diante) que o identifica. A maioria dos eventos é chamada em um elemento específico do DOM e depois se propaga para os ancestrais desse elemento, permitindo que handlers associados a esses elementos também os tratem.
+Cada evento tem um tipo (`"keydown"`, `"focus"` e assim por diante) que o identifica. A maioria dos eventos é chamada em um elemento específico do DOM e depois se propaga para os ancestrais desse elemento, permitindo que manipuladores associados a esses elementos também os tratem.
 
-Quando um handler de evento é chamado, ele recebe um objeto de evento com informações adicionais sobre o evento. Esse objeto também tem métodos que nos permitem interromper a propagação (`stopPropagation`) e impedir o tratamento padrão do navegador (`preventDefault`).
+Quando um manipulador de evento é chamado, ele recebe um objeto de evento com informações adicionais sobre o evento. Esse objeto também tem métodos que nos permitem interromper a propagação (`stopPropagation`) e impedir o tratamento padrão do navegador (`preventDefault`).
 
 Pressionar uma tecla dispara eventos `"keydown"` e `"keyup"`. Pressionar um botão do mouse dispara `"mousedown"`, `"mouseup"` e `"click"`. Mover o mouse dispara `"mousemove"`. Interações em telas sensíveis ao toque resultam em `"touchstart"`, `"touchmove"` e `"touchend"`.
 
@@ -668,7 +668,7 @@ Você pode controlar o tamanho do texto (emojis são texto) definindo a propried
 
 Os nomes das teclas de seta são `"ArrowUp"` e `"ArrowDown"`. Certifique-se de que as teclas afetem apenas o balão, sem rolar a página.
 
-Depois que isso funcionar, adicione um recurso em que, se você aumentar o balão além de um certo tamanho, ele “explode”. Nesse caso, explodir significa que ele é substituído por um emoji 💥, e o handler de evento é removido (para que você não possa mais inflar ou esvaziar a explosão).
+Depois que isso funcionar, adicione um recurso em que, se você aumentar o balão além de um certo tamanho, ele “explode”. Nesse caso, explodir significa que ele é substituído por um emoji 💥, e o manipulador de evento é removido (para que você não possa mais inflar ou esvaziar a explosão).
 
 {{if interactive
 
@@ -686,9 +686,9 @@ if}}
 
 {{index "keydown event", "key property", "balloon (exercise)"}}
 
-Você vai querer registrar um handler para o evento `"keydown"` e olhar `event.key` para descobrir se a seta para cima ou para baixo foi pressionada.
+Você vai querer registrar um manipulador para o evento `"keydown"` e olhar `event.key` para descobrir se a seta para cima ou para baixo foi pressionada.
 
-O tamanho atual pode ser mantido em uma ligação para que você possa basear o novo tamanho nele. Será útil definir uma função que atualize o tamanho—tanto a ligação quanto o estilo do balão no DOM—para que você possa chamá-la no handler e possivelmente também uma vez no início, para definir o tamanho inicial.
+O tamanho atual pode ser mantido em uma ligação para que você possa basear o novo tamanho nele. Será útil definir uma função que atualize o tamanho—tanto a ligação quanto o estilo do balão no DOM—para que você possa chamá-la no manipulador e possivelmente também uma vez no início, para definir o tamanho inicial.
 
 {{index "replaceChild method", "textContent property"}}
 

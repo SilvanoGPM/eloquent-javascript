@@ -585,7 +585,7 @@ Você pode estar se perguntando por que tentar deletar um arquivo inexistente re
 
 {{index "file server example", "Node.js", "PUT method"}}
 
-Este é o handler para requisições `PUT`:
+Este é o manipulador para requisições `PUT`:
 
 ```{includeCode: ">code/file_server.mjs"}
 import {createWriteStream} from "node:fs";

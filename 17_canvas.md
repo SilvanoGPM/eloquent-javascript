@@ -857,7 +857,7 @@ SVG pode ser usado para produzir ((gráficos)) ((nítidos)) que ficam bons em qu
 
 {{index [DOM, graphics], SVG, "event handling", ["data structure", tree]}}
 
-Tanto SVG quanto HTML constroem uma estrutura de dados (o DOM) que representa sua imagem. Isso torna possível modificar elementos depois de desenhados. Se você precisa mudar repetidamente uma pequena parte de uma grande ((imagem)) em resposta ao que o usuário está fazendo ou como parte de uma ((animação)), fazer isso em um canvas pode ser desnecessariamente custoso. O DOM também permite registrar handlers de eventos do mouse em cada elemento da imagem (mesmo nas formas desenhadas com SVG). Isso não é possível com canvas.
+Tanto SVG quanto HTML constroem uma estrutura de dados (o DOM) que representa sua imagem. Isso torna possível modificar elementos depois de desenhados. Se você precisa mudar repetidamente uma pequena parte de uma grande ((imagem)) em resposta ao que o usuário está fazendo ou como parte de uma ((animação)), fazer isso em um canvas pode ser desnecessariamente custoso. O DOM também permite registrar manipuladores de eventos do mouse em cada elemento da imagem (mesmo nas formas desenhadas com SVG). Isso não é possível com canvas.
 
 {{index performance, optimization, "ray tracer"}}
 

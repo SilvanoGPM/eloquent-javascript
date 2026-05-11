@@ -969,11 +969,11 @@ Uma animação pode ser interrompida retornando `false` da função dada para `r
 
 {{index closure}}
 
-Então precisamos comunicar o fato de que estamos pausando o jogo para a função dada a `runAnimation`. Para isso, você pode usar um binding ao qual tanto o handler de evento quanto essa função tenham acesso.
+Então precisamos comunicar o fato de que estamos pausando o jogo para a função dada a `runAnimation`. Para isso, você pode usar uma ligação ao qual tanto o manipulador de evento quanto essa função tenham acesso.
 
 {{index "event handling", "removeEventListener method", [function, "as value"]}}
 
-Ao encontrar uma forma de desregistrar os handlers registrados por `trackKeys`, lembre-se que a mesma _exata_ função que foi passada para `addEventListener` deve ser passada para `removeEventListener` para remover com sucesso um handler. Portanto, o valor da função `handler` criado em `trackKeys` deve estar disponível para o código que desregistra os handlers.
+Ao encontrar uma forma de desregistrar os manipuladores registrados por `trackKeys`, lembre-se que a mesma _exata_ função que foi passada para `addEventListener` deve ser passada para `removeEventListener` para remover com sucesso um manipulador. Portanto, o valor da função `handler` criado em `trackKeys` deve estar disponível para o código que desregistra os manipuladores.
 
 Você pode adicionar uma propriedade ao objeto retornado por `trackKeys`, contendo ou esse valor de função ou um método que lide diretamente com o desregistro.
 

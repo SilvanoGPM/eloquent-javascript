@@ -547,7 +547,7 @@ function talkURL(title) {
 
 {{index "tratamento de erro", "experiência do usuário", "função reportError"}}
 
-Quando a requisição falha, não queremos que nossa página simplesmente fique parada sem explicação. A função chamada `reportError`, que usamos como handler de `catch`, mostra ao usuário um diálogo simples informando que algo deu errado.
+Quando a requisição falha, não queremos que nossa página simplesmente fique parada sem explicação. A função chamada `reportError`, que usamos como manipulador de `catch`, mostra ao usuário um diálogo simples informando que algo deu errado.
 
 ```{includeCode: ">code/skillsharing/public/skillsharing_client.js", test: no}
 function reportError(error) {

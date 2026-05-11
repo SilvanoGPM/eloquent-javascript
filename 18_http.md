@@ -968,7 +968,7 @@ Representar a matriz pode ser feito com um único array de elementos largura × 
 
 Garantir que mudanças nos ((checkbox))es tenham efeito na próxima geração pode ser feito de duas formas. Um manipulador de evento pode perceber essas mudanças e atualizar a grade atual para refletí-las, ou você pode gerar uma nova grade a partir dos valores dos checkboxes antes de calcular o próximo turno.
 
-Se você optar por usar event handlers, pode ser útil anexar ((atributos)) que identifiquem a posição que cada checkbox corresponde para que seja fácil descobrir qual célula mudar.
+Se você optar por usar manipuladores de evento, pode ser útil anexar ((atributos)) que identifiquem a posição que cada checkbox corresponde para que seja fácil descobrir qual célula mudar.
 
 {{index drawing, "table (HTML tag)", "br (HTML tag)"}}
 
