@@ -40,7 +40,7 @@ Last-Modified: Fri, 13 Oct 2023 10:05:41 GMT
 ... o restante do documento
 ```
 
-O navegador pega a parte da ((resposta)) após a linha em branco, seu _body_ (não confundir com a tag HTML `<body>`), e a exibe como um documento ((HTML)).
+O navegador pega a parte da ((resposta)) após a linha em branco, seu _body_ (ou seja, o corpo, não confundir com a tag HTML `<body>`), e a exibe como um documento ((HTML)).
 
 {{index HTTP}}
 
@@ -77,7 +77,7 @@ Códigos de status que começam com 2 indicam que a requisição foi bem sucedid
 {{index HTTP}}
 
 {{id headers}}
-A primeira linha de um requisição ou resposta pode ser seguida por qualquer número de _((header))s_. Essas são linhas no formato `nome: valor` que especificam informações extras sobre a requisição ou resposta. Esses headers faziam parte do exemplo da ((resposta)):
+A primeira linha de um requisição ou resposta pode ser seguida por qualquer número de _headers_ (cabeçalhos). Essas são linhas no formato `nome: valor` que especificam informações extras sobre a requisição ou resposta. Os _headers_ abaixo fazem parte do exemplo da ((resposta)) do servidor que vimos:
 
 ```{lang: null}
 Content-Length: 87320
@@ -89,11 +89,11 @@ Last-Modified: Fri, 13 Oct 2023 10:05:41 GMT
 
 Isso nos informa o tamanho e o tipo do documento da resposta. Neste caso, é um documento HTML de 87.320 bytes. Também nos informa quando esse documento foi modificado pela última vez.
 
-O cliente (_client_) e o servidor (_server_) são livres para decidir quais ((header))s incluir em suas requisições ou ((resposta))s. Mas alguns deles são necessários para que as coisas funcionem. Por exemplo, sem um header `Content-Type` na resposta, o navegador não saberá como exibir o documento.
+O cliente (_client_) e o servidor (_server_) são livres para decidir quais _headers_ incluir em suas requisições ou ((resposta))s. Mas alguns deles são necessários para que as coisas funcionem. Por exemplo, sem um _header_ `Content-Type` na resposta, o navegador não saberá como exibir o documento.
 
 {{index "GET method", "DELETE method", "PUT method", "POST method", "body (HTTP)"}}
 
-Após os headers, tanto requisições quanto respostas podem incluir uma linha em branco seguida de um body, que contém o documento real enviado. Requisições `GET` e `DELETE` não enviam dados, mas requisições `PUT` e `POST` enviam. Alguns tipos de resposta, como respostas de erro, também não requerem body.
+Após os _headers_, tanto requisições quanto respostas podem incluir uma linha em branco seguida de um _body_ (corpo), que contém o documento real enviado. Requisições `GET` e `DELETE` não enviam dados, mas requisições `PUT` e `POST` enviam. Alguns tipos de resposta, como respostas de erro, também não requerem _body_.
 
 ## Navegadores e HTTP
 
@@ -142,7 +142,7 @@ console.log(decodeURIComponent("Yes%3F"));
 
 {{index "body (HTTP)", "POST method"}}
 
-Se mudarmos o atributo `method` do form HTML no exemplo anterior para `POST`, a requisição ((HTTP)) feito para submeter o ((form)) usará o método `POST` e colocará a ((query string)) no body da requisição ao invés de adicioná-la à URL.
+Se mudarmos o atributo `method` do form HTML no exemplo anterior para `POST`, a requisição ((HTTP)) feito para submeter o ((form)) usará o método `POST` e colocará a ((_query string_)) no _body_ da requisição ao invés de adicioná-la à URL.
 
 ```{lang: http}
 POST /example/message.html HTTP/1.1
@@ -175,9 +175,9 @@ fetch("example/data.txt").then(response => {
 
 {{index "Response class", "status property", "headers property"}}
 
-Chamar `fetch` retorna uma promise que resolve para um objeto `Response` que contém informações sobre a resposta do servidor, como o código de status e seus headers. Os headers são embrulhados em um objeto semelhante a um `Map` que trata suas chaves (os nomes dos headers) como case insensitive porque os nomes dos headers não devem ser sensíveis a maiúsculas e minúsculas. Isso significa que `headers.get("Content-Type")` e `headers.get("content-TYPE")` retornam o mesmo valor.
+Chamar `fetch` retorna uma _promise_ que resolve para um objeto `Response` que contém informações sobre a resposta do servidor, como o código de status e seus _headers_. Os _headers_ são embrulhados em um objeto semelhante a um `Map` que trata suas chaves (os nomes dos _headers_) como _case insensitive_ porque os nomes dos _headers_ não devem ser sensíveis a maiúsculas e minúsculas. Isso significa que `headers.get("Content-Type")` e `headers.get("content-TYPE")` retornam o mesmo valor.
 
-Note que a promise retornada por `fetch` resolve com sucesso mesmo que o servidor tenha respondido com um código de erro. Ela também pode ser rejeitada se houver um erro de rede ou se o ((servidor)) para o qual a requisição foi feita não puder ser encontrado.
+Note que a _promise_ retornada por `fetch` resolve com sucesso mesmo que o servidor tenha respondido com um código de erro. Ela também pode ser rejeitada se houver um erro de rede ou se o ((servidor)) para o qual a requisição foi feita não puder ser encontrado.
 
 {{index [path, URL], "relative URL"}}
 
@@ -185,7 +185,7 @@ O primeiro argumento de `fetch` é a URL que deve ser requisitada. Quando essa (
 
 {{index "text method", "body (HTTP)", "Promise class"}}
 
-Para obter o conteúdo real de uma resposta, você pode usar seu método `text`. Porque a promise inicial é resolvida assim que os headers da resposta são recebidos e porque ler o corpo da resposta pode levar um pouco mais de tempo, isso retorna outra promise.
+Para obter o conteúdo real de uma resposta, você pode usar seu método `text`. Porque a _promise_ inicial é resolvida assim que os _headers_ da resposta são recebidos e porque ler o corpo da resposta pode levar um pouco mais de tempo, isso retorna outra _promise_.
 
 ```{test: no}
 fetch("example/data.txt")
@@ -196,7 +196,7 @@ fetch("example/data.txt")
 
 {{index "json method"}}
 
-Um método semelhante, chamado `json`, retorna uma promise que resolve para o valor que você obtém ao analisar o corpo como ((JSON)) ou rejeita se não for um JSON válido.
+Um método semelhante, chamado `json`, retorna uma _promise_ que resolve para o valor que você obtém ao analisar o corpo como ((JSON)) ou rejeita se não for um JSON válido.
 
 {{index "GET method", "body (HTTP)", "DELETE method", "method property"}}
 
@@ -215,7 +215,7 @@ O código de status 405 significa "método não permitido", uma forma do servido
 
 {{index "Range header", "body property", "headers property"}}
 
-Para adicionar um corpo de requisição para uma requisição `PUT` ou `POST`, você pode incluir a opção `body`. Para configurar headers, existe a opção `headers`. Por exemplo, esta requisição inclui um header `Range`, que instrui o servidor a retornar apenas parte de um documento.
+Para adicionar um corpo de requisição para uma requisição `PUT` ou `POST`, você pode incluir a opção `body`. Para configurar _headers_, existe a opção `headers`. Por exemplo, esta requisição inclui um _header_ `Range`, que instrui o servidor a retornar apenas parte de um documento.
 
 ```{test: no}
 fetch("example/data.txt", {headers: {Range: "bytes=8-19"}})
@@ -224,7 +224,7 @@ fetch("example/data.txt", {headers: {Range: "bytes=8-19"}})
 // → the content
 ```
 
-O navegador adicionará automaticamente alguns ((header))s de requisição, como "Host" e aqueles necessários para o servidor calcular o tamanho do corpo. Mas adicionar seus próprios headers é frequentemente útil para incluir coisas como informação de autenticação ou para informar ao servidor qual formato de arquivo você gostaria de receber.
+O navegador adicionará automaticamente alguns _headers_ de requisição, como `Host` e aqueles necessários para o servidor calcular o tamanho do corpo. Mas adicionar seus próprios _headers_ é frequentemente útil para incluir coisas como informação de autenticação ou para informar ao servidor qual formato de arquivo você gostaria de receber.
 
 {{id http_sandbox}}
 
@@ -238,7 +238,7 @@ Por esse motivo, os navegadores nos protegem proibindo scripts de fazer requisi�
 
 {{index "Access-Control-Allow-Origin header", "cross-domain request"}}
 
-Esse pode ser um problema irritante ao construir sistemas que querem acessar vários domínios por razões legítimas. Felizmente, ((servidores)) podem incluir um ((header)) assim em sua ((resposta)) para indicar explicitamente ao navegador que está tudo bem o pedido ser feito de outro domínio:
+Esse pode ser um problema irritante ao construir sistemas que querem acessar vários domínios por razões legítimas. Felizmente, ((servidores)) podem incluir um _((header))_ assim em sua ((resposta)) para indicar explicitamente ao navegador que está tudo bem o pedido ser feito de outro domínio:
 
 ```{lang: null}
 Access-Control-Allow-Origin: *
@@ -551,7 +551,7 @@ O exemplo a seguir mostra um campo de texto e um contador exibindo o comprimento
 
 {{index "input (HTML tag)", "checked attribute"}}
 
-Um campo de ((checkbox)) é um interruptor binário. Seu valor pode ser extraído ou alterado através de sua propriedade `checked`, que contém um valor Booleano.
+Um campo de ((checkbox)) é um interruptor binário. Seu valor pode ser extraído ou alterado através de sua propriedade `checked`, que contém um valor _Booleano_.
 
 ```{lang: html}
 <label>
@@ -701,7 +701,7 @@ Ler um arquivo é feito criando um objeto `FileReader`, registrando um manipulad
 
 {{index "error event", "FileReader class", "Promise class"}}
 
-`FileReader`s também disparam um evento `"error"` quando a leitura do arquivo falha por qualquer motivo. O objeto de erro em si ficará na propriedade `error` do reader. Essa interface foi criada antes das promises fazerem parte da linguagem. Você pode encapsulá-la em uma promise assim:
+`FileReader`s também disparam um evento `"error"` quando a leitura do arquivo falha por qualquer motivo. O objeto de erro em si ficará na propriedade `error` do reader. Essa interface foi criada antes das _promises_ fazerem parte da linguagem. Você pode encapsulá-la em uma _promise_ assim:
 
 ```
 function readFileText(file) {

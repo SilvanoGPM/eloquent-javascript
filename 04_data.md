@@ -1,6 +1,6 @@
 {{meta {load_files: ["code/journal.js", "code/chapter/04_data.js"], zip: "node/html"}}}
 
-# Estruturas de Dados: Objetos e Arrays
+# Estruturas de Dados: Objetos e _Arrays_
 
 {{quote {author: "Charles Babbage", title: "Passages from the Life of a Philosopher (1864)", chapter: true}
 
@@ -14,7 +14,7 @@ quote}}
 
 {{index object, "estrutura de dados"}}
 
-Números, valores booleanos e strings são os átomos a partir dos quais as estruturas de ((dados)) são construídas. No entanto, muitos tipos de informação exigem mais de um átomo. _Objetos_ nos permitem agrupar valores—incluíndo outros objetos—para construir estruturas mais complexas.
+Números, valores _booleanos_ e strings são os átomos a partir dos quais as estruturas de ((dados)) são construídas. No entanto, muitos tipos de informação exigem mais de um átomo. _Objetos_ nos permitem agrupar valores—incluíndo outros objetos—para construir estruturas mais complexas.
 
 Os programas que construímos até agora foram limitados pelo fato de operarem apenas sobre tipos de dados simples. Depois de aprender os fundamentos de estruturas de dados neste capítulo, você saberá o suficiente para começar a escrever programas úteis.
 
@@ -68,12 +68,12 @@ console.log(listOfNumbers[2 - 1]);
 
 {{index "[] (subscript)", [array, "indexação"]}}
 
-A notação para acessar os elementos dentro de um array também usa ((colchetes)). Um par de colchetes imediatamente após uma expressão, com outra expressão dentro deles, irá buscar o elemento na expressão à esquerda que corresponde ao _((índice))_ dado pela expressão entre os colchetes.
+A notação para acessar os elementos dentro de um _array_ também usa ((colchetes)). Um par de colchetes imediatamente após uma expressão, com outra expressão dentro deles, irá buscar o elemento na expressão à esquerda que corresponde ao _((índice))_ dado pela expressão entre os colchetes.
 
 {{id array_indexing}}
 {{index "contagem iniciada em zero"}}
 
-O primeiro índice de um array é zero, não um, então o primeiro elemento é recuperado com `listOfNumbers[0]`. A contagem baseada em zero tem uma longa tradição na tecnologia e, de certa forma, faz bastante sentido, mas leva um tempo para se acostumar. Pense no índice como o número de itens a pular, contando a partir do início do array.
+O primeiro índice de um _array_ é zero, não um, então o primeiro elemento é recuperado com `listOfNumbers[0]`. A contagem baseada em zero tem uma longa tradição na tecnologia e, de certa forma, faz bastante sentido, mas leva um tempo para se acostumar. Pense no índice como o número de itens a pular, contando a partir do início do _array_.
 
 {{id properties}}
 
@@ -99,11 +99,11 @@ As duas principais maneiras de acessar propriedades em JavaScript são com um po
 
 Se você sabe que a propriedade que lhe interessa se chama _color_, você escreve `value.color`. Se quiser extrair a propriedade nomeada pelo valor armazenado na variável `i`, você escreve `value[i]`. Nomes de propriedades são strings. Eles podem ser qualquer string, mas a notação com ponto só funciona com nomes que se parecem com nomes válidos de variáveis—começando com uma letra ou sublinhado e contendo apenas letras, números e sublinhados. Se quiser acessar uma propriedade chamada _2_ ou _John Doe_, você deve usar colchetes: `value[2]` ou `value["John Doe"]`.
 
-Os elementos em um ((array)) são armazenados como propriedades do array, usando números como nomes de propriedade. Como você não pode usar a notação com ponto com números e normalmente quer usar uma variável que contém o índice, é necessário usar a notação com colchetes para acessá-los.
+Os elementos em um ((_array_)) são armazenados como propriedades do _array_, usando números como nomes de propriedade. Como você não pode usar a notação com ponto com números e normalmente quer usar uma variável que contém o índice, é necessário usar a notação com colchetes para acessá-los.
 
 {{index ["length property", "for array"], [array, "length of"]}}
 
-Assim como strings, arrays têm uma propriedade `length` que nos diz quantos elementos o array possui.
+Assim como strings, _arrays_ têm uma propriedade `length` que nos diz quantos elementos o _array_ possui.
 
 {{id methods}}
 
@@ -111,7 +111,7 @@ Assim como strings, arrays têm uma propriedade `length` que nos diz quantos ele
 
 {{index [function, "as property"], method, string}}
 
-Tanto valores do tipo string quanto array contêm, além da propriedade `length`, várias propriedades que armazenam funções.
+Tanto valores do tipo string quanto _array_ contêm, além da propriedade `length`, várias propriedades que armazenam funções.
 
 ```
 let doh = "Doh";
@@ -133,7 +133,7 @@ Propriedades que contêm funções geralmente são chamadas de _métodos_ do val
 
 {{id array_methods}}
 
-Este exemplo demonstra dois métodos que você pode usar para manipular arrays.
+Este exemplo demonstra dois métodos que você pode usar para manipular _arrays_.
 
 ```
 let sequence = [1, 2, 3];
@@ -149,7 +149,7 @@ console.log(sequence);
 
 {{index collection, array, "push method", "pop method"}}
 
-O método `push` adiciona valores ao final de um array. O método `pop` faz o oposto, removendo o último valor do array e retornando-o.
+O método `push` adiciona valores ao final de um _array_. O método `pop` faz o oposto, removendo o último valor do _array_ e retornando-o.
 
 {{index ["estrutura de dados", pilha]}}
 
@@ -159,7 +159,7 @@ Esses nomes um tanto estranhos são os termos tradicionais para operações em u
 
 {{index journal, "weresquirrel example", array, record}}
 
-De volta ao esquilo-homem. Um conjunto de registros diários pode ser representado como um array, mas as entradas não consistem apenas de um número ou uma string—cada entrada precisa armazenar uma lista de atividades e um valor booleano que indica se Jacques se transformou em esquilo ou não. Idealmente, gostaríamos de agrupar isso em um único valor e então colocar esses valores agrupados em um array de registros.
+De volta ao esquilo-homem. Um conjunto de registros diários pode ser representado como um _array_, mas as entradas não consistem apenas de um número ou uma string—cada entrada precisa armazenar uma lista de atividades e um valor _booleano_ que indica se Jacques se transformou em esquilo ou não. Idealmente, gostaríamos de agrupar isso em um único valor e então colocar esses valores agrupados em um _array_ de registros.
 
 {{index [syntax, object], [property, definition], [braces, object], "{} (object)"}}
 
@@ -229,7 +229,7 @@ O operador binário `in`, quando aplicado a uma string e um objeto, informa se e
 
 {{index "Object.keys function"}}
 
-Para descobrir quais propriedades um objeto possui, você pode usar a função `Object.keys`. Dê a ela um objeto e ela retornará um array de strings—os nomes das propriedades do objeto:
+Para descobrir quais propriedades um objeto possui, você pode usar a função `Object.keys`. Dê a ela um objeto e ela retornará um _array_ de strings—os nomes das propriedades do objeto:
 
 ```
 console.log(Object.keys({x: 0, y: 0, z: 2}));
@@ -247,11 +247,11 @@ console.log(objectA);
 
 {{index array, collection}}
 
-Arrays, então, são apenas um tipo de objeto especializado para armazenar sequências de coisas. Se você avaliar `typeof []`, o resultado será `"object"`. Você pode visualizar arrays como polvos longos e achatados com todos os seus tentáculos alinhados em uma fileira, rotulados com números.
+_Arrays_, então, são apenas um tipo de objeto especializado para armazenar sequências de coisas. Se você avaliar `typeof []`, o resultado será `"object"`. Você pode visualizar _arrays_ como polvos longos e achatados com todos os seus tentáculos alinhados em uma fileira, rotulados com números.
 
 {{index journal, "weresquirrel example"}}
 
-Jacques representará o diário que mantém como um array de objetos:
+Jacques representará o diário que mantém como um _array_ de objetos:
 
 ```{test: wrap}
 let journal = [
@@ -274,7 +274,7 @@ Chegaremos à programação de fato em breve, mas antes há mais uma parte de te
 
 {{index mutability, "side effect", number, string, Boolean, [object, mutability]}}
 
-Vimos que valores do tipo objeto podem ser modificados. Os tipos de valores discutidos em capítulos anteriores, como números, strings e booleanos, são todos _((imutáveis))_—é impossível alterar valores desses tipos. Você pode combiná-los e derivar novos valores a partir deles, mas quando pega um valor específico de string, ele sempre permanecerá o mesmo. O texto dentro dele não pode ser alterado. Se você tem uma string contendo `"cat"`, não é possível que outro código altere um caractere para formar `"rat"`.
+Vimos que valores do tipo objeto podem ser modificados. Os tipos de valores discutidos em capítulos anteriores, como números, strings e _booleanos_, são todos _((imutáveis))_—é impossível alterar valores desses tipos. Você pode combiná-los e derivar novos valores a partir deles, mas quando pega um valor específico de string, ele sempre permanecerá o mesmo. O texto dentro dele não pode ser alterado. Se você tem uma string contendo `"cat"`, não é possível que outro código altere um caractere para formar `"rat"`.
 
 Objetos funcionam de forma diferente. Você _pode_ alterar suas propriedades, fazendo com que um mesmo valor de objeto tenha conteúdos diferentes em momentos diferentes.
 
@@ -390,13 +390,13 @@ Então, para a tabela da pizza, a parte acima da linha de divisão (o numerador)
 
 {{index [array, "as table"], [nesting, "of arrays"]}}
 
-Podemos representar uma ((tabela)) 2x2 em JavaScript com um array de quatro elementos (`[76, 9, 4, 1]`). Também poderíamos usar outras representações, como um array contendo dois arrays de dois elementos (`[[76, 9], [4, 1]]`) ou um objeto com nomes de propriedades como `"11"` e `"01"`, mas o array plano é simples e torna as expressões de acesso agradavelmente curtas. Interpretaremos os índices do array como números ((binários)) de dois ((bits)), onde o dígito mais à esquerda (mais significativo) se refere à variável esquilo e o da direita (menos significativo) se refere ao evento. Por exemplo, o número binário `10` refere-se ao caso em que Jacques se transformou em esquilo, mas o evento (digamos, "pizza") não ocorreu. Isso aconteceu quatro vezes. E como `10` em binário é 2 em decimal, armazenamos esse número no índice 2 do array.
+Podemos representar uma ((tabela)) 2x2 em JavaScript com um _array_ de quatro elementos (`[76, 9, 4, 1]`). Também poderíamos usar outras representações, como um _array_ contendo dois _arrays_ de dois elementos (`[[76, 9], [4, 1]]`) ou um objeto com nomes de propriedades como `"11"` e `"01"`, mas o _array_ plano é simples e torna as expressões de acesso agradavelmente curtas. Interpretaremos os índices do _array_ como números ((binários)) de dois ((bits)), onde o dígito mais à esquerda (mais significativo) se refere à variável esquilo e o da direita (menos significativo) se refere ao evento. Por exemplo, o número binário `10` refere-se ao caso em que Jacques se transformou em esquilo, mas o evento (digamos, "pizza") não ocorreu. Isso aconteceu quatro vezes. E como `10` em binário é 2 em decimal, armazenamos esse número no índice 2 do _array_.
 
 {{index "phi coefficient", "phi function"}}
 
 {{id phi_function}}
 
-Esta é a função que calcula o coeficiente _ϕ_ a partir desse tipo de array:
+Esta é a função que calcula o coeficiente _ϕ_ a partir desse tipo de _array_:
 
 ```{includeCode: strip_log, test: clip}
 function phi(table) {
@@ -441,7 +441,7 @@ console.log(tableFor("pizza", JOURNAL));
 
 {{index [array, searching], "includes method"}}
 
-Arrays têm um método `includes` que verifica se um determinado valor existe no array. A função usa isso para determinar se o nome do evento de interesse faz parte da lista de eventos de um determinado dia.
+_Arrays_ têm um método `includes` que verifica se um determinado valor existe no _array_. A função usa isso para determinar se o nome do evento de interesse faz parte da lista de eventos de um determinado dia.
 
 {{index [array, indexing]}}
 
@@ -451,7 +451,7 @@ Agora temos as ferramentas necessárias para calcular ((correlação))s individu
 
 {{id for_of_loop}}
 
-## Loops com array
+## Loops com _array_
 
 {{index "for loop", loop, [array, iteration]}}
 
@@ -464,7 +464,7 @@ for (let i = 0; i < JOURNAL.length; i++) {
 }
 ```
 
-Esse tipo de loop é comum no JavaScript clássico—percorrer arrays elemento por elemento é algo frequente, e para isso você usa um contador ao longo do tamanho do array e pega cada elemento em sequência.
+Esse tipo de loop é comum no JavaScript clássico—percorrer _arrays_ elemento por elemento é algo frequente, e para isso você usa um contador ao longo do tamanho do _array_ e pega cada elemento em sequência.
 
 Há uma maneira mais simples de escrever esses loops no JavaScript moderno:
 
@@ -476,7 +476,7 @@ for (let entry of JOURNAL) {
 
 {{index "for/of loop"}}
 
-Quando um `for` usa a palavra `of` após a definição da variável, ele percorre os elementos do valor fornecido após `of`. Isso funciona não apenas para arrays, mas também para strings e algumas outras estruturas de dados. Discutiremos _como_ isso funciona no [Capítulo ?](object).
+Quando um `for` usa a palavra `of` após a definição da variável, ele percorre os elementos do valor fornecido após `of`. Isso funciona não apenas para _arrays_, mas também para strings e algumas outras estruturas de dados. Discutiremos _como_ isso funciona no [Capítulo ?](object).
 
 {{id analysis}}
 
@@ -505,7 +505,7 @@ console.log(journalEvents(JOURNAL));
 // → ["carrot", "exercise", "weekend", "bread", …]
 ```
 
-Ao adicionar ao array `events` quaisquer nomes de eventos que ainda não estejam nele, a função coleta todos os tipos de evento.
+Ao adicionar ao _array_ `events` quaisquer nomes de eventos que ainda não estejam nele, a função coleta todos os tipos de evento.
 
 Usando essa função, podemos ver todas as ((correlações)):
 
@@ -562,15 +562,15 @@ Sabendo disso, Jacques para completamente de comer amendoim e descobre que suas 
 
 Mas leva apenas alguns meses para ele perceber que algo está faltando nesse modo de vida totalmente humano. Sem suas aventuras selvagens, Jacques mal se sente vivo. Ele decide que prefere ser um animal selvagem em tempo integral. Depois de construir uma bela casinha na árvore na floresta e equipá-la com um dispensador de manteiga de amendoim e um suprimento para dez anos, ele se transforma uma última vez e vive a curta e energética vida de um esquilo.
 
-## Mais sobre arrays
+## Mais sobre _array_
 
 {{index [array, methods], [method, array]}}
 
-Antes de terminar o capítulo, quero apresentar mais alguns conceitos relacionados a objetos. Começarei com alguns métodos de array úteis.
+Antes de terminar o capítulo, quero apresentar mais alguns conceitos relacionados a objetos. Começarei com alguns métodos de _array_ úteis.
 
 {{index "push method", "pop method", "shift method", "unshift method"}}
 
-Já vimos `push` e `pop`, que adicionam e removem elementos no final de um array, [anteriormente](data#array_methods) neste capítulo. Os métodos correspondentes para adicionar e remover elementos no início do array são chamados `unshift` e `shift`.
+Já vimos `push` e `pop`, que adicionam e removem elementos no final de um _array_, [anteriormente](data#array_methods) neste capítulo. Os métodos correspondentes para adicionar e remover elementos no início do _array_ são chamados `unshift` e `shift`.
 
 ```
 let todoList = [];
@@ -591,7 +591,7 @@ Este programa gerencia uma fila de tarefas. Você adiciona tarefas ao final da f
 
 {{index [array, searching], "indexOf method", "lastIndexOf method"}}
 
-Para procurar um valor específico, arrays fornecem o método `indexOf`. O método percorre o array do início ao fim e retorna o índice onde o valor foi encontrado—ou -1 se não foi encontrado. Para procurar a partir do final, existe um método semelhante chamado `lastIndexOf`:
+Para procurar um valor específico, _arrays_ fornecem o método `indexOf`. O método percorre o _array_ do início ao fim e retorna o índice onde o valor foi encontrado—ou -1 se não foi encontrado. Para procurar a partir do final, existe um método semelhante chamado `lastIndexOf`:
 
 ```
 console.log([1, 2, 3, 2, 1].indexOf(2));
@@ -604,7 +604,7 @@ Ambos `indexOf` e `lastIndexOf` aceitam um segundo argumento opcional que indica
 
 {{index "slice method", [array, indexing]}}
 
-Outro método fundamental de array é `slice`, que recebe índices de início e fim e retorna um array contendo apenas os elementos entre eles. O índice inicial é inclusivo e o final é exclusivo.
+Outro método fundamental de _array_ é `slice`, que recebe índices de início e fim e retorna um _array_ contendo apenas os elementos entre eles. O índice inicial é inclusivo e o final é exclusivo.
 
 ```
 console.log([0, 1, 2, 3, 4].slice(2, 4));
@@ -615,13 +615,13 @@ console.log([0, 1, 2, 3, 4].slice(2));
 
 {{index [string, indexing]}}
 
-Quando o índice final não é fornecido, `slice` pega todos os elementos após o índice inicial. Você também pode omitir o índice inicial para copiar o array inteiro.
+Quando o índice final não é fornecido, `slice` pega todos os elementos após o índice inicial. Você também pode omitir o índice inicial para copiar o _array_ inteiro.
 
 {{index concatenation, "concat method"}}
 
-O método `concat` pode ser usado para unir arrays e criar um novo array, semelhante ao que o operador `+` faz com strings.
+O método `concat` pode ser usado para unir _arrays_ e criar um novo _array_, semelhante ao que o operador `+` faz com strings.
 
-O exemplo a seguir mostra `concat` e `slice` em ação. Ele recebe um array e um índice e retorna um novo array que é uma cópia do original sem o elemento na posição indicada:
+O exemplo a seguir mostra `concat` e `slice` em ação. Ele recebe um _array_ e um índice e retorna um novo _array_ que é uma cópia do original sem o elemento na posição indicada:
 
 ```
 function remove(array, index) {
@@ -632,7 +632,7 @@ console.log(remove(["a", "b", "c", "d", "e"], 2));
 // → ["a", "b", "d", "e"]
 ```
 
-Se você passar para `concat` um argumento que não é um array, esse valor será adicionado ao novo array como se fosse um array de um único elemento.
+Se você passar para `concat` um argumento que não é um _array_, esse valor será adicionado ao novo _array_ como se fosse um _array_ de um único elemento.
 
 ## Strings e suas propriedades
 
@@ -651,7 +651,7 @@ Valores do tipo string, number e Boolean não são objetos e, embora a linguagem
 
 {{index [string, methods], "slice method", "indexOf method", [string, searching]}}
 
-Mas esses tipos possuem propriedades internas. Toda string tem vários métodos. Alguns muito úteis são `slice` e `indexOf`, que se parecem com os métodos de array de mesmo nome:
+Mas esses tipos possuem propriedades internas. Toda string tem vários métodos. Alguns muito úteis são `slice` e `indexOf`, que se parecem com os métodos de _array_ de mesmo nome:
 
 ```
 console.log("coconuts".slice(4, 7));
@@ -660,7 +660,7 @@ console.log("coconut".indexOf("u"));
 // → 5
 ```
 
-Uma diferença é que o `indexOf` de string pode buscar por uma string com mais de um caractere, enquanto o método equivalente de array procura apenas um elemento único:
+Uma diferença é que o `indexOf` de string pode buscar por uma string com mais de um caractere, enquanto o método equivalente de _array_ procura apenas um elemento único:
 
 ```
 console.log("one two three".indexOf("ee"));
@@ -711,7 +711,7 @@ console.log("LA".repeat(3));
 
 {{index ["length property", "for string"], [string, indexing]}}
 
-Já vimos a propriedade `length` de strings. Acessar caracteres individuais em uma string é parecido com acessar elementos de um array (com uma complicação que veremos no [Capítulo ?](higher_order#code_units)).
+Já vimos a propriedade `length` de strings. Acessar caracteres individuais em uma string é parecido com acessar elementos de um _array_ (com uma complicação que veremos no [Capítulo ?](higher_order#code_units)).
 
 ```
 let string = "abc";
@@ -741,11 +741,11 @@ console.log(max(4, 1, 9, -2));
 // → 9
 ```
 
-Quando essa função é chamada, o _((parâmetro rest))_ é associado a um array contendo todos os argumentos restantes. Se houver outros parâmetros antes dele, seus valores não fazem parte desse array. Quando, como em `max`, ele é o único parâmetro, ele conterá todos os argumentos.
+Quando essa função é chamada, o _((parâmetro rest))_ é associado a um _array_ contendo todos os argumentos restantes. Se houver outros parâmetros antes dele, seus valores não fazem parte desse _array_. Quando, como em `max`, ele é o único parâmetro, ele conterá todos os argumentos.
 
 {{index [function, application]}}
 
-Você pode usar uma notação semelhante de três pontos para _chamar_ uma função com um array de argumentos.
+Você pode usar uma notação semelhante de três pontos para _chamar_ uma função com um _array_ de argumentos.
 
 ```
 let numbers = [5, 1, 7];
@@ -753,11 +753,11 @@ console.log(max(...numbers));
 // → 7
 ```
 
-Isso “((espalha))” o array na chamada da função, passando seus elementos como argumentos separados. Também é possível incluir esse array junto com outros argumentos, como em `max(9, ...numbers, 2)`.
+Isso “((espalha))” o _array_ na chamada da função, passando seus elementos como argumentos separados. Também é possível incluir esse _array_ junto com outros argumentos, como em `max(9, ...numbers, 2)`.
 
 {{index "[] (array)"}}
 
-A notação de array com colchetes também permite usar o operador de três pontos para espalhar outro array dentro de um novo array:
+A notação de _array_ com colchetes também permite usar o operador de três pontos para espalhar outro a_array_rray dentro de um novo _array_:
 
 ```
 let words = ["never", "fully"];
@@ -861,7 +861,7 @@ function phi(table) {
 
 {{index "destructuring binding", parameter}}
 
-Um dos motivos pelos quais essa função é difícil de ler é que temos uma vinculação apontanda para nosso array, mas preferiríamos ter ligações para os _elementos_ do array—isto é, `let n00 = table[0]` e assim por diante. Felizmente, há uma maneira concisa de fazer isso em JavaScript:
+Um dos motivos pelos quais essa função é difícil de ler é que temos uma vinculação apontanda para nosso _array_, mas preferiríamos ter ligações para os _elementos_ do _array_—isto é, `let n00 = table[0]` e assim por diante. Felizmente, há uma maneira concisa de fazer isso em JavaScript:
 
 ```
 function phi([n00, n01, n10, n11]) {
@@ -873,7 +873,7 @@ function phi([n00, n01, n10, n11]) {
 
 {{index "let keyword", "var keyword", "const keyword", [binding, destructuring]}}
 
-Isso também funciona para ligações criadas com `let`, `var` ou `const`. Se você sabe que o valor que está sendo atribuído é um array, pode usar ((colchetes)) para “olhar dentro” dele e associar seu conteúdo.
+Isso também funciona para ligações criadas com `let`, `var` ou `const`. Se você sabe que o valor que está sendo atribuído é um _array_, pode usar ((colchetes)) para “olhar dentro” dele e associar seu conteúdo.
 
 {{index [object, property], [braces, object]}}
 
@@ -920,7 +920,7 @@ console.log({}.arrayProp?.[0]);
 
 {{index [array, representation], [object, representation], "data format", [memory, organization]}}
 
-Como propriedades apontam para seus valores em vez de contê-los, objetos e arrays são armazenados na memória do computador como sequências de bits que guardam os _((endereços))_—os locais na memória—de seus conteúdos. Um array que contém outro array consiste (no mínimo) em uma região de memória para o array interno e outra para o externo, contendo (entre outras coisas) um número que representa o endereço do array interno.
+Como propriedades apontam para seus valores em vez de contê-los, objetos e _arrays_ são armazenados na memória do computador como sequências de bits que guardam os _((endereços))_—os locais na memória—de seus conteúdos. Um _array_ que contém outro _array_ consiste (no mínimo) em uma região de memória para o _array_ interno e outra para o externo, contendo (entre outras coisas) um número que representa o endereço do _array_ interno.
 
 Se você quiser salvar dados em um arquivo para uso posterior ou enviá-los para outro computador pela rede, é preciso converter esses emaranhados de endereços de memória em uma descrição que possa ser armazenada ou transmitida. Você _poderia_ enviar toda a memória do computador junto com o endereço do valor de interesse, mas isso não parece uma boa abordagem.
 
@@ -928,11 +928,11 @@ Se você quiser salvar dados em um arquivo para uso posterior ou enviá-los para
 
 {{index serialization, "World Wide Web"}}
 
-O que podemos fazer é _serializar_ os dados. Isso significa convertê-los em uma descrição plana. Um formato popular de serialização é chamado _((JSON))_ (pronunciado “Jason”), que significa JavaScript Object Notation. Ele é amplamente usado como formato de armazenamento e comunicação de dados na web, inclusive com linguagens diferentes de JavaScript.
+O que podemos fazer é _serializar_ os dados. Isso significa convertê-los em uma descrição plana. Um formato popular de serialização é chamado _((JSON))_ (pronunciado “Jason”), que significa _JavaScript Object Notation_. Ele é amplamente usado como formato de armazenamento e comunicação de dados na web, inclusive com linguagens diferentes de JavaScript.
 
 {{index [array, notation], [object, creation], [quoting, "in JSON"], comment}}
 
-JSON se parece com a forma de escrever arrays e objetos em JavaScript, com algumas restrições. Todos os nomes de propriedades devem estar entre aspas duplas, e apenas expressões de dados simples são permitidas—nenhuma chamada de função, ligações ou qualquer coisa que envolva computação. Comentários não são permitidos em JSON.
+JSON se parece com a forma de escrever _arrays_ e objetos em JavaScript, com algumas restrições. Todos os nomes de propriedades devem estar entre aspas duplas, e apenas expressões de dados simples são permitidas—nenhuma chamada de função, ligações ou qualquer coisa que envolva computação. Comentários não são permitidos em JSON.
 
 Uma entrada do diário pode se parecer com isto quando representada em JSON:
 
@@ -958,13 +958,13 @@ console.log(JSON.parse(string).events);
 
 ## Resumo
 
-Objetos e arrays fornecem maneiras de agrupar vários valores em um único valor. Isso nos permite colocar várias coisas relacionadas em uma “bolsa” e carregar tudo junto, em vez de tentar segurar cada coisa separadamente.
+Objetos e _arrays_ fornecem maneiras de agrupar vários valores em um único valor. Isso nos permite colocar várias coisas relacionadas em uma “bolsa” e carregar tudo junto, em vez de tentar segurar cada coisa separadamente.
 
-A maioria dos valores em JavaScript tem propriedades, com exceção de `null` e `undefined`. Propriedades são acessadas usando `value.prop` ou `value["prop"]`. Objetos tendem a usar nomes para suas propriedades e armazenar um conjunto mais ou menos fixo delas. Arrays, por outro lado, geralmente contêm quantidades variáveis de valores conceitualmente idênticos e usam números (a partir de 0) como nomes de suas propriedades.
+A maioria dos valores em JavaScript tem propriedades, com exceção de `null` e `undefined`. Propriedades são acessadas usando `value.prop` ou `value["prop"]`. Objetos tendem a usar nomes para suas propriedades e armazenar um conjunto mais ou menos fixo delas. _Arrays_, por outro lado, geralmente contêm quantidades variáveis de valores conceitualmente idênticos e usam números (a partir de 0) como nomes de suas propriedades.
 
-Existem algumas propriedades nomeadas em arrays, como `length` e vários métodos. Métodos são funções que vivem em propriedades e (geralmente) atuam sobre o valor ao qual pertencem.
+Existem algumas propriedades nomeadas em _arrays_, como `length` e vários métodos. Métodos são funções que vivem em propriedades e (geralmente) atuam sobre o valor ao qual pertencem.
 
-Você pode iterar sobre arrays usando um tipo especial de loop `for`: `for (let element of array)`.
+Você pode iterar sobre _arrays_ usando um tipo especial de loop `for`: `for (let element of array)`.
 
 ## Exercícios
 
@@ -982,13 +982,13 @@ console.log(sum(range(1, 10)));
 
 {{index "range function", "sum function"}}
 
-Escreva uma função `range` que receba dois argumentos, `start` e `end`, e retorne um array contendo todos os números de `start` até `end`, inclusive.
+Escreva uma função `range` que receba dois argumentos, `start` e `end`, e retorne um _array_ contendo todos os números de `start` até `end`, inclusive.
 
-Em seguida, escreva uma função `sum` que receba um array de números e retorne a soma desses números. Execute o programa de exemplo e verifique se ele realmente retorna 55.
+Em seguida, escreva uma função `sum` que receba um _array_ de números e retorne a soma desses números. Execute o programa de exemplo e verifique se ele realmente retorna 55.
 
 {{index "optional argument"}}
 
-Como exercício bônus, modifique sua função `range` para receber um terceiro argumento opcional que indique o valor de "passo" usado na construção do array. Se nenhum passo for informado, os elementos devem crescer de um em um, como no comportamento original. A chamada `range(1, 10, 2)` deve retornar `[1, 3, 5, 7, 9]`. Certifique-se de que isso também funcione com valores negativos de passo, de modo que `range(5, 2, -1)` produza `[5, 4, 3, 2]`.
+Como exercício bônus, modifique sua função `range` para receber um terceiro argumento opcional que indique o valor de "passo" usado na construção do _array_. Se nenhum passo for informado, os elementos devem crescer de um em um, como no comportamento original. A chamada `range(1, 10, 2)` deve retornar `[1, 3, 5, 7, 9]`. Certifique-se de que isso também funcione com valores negativos de passo, de modo que `range(5, 2, -1)` produza `[5, 4, 3, 2]`.
 
 {{if interactive
 
@@ -1009,7 +1009,7 @@ if}}
 
 {{index "summing (exercise)", [array, creation], "square brackets"}}
 
-Construir um array é mais fácil inicializando uma variável com `[]` (um array vazio) e chamando repetidamente o método `push` para adicionar valores. Não se esqueça de retornar o array ao final da função.
+Construir um _array_ é mais fácil inicializando uma variável com `[]` (um _array_ vazio) e chamando repetidamente o método `push` para adicionar valores. Não se esqueça de retornar o _array_ ao final da função.
 
 {{index [array, indexing], comparison}}
 
@@ -1025,13 +1025,13 @@ Também pode ser interessante usar um valor padrão diferente para o passo, isto
 
 hint}}
 
-### Invertendo um array
+### Invertendo um _array_
 
 <!-- solution: 04_2_reversing_an_array -->
 
 {{index "reversing (exercise)", "reverse method", [array, methods]}}
 
-Arrays possuem um método `reverse` que altera o array invertendo a ordem de seus elementos. Para este exercício, escreva duas funções, `reverseArray` e `reverseArrayInPlace`. A primeira deve receber um array como argumento e produzir um *novo* array com os mesmos elementos em ordem inversa. A segunda deve fazer o que o método `reverse` faz: *modificar* o array recebido invertendo seus elementos. Nenhuma das duas pode usar o método padrão `reverse`.
+_Arrays_ possuem um método `reverse` que altera o _array_ invertendo a ordem de seus elementos. Para este exercício, escreva duas funções, `reverseArray` e `reverseArrayInPlace`. A primeira deve receber um _array_ como argumento e produzir um *novo* _array_ com os mesmos elementos em ordem inversa. A segunda deve fazer o que o método `reverse` faz: *modificar* o _array_ recebido invertendo seus elementos. Nenhuma das duas pode usar o método padrão `reverse`.
 
 {{index efficiency, "pure function", "side effect"}}
 
@@ -1059,13 +1059,13 @@ if}}
 
 {{index "reversing (exercise)"}}
 
-Existem duas maneiras óbvias de implementar `reverseArray`. A primeira é percorrer o array de entrada do início ao fim e usar o método `unshift` no novo array para inserir cada elemento no começo. A segunda é percorrer o array de trás para frente e usar o método `push`. Iterar um array ao contrário exige uma especificação de `for` um pouco mais estranha, como `(let i = array.length - 1; i >= 0; i--)`.
+Existem duas maneiras óbvias de implementar `reverseArray`. A primeira é percorrer o _array_ de entrada do início ao fim e usar o método `unshift` no novo _array_ para inserir cada elemento no começo. A segunda é percorrer o _array_ de trás para frente e usar o método `push`. Iterar um _array_ ao contrário exige uma especificação de `for` um pouco mais estranha, como `(let i = array.length - 1; i >= 0; i--)`.
 
 {{index "slice method"}}
 
-Reverter o array no próprio lugar é mais difícil. Você precisa ter cuidado para não sobrescrever elementos que ainda serão usados. Usar `reverseArray` ou copiar todo o array (`array.slice()` é uma boa forma de copiar um array) funciona, mas é trapaça.
+Reverter o _array_ no próprio lugar é mais difícil. Você precisa ter cuidado para não sobrescrever elementos que ainda serão usados. Usar `reverseArray` ou copiar todo o _array_ (`array.slice()` é uma boa forma de copiar um _array_) funciona, mas é trapaça.
 
-O truque é *trocar* o primeiro e o último elementos, depois o segundo e o penúltimo, e assim por diante. Você pode fazer isso percorrendo metade do tamanho do array (use `Math.floor` para arredondar para baixo — não é necessário mexer no elemento do meio em arrays com quantidade ímpar de elementos) e trocando o elemento na posição `i` com o da posição `array.length - 1 - i`. Você pode usar uma variável local para guardar temporariamente um dos elementos, sobrescrevê-lo com seu correspondente espelhado e depois colocar o valor armazenado no lugar do outro.
+O truque é *trocar* o primeiro e o último elementos, depois o segundo e o penúltimo, e assim por diante. Você pode fazer isso percorrendo metade do tamanho do _array_ (use `Math.floor` para arredondar para baixo — não é necessário mexer no elemento do meio em _arrays_ com quantidade ímpar de elementos) e trocando o elemento na posição `i` com o da posição `array.length - 1 - i`. Você pode usar uma variável local para guardar temporariamente um dos elementos, sobrescrevê-lo com seu correspondente espelhado e depois colocar o valor armazenado no lugar do outro.
 
 hint}}
 
@@ -1077,7 +1077,7 @@ hint}}
 
 {{index ["data structure", list], "list (exercise)", "linked list", array, collection}}
 
-Como blocos genéricos de valores, objetos podem ser usados para construir diversos tipos de estruturas de dados. Uma estrutura comum é a *lista* (não confundir com arrays). Uma lista é um conjunto encadeado de objetos, onde o primeiro aponta para o segundo, o segundo para o terceiro, e assim por diante:
+Como blocos genéricos de valores, objetos podem ser usados para construir diversos tipos de estruturas de dados. Uma estrutura comum é a *lista* (não confundir com _arrays_). Uma lista é um conjunto encadeado de objetos, onde o primeiro aponta para o segundo, o segundo para o terceiro, e assim por diante:
 
 ```{includeCode: true}
 let list = {
@@ -1100,7 +1100,7 @@ Os objetos resultantes formam uma cadeia, como mostrado no diagrama a seguir:
 
 Uma característica interessante das listas é que elas podem compartilhar partes de sua estrutura. Por exemplo, se eu criar dois novos valores `{value: 0, rest: list}` e `{value: -1, rest: list}` (com `list` referenciando a variável definida anteriormente), ambos são listas independentes, mas compartilham a estrutura que forma seus últimos três elementos. A lista original também continua sendo uma lista válida com três elementos.
 
-Escreva uma função `arrayToList` que construa uma estrutura de lista como a mostrada ao receber `[1, 2, 3]` como argumento. Escreva também uma função `listToArray` que produza um array a partir de uma lista. Adicione as funções auxiliares `prepend`, que recebe um elemento e uma lista e cria uma nova lista adicionando o elemento no início, e `nth`, que recebe uma lista e um número e retorna o elemento na posição indicada (onde zero corresponde ao primeiro elemento) ou `undefined` quando não houver tal elemento.
+Escreva uma função `arrayToList` que construa uma estrutura de lista como a mostrada ao receber `[1, 2, 3]` como argumento. Escreva também uma função `listToArray` que produza um _array_ a partir de uma lista. Adicione as funções auxiliares `prepend`, que recebe um elemento e uma lista e cria uma nova lista adicionando o elemento no início, e `nth`, que recebe uma lista e um número e retorna o elemento na posição indicada (onde zero corresponde ao primeiro elemento) ou `undefined` quando não houver tal elemento.
 
 {{index recursion}}
 
@@ -1127,7 +1127,7 @@ if}}
 
 {{index "list (exercise)", "linked list"}}
 
-Construir uma lista é mais fácil quando feito de trás para frente. Assim, `arrayToList` pode iterar o array ao contrário e, para cada elemento, adicionar um objeto à lista. Você pode usar uma variável local para armazenar a parte já construída da lista e fazer algo como `list = {value: X, rest: list}` para adicionar um elemento.
+Construir uma lista é mais fácil quando feito de trás para frente. Assim, `arrayToList` pode iterar o _array_ ao contrário e, para cada elemento, adicionar um objeto à lista. Você pode usar uma variável local para armazenar a parte já construída da lista e fazer algo como `list = {value: X, rest: list}` para adicionar um elemento.
 
 {{index "for loop"}}
 

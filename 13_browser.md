@@ -134,11 +134,11 @@ O documento começa com `<!doctype html>`, que informa ao navegador para interpr
 
 {{index "head (HTML tag)", "body (HTML tag)", "title (HTML tag)", "h1 (HTML tag)", "p (HTML tag)"}}
 
-Documentos HTML têm um head e um body. O head contém informações _sobre_ o documento, e o body contém o próprio documento. Neste caso, o head declara que o título deste documento é "My home page" e que ele usa a codificação UTF-8, que é uma forma de codificar texto Unicode como dados binários. O body do documento contém um título (`<h1>`, significando "heading 1"—`<h2>` até `<h6>` produzem subtítulos) e dois ((parágrafos)) (`<p>`).
+Documentos HTML têm um `head` (cabeça) e um `body` (corpo). O `head` contém informações _sobre_ o documento, e o `body` contém o próprio documento. Neste caso, o `head` declara que o título deste documento é "My home page" e que ele usa a codificação UTF-8, que é uma forma de codificar texto Unicode como dados binários. O `body` do documento contém um título (`<h1>`, significando "heading 1"—`<h2>` até `<h6>` produzem subtítulos) e dois ((parágrafos)) (`<p>`).
 
 {{index "href attribute", "a (HTML tag)"}}
 
-As tags aparecem em várias formas. Um ((elemento)), como o body, um parágrafo ou um link, é iniciado por uma _((tag de abertura))_ como `<p>` e finalizado por uma _((tag de fechamento))_ como `</p>`. Algumas tags de abertura, como a de ((link)) (`<a>`), contêm informações extras na forma de pares `nome="valor"`. Esses são chamados de _((atributos))_. Neste caso, o destino do link é indicado com `href="http://eloquentjavascript.net"`, onde `href` significa "hypertext reference".
+As tags aparecem em várias formas. Um ((elemento)), como o `body`, um parágrafo ou um link, é iniciado por uma _((tag de abertura))_ como `<p>` e finalizado por uma _((tag de fechamento))_ como `</p>`. Algumas tags de abertura, como a de ((link)) (`<a>`), contêm informações extras na forma de pares `nome="valor"`. Esses são chamados de _((atributos))_. Neste caso, o destino do link é indicado com `href="http://eloquentjavascript.net"`, onde `href` significa "hypertext reference".
 
 {{index "src attribute", "self-closing tag", "img (HTML tag)"}}
 
@@ -172,7 +172,7 @@ O documento a seguir será tratado exatamente como o mostrado anteriormente:
 
 {{index "title (HTML tag)", "head (HTML tag)", "body (HTML tag)", "html (HTML tag)"}}
 
-As tags `<html>`, `<head>` e `<body>` desapareceram completamente. O navegador sabe que `<meta>` e `<title>` pertencem ao head e que `<h1>` significa que o body começou. Além disso, não estou mais fechando explicitamente os parágrafos, já que abrir um novo parágrafo ou encerrar o documento os fechará implicitamente. As aspas ao redor dos valores dos atributos também desapareceram.
+As tags `<html>`, `<head>` e `<body>` desapareceram completamente. O navegador sabe que `<meta>` e `<title>` pertencem ao `head` e que `<h1>` significa que o `body` começou. Além disso, não estou mais fechando explicitamente os parágrafos, já que abrir um novo parágrafo ou encerrar o documento os fechará implicitamente. As aspas ao redor dos valores dos atributos também desapareceram.
 
 Este livro geralmente omitirá as tags `<html>`, `<head>` e `<body>` dos exemplos para mantê-los curtos e sem poluição visual. Ainda assim, _vou_ fechar as tags e incluir aspas ao redor dos atributos.
 

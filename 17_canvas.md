@@ -437,7 +437,7 @@ Para animar uma ((imagem)) em um ((canvas)), o método `clearRect` é útil. Ele
 
 {{index "setInterval function", "img (HTML tag)"}}
 
-Sabemos que cada _((sprite))_, cada subimagem, tem 24 ((pixel))s de largura e 30 pixels de altura. O código a seguir carrega a imagem e então configura um intervalo (timer repetido) para desenhar o próximo ((frame)):
+Sabemos que cada _((sprite))_, cada subimagem, tem 24 ((pixel))s de largura e 30 pixels de altura. O código a seguir carrega a imagem e então configura um intervalo (timer repetido) para desenhar o próximo ((_frame_)):
 
 ```{lang: html}
 <canvas></canvas>
@@ -463,7 +463,7 @@ Sabemos que cada _((sprite))_, cada subimagem, tem 24 ((pixel))s de largura e 30
 
 {{index "remainder operator", "% operator", [animation, "platform game"]}}
 
-A variável `cycle` monitora nossa posição na animação. Para cada ((frame)), ela é incrementada e depois limitada ao intervalo de 0 a 7 usando o operador de resto. Essa variável é então usada para calcular a coordenada x que o sprite da pose atual tem na imagem.
+A variável `cycle` monitora nossa posição na animação. Para cada ((_frame_)), ela é incrementada e depois limitada ao intervalo de 0 a 7 usando o operador de resto. Essa variável é então usada para calcular a coordenada x que o sprite da pose atual tem na imagem.
 
 ## Transformação
 
@@ -613,11 +613,11 @@ Se as chamadas para `save` e `restore` não estivessem lá, a segunda chamada re
 
 {{index "drawImage method"}}
 
-Agora sabemos o suficiente sobre desenho em ((canvas)) para começar a trabalhar em um sistema de ((display)) baseado em ((canvas)) para o ((game)) do [capítulo anterior](game). A nova tela não mostrará mais apenas caixas coloridas. Em vez disso, usaremos `drawImage` para desenhar imagens que representam os elementos do jogo.
+Agora sabemos o suficiente sobre desenho em ((canvas)) para começar a trabalhar em um sistema de ((_display_)) baseado em ((canvas)) para o ((game)) do [capítulo anterior](game). A nova tela não mostrará mais apenas caixas coloridas. Em vez disso, usaremos `drawImage` para desenhar imagens que representam os elementos do jogo.
 
 {{index "CanvasDisplay class", "DOMDisplay class", [interface, object]}}
 
-Definimos outro tipo de objeto display chamado `CanvasDisplay`, suportando a mesma interface que o `DOMDisplay` do [Capítulo ?](game#domdisplay)—nomeadamente, os métodos `syncState` e `clear`.
+Definimos outro tipo de objeto _display_ chamado `CanvasDisplay`, suportando a mesma interface que o `DOMDisplay` do [Capítulo ?](game#domdisplay)—nomeadamente, os métodos `syncState` e `clear`.
 
 {{index [state, "in objects"]}}
 
@@ -661,7 +661,7 @@ CanvasDisplay.prototype.syncState = function(state) {
 
 {{index scrolling, clearing}}
 
-Ao contrário do `DOMDisplay`, este estilo de display _precisa_ redesenhar o background a cada atualização. Porque formas em um canvas são apenas ((pixel))s, depois que as desenhamos não há uma boa forma de movê-las (ou removê-las). A única maneira de atualizar o display do canvas é limpá-lo e redesenhar a cena. Também podemos ter rolado a tela, o que requer que o background esteja em uma posição diferente.
+Ao contrário do `DOMDisplay`, este estilo de _display_ _precisa_ redesenhar o background a cada atualização. Porque formas em um canvas são apenas ((pixel))s, depois que as desenhamos não há uma boa forma de movê-las (ou removê-las). A única maneira de atualizar o _display_ do canvas é limpá-lo e redesenhar a cena. Também podemos ter rolado a tela, o que requer que o background esteja em uma posição diferente.
 
 {{index "CanvasDisplay class"}}
 
@@ -692,7 +692,7 @@ CanvasDisplay.prototype.updateViewport = function(state) {
 
 As chamadas para `Math.max` e `Math.min` garantem que o viewport não termine mostrando espaço fora do nível. `Math.max(x, 0)` assegura que o número resultante não seja menor que zero. `Math.min` garante de forma semelhante que um valor fique abaixo de um limite dado.
 
-Ao ((limpar)) o display, usaremos uma ((cor)) um pouco diferente dependendo se o jogo foi ganho (mais clara) ou perdido (mais escura).
+Ao ((limpar)) o _display_, usaremos uma ((cor)) um pouco diferente dependendo se o jogo foi ganho (mais clara) ou perdido (mais escura).
 ```{sandbox: "game", includeCode: true}
 CanvasDisplay.prototype.clearDisplay = function(status) {
   if (status == "won") {
@@ -749,11 +749,11 @@ Os tiles de fundo têm 20 por 20 pixels, pois usaremos a mesma escala do `DOMDis
 
 {{index drawing, "load event", "drawImage method"}}
 
-Não nos preocupamos em esperar a imagem do sprite carregar. Chamar `drawImage` com uma imagem que ainda não foi carregada simplesmente não faz nada. Portanto, pode acontecer de não desenharmos o jogo corretamente nos primeiros ((frame))s enquanto a imagem está carregando, mas isso não é um problema sério. Como continuamos atualizando a tela, a cena correta aparecerá assim que o carregamento terminar.
+Não nos preocupamos em esperar a imagem do sprite carregar. Chamar `drawImage` com uma imagem que ainda não foi carregada simplesmente não faz nada. Portanto, pode acontecer de não desenharmos o jogo corretamente nos primeiros ((_frames_)) enquanto a imagem está carregando, mas isso não é um problema sério. Como continuamos atualizando a tela, a cena correta aparecerá assim que o carregamento terminar.
 
 {{index "player", [animation, "platform game"], drawing}}
 
-O personagem andando mostrado anteriormente será usado para representar o jogador. O código que o desenha precisa escolher o ((sprite)) e a direção corretos com base no movimento atual do jogador. Os primeiros oito sprites contêm a animação de caminhada. Quando o jogador está andando no chão, percorremos eles com base no tempo atual. Queremos trocar de frame a cada 60 milissegundos, então o tempo é dividido por 60 primeiro. Quando o jogador está parado, desenhamos o nono sprite. Durante os pulos, que são reconhecidos pelo fato da velocidade vertical não ser zero, usamos o décimo sprite, o mais à direita.
+O personagem andando mostrado anteriormente será usado para representar o jogador. O código que o desenha precisa escolher o ((sprite)) e a direção corretos com base no movimento atual do jogador. Os primeiros oito sprites contêm a animação de caminhada. Quando o jogador está andando no chão, percorremos eles com base no tempo atual. Queremos trocar de _frame_ a cada 60 milissegundos, então o tempo é dividido por 60 primeiro. Quando o jogador está parado, desenhamos o nono sprite. Durante os pulos, que são reconhecidos pelo fato da velocidade vertical não ser zero, usamos o décimo sprite, o mais à direita.
 
 {{index "flipHorizontally function", "CanvasDisplay class"}}
 
@@ -835,7 +835,7 @@ if}}
 
 {{index [game, screenshot], [game, "with canvas"]}}
 
-Isso conclui o novo sistema de ((display)). O jogo resultante fica mais ou menos assim:
+Isso conclui o novo sistema de ((_display_)). O jogo resultante fica mais ou menos assim:
 
 {{figure {url: "img/canvas_game.png", alt: "Screenshot do jogo exibido no canvas", width: "8cm"}}}
 
@@ -867,7 +867,7 @@ Em alguns casos, você pode querer combinar várias dessas técnicas. Por exempl
 
 {{index display}}
 
-Para aplicações pouco exigentes, realmente não faz muita diferença qual interface você escolhe. O display que construímos para nosso jogo neste capítulo poderia ter sido implementado usando qualquer uma dessas três tecnologias de ((gráficos)), pois não precisava desenhar texto, lidar com interação do mouse ou trabalhar com um número extraordinariamente grande de elementos.
+Para aplicações pouco exigentes, realmente não faz muita diferença qual interface você escolhe. O _display_ que construímos para nosso jogo neste capítulo poderia ter sido implementado usando qualquer uma dessas três tecnologias de ((gráficos)), pois não precisava desenhar texto, lidar com interação do mouse ou trabalhar com um número extraordinariamente grande de elementos.
 
 ## Resumo
 

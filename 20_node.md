@@ -38,7 +38,7 @@ Nesses programas, a programação assíncrona costuma ser útil. Ela permite que
 
 {{index "programming language", "Node.js", standard}}
 
-O Node foi inicialmente concebido com o objetivo de tornar a programação assíncrona fácil e conveniente. JavaScript se adapta bem a um sistema como o Node. É uma das poucas linguagens de programação que não possui uma forma embutida de fazer entrada e saída. Assim, JavaScript pôde se encaixar na abordagem um tanto excêntrica do Node para programação de rede e de sistema de arquivos sem acabar com duas interfaces inconsistentes. Em 2009, quando o Node estava sendo projetado, as pessoas já faziam programação baseada em callback no navegador, então a ((comunidade)) da linguagem já estava acostumada com um estilo assíncrono.
+O Node foi inicialmente concebido com o objetivo de tornar a programação assíncrona fácil e conveniente. JavaScript se adapta bem a um sistema como o Node. É uma das poucas linguagens de programação que não possui uma forma embutida de fazer entrada e saída. Assim, JavaScript pôde se encaixar na abordagem um tanto excêntrica do Node para programação de rede e de sistema de arquivos sem acabar com duas interfaces inconsistentes. Em 2009, quando o Node estava sendo projetado, as pessoas já faziam programação baseada em _callback_ no navegador, então a ((comunidade)) da linguagem já estava acostumada com um estilo assíncrono.
 
 ## O comando node
 
@@ -230,7 +230,7 @@ Um dos módulos embutidos mais usados no Node é o módulo `node:fs`, que signif
 
 {{index "readFile function", "callback function"}}
 
-Por exemplo, a função `readFile` lê um arquivo e então chama um callback com o conteúdo do arquivo.
+Por exemplo, a função `readFile` lê um arquivo e então chama um _callback_ com o conteúdo do arquivo.
 
 ```
 import {readFile} from "node:fs";
@@ -275,11 +275,11 @@ O módulo `node:fs` contém muitas outras funções úteis: `readdir` fornece os
 
 {{index ["asynchronous programming", "in Node.js"], "Node.js", "error handling", "callback function"}}
 
-A maioria dessas funções recebe um callback como último parâmetro, que é chamado com um erro (primeiro argumento) ou com um resultado bem-sucedido (segundo). Como vimos no [Capítulo ?](async), esse estilo tem desvantagens—principalmente o fato de que o tratamento de erros se torna verboso e propenso a falhas.
+A maioria dessas funções recebe um _callback_ como último parâmetro, que é chamado com um erro (primeiro argumento) ou com um resultado bem-sucedido (segundo). Como vimos no [Capítulo ?](async), esse estilo tem desvantagens—principalmente o fato de que o tratamento de erros se torna verboso e propenso a falhas.
 
 {{index "Promise class", "node:fs/promises package"}}
 
-O módulo `node:fs/promises` exporta a maioria das mesmas funções do antigo `node:fs`, mas usa promises em vez de callbacks.
+O módulo `node:fs/promises` exporta a maioria das mesmas funções do antigo `node:fs`, mas usa _promises_ em vez de _callbacks_.
 
 ```
 import {readFile} from "node:fs/promises";
@@ -362,7 +362,7 @@ O módulo `node:http` também fornece uma função `request` que pode ser usada 
 
 {{index "Node.js", stream, "writable stream", "callback function", ["asynchronous programming", "in Node.js"], "write method", "end method", "Buffer class"}}
 
-O objeto de resposta no servidor HTTP é um exemplo de _writable stream_ (fluxo de escrita), um conceito amplamente usado no Node. Esses objetos têm um método `write` que pode receber uma string ou um objeto `Buffer` para escrever algo no fluxo. O método `end` fecha o fluxo e opcionalmente recebe um valor para escrever antes de fechar. Ambos também podem receber um callback como argumento adicional, que será chamado quando a escrita ou o fechamento terminar.
+O objeto de resposta no servidor HTTP é um exemplo de _writable stream_ (fluxo de escrita), um conceito amplamente usado no Node. Esses objetos têm um método `write` que pode receber uma string ou um objeto `Buffer` para escrever algo no fluxo. O método `end` fecha o fluxo e opcionalmente recebe um valor para escrever antes de fechar. Ambos também podem receber um _callback_ como argumento adicional, que será chamado quando a escrita ou o fechamento terminar.
 
 {{index "createWriteStream function", "writeFile function", [file, stream]}}
 
@@ -370,7 +370,7 @@ O objeto de resposta no servidor HTTP é um exemplo de _writable stream_ (fluxo 
 
 {{index "createServer function", "request function", "event handling", "readable stream"}}
 
-_Readable ((stream))s_ são um pouco mais complexos. O argumento `request` do callback do servidor HTTP é um fluxo de leitura. A leitura de um fluxo é feita usando manipuladores de eventos, em vez de métodos.
+_Readable ((stream))s_ são um pouco mais complexos. O argumento `request` do _callback_ do servidor HTTP é um fluxo de leitura. A leitura de um fluxo é feita usando manipuladores de eventos, em vez de métodos.
 
 {{index "on method", "addEventListener method"}}
 
@@ -426,7 +426,7 @@ Provavelmente não queremos compartilhar todo o nosso sistema de arquivos, entã
 
 {{index "file server example", "Node.js", "methods object", "Promise class"}}
 
-Vamos construir o programa aos poucos, usando um objeto chamado `methods` para armazenar as funções que lidam com os diferentes métodos HTTP. Os manipuladores são funções `async` que recebem o objeto de requisição e retornam uma promise que resolve para um objeto que descreve a resposta.
+Vamos construir o programa aos poucos, usando um objeto chamado `methods` para armazenar as funções que lidam com os diferentes métodos HTTP. Os manipuladores são funções `async` que recebem o objeto de requisição e retornam uma _promise_ que resolve para um objeto que descreve a resposta.
 
 ```{includeCode: ">code/file_server.mjs"}
 import {createServer} from "node:http";
@@ -459,7 +459,7 @@ Isso inicia um servidor que apenas retorna respostas de erro 405, que é o códi
 
 {{index "500 (HTTP status code)", "error handling", "error response"}}
 
-Quando a promise de um manipulador é rejeitada, o `catch` transforma o erro em um objeto de resposta, se ainda não for um, para que o servidor possa enviar uma resposta de erro ao cliente.
+Quando a _promise_ de um manipulador é rejeitada, o `catch` transforma o erro em um objeto de resposta, se ainda não for um, para que o servidor possa enviar uma resposta de erro ao cliente.
 
 {{index "200 (HTTP status code)", "Content-Type header"}}
 
@@ -541,7 +541,7 @@ methods.GET = async function(request) {
 ```
 
 {{index "createReadStream function", ["asynchronous programming", "in Node.js"], "error handling", "ENOENT (status code)", "Error type", inheritance}}
-Porque precisa acessar o disco e, portanto, pode demorar um pouco, `stat` é assíncrono. Como estamos usando promises em vez do estilo callback, ele precisa ser importado de `node:fs/promises` em vez de diretamente de `node:fs`.
+Porque precisa acessar o disco e, portanto, pode demorar um pouco, `stat` é assíncrono. Como estamos usando _promises_ em vez do estilo _callback_, ele precisa ser importado de `node:fs/promises` em vez de diretamente de `node:fs`.
 
 Quando o arquivo não existe, `stat` lançará um objeto de erro com uma propriedade `code` igual a `"ENOENT"`. Esses códigos um pouco obscuros, inspirados em ((Unix)), são como você reconhece os tipos de erro no Node.
 
@@ -608,11 +608,11 @@ methods.PUT = async function(request) {
 
 {{index overwriting, "204 (HTTP status code)", "error event", "finish event", "createWriteStream function", "pipe method", stream}}
 
-Não precisamos verificar se o arquivo existe desta vez—se existir, simplesmente o sobrescreveremos. Novamente usamos `pipe` para mover dados de um stream legível para um escrevível, neste caso da requisição para o arquivo. Mas como `pipe` não foi escrito para retornar uma promise, temos que escrever um wrapper, `pipeStream`, que cria uma promise em torno do resultado da chamada a `pipe`.
+Não precisamos verificar se o arquivo existe desta vez—se existir, simplesmente o sobrescreveremos. Novamente usamos `pipe` para mover dados de um stream legível para um escrevível, neste caso da requisição para o arquivo. Mas como `pipe` não foi escrito para retornar uma _promise_, temos que escrever um _wrapper_, `pipeStream`, que cria uma _promise_ em torno do resultado da chamada a `pipe`.
 
 {{index "error event", "finish event"}}
 
-Quando algo dá errado ao abrir o arquivo, `createWriteStream` ainda retornará um stream, mas esse stream disparará um evento `"error"`. O stream da requisição também pode falhar—por exemplo, se a rede cair. Então nós conectamos os eventos `"error"` de ambos os streams para rejeitar a promise. Quando `pipe` termina, ele fecha o stream de saída, o que faz disparar um evento `"finish"`. Esse é o momento em que podemos resolver a promise com sucesso (sem retornar nada).
+Quando algo dá errado ao abrir o arquivo, `createWriteStream` ainda retornará um stream, mas esse stream disparará um evento `"error"`. O stream da requisição também pode falhar—por exemplo, se a rede cair. Então nós conectamos os eventos `"error"` de ambos os streams para rejeitar a _promise_. Quando `pipe` termina, ele fecha o stream de saída, o que faz disparar um evento `"finish"`. Esse é o momento em que podemos resolver a _promise_ com sucesso (sem retornar nada).
 
 {{index download, "file server example", "Node.js"}}
 
@@ -642,7 +642,7 @@ Node é um sistema pequeno e agradável que nos permite rodar JavaScript fora do
 
 O NPM oferece pacotes para tudo que você pode imaginar (e para várias coisas que provavelmente você nunca imaginaria), e permite que você busque e instale esses pacotes com o programa `npm`. O Node vem com vários módulos internos, incluindo o módulo `node:fs` para trabalhar com o sistema de arquivos e o módulo `node:http` para rodar servidores HTTP.
 
-Toda entrada e saída no Node é feita assincronamente, a menos que você explicitamente use uma variante síncrona de uma função, como `readFileSync`. O Node originalmente usava callbacks para funcionalidades assíncronas, mas o pacote `node:fs/promises` fornece uma interface baseada em promises para o sistema de arquivos.
+Toda entrada e saída no Node é feita assincronamente, a menos que você explicitamente use uma variante síncrona de uma função, como `readFileSync`. O Node originalmente usava _callbacks_ para funcionalidades assíncronas, mas o pacote `node:fs/promises` fornece uma interface baseada em _promises_ para o sistema de arquivos.
 
 ## Exercícios
 
@@ -668,7 +668,7 @@ Seu primeiro argumento na linha de comando, a ((expressão regular)), pode ser e
 
 {{index "readFileSync function"}}
 
-Fazer isso de forma síncrona, com `readFileSync`, é mais direto, mas se você usar `node:fs/promises` para obter funções que retornam promises e escrever uma função `async`, o código fica similar.
+Fazer isso de forma síncrona, com `readFileSync`, é mais direto, mas se você usar `node:fs/promises` para obter funções que retornam _promises_ e escrever uma função `async`, o código fica similar.
 
 {{index "stat function", "statSync function", "isDirectory method"}}
 

@@ -49,7 +49,7 @@ O restante deste capítulo apresenta os elementos atômicos dos programas JavaSc
 
 {{index [syntax, number], number, [number, notation]}}
 
-Valores do tipo _number_ são, como era de se esperar, valores numéricos. Em um programa JavaScript, eles são escritos assim:
+Valores do tipo número (_number_) são, como era de se esperar, valores numéricos. Em um programa JavaScript, eles são escritos assim:
 
 ```
 13
@@ -67,7 +67,7 @@ A memória dos computadores costumava ser muito menor, e as pessoas tendiam a us
 
 {{index sign, "floating-point number", "sign bit"}}
 
-Nem todos os números inteiros menores que 18 quintilhões cabem em um number do JavaScript, porém. Esses bits também armazenam números negativos, então um bit indica o sinal do número. Um problema maior é representar números não inteiros. Para isso, alguns dos bits são usados para armazenar a posição da vírgula decimal. O maior número inteiro que pode ser armazenado na prática está mais na faixa de 9 quadrilhões (15 zeros)—o que ainda é confortavelmente enorme.
+Nem todos os números inteiros menores que 18 quintilhões cabem em um número do JavaScript, porém. Esses bits também armazenam números negativos, então um bit indica o sinal do número. Um problema maior é representar números não inteiros. Para isso, alguns dos bits são usados para armazenar a posição da vírgula decimal. O maior número inteiro que pode ser armazenado na prática está mais na faixa de 9 quadrilhões (15 zeros)—o que ainda é confortavelmente enorme.
 
 {{index [number, notation], "fractional number"}}
 
@@ -133,15 +133,15 @@ Existem três valores especiais em JavaScript que são considerados números, ma
 
 {{index NaN, "not a number", "division by zero"}}
 
-`NaN` significa “not a number” (não é um número), embora _seja_ um valor do tipo number. Você obterá esse resultado quando, por exemplo, tentar calcular `0 / 0` (zero dividido por zero), `Infinity - Infinity` ou várias outras operações numéricas que não produzem um resultado significativo.
+`NaN` significa “_not a number_” (não é um número), embora _seja_ um valor do tipo número. Você obterá esse resultado quando, por exemplo, tentar calcular `0 / 0` (zero dividido por zero), `Infinity - Infinity` ou várias outras operações numéricas que não produzem um resultado significativo.
 
-## Strings
+## _Strings_
 
 {{indexsee "grave accent", backtick}}
 
 {{index [syntax, string], text, character, [string, notation], "single-quote character", "double-quote character", "quotation mark", backtick}}
 
-O próximo tipo básico de dado é a _((string))_. Strings são usadas para representar texto. Elas são escritas colocando seu conteúdo entre aspas.
+O próximo tipo básico de dado é a _((string))_. _Strings_ são usadas para representar texto. Elas são escritas colocando seu conteúdo entre aspas.
 
 ```
 `Down on the sea`
@@ -149,28 +149,28 @@ O próximo tipo básico de dado é a _((string))_. Strings são usadas para repr
 'Float on the ocean'
 ```
 
-Você pode usar aspas simples, aspas duplas ou crases para delimitar strings, desde que o tipo de aspas no início e no fim seja o mesmo.
+Você pode usar aspas simples, aspas duplas ou crases para delimitar _strings_, desde que o tipo de aspas no início e no fim seja o mesmo.
 
 {{index "line break", "newline character"}}
 
-Você pode colocar praticamente qualquer coisa entre aspas para que o JavaScript crie um valor string a partir disso. Mas alguns caracteres são mais complicados. Dá para imaginar como colocar aspas dentro de aspas pode ser difícil, já que elas parecerão marcar o fim da string. _Quebras de linha_ (os caracteres que você obtém ao pressionar [enter]{keyname}) só podem ser incluídas quando a string está entre crases (`` ` ``).
+Você pode colocar praticamente qualquer coisa entre aspas para que o JavaScript crie um valor _string_ a partir disso. Mas alguns caracteres são mais complicados. Dá para imaginar como colocar aspas dentro de aspas pode ser difícil, já que elas parecerão marcar o fim da _string_. _Quebras de linha_ (os caracteres que você obtém ao pressionar [enter]{keyname}) só podem ser incluídas quando a _string_ está entre crases (`` ` ``).
 
 {{index [escaping, "in strings"], ["backslash character", "in strings"]}}
 
-Para permitir incluir esses caracteres em uma string, usa-se a seguinte notação: uma barra invertida (`\`) dentro de um texto entre aspas indica que o caractere seguinte tem um significado especial. Isso é chamado de _escape_ do caractere. Uma aspa precedida por uma barra invertida não encerra a string, mas passa a fazer parte dela. Quando um caractere `n` aparece após uma barra invertida, ele é interpretado como uma quebra de linha. Da mesma forma, um `t` após uma barra invertida significa um ((caractere de tabulação)). Veja a seguinte string:
+Para permitir incluir esses caracteres em uma _string_, usa-se a seguinte notação: uma barra invertida (`\`) dentro de um texto entre aspas indica que o caractere seguinte tem um significado especial. Isso é chamado de _escape_ do caractere. Uma aspa precedida por uma barra invertida não encerra a _string_, mas passa a fazer parte dela. Quando um caractere `n` aparece após uma barra invertida, ele é interpretado como uma quebra de linha. Da mesma forma, um `t` após uma barra invertida significa um ((caractere de tabulação)). Veja a seguinte _string_:
 
 ```
 "This is the first line\nAnd this is the second"
 ```
 
-Este é o texto real dentro dessa string:
+Este é o texto real dentro dessa _string_:
 
 ```{lang: null}
 This is the first line
 And this is the second
 ```
 
-Há, claro, situações em que você quer que uma barra invertida em uma string seja apenas uma barra invertida, não um código especial. Se duas barras invertidas aparecem em sequência, elas se reduzem a uma só no valor final da string. É assim que a string "_A newline character is written like `"`\n`"`._" pode ser expressa:
+Há, claro, situações em que você quer que uma barra invertida em uma _string_ seja apenas uma barra invertida, não um código especial. Se duas barras invertidas aparecem em sequência, elas se reduzem a uma só no valor final da _string_. É assim que a _string_ "_A newline character is written like `"`\n`"`._" pode ser expressa:
 
 ```
 "A newline character is written like \"\\n\"."
@@ -180,37 +180,37 @@ Há, claro, situações em que você quer que uma barra invertida em uma string 
 
 {{index [string, representation], Unicode, character}}
 
-Strings também precisam ser modeladas como uma série de bits para existirem dentro do computador. A forma como o JavaScript faz isso é baseada no padrão _((Unicode))_. Esse padrão atribui um número a praticamente todo caractere que você possa precisar, incluindo caracteres do grego, árabe, japonês, armênio e assim por diante. Se temos um número para cada caractere, uma string pode ser descrita por uma sequência de números. E é isso que o JavaScript faz.
+_Strings_ também precisam ser modeladas como uma série de bits para existirem dentro do computador. A forma como o JavaScript faz isso é baseada no padrão _((Unicode))_. Esse padrão atribui um número a praticamente todo caractere que você possa precisar, incluindo caracteres do grego, árabe, japonês, armênio e assim por diante. Se temos um número para cada caractere, uma _string_ pode ser descrita por uma sequência de números. E é isso que o JavaScript faz.
 
 {{index "UTF-16", emoji}}
 
-Há uma complicação, porém: a representação do JavaScript usa 16 bits por elemento de string, o que permite descrever até 2^16^ caracteres diferentes. No entanto, o Unicode define mais caracteres do que isso—aproximadamente o dobro, atualmente. Assim, alguns caracteres, como muitos emoji, ocupam duas “posições de caractere” em strings do JavaScript. Voltaremos a isso no [Capítulo ?](higher_order#code_units).
+Há uma complicação, porém: a representação do JavaScript usa 16 bits por elemento de _string_, o que permite descrever até 2^16^ caracteres diferentes. No entanto, o Unicode define mais caracteres do que isso—aproximadamente o dobro, atualmente. Assim, alguns caracteres, como muitos emoji, ocupam duas “posições de caractere” em _strings_ do JavaScript. Voltaremos a isso no [Capítulo ?](higher_order#code_units).
 
 {{index "+ operator", concatenation}}
 
-Strings não podem ser divididas, multiplicadas ou subtraídas. O operador `+` _pode_ ser usado com elas, não para somar, mas para _concatenar_—ou seja, colar duas strings. A linha a seguir produzirá a string `"concatenate"`:
+_Strings_ não podem ser divididas, multiplicadas ou subtraídas. O operador `+` _pode_ ser usado com elas, não para somar, mas para _concatenar_—ou seja, colar duas _strings_. A linha a seguir produzirá a _string_ `"concatenate"`:
 
 ```{meta: "expr"}
 "con" + "cat" + "e" + "nate"
 ```
 
-Valores string têm várias funções associadas (_methods_) que podem ser usadas para realizar outras operações sobre eles. Falarei mais sobre isso no [Capítulo ?](data#methods).
+Valores _string_ têm várias funções associadas (_methods_) que podem ser usadas para realizar outras operações sobre eles. Falarei mais sobre isso no [Capítulo ?](data#methods).
 
 {{index interpolation, backtick}}
 
-Strings escritas com aspas simples ou duplas se comportam praticamente da mesma forma—a única diferença é qual tipo de aspas você precisa escapar dentro delas. Strings entre crases, geralmente chamadas de _((template literals))_, podem fazer alguns truques a mais. Além de poderem abranger várias linhas, elas também podem incorporar outros valores.
+_Strings_ escritas com aspas simples ou duplas se comportam praticamente da mesma forma—a única diferença é qual tipo de aspas você precisa escapar dentro delas. _Strings_ entre crases, geralmente chamadas de _((template literals))_, podem fazer alguns truques a mais. Além de poderem abranger várias linhas, elas também podem incorporar outros valores.
 
 ```{meta: "expr"}
 `half of 100 is ${100 / 2}`
 ```
 
-Quando você escreve algo dentro de `${}` em um template literal, seu resultado será calculado, convertido para string e incluído naquela posição. Este exemplo produz a string `"half of 100 is 50"`.
+Quando você escreve algo dentro de `${}` em um template literal, seu resultado será calculado, convertido para _string_ e incluído naquela posição. Este exemplo produz a _string_ `"half of 100 is 50"`.
 
 ## Operadores unários
 
 {{index operator, "typeof operator", type}}
 
-Nem todos os operadores são símbolos. Alguns são escritos como palavras. Um exemplo é o operador `typeof`, que produz um valor string indicando o tipo do valor que você fornece.
+Nem todos os operadores são símbolos. Alguns são escritos como palavras. Um exemplo é o operador `typeof`, que produz um valor _string_ indicando o tipo do valor que você fornece.
 
 ```
 console.log(typeof 4.5)
@@ -234,17 +234,17 @@ console.log(- (10 - 2))
 // → -8
 ```
 
-## Valores booleanos
+## Valores _Booleanos_
 
 {{index Boolean, operator, true, false, bit}}
 
-Muitas vezes é útil ter um valor que diferencie apenas duas possibilidades, como “sim” e “não” ou “ligado” e “desligado”. Para isso, o JavaScript tem o tipo _Boolean_, que possui apenas dois valores, true e false, escritos exatamente assim.
+Muitas vezes é útil ter um valor que diferencie apenas duas possibilidades, como “sim” e “não” ou “ligado” e “desligado”. Para isso, o JavaScript tem o tipo _Booleano_ (_Boolean_), que possui apenas dois valores, `true` e `false`, escritos exatamente assim.
 
 ### Comparação
 
 {{index comparison}}
 
-Aqui está uma maneira de produzir valores booleanos:
+Aqui está uma maneira de produzir valores _booleanos_:
 
 ```
 console.log(3 > 2)
@@ -255,9 +255,9 @@ console.log(3 < 2)
 
 {{index [comparison, "of numbers"], "> operator", "< operator", "greater than", "less than"}}
 
-Os sinais `>` e `<` são os símbolos tradicionais para “maior que” e “menor que”, respectivamente. Eles são operadores binários. Aplicá-los resulta em um valor booleano que indica se a relação é verdadeira nesse caso.
+Os sinais `>` e `<` são os símbolos tradicionais para “maior que” e “menor que”, respectivamente. Eles são operadores binários. Aplicá-los resulta em um valor _booleano_ que indica se a relação é verdadeira nesse caso.
 
-Strings podem ser comparadas da mesma forma.
+_Strings_ podem ser comparadas da mesma forma.
 
 ```
 console.log("Aardvark" < "Zoroaster")
@@ -266,7 +266,7 @@ console.log("Aardvark" < "Zoroaster")
 
 {{index [comparison, "of strings"]}}
 
-A forma como strings são ordenadas é aproximadamente alfabética, mas não exatamente como em um dicionário: letras maiúsculas são sempre “menores” que minúsculas, então `"Z" < "a"`, e caracteres não alfabéticos (!, -, e assim por diante) também entram na ordenação. Ao comparar strings, o JavaScript percorre os caracteres da esquerda para a direita, comparando os códigos ((Unicode)) um a um.
+A forma como _strings_ são ordenadas é aproximadamente alfabética, mas não exatamente como em um dicionário: letras maiúsculas são sempre “menores” que minúsculas, então `"Z" < "a"`, e caracteres não alfabéticos (!, -, e assim por diante) também entram na ordenação. Ao comparar _strings_, o JavaScript percorre os caracteres da esquerda para a direita, comparando os códigos ((Unicode)) um a um.
 
 {{index equality, ">= operator", "<= operator", "== operator", "!= operator"}}
 
@@ -281,7 +281,7 @@ console.log("Pearl" == "Amethyst")
 
 {{index [comparison, "of NaN"], NaN}}
 
-Há apenas um valor em JavaScript que não é igual a si mesmo: `NaN` (“not a number”).
+Há apenas um valor em JavaScript que não é igual a si mesmo: `NaN` (“_not a number_”).
 
 ```
 console.log(NaN == NaN)
@@ -294,11 +294,11 @@ console.log(NaN == NaN)
 
 {{index reasoning, "logical operators"}}
 
-Também existem operações que podem ser aplicadas aos próprios valores booleanos. O JavaScript suporta três operadores lógicos: _and_, _or_ e _not_. Eles podem ser usados para “raciocinar” sobre valores booleanos.
+Também existem operações que podem ser aplicadas aos próprios valores _booleanos_. O JavaScript suporta três operadores lógicos: _and_, _or_ e _not_. Eles podem ser usados para “raciocinar” sobre valores _booleanos_.
 
 {{index "&& operator", "logical and"}}
 
-O operador `&&` representa o _and_ lógico. É um operador binário, e seu resultado é true apenas se ambos os valores fornecidos forem true.
+O operador `&&` representa o _and_ lógico. É um operador binário, e seu resultado é `true` apenas se ambos os valores fornecidos forem `true`.
 
 ```
 console.log(true && false)
@@ -309,7 +309,7 @@ console.log(true && true)
 
 {{index "|| operator", "logical or"}}
 
-O operador `||` representa o _or_ lógico. Ele produz true se pelo menos um dos valores fornecidos for true.
+O operador `||` representa o _or_ lógico. Ele produz `true` se pelo menos um dos valores fornecidos for `true`.
 
 ```
 console.log(false || true)
@@ -324,7 +324,7 @@ _Not_ é escrito como um ponto de exclamação (`!`). É um operador unário que
 
 {{index precedence}}
 
-Ao misturar esses operadores booleanos com operadores aritméticos e outros, nem sempre é óbvio quando parênteses são necessários. Na prática, você pode se virar sabendo que, entre os operadores que vimos até agora, `||` tem a menor precedência, depois vem `&&`, depois os operadores de comparação (`>`, `==` e assim por diante), e então o restante. Essa ordem foi escolhida de forma que, em expressões típicas como a seguinte, sejam necessários o mínimo possível de parênteses:
+Ao misturar esses operadores _booleanos_ com operadores aritméticos e outros, nem sempre é óbvio quando parênteses são necessários. Na prática, você pode se virar sabendo que, entre os operadores que vimos até agora, `||` tem a menor precedência, depois vem `&&`, depois os operadores de comparação (`>`, `==` e assim por diante), e então o restante. Essa ordem foi escolhida de forma que, em expressões típicas como a seguinte, sejam necessários o mínimo possível de parênteses:
 
 ```{meta: "expr"}
 1 + 1 == 2 && 10 * 10 > 50
@@ -341,7 +341,7 @@ console.log(false ? 1 : 2);
 // → 2
 ```
 
-Esse é chamado de operador _condicional_ (ou às vezes apenas _operador ternário_, já que é o único desse tipo na linguagem). O operador usa o valor à esquerda do ponto de interrogação para decidir qual dos outros dois valores “escolher”. Se você escrever `a ? b : c`, o resultado será `b` quando `a` for true e `c` caso contrário.
+Esse é chamado de operador _condicional_ (ou às vezes apenas _operador ternário_, já que é o único desse tipo na linguagem). O operador usa o valor à esquerda do ponto de interrogação para decidir qual dos outros dois valores “escolher”. Se você escrever `a ? b : c`, o resultado será `b` quando `a` for `true` e `c` caso contrário.
 
 ## Valores vazios
 
@@ -374,15 +374,15 @@ console.log(false == 0)
 
 {{index "+ operator", arithmetic, "* operator", "- operator"}}
 
-Quando um operador é aplicado ao tipo “errado” de valor, o JavaScript converte silenciosamente esse valor para o tipo necessário, usando um conjunto de regras que frequentemente não são o que você espera. Isso é chamado de _((coerção de tipo))_. O `null` na primeira expressão se torna `0`, e `"5"` na segunda expressão se torna `5` (de string para number). Já na terceira expressão, o `+` tenta a concatenação de strings antes da adição numérica, então o `1` é convertido para `"1"` (de number para string).
+Quando um operador é aplicado ao tipo “errado” de valor, o JavaScript converte silenciosamente esse valor para o tipo necessário, usando um conjunto de regras que frequentemente não são o que você espera. Isso é chamado de _((coerção de tipo))_. O `null` na primeira expressão se torna `0`, e `"5"` na segunda expressão se torna `5` (de _string_ para número). Já na terceira expressão, o `+` tenta a concatenação de _strings_ antes da adição numérica, então o `1` é convertido para `"1"` (de número para _string_).
 
 {{index "type coercion", [number, "conversion to"]}}
 
-Quando algo que não corresponde claramente a um número (como `"five"` ou `undefined`) é convertido para number, você obtém o valor `NaN`. Operações aritméticas subsequentes com `NaN` continuam produzindo `NaN`, então, se você se deparar com esse valor em um lugar inesperado, procure por conversões de tipo acidentais.
+Quando algo que não corresponde claramente a um número (como `"five"` ou `undefined`) é convertido para número, você obtém o valor `NaN`. Operações aritméticas subsequentes com `NaN` continuam produzindo `NaN`, então, se você se deparar com esse valor em um lugar inesperado, procure por conversões de tipo acidentais.
 
 {{index null, undefined, [comparison, "of undefined values"], "== operator"}}
 
-Ao comparar valores do mesmo tipo usando o operador `==`, o resultado é fácil de prever: você deve obter true quando ambos os valores são iguais, exceto no caso de `NaN`. Mas quando os tipos diferem, o JavaScript usa um conjunto de regras complicado e confuso para decidir o que fazer. Na maioria dos casos, ele simplesmente tenta converter um dos valores para o tipo do outro. No entanto, quando `null` ou `undefined` aparece em qualquer lado do operador, o resultado será true apenas se ambos os lados forem um desses dois valores.
+Ao comparar valores do mesmo tipo usando o operador `==`, o resultado é fácil de prever: você deve obter `true` quando ambos os valores são iguais, exceto no caso de `NaN`. Mas quando os tipos diferem, o JavaScript usa um conjunto de regras complicado e confuso para decidir o que fazer. Na maioria dos casos, ele simplesmente tenta converter um dos valores para o tipo do outro. No entanto, quando `null` ou `undefined` aparece em qualquer lado do operador, o resultado será `true` apenas se ambos os lados forem um desses dois valores.
 
 ```
 console.log(null == undefined);
@@ -395,7 +395,7 @@ Esse comportamento costuma ser útil. Quando você quer testar se um valor tem u
 
 {{index "type coercion", [Boolean, "conversion to"], "=== operator", "!== operator", comparison}}
 
-E se você quiser testar se algo é exatamente o valor `false`? Expressões como `0 == false` e `"" == false` também são true por causa da conversão automática de tipo. Quando você _não_ quer que nenhuma conversão de tipo aconteça, há dois operadores adicionais: `===` e `!==`. O primeiro testa se um valor é _estritamente_ igual ao outro, e o segundo testa se não é estritamente igual. Assim, `"" === false` é false, como esperado.
+E se você quiser testar se algo é exatamente o valor `false`? Expressões como `0 == false` e `"" == false` também são `true` por causa da conversão automática de tipo. Quando você _não_ quer que nenhuma conversão de tipo aconteça, há dois operadores adicionais: `===` e `!==`. O primeiro testa se um valor é _estritamente_ igual ao outro, e o segundo testa se não é estritamente igual. Assim, `"" === false` é `false`, como esperado.
 
 Recomendo usar os operadores de comparação com três caracteres de forma defensiva para evitar que conversões inesperadas de tipo causem problemas. Mas quando você tem certeza de que os tipos em ambos os lados são iguais, não há problema em usar os operadores mais curtos.
 
@@ -403,11 +403,11 @@ Recomendo usar os operadores de comparação com três caracteres de forma defen
 
 {{index "type coercion", [Boolean, "conversion to"], operator}}
 
-Os operadores lógicos `&&` e `||` lidam com valores de tipos diferentes de uma maneira peculiar. Eles convertem o valor à esquerda para o tipo Boolean para decidir o que fazer, mas, dependendo do operador e do resultado dessa conversão, retornam o valor _original_ da esquerda ou o valor da direita.
+Os operadores lógicos `&&` e `||` lidam com valores de tipos diferentes de uma maneira peculiar. Eles convertem o valor à esquerda para o tipo _Booleano_ para decidir o que fazer, mas, dependendo do operador e do resultado dessa conversão, retornam o valor _original_ da esquerda ou o valor da direita.
 
 {{index "|| operator"}}
 
-O operador `||`, por exemplo, retorna o valor à esquerda quando esse valor pode ser convertido para true e retorna o valor à direita caso contrário. Isso tem o efeito esperado quando os valores são booleanos e faz algo análogo para valores de outros tipos.
+O operador `||`, por exemplo, retorna o valor à esquerda quando esse valor pode ser convertido para `true` e retorna o valor à direita caso contrário. Isso tem o efeito esperado quando os valores são _booleanos_ e faz algo análogo para valores de outros tipos.
 
 ```
 console.log(null || "user")
@@ -418,7 +418,7 @@ console.log("Agnes" || "user")
 
 {{index "default value"}}
 
-Podemos usar essa funcionalidade como uma forma de definir um valor padrão. Se você tem um valor que pode estar vazio, pode colocar `||` depois dele com um valor substituto. Se o valor inicial puder ser convertido para false, você obterá o substituto. As regras para converter strings e números em valores booleanos dizem que `0`, `NaN` e a string vazia (`""`) contam como false, enquanto todos os outros valores contam como true. Isso significa que `0 || -1` produz `-1`, e `"" || "!?"` resulta em `"!?"`.
+Podemos usar essa funcionalidade como uma forma de definir um valor padrão. Se você tem um valor que pode estar vazio, pode colocar `||` depois dele com um valor substituto. Se o valor inicial puder ser convertido para `false`, você obterá o substituto. As regras para converter _strings_ e números em valores _booleanos_ dizem que `0`, `NaN` e a _string_ vazia (`""`) contam como `false`, enquanto todos os outros valores contam como `true`. Isso significa que `0 || -1` produz `-1`, e `"" || "!?"` resulta em `"!?"`.
 
 {{index "?? operator", null, undefined}}
 
@@ -435,9 +435,9 @@ console.log(null ?? 100);
 
 {{index "&& operator"}}
 
-O operador `&&` funciona de forma semelhante, mas ao contrário. Quando o valor à esquerda é algo que pode ser convertido para false, ele retorna esse valor; caso contrário, retorna o valor da direita.
+O operador `&&` funciona de forma semelhante, mas ao contrário. Quando o valor à esquerda é algo que pode ser convertido para `false`, ele retorna esse valor; caso contrário, retorna o valor da direita.
 
-Outra propriedade importante desses dois operadores é que a parte à direita só é avaliada quando necessário. No caso de `true || X`, não importa o que seja `X`—mesmo que seja um trecho de programa que faça algo _terrível_—o resultado será true, e `X` nunca será avaliado. O mesmo vale para `false && X`, que é false e ignora `X`. Isso é chamado de _((avaliação de curto-circuito))_.
+Outra propriedade importante desses dois operadores é que a parte à direita só é avaliada quando necessário. No caso de `true || X`, não importa o que seja `X`—mesmo que seja um trecho de programa que faça algo _terrível_—o resultado será `true`, e `X` nunca será avaliado. O mesmo vale para `false && X`, que é `false` e ignora `X`. Isso é chamado de _((avaliação de curto-circuito))_.
 
 {{index "ternary operator", "?: operator", "conditional operator"}}
 
@@ -445,8 +445,8 @@ O operador condicional funciona de forma semelhante. Dos segundo e terceiro valo
 
 ## Resumo
 
-Vimos quatro tipos de valores em JavaScript neste capítulo: numbers, strings, Booleans e valores undefined. Esses valores são criados ao digitar seu nome (`true`, `null`) ou seu conteúdo (`13`, `"abc"`).
+Vimos quatro tipos de valores em JavaScript neste capítulo: números, _strings_, _booleanos_ e valores indefinidos (`undefined`). Esses valores são criados ao digitar seu nome (`true`, `null`) ou seu conteúdo (`13`, `"abc"`).
 
-Você pode combinar e transformar valores com operadores. Vimos operadores binários para aritmética (`+`, `-`, `*`, `/` e `%`), concatenação de strings (`+`), comparação (`==`, `!=`, `===`, `!==`, `<`, `>`, `<=`, `>=`) e lógica (`&&`, `||`, `??`), além de vários operadores unários (`-` para negar um número, `!` para negação lógica e `typeof` para descobrir o tipo de um valor) e um operador ternário (`?:`) para escolher entre dois valores com base em um terceiro.
+Você pode combinar e transformar valores com operadores. Vimos operadores binários para aritmética (`+`, `-`, `*`, `/` e `%`), concatenação de _strings_ (`+`), comparação (`==`, `!=`, `===`, `!==`, `<`, `>`, `<=`, `>=`) e lógica (`&&`, `||`, `??`), além de vários operadores unários (`-` para negar um número, `!` para negação lógica e `typeof` para descobrir o tipo de um valor) e um operador ternário (`?:`) para escolher entre dois valores com base em um terceiro.
 
 Isso já é suficiente para usar o JavaScript como uma calculadora de bolso, mas não muito mais. O [próximo capítulo](program_structure) começará a unir essas expressões em programas básicos.

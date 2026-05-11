@@ -319,7 +319,7 @@ specialForms.define = (args, scope) => {
 
 O ((escopo)) aceito por `evaluate` é um objeto com propriedades cujos nomes correspondem a nomes de associações e cujos valores correspondem aos valores aos quais essas associações estão ligadas. Vamos definir um objeto para representar o ((escopo global)).
 
-Para poder usar a construção `if` que acabamos de definir, precisamos ter acesso a valores ((Boolean)). Como existem apenas dois valores booleanos, não precisamos de sintaxe especial para eles. Simplesmente associamos dois nomes aos valores `true` e `false` e os usamos.
+Para poder usar a construção `if` que acabamos de definir, precisamos ter acesso a valores ((Boolean)). Como existem apenas dois valores _booleanos_, não precisamos de sintaxe especial para eles. Simplesmente associamos dois nomes aos valores `true` e `false` e os usamos.
 
 ```{includeCode: true}
 const topScope = Object.create(null);
@@ -328,7 +328,7 @@ topScope.true = true;
 topScope.false = false;
 ```
 
-Agora podemos avaliar uma expressão simples que nega um valor booleano.
+Agora podemos avaliar uma expressão simples que nega um valor _booleano_.
 
 ```
 let prog = parse(`if(true, false, true)`);

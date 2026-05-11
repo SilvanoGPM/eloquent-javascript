@@ -511,7 +511,7 @@ DOMDisplay.prototype.scrollPlayerIntoView = function(state) {
 
 {{index center, coordinates, readability}}
 
-A forma como o centro do jogador é encontrado mostra como os métodos no nosso tipo `Vec` permitem que cálculos com objetos sejam escritos de uma maneira relativamente legível. Para encontrar o centro do ator, somamos sua posição (seu canto superior esquerdo) e metade do seu tamanho. Esse é o centro em coordenadas do nível, mas precisamos dele em coordenadas de pixel, então multiplicamos o vetor resultante pela escala do nosso display.
+A forma como o centro do jogador é encontrado mostra como os métodos no nosso tipo `Vec` permitem que cálculos com objetos sejam escritos de uma maneira relativamente legível. Para encontrar o centro do ator, somamos sua posição (seu canto superior esquerdo) e metade do seu tamanho. Esse é o centro em coordenadas do nível, mas precisamos dele em coordenadas de pixel, então multiplicamos o vetor resultante pela escala do nosso _display_.
 
 {{index validation}}
 
@@ -783,7 +783,7 @@ A função `requestAnimationFrame`, que vimos no [Capítulo ?](dom#animationFram
 
 {{index "runAnimation function", "callback function", [function, "as value"], [function, "higher-order"], [animation, "platform game"]}}
 
-Vamos definir uma função auxiliar que abstrai tudo isso em uma interface conveniente e nos permite simplesmente chamar `runAnimation`, dando a ela uma função que espera uma diferença de tempo como argumento e desenha um único frame. Quando a função do frame retorna o valor `false`, a animação para.
+Vamos definir uma função auxiliar que abstrai tudo isso em uma interface conveniente e nos permite simplesmente chamar `runAnimation`, dando a ela uma função que espera uma diferença de tempo como argumento e desenha um único _frame_. Quando a função do _frame_ retorna o valor `false`, a animação para.
 
 ```{includeCode: true}
 function runAnimation(frameFunc) {
@@ -802,13 +802,13 @@ function runAnimation(frameFunc) {
 
 {{index time, discretization}}
 
-Eu defini um passo máximo do frame de 100 milissegundos (um décimo de segundo). Quando a aba ou janela do navegador com nossa página está oculta, as chamadas de `requestAnimationFrame` são suspensas até que a aba ou janela sejam mostradas novamente. Nesse caso, a diferença entre `lastTime` e `time` será todo o tempo em que a página ficou oculta. Avançar o jogo tanto em um único passo pareceria estranho e poderia causar efeitos colaterais esquisitos, como o jogador atravessar o chão.
+Eu defini um passo máximo do _frame_ de 100 milissegundos (um décimo de segundo). Quando a aba ou janela do navegador com nossa página está oculta, as chamadas de `requestAnimationFrame` são suspensas até que a aba ou janela sejam mostradas novamente. Nesse caso, a diferença entre `lastTime` e `time` será todo o tempo em que a página ficou oculta. Avançar o jogo tanto em um único passo pareceria estranho e poderia causar efeitos colaterais esquisitos, como o jogador atravessar o chão.
 
 A função também converte os passos de tempo em segundos, que são uma quantidade mais fácil de pensar do que milissegundos.
 
 {{index "callback function", "runLevel function", [animation, "platform game"]}}
 
-A função `runLevel` recebe um objeto `Level` e um construtor ((display)) e retorna uma promise. Ela exibe o nível (em `document.body`) e permite que o usuário jogue. Quando o nível termina (perdido ou ganho), `runLevel` espera mais um segundo (para que o usuário veja o que aconteceu), depois limpa o display, para a animação e resolve a promise com o status final do jogo.
+A função `runLevel` recebe um objeto `Level` e um construtor ((_display_)) e retorna uma _promise_. Ela exibe o nível (em `document.body`) e permite que o usuário jogue. Quando o nível termina (perdido ou ganho), `runLevel` espera mais um segundo (para que o usuário veja o que aconteceu), depois limpa o _display_, para a animação e resolve a _promise_ com o status final do jogo.
 
 ```{includeCode: true}
 function runLevel(level, Display) {
@@ -836,7 +836,7 @@ function runLevel(level, Display) {
 
 {{index "runGame function"}}
 
-Um jogo é uma sequência de ((níveis)). Sempre que o ((jogador)) morre, o nível atual é reiniciado. Quando um nível é completado, avançamos para o próximo nível. Isso pode ser expresso pela função abaixo, que recebe um array de planos de níveis (strings) e um construtor ((display)):
+Um jogo é uma sequência de ((níveis)). Sempre que o ((jogador)) morre, o nível atual é reiniciado. Quando um nível é completado, avançamos para o próximo nível. Isso pode ser expresso pela função abaixo, que recebe um array de planos de níveis (strings) e um construtor de ((_display_)):
 
 ```{includeCode: true}
 async function runGame(plans, Display) {
@@ -851,7 +851,7 @@ async function runGame(plans, Display) {
 
 {{index "asynchronous programming", "event handling"}}
 
-Como fizemos `runLevel` retornar uma promise, `runGame` pode ser escrita usando uma função `async`, como mostrado no [Capítulo ?](async). Ela retorna outra promise, que é resolvida quando o jogador termina o jogo.
+Como fizemos `runLevel` retornar uma _promise_, `runGame` pode ser escrita usando uma função `async`, como mostrado no [Capítulo ?](async). Ela retorna outra _promise_, que é resolvida quando o jogador termina o jogo.
 
 {{index game, "GAME_LEVELS dataset"}}
 Existe um conjunto de planos de ((level)) disponíveis na variável `GAME_LEVELS` no [sandbox deste capítulo](https://eloquentjavascript.net/code#16)[ ([_https://eloquentjavascript.net/code#16_](https://eloquentjavascript.net/code#16))]{if book}. Esta página os envia para `runGame`, iniciando um jogo real.

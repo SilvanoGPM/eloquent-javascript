@@ -283,7 +283,7 @@ Para evitar carregar o mesmo módulo várias vezes, `require` mantém um armazen
 
 {{index "ordinal package", "exports object", "module object", [interface, module]}}
 
-Ao definir `require` e `exports` como ((parâmetro))s da função wrapper gerada (e passando os valores apropriados ao chamá-la), o carregador garante que essas ligações estejam disponíveis no ((escopo)) do módulo.
+Ao definir `require` e `exports` como ((parâmetro))s da função _wrapper_ gerada (e passando os valores apropriados ao chamá-la), o carregador garante que essas ligações estejam disponíveis no ((escopo)) do módulo.
 
 Uma diferença importante entre esse sistema e os módulos ES é que as importações de módulos ES acontecem antes que o script do módulo comece a executar, enquanto `require` é uma função normal, chamada quando o módulo já está em execução. Diferentemente das declarações `import`, chamadas a `require` _podem_ aparecer dentro de funções, e o nome da dependência pode ser qualquer expressão que resulte em uma string, enquanto `import` permite apenas strings literais.
 

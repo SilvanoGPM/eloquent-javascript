@@ -605,7 +605,7 @@ Uma função com um nome claro como `zeroPad` facilita para quem lê o código e
 
 Quão inteligente e versátil _deve_ ser nossa função? Podemos escrever qualquer coisa, desde uma função muito simples que apenas preenche um número até três caracteres até um sistema complexo de formatação numérica que lide com números fracionários, negativos, alinhamento de casas decimais, preenchimento com diferentes caracteres e assim por diante.
 
-Um princípio útil é evitar adicionar complexidade a menos que você tenha certeza de que vai precisar. Pode ser tentador escrever "((framework))s" gerais para cada pedacinho de funcionalidade. Resista a isso. Você não vai fazer trabalho real — vai ficar ocupado escrevendo código que nunca usa.
+Um princípio útil é evitar adicionar complexidade a menos que você tenha certeza de que vai precisar. Pode ser tentador escrever "_((framework))s_" gerais para cada pedacinho de funcionalidade. Resista a isso. Você não vai fazer trabalho real — vai ficar ocupado escrevendo código que nunca usa.
 
 {{id pure}}
 ## Funções e efeitos colaterais

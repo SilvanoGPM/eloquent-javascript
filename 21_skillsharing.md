@@ -36,7 +36,7 @@ A ((aplicação)) será configurada para mostrar uma visualização _ao vivo_ da
 
 Uma solução comum para esse problema é chamada _((long polling))_, que, por sinal, é uma das motivações para o design do Node.
 
-## Long polling
+## _Long polling_
 
 {{index "notificação", "long polling", rede, ["browser", "segurança"]}}
 
@@ -46,19 +46,19 @@ Para poder notificar imediatamente um cliente de que algo mudou, precisamos de u
 
 Podemos organizar para que o cliente abra a conexão e a mantenha ativa, de modo que o servidor possa usá-la para enviar informações quando precisar. Mas uma requisição ((HTTP)) permite apenas um fluxo simples de informação: o cliente envia uma requisição, o servidor retorna uma única resposta, e pronto. Uma tecnologia chamada _((WebSockets))_ permite abrir ((conexão))es para troca arbitrária de dados, mas usar esses sockets corretamente é um pouco complicado.
 
-Neste capítulo, usamos uma técnica mais simples, ((long polling)), em que os clientes continuamente pedem novas informações ao servidor usando requisições HTTP comuns, e o servidor atrasa sua resposta quando não tem nada novo para relatar.
+Neste capítulo, usamos uma técnica mais simples, ((_long polling_)), em que os clientes continuamente pedem novas informações ao servidor usando requisições HTTP comuns, e o servidor atrasa sua resposta quando não tem nada novo para relatar.
 
 {{index "visualização ao vivo"}}
 
-Desde que o cliente garanta que sempre haja uma requisição de polling aberta, ele receberá informações do servidor rapidamente assim que estiverem disponíveis. Por exemplo, se Fatma tem nossa aplicação de compartilhamento de habilidades aberta no navegador, esse navegador terá feito uma requisição por atualizações e estará aguardando uma resposta. Quando Iman envia uma palestra sobre Monociclo Radical em Declive, o servidor perceberá que Fatma está esperando por atualizações e enviará uma resposta contendo a nova palestra para a requisição pendente dela. O navegador de Fatma receberá os dados e atualizará a tela para mostrar a palestra.
+Desde que o cliente garanta que sempre haja uma requisição de _polling_ aberta, ele receberá informações do servidor rapidamente assim que estiverem disponíveis. Por exemplo, se Fatma tem nossa aplicação de compartilhamento de habilidades aberta no navegador, esse navegador terá feito uma requisição por atualizações e estará aguardando uma resposta. Quando Iman envia uma palestra sobre Monociclo Radical em Declive, o servidor perceberá que Fatma está esperando por atualizações e enviará uma resposta contendo a nova palestra para a requisição pendente dela. O navegador de Fatma receberá os dados e atualizará a tela para mostrar a palestra.
 
 {{index robustez, timeout}}
 
-Para evitar que conexões expirem (sejam abortadas por falta de atividade), técnicas de ((long polling)) geralmente definem um tempo máximo para cada requisição, após o qual o servidor responderá de qualquer forma, mesmo que não tenha nada a relatar. O cliente então pode iniciar uma nova requisição. Reiniciar periodicamente a requisição também torna a técnica mais robusta, permitindo que os clientes se recuperem de falhas temporárias de ((conexão)) ou problemas no servidor.
+Para evitar que conexões expirem (sejam abortadas por falta de atividade), técnicas de ((_long polling_)) geralmente definem um tempo máximo para cada requisição, após o qual o servidor responderá de qualquer forma, mesmo que não tenha nada a relatar. O cliente então pode iniciar uma nova requisição. Reiniciar periodicamente a requisição também torna a técnica mais robusta, permitindo que os clientes se recuperem de falhas temporárias de ((conexão)) ou problemas no servidor.
 
 {{index "Node.js"}}
 
-Um servidor ocupado que utiliza long polling pode ter milhares de requisições em espera e, portanto, conexões ((TCP)) abertas. O Node, que facilita o gerenciamento de muitas conexões sem criar uma thread separada de controle para cada uma, é uma boa escolha para esse tipo de sistema.
+Um servidor ocupado que utiliza _long polling_ pode ter milhares de requisições em espera e, portanto, conexões ((TCP)) abertas. O Node, que facilita o gerenciamento de muitas conexões sem criar uma thread separada de controle para cada uma, é uma boa escolha para esse tipo de sistema.
 
 ## Interface HTTP
 
@@ -68,7 +68,7 @@ Antes de começarmos a projetar o servidor ou o cliente, vamos pensar no ponto o
 
 {{index [caminho, URL], ["método", HTTP]}}
 
-Usaremos ((JSON)) como formato do corpo das requisições e respostas. Como no servidor de arquivos do [Capítulo ?](node#file_server), tentaremos fazer bom uso dos métodos HTTP e dos ((header))s. A interface é centrada no caminho `/talks`. Caminhos que não começam com `/talks` serão usados para servir ((arquivo estático))s—o código HTML e JavaScript do sistema do lado do cliente.
+Usaremos ((JSON)) como formato do corpo das requisições e respostas. Como no servidor de arquivos do [Capítulo ?](node#file_server), tentaremos fazer bom uso dos métodos HTTP e dos _headers_. A interface é centrada no caminho `/talks`. Caminhos que não começam com `/talks` serão usados para servir ((arquivo estático))s—o código HTML e JavaScript do sistema do lado do cliente.
 
 {{index "método GET"}}
 
@@ -122,15 +122,15 @@ Content-Length: 72
 
 {{index "query string", timeout, "header ETag", "header If-None-Match"}}
 
-Para dar suporte a ((long polling)), requisições `GET` para `/talks` podem incluir headers extras que informam ao servidor para atrasar a resposta caso não haja novas informações disponíveis. Usaremos um par de headers normalmente destinados a gerenciar cache: `ETag` e `If-None-Match`.
+Para dar suporte a ((_long polling_)), requisições `GET` para `/talks` podem incluir _headers_ extras que informam ao servidor para atrasar a resposta caso não haja novas informações disponíveis. Usaremos um par de _headers_ normalmente destinados a gerenciar cache: `ETag` e `If-None-Match`.
 
 {{index "304 (código de status HTTP)"}}
 
-Servidores podem incluir um header `ETag` ("entity tag") em uma resposta. Seu valor é uma string que identifica a versão atual do recurso. Clientes, quando solicitam esse recurso novamente, podem fazer uma _((requisição condicional))_ incluindo um header `If-None-Match` cujo valor contém essa mesma string. Se o recurso não mudou, o servidor responderá com o código de status 304, que significa "não modificado", informando ao cliente que sua versão em cache ainda é atual. Quando a tag não corresponde, o servidor responde normalmente.
+Servidores podem incluir um _header_ `ETag` ("entity tag") em uma resposta. Seu valor é uma string que identifica a versão atual do recurso. Clientes, quando solicitam esse recurso novamente, podem fazer uma _((requisição condicional))_ incluindo um _header_ `If-None-Match` cujo valor contém essa mesma string. Se o recurso não mudou, o servidor responderá com o código de status 304, que significa "não modificado", informando ao cliente que sua versão em cache ainda é atual. Quando a tag não corresponde, o servidor responde normalmente.
 
 {{index "header Prefer"}}
 
-Precisamos de algo assim, onde o cliente possa informar ao servidor qual versão da lista de palestras ele possui, e o servidor responda apenas quando essa lista tiver mudado. Mas, em vez de retornar imediatamente uma resposta 304, o servidor deve atrasar a resposta e retorná-la apenas quando algo novo estiver disponível ou quando um certo tempo tiver passado. Para distinguir requisições de long polling de requisições condicionais normais, damos a elas outro header, `Prefer: wait=90`, que informa ao servidor que o cliente está disposto a esperar até 90 segundos pela resposta.
+Precisamos de algo assim, onde o cliente possa informar ao servidor qual versão da lista de palestras ele possui, e o servidor responda apenas quando essa lista tiver mudado. Mas, em vez de retornar imediatamente uma resposta 304, o servidor deve atrasar a resposta e retorná-la apenas quando algo novo estiver disponível ou quando um certo tempo tiver passado. Para distinguir requisições de _long polling_ de requisições condicionais normais, damos a elas outro _header_, `Prefer: wait=90`, que informa ao servidor que o cliente está disposto a esperar até 90 segundos pela resposta.
 
 O servidor manterá um número de versão que atualiza sempre que as palestras mudam e usará isso como valor de `ETag`. Clientes podem fazer requisições como esta para serem notificados quando as palestras mudarem:
 
@@ -245,7 +245,7 @@ class SkillShareServer {
 
 A função `serveFromRouter` tem a mesma interface que `fileServer`, recebendo argumentos `(request, response, next)`. Podemos usar isso para “encadear” vários manipuladores de requisição, permitindo que cada um trate a requisição ou passe a responsabilidade para o próximo. O manipulador final, `notFound`, simplesmente responde com um erro “não encontrado”.
 
-Nossa função `serveFromRouter` usa uma convenção semelhante à do servidor de arquivos do [capítulo anterior](node) para respostas—manipuladores no roteador retornam promises que resolvem para objetos descrevendo a resposta.
+Nossa função `serveFromRouter` usa uma convenção semelhante à do servidor de arquivos do [capítulo anterior](node) para respostas—manipuladores no roteador retornam _promises_ que resolvem para objetos descrevendo a resposta.
 
 ```{includeCode: ">code/skillsharing/skillsharing_server.mjs"}
 import {Router} from "./router.mjs";
@@ -305,7 +305,7 @@ router.add("DELETE", talkPath, async (server, title) => {
 
 {{index "long polling", "método updated"}}
 
-O método `updated`, que definiremos [mais adiante](skillsharing#updated), notifica requisições de long polling em espera sobre a mudança.
+O método `updated`, que definiremos [mais adiante](skillsharing#updated), notifica requisições de _long polling_ em espera sobre a mudança.
 
 {{index "validação", "entrada", "método PUT"}}
 
@@ -365,13 +365,13 @@ router.add("POST", /^\/talks\/([^\/]+)\/comments$/,
 
 Tentar adicionar um comentário a uma palestra inexistente retorna um erro 404.
 
-### Suporte a long polling
+### Suporte a _long polling_
 
-O aspecto mais interessante do servidor é a parte que lida com ((long polling)). Quando uma requisição `GET` chega para `/talks`, ela pode ser uma requisição normal ou uma requisição de long polling.
+O aspecto mais interessante do servidor é a parte que lida com ((_long polling_)). Quando uma requisição `GET` chega para `/talks`, ela pode ser uma requisição normal ou uma requisição de _long polling_.
 
 {{index "método talkResponse", "header ETag"}}
 
-Haverá vários pontos onde precisamos enviar um array de palestras ao cliente, então primeiro definimos um método auxiliar que constrói esse array e inclui um header `ETag` na resposta.
+Haverá vários pontos onde precisamos enviar um array de palestras ao cliente, então primeiro definimos um método auxiliar que constrói esse array e inclui um _header_ `ETag` na resposta.
 
 ```{includeCode: ">code/skillsharing/skillsharing_server.mjs"}
 SkillShareServer.prototype.talkResponse = function() {
@@ -388,7 +388,7 @@ SkillShareServer.prototype.talkResponse = function() {
 
 {{index "query string", "pacote url", parsing}}
 
-O próprio manipulador precisa olhar os headers da requisição para ver se `If-None-Match` e `Prefer` estão presentes. O Node armazena headers, cujos nomes não diferenciam maiúsculas de minúsculas, em suas versões em minúsculas.
+O próprio manipulador precisa olhar os _headers_ da requisição para ver se `If-None-Match` e `Prefer` estão presentes. O Node armazena _headers_, cujos nomes não diferenciam maiúsculas de minúsculas, em suas versões em minúsculas.
 
 ```{includeCode: ">code/skillsharing/skillsharing_server.mjs"}
 router.add("GET", /^\/talks$/, async (server, request) => {
@@ -406,11 +406,11 @@ router.add("GET", /^\/talks$/, async (server, request) => {
 
 {{index "long polling", "método waitForChanges", "header If-None-Match", "header Prefer"}}
 
-Se nenhuma tag foi fornecida ou se a tag fornecida não corresponde à versão atual do servidor, o manipulador responde com a lista de palestras. Se a requisição for condicional e as palestras não tiverem mudado, consultamos o header `Prefer` para ver se devemos atrasar a resposta ou responder imediatamente.
+Se nenhuma tag foi fornecida ou se a tag fornecida não corresponde à versão atual do servidor, o manipulador responde com a lista de palestras. Se a requisição for condicional e as palestras não tiverem mudado, consultamos o _header_ `Prefer` para ver se devemos atrasar a resposta ou responder imediatamente.
 
 {{index "304 (código de status HTTP)", "função setTimeout", timeout, "função callback"}}
 
-Funções de callback para requisições atrasadas são armazenadas no array `waiting` do servidor para que possam ser notificadas quando algo acontecer. O método `waitForChanges` também define imediatamente um temporizador para responder com status 304 quando a requisição tiver esperado tempo suficiente.
+Funções de _callback_ para requisições atrasadas são armazenadas no array `waiting` do servidor para que possam ser notificadas quando algo acontecer. O método `waitForChanges` também define imediatamente um temporizador para responder com status 304 quando a requisição tiver esperado tempo suficiente.
 
 ```{includeCode: ">code/skillsharing/skillsharing_server.mjs"}
 SkillShareServer.prototype.waitForChanges = function(time) {
@@ -524,7 +524,7 @@ Armazenaremos o nome do usuário em `localStorage` para que possa ser restaurado
 
 {{index "função fetch", "propriedade status"}}
 
-As ações que precisam envolver o servidor fazem requisições de rede usando `fetch`, para a interface HTTP descrita anteriormente. Usamos uma função wrapper, `fetchOK`, que garante que a promise retornada seja rejeitada quando o servidor retorna um código de erro.
+As ações que precisam envolver o servidor fazem requisições de rede usando `fetch`, para a interface HTTP descrita anteriormente. Usamos uma função _wrapper_, `fetchOK`, que garante que a _promise_ retornada seja rejeitada quando o servidor retorna um código de erro.
 
 ```{includeCode: ">code/skillsharing/public/skillsharing_client.js", test: no}
 function fetchOK(url, options) {
@@ -660,11 +660,11 @@ function renderTalkForm(dispatch) {
 }
 ```
 
-### Polling
+### _Polling_
 
 {{index "função pollTalks", "long polling", "header If-None-Match", "header Prefer", "função fetch"}}
 
-Para iniciar a aplicação, precisamos da lista atual de palestras. Como o carregamento inicial está intimamente relacionado ao processo de long polling—o `ETag` do carregamento deve ser usado no polling—vamos escrever uma função que fica consultando o servidor em `/talks` e chama uma ((função callback)) quando um novo conjunto de palestras estiver disponível.
+Para iniciar a aplicação, precisamos da lista atual de palestras. Como o carregamento inicial está intimamente relacionado ao processo de _long polling_—o `ETag` do carregamento deve ser usado no _polling_—vamos escrever uma função que fica consultando o servidor em `/talks` e chama uma ((função _callback_)) quando um novo conjunto de palestras estiver disponível.
 
 ```{includeCode: ">code/skillsharing/public/skillsharing_client.js", test: no}
 async function pollTalks(update) {
@@ -690,15 +690,15 @@ async function pollTalks(update) {
 
 {{index "função async"}}
 
-Esta é uma função `async` para que o loop e a espera pela requisição sejam mais simples. Ela executa um loop infinito que, a cada iteração, recupera a lista de palestras—normalmente ou, se não for a primeira requisição, com os headers que a tornam uma requisição de long polling.
+Esta é uma função `async` para que o loop e a espera pela requisição sejam mais simples. Ela executa um loop infinito que, a cada iteração, recupera a lista de palestras—normalmente ou, se não for a primeira requisição, com os _headers_ que a tornam uma requisição de _long polling_.
 
 {{index "tratamento de erro", "classe Promise", "função setTimeout"}}
 
-Quando uma requisição falha, a função espera um momento e tenta novamente. Dessa forma, se sua conexão de rede cair por um tempo e depois voltar, a aplicação pode se recuperar e continuar atualizando. A promise resolvida via `setTimeout` é uma forma de forçar a função `async` a esperar.
+Quando uma requisição falha, a função espera um momento e tenta novamente. Dessa forma, se sua conexão de rede cair por um tempo e depois voltar, a aplicação pode se recuperar e continuar atualizando. A _promise_ resolvida via `setTimeout` é uma forma de forçar a função `async` a esperar.
 
 {{index "304 (código de status HTTP)", "header ETag"}}
 
-Quando o servidor retorna uma resposta 304, isso significa que uma requisição de long polling expirou, então a função deve simplesmente iniciar a próxima requisição imediatamente. Se a resposta for uma resposta normal 200, seu corpo é lido como ((JSON)) e passado para o callback, e o valor do header `ETag` é armazenado para a próxima iteração.
+Quando o servidor retorna uma resposta 304, isso significa que uma requisição de _long polling_ expirou, então a função deve simplesmente iniciar a próxima requisição imediatamente. Se a resposta for uma resposta normal 200, seu corpo é lido como ((JSON)) e passado para o _callback_, e o valor do _header_ `ETag` é armazenado para a próxima iteração.
 
 ### A aplicação
 

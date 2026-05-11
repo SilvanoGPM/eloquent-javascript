@@ -174,7 +174,7 @@ O primeiro componente que definiremos é a parte da interface que exibe a imagem
 
 {{index "PictureCanvas class", "callback function", "scale constant", "canvas (HTML tag)", "mousedown event", "touchstart event", [state, "of application"]}}
 
-Portanto, podemos defini-lo como um componente que conhece apenas a imagem atual, não o estado completo da aplicação. Como ele não sabe como a aplicação como um todo funciona, não pode despachar ((ação))s diretamente. Em vez disso, ao responder a eventos de ponteiro, ele chama uma função de callback fornecida pelo código que o criou, que cuidará das partes específicas da aplicação.
+Portanto, podemos defini-lo como um componente que conhece apenas a imagem atual, não o estado completo da aplicação. Como ele não sabe como a aplicação como um todo funciona, não pode despachar ((ação))s diretamente. Em vez disso, ao responder a eventos de ponteiro, ele chama uma função de _callback_ fornecida pelo código que o criou, que cuidará das partes específicas da aplicação.
 
 ```{includeCode: true}
 const scale = 10;
@@ -220,7 +220,7 @@ function drawPicture(picture, canvas, scale) {
 
 {{index "mousedown event", "mousemove event", "button property", "buttons property", "pointerPosition function"}}
 
-Quando o botão esquerdo do mouse é pressionado enquanto o cursor está sobre o canvas da imagem, o componente chama o callback `pointerDown`, passando a posição do pixel clicado — nas coordenadas da imagem. Isso será usado para implementar a interação com o mouse. O callback pode retornar outra função de callback para ser notificada quando o ponteiro se mover para um pixel diferente enquanto o botão estiver pressionado.
+Quando o botão esquerdo do mouse é pressionado enquanto o cursor está sobre o canvas da imagem, o componente chama o callback `pointerDown`, passando a posição do pixel clicado — nas coordenadas da imagem. Isso será usado para implementar a interação com o mouse. O _callback_ pode retornar outra função de _callback_ para ser notificada quando o ponteiro se mover para um pixel diferente enquanto o botão estiver pressionado.
 
 ```{includeCode: true}
 PictureCanvas.prototype.mouse = function(downEvent, onDown) {
@@ -756,7 +756,7 @@ Embora a situação esteja melhorando, isso acontece principalmente na forma de 
 
 A tecnologia nunca existe no vácuo — somos limitados por nossas ferramentas e pelos fatores sociais, econômicos e históricos que as produziram. Isso pode ser irritante, mas geralmente é mais produtivo tentar construir uma boa compreensão de como a realidade técnica _existente_ funciona — e por que ela é assim — do que lutar contra ela ou esperar por outra realidade.
 
-Novas ((abstração))s _podem_ ser úteis. O modelo de componentes e a convenção de ((fluxo de dados)) que usei neste capítulo são uma forma rudimentar disso. Como mencionado, existem bibliotecas que tentam tornar a programação de interfaces mais agradável. No momento em que escrevo, [React](https://reactjs.org/) e [Svelte](https://svelte.dev/) são escolhas populares, mas há toda uma indústria de frameworks desse tipo. Se você tem interesse em programar aplicações web, recomendo investigar alguns deles para entender como funcionam e quais benefícios oferecem.
+Novas ((abstração))s _podem_ ser úteis. O modelo de componentes e a convenção de ((fluxo de dados)) que usei neste capítulo são uma forma rudimentar disso. Como mencionado, existem bibliotecas que tentam tornar a programação de interfaces mais agradável. No momento em que escrevo, [React](https://reactjs.org/) e [Svelte](https://svelte.dev/) são escolhas populares, mas há toda uma indústria de _frameworks_ desse tipo. Se você tem interesse em programar aplicações web, recomendo investigar alguns deles para entender como funcionam e quais benefícios oferecem.
 
 ## Exercícios
 

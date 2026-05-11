@@ -830,7 +830,7 @@ O ambiente padrão do JavaScript fornece outra estrutura de dados chamada `Set`.
 
 {{index "add method", "delete method", "has method"}}
 
-Escreva uma classe chamada `Group` (já que `Set` já existe). Como `Set`, ela tem métodos `add`, `delete` e `has`. Seu construtor cria um grupo vazio, `add` adiciona um valor ao grupo (apenas se ainda não estiver presente), `delete` remove seu argumento do grupo (se estiver presente), e `has` retorna um valor booleano indicando se o argumento pertence ao grupo.
+Escreva uma classe chamada `Group` (já que `Set` já existe). Como `Set`, ela tem métodos `add`, `delete` e `has`. Seu construtor cria um grupo vazio, `add` adiciona um valor ao grupo (apenas se ainda não estiver presente), `delete` remove seu argumento do grupo (se estiver presente), e `has` retorna um valor _booleano_ indicando se o argumento pertence ao grupo.
 
 {{index "=== operator", "indexOf method"}}
 

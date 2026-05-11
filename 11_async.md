@@ -55,11 +55,11 @@ Assincronicidade tem seus prós e contras. Facilita expressar programas que não
 
 Ambas as plataformas promissoras de programação em JavaScript—((navegadores)) e ((Node.js))—tornam operações que podem demorar um pouco assíncronas, em vez de confiar em ((thread))s. Como programar com threads é notoriamente difícil (entender o que um programa faz fica muito mais complicado quando ele está fazendo múltiplas coisas ao mesmo tempo), isso é geralmente considerado algo positivo.
 
-## Callbacks
+## _Callbacks_
 
 {{indexsee [function, callback], "callback function"}}
 
-Uma abordagem para ((programação assíncrona)) é fazer funções que precisam esperar algo receber um argumento extra, uma _((callback function))_. A função assíncrona inicia um processo, configura para que a callback seja chamada quando o processo terminar, e então retorna.
+Uma abordagem para ((programação assíncrona)) é fazer funções que precisam esperar algo receber um argumento extra, uma _((callback function))_. A função assíncrona inicia um processo, configura para que a _callback_ seja chamada quando o processo terminar, e então retorna.
 
 {{index "setTimeout function", waiting}}
 
@@ -73,7 +73,7 @@ Esperar geralmente não é um trabalho importante, mas pode ser muito útil quan
 
 {{index "readTextFile function"}}
 
-Outro exemplo de operação assíncrona comum é ler um arquivo do armazenamento de um dispositivo. Imagine que você tem uma função `readTextFile` que lê o conteúdo de um arquivo como string e passa para uma função callback.
+Outro exemplo de operação assíncrona comum é ler um arquivo do armazenamento de um dispositivo. Imagine que você tem uma função `readTextFile` que lê o conteúdo de um arquivo como string e passa para uma função _callback_.
 ```
 readTextFile("shopping_list.txt", content => {
   console.log(`Lista de Compras:\n${content}`);
@@ -85,7 +85,7 @@ readTextFile("shopping_list.txt", content => {
 
 A função `readTextFile` não faz parte do JavaScript padrão. Veremos como ler arquivos no navegador e no Node.js em capítulos posteriores.
 
-Realizar múltiplas ações assíncronas em sequência usando callbacks significa que você precisa continuar passando novas funções para lidar com a ((continuação)) do cálculo após as ações. Uma função assíncrona que compara dois arquivos e produz um booleano indicando se o conteúdo deles é igual pode ser assim:
+Realizar múltiplas ações assíncronas em sequência usando _callbacks_ significa que você precisa continuar passando novas funções para lidar com a ((continuação)) do cálculo após as ações. Uma função assíncrona que compara dois arquivos e produz um _booleano_ indicando se o conteúdo deles é igual pode ser assim:
 
 ```
 function compareFiles(fileA, fileB, callback) {
@@ -99,19 +99,19 @@ function compareFiles(fileA, fileB, callback) {
 
 Esse estilo de programação é viável, mas o nível de indentação aumenta a cada ação assíncrona porque você acaba dentro de outra função. Fazer coisas mais complicadas, como envolver ações assíncronas em um loop, pode ficar estranho.
 
-De certa forma, a assincronicidade é _contagiosa_. Qualquer função que chame uma função que trabalhe assincronamente deve ser ela mesma assíncrona, usando um callback ou mecanismo parecido para entregar seu resultado. Chamar um callback é um pouco mais complicado e sujeito a erros do que simplesmente retornar um valor, então precisar estruturar grandes partes do seu programa assim não é ideal.
+De certa forma, a assincronicidade é _contagiosa_. Qualquer função que chame uma função que trabalhe assincronamente deve ser ela mesma assíncrona, usando um _callback_ ou mecanismo parecido para entregar seu resultado. Chamar um _callback_ é um pouco mais complicado e sujeito a erros do que simplesmente retornar um valor, então precisar estruturar grandes partes do seu programa assim não é ideal.
 
-## Promises
+## _Promises_
 
-Uma forma um pouco diferente de construir um programa assíncrono é fazer com que funções assíncronas retornem um objeto que representa seu resultado (futuro) em vez de passar funções callback. Dessa maneira, essas funções realmente retornam algo significativo, e a forma do programa se assemelha mais a programas síncronos.
+Uma forma um pouco diferente de construir um programa assíncrono é fazer com que funções assíncronas retornem um objeto que representa seu resultado (futuro) em vez de passar funções _callback_. Dessa maneira, essas funções realmente retornam algo significativo, e a forma do programa se assemelha mais a programas síncronos.
 
 {{index "Promise class", "asynchronous programming", "resolving (a promise)", "then method", "callback function"}}
 
-É para isso que serve a classe padrão `Promise`. Uma _promise_ é um recibo que representa um valor que pode ainda não estar disponível. Ela fornece um método `then` que permite registrar uma função que deve ser chamada quando a ação que está aguardando terminar. Quando a promise é _resolvida_, isto é, seu valor fica disponível, essas funções (pode haver várias) são chamadas com o valor do resultado. É possível chamar `then` em uma promise que já foi resolvida — sua função ainda será chamada.
+É para isso que serve a classe padrão `Promise`. Uma _promise_ é um recibo que representa um valor que pode ainda não estar disponível. Ela fornece um método `then` que permite registrar uma função que deve ser chamada quando a ação que está aguardando terminar. Quando a _promise_ é _resolvida_, isto é, seu valor fica disponível, essas funções (pode haver várias) são chamadas com o valor do resultado. É possível chamar `then` em uma _promise_ que já foi resolvida — sua função ainda será chamada.
 
 {{index "Promise.resolve function"}}
 
-A forma mais fácil de criar uma promise é chamando `Promise.resolve`. Essa função garante que o valor que você der esteja embrulhado em uma promise. Se já for uma promise, apenas a retorna. Caso contrário, você obtém uma nova promise que se resolve imediatamente com seu valor como resultado.
+A forma mais fácil de criar uma _promise_ é chamando `Promise.resolve`. Essa função garante que o valor que você der esteja embrulhado em uma _promise_. Se já for uma _promise_, apenas a retorna. Caso contrário, você obtém uma nova _promise_ que se resolve imediatamente com seu valor como resultado.
 
 ```
 let fifteen = Promise.resolve(15);
@@ -121,9 +121,9 @@ fifteen.then(value => console.log(`Recebido ${value}`));
 
 {{index "Promise class"}}
 
-Para criar uma promise que não se resolve imediatamente, você pode usar `Promise` como um construtor. Ele tem uma interface um pouco estranha: o construtor espera uma função como argumento, que ele chama imediatamente, passando a essa função outra função que pode usar para resolver a promise.
+Para criar uma _promise_ que não se resolve imediatamente, você pode usar `Promise` como um construtor. Ele tem uma interface um pouco estranha: o construtor espera uma função como argumento, que ele chama imediatamente, passando a essa função outra função que pode usar para resolver a _promise_.
 
-Por exemplo, assim você poderia criar uma interface baseada em promise para a função `readTextFile`:
+Por exemplo, assim você poderia criar uma interface baseada em _promise_ para a função `readTextFile`:
 
 {{index "textFile function"}}
 
@@ -137,13 +137,13 @@ function textFile(filename) {
 textFile("plans.txt").then(console.log);
 ```
 
-Note como, em contraste com funções do estilo callback, essa função assíncrona retorna um valor significativo — uma promise para te dar o conteúdo do arquivo em algum momento no futuro.
+Note como, em contraste com funções do estilo _callback_, essa função assíncrona retorna um valor significativo — uma _promise_ para te dar o conteúdo do arquivo em algum momento no futuro.
 
 {{index "then method"}}
 
-Uma coisa útil sobre o método `then` é que ele próprio retorna outra promise. Essa se resolve para o valor retornado pela função callback ou, se esse valor retornado for uma promise, para o valor que essa promise se resolve. Assim, você pode “encadear” várias chamadas a `then` para montar uma sequência de ações assíncronas.
+Uma coisa útil sobre o método `then` é que ele próprio retorna outra _promise_. Essa se resolve para o valor retornado pela função _callback_ ou, se esse valor retornado for uma _promise_, para o valor que essa _promise_ se resolve. Assim, você pode “encadear” várias chamadas a `then` para montar uma sequência de ações assíncronas.
 
-Esta função, que lê um arquivo cheio de nomes de arquivos e retorna o conteúdo de um arquivo aleatório daquela lista, mostra esse tipo de pipeline assíncrono baseado em promises:
+Esta função, que lê um arquivo cheio de nomes de arquivos e retorna o conteúdo de um arquivo aleatório daquela lista, mostra esse tipo de pipeline assíncrono baseado em _promises_:
 
 ```
 function randomFile(listFile) {
@@ -158,7 +158,7 @@ A função retorna o resultado dessa cadeia de chamadas `then`. A promessa inici
 
 Nesse código, as funções usadas nas duas primeiras chamadas `then` retornam um valor regular que será imediatamente passado para a promessa retornada por `then` quando a função retorna. A última chamada `then` retorna uma promessa (`textFile(filename)`), tornando-a uma etapa real assíncrona.
 
-Também seria possível executar todas essas etapas dentro de um único callback do `then`, já que apenas a última etapa é realmente assíncrona. Mas os tipos de wrappers de `then` que fazem apenas alguma transformação síncrona de dados são frequentemente úteis, como quando você quer retornar uma promessa que produz uma versão processada de algum resultado assíncrono.
+Também seria possível executar todas essas etapas dentro de um único _callback_ do `then`, já que apenas a última etapa é realmente assíncrona. Mas os tipos de _wrappers_ de `then` que fazem apenas alguma transformação síncrona de dados são frequentemente úteis, como quando você quer retornar uma promessa que produz uma versão processada de algum resultado assíncrono.
 
 ```
 function jsonFile(filename) {
@@ -178,9 +178,9 @@ Computações normais em JavaScript podem falhar lançando (throw) uma exceção
 
 {{index "callback function", error}}
 
-Um dos problemas mais sérios no estilo callback de programação assíncrona é que ele torna extremamente difícil garantir que falhas sejam reportadas corretamente para os callbacks.
+Um dos problemas mais sérios no estilo _callback_ de programação assíncrona é que ele torna extremamente difícil garantir que falhas sejam reportadas corretamente para os _callbacks_.
 
-Uma convenção comum é usar o primeiro argumento do callback para indicar que a ação falhou, e o segundo para passar o valor produzido pela ação quando foi bem-sucedida.
+Uma convenção comum é usar o primeiro argumento do _callback_ para indicar que a ação falhou, e o segundo para passar o valor produzido pela ação quando foi bem-sucedida.
 
 ```
 someAsyncFunction((error, value) => {
@@ -189,11 +189,11 @@ someAsyncFunction((error, value) => {
 });
 ```
 
-Essas funções callback devem sempre verificar se receberam uma exceção e garantir que quaisquer problemas que causarem, inclusive exceções lançadas por funções que chamam, sejam capturadas e repassadas para a função correta.
+Essas funções _callback_ devem sempre verificar se receberam uma exceção e garantir que quaisquer problemas que causarem, inclusive exceções lançadas por funções que chamam, sejam capturadas e repassadas para a função correta.
 
 {{index "rejecting (a promise)", "resolving (a promise)", "then method"}}
 
-Promises facilitam isso. Elas podem ser resolvidas (a ação terminou com sucesso) ou rejeitadas (falhou). Manipuladores de resolução (registrados com `then`) são chamados apenas quando a ação é bem-sucedida, e rejeições são propagadas para a nova promessa retornada pelo `then`. Quando um manipulador lança uma exceção, isso automaticamente faz com que a promessa produzida pela sua chamada de `then` seja rejeitada. Se qualquer elemento em uma cadeia de ações assíncronas falhar, o resultado de toda a cadeia é marcado como rejeitado, e nenhum manipulador de sucesso é chamado após o ponto da falha.
+_Promises_ facilitam isso. Elas podem ser resolvidas (a ação terminou com sucesso) ou rejeitadas (falhou). Manipuladores de resolução (registrados com `then`) são chamados apenas quando a ação é bem-sucedida, e rejeições são propagadas para a nova promessa retornada pelo `then`. Quando um manipulador lança uma exceção, isso automaticamente faz com que a promessa produzida pela sua chamada de `then` seja rejeitada. Se qualquer elemento em uma cadeia de ações assíncronas falhar, o resultado de toda a cadeia é marcado como rejeitado, e nenhum manipulador de sucesso é chamado após o ponto da falha.
 
 {{index "Promise.reject function", "Promise class"}}
 
@@ -201,7 +201,7 @@ Assim como resolver uma promessa fornece um valor, rejeitá-la também fornece u
 
 {{index "catch method"}}
 
-Para tratar explicitamente tais rejeições, as promises têm um método `catch` que registra um manipulador para ser chamado quando a promessa for rejeitada, parecido com como manipuladores `then` lidam com resolução normal. Também é muito parecido com `then`, porque retorna uma nova promessa que resolve para o valor da promessa original quando esta resolve normalmente, e para o resultado do manipulador `catch` caso contrário. Se o manipulador `catch` lançar um erro, a nova promessa também será rejeitada.
+Para tratar explicitamente tais rejeições, as _promises_ têm um método `catch` que registra um manipulador para ser chamado quando a promessa for rejeitada, parecido com como manipuladores `then` lidam com resolução normal. Também é muito parecido com `then`, porque retorna uma nova promessa que resolve para o valor da promessa original quando esta resolve normalmente, e para o resultado do manipulador `catch` caso contrário. Se o manipulador `catch` lançar um erro, a nova promessa também será rejeitada.
 
 {{index "then method"}}
 
@@ -211,7 +211,7 @@ Uma função passada para o construtor `Promise` recebe um segundo argumento, ju
 
 {{index "textFile function"}}
 
-Quando nossa função `readTextFile` encontra um problema, ela passa o erro para seu callback como segundo argumento. Nosso wrapper `textFile` deve realmente checar esse argumento para que uma falha cause a promessa que ele retorna a ser rejeitada.
+Quando nossa função `readTextFile` encontra um problema, ela passa o erro para seu _callback_ como segundo argumento. Nosso _wrapper_ `textFile` deve realmente checar esse argumento para que uma falha cause a promessa que ele retorna a ser rejeitada.
 
 ```{includeCode: true}
 function textFile(filename) {
@@ -237,11 +237,11 @@ new Promise((_, reject) => reject(new Error("Falha")))
 // → Manipulador 2: nada
 ```
 
-A primeira função manipuladora do `then` não é chamada porque, naquele ponto da cadeia, a promise está rejeitada. O manipulador do `catch` trata essa rejeição e retorna um valor, que é passado para a segunda função manipuladora do `then`.
+A primeira função manipuladora do `then` não é chamada porque, naquele ponto da cadeia, a _promise_ está rejeitada. O manipulador do `catch` trata essa rejeição e retorna um valor, que é passado para a segunda função manipuladora do `then`.
 
 {{index "exceção não capturada", "tratamento de exceção"}}
 
-Assim como uma exceção não capturada é tratada pelo ambiente, ambientes JavaScript podem detectar quando uma rejeição de promise não é tratada e reportam isso como um erro.
+Assim como uma exceção não capturada é tratada pelo ambiente, ambientes JavaScript podem detectar quando uma rejeição de _promise_ não é tratada e reportam isso como um erro.
 
 ## Carla
 
@@ -269,7 +269,7 @@ Felizmente, os roteadores wireless do prédio têm 20 anos e são mal protegidos
 
 Isso torna possível acelerar muito o processo de tentar adivinhar o número. Carla pode encontrar o primeiro dígito testando cada número em ordem, até achar um que não retorne falha imediata. Tendo o primeiro dígito, ela encontra o segundo da mesma forma, e assim por diante, até saber a senha inteira.
 
-Suponha que Carla tenha uma função `joinWifi`. Dado o nome da rede e a senha (como string), a função tenta entrar na rede, retornando uma promise que será resolvida se for bem-sucedida e rejeitada se a autenticação falhar. A primeira coisa que ela precisa é uma forma de envolver uma promise para que ela rejeite automaticamente após exceder um tempo limite, para permitir que o programa continue rapidamente se o ponto de acesso não responder.
+Suponha que Carla tenha uma função `joinWifi`. Dado o nome da rede e a senha (como string), a função tenta entrar na rede, retornando uma _promise_ que será resolvida se for bem-sucedida e rejeitada se a autenticação falhar. A primeira coisa que ela precisa é uma forma de envolver uma _promise_ para que ela rejeite automaticamente após exceder um tempo limite, para permitir que o programa continue rapidamente se o ponto de acesso não responder.
 
 ```{includeCode: true}
 function withTimeout(promise, time) {
@@ -280,11 +280,11 @@ function withTimeout(promise, time) {
 }
 ```
 
-Isso usa o fato de que uma promise pode ser resolvida ou rejeitada apenas uma vez. Se a promise passada como argumento resolve ou rejeita primeiro, esse resultado será o da promise retornada por `withTimeout`. Se, por outro lado, o `setTimeout` for executado primeiro, rejeitando a promise, quaisquer chamadas posteriores para resolver ou rejeitar são ignoradas.
+Isso usa o fato de que uma _promise_ pode ser resolvida ou rejeitada apenas uma vez. Se a _promise_ passada como argumento resolve ou rejeita primeiro, esse resultado será o da _promise_ retornada por `withTimeout`. Se, por outro lado, o `setTimeout` for executado primeiro, rejeitando a _promise_, quaisquer chamadas posteriores para resolver ou rejeitar são ignoradas.
 
 Para encontrar a senha inteira, o programa precisa procurar repetidamente o próximo dígito tentando cada um. Se a autenticação for bem-sucedida, sabemos que encontramos o que procuramos. Se falhar imediatamente, sabemos que o dígito estava errado e devemos tentar o próximo. Se o pedido expirar, encontramos outro dígito correto e devemos continuar adicionando mais dígitos.
 
-Como não se pode esperar por uma promise dentro de um `for` loop, Carla usa uma função recursiva para conduzir esse processo. Em cada chamada, essa função recebe o código conhecido até o momento, assim como o próximo dígito para tentar. Dependendo do que acontecer, ela pode retornar um código completo ou se chamar de novo, para começar a decifrar a próxima posição da senha ou para tentar novamente com outro dígito.
+Como não se pode esperar por uma _promise_ dentro de um `for` loop, Carla usa uma função recursiva para conduzir esse processo. Em cada chamada, essa função recebe o código conhecido até o momento, assim como o próximo dígito para tentar. Dependendo do que acontecer, ela pode retornar um código completo ou se chamar de novo, para começar a decifrar a próxima posição da senha ou para tentar novamente com outro dígito.
 
 ```{includeCode: true}
 function crackPasscode(networkID) {
@@ -319,7 +319,7 @@ Carla inclina a cabeça e suspira. Isso teria sido mais satisfatório se o códi
 
 {{index "Promise class", recursion}}
 
-Mesmo com promises, esse tipo de código assíncrono é chato de escrever. Promises frequentemente precisam ser encadeadas de formas verbosas e arbitrárias. Para criar um loop assíncrono, Carla foi forçada a introduzir uma função recursiva.
+Mesmo com _promises_, esse tipo de código assíncrono é chato de escrever. _Promises_ frequentemente precisam ser encadeadas de formas verbosas e arbitrárias. Para criar um loop assíncrono, Carla foi forçada a introduzir uma função recursiva.
 
 {{index "synchronous programming", "asynchronous programming"}}
 
@@ -327,7 +327,7 @@ O que a função de descobrir a senha realmente faz é completamente linear—el
 
 {{index "async function", "await keyword"}}
 
-A boa notícia é que o JavaScript permite escrever código pseudo-síncrono para descrever computação assíncrona. Uma função `async` retorna implicitamente uma promise e pode, em seu corpo, esperar (`await`) outras promises de uma forma que _parece_ síncrona.
+A boa notícia é que o JavaScript permite escrever código pseudo-síncrono para descrever computação assíncrona. Uma função `async` retorna implicitamente uma _promise_ e pode, em seu corpo, esperar (`await`) outras _promises_ de uma forma que _parece_ síncrona.
 
 {{index "findInStorage function"}}
 
@@ -358,15 +358,15 @@ Essa versão mostra com mais clareza a estrutura de duplo loop da função (o lo
 
 {{index "async function", "return keyword", "exception handling"}}
 
-Uma função `async` é marcada pela palavra `async` antes da palavra-chave `function`. Métodos também podem ser marcados como `async` escrevendo `async` antes do nome deles. Quando tal função ou método é chamado, ele retorna uma promise. Assim que a função retorna algo, essa promise é resolvida. Se o corpo lança uma exceção, a promise é rejeitada.
+Uma função `async` é marcada pela palavra `async` antes da palavra-chave `function`. Métodos também podem ser marcados como `async` escrevendo `async` antes do nome deles. Quando tal função ou método é chamado, ele retorna uma _promise_. Assim que a função retorna algo, essa _promise_ é resolvida. Se o corpo lança uma exceção, a _promise_ é rejeitada.
 
 {{index "await keyword", ["control flow", asynchronous]}}
 
-Dentro de uma função `async`, a palavra `await` pode ser colocada na frente de uma expressão para esperar que uma promise seja resolvida e só então continuar a execução da função. Se a promise for rejeitada, uma exceção é levantada no ponto do `await`.
+Dentro de uma função `async`, a palavra `await` pode ser colocada na frente de uma expressão para esperar que uma _promise_ seja resolvida e só então continuar a execução da função. Se a _promise_ for rejeitada, uma exceção é levantada no ponto do `await`.
 
 Essa função não é mais executada do início ao fim de uma vez como uma função JavaScript comum. Em vez disso, ela pode ser _congelada_ em qualquer ponto que tenha um `await` e pode ser retomada posteriormente.
 
-Para a maioria dos códigos assíncronos, essa notação é mais conveniente do que usar diretamente promises. Você ainda precisa entender promises, já que em muitos casos você ainda vai interagir com elas diretamente. Mas ao conectá-las, funções `async` geralmente são mais agradáveis de escrever do que cadeias de chamadas `then`.
+Para a maioria dos códigos assíncronos, essa notação é mais conveniente do que usar diretamente _promises_. Você ainda precisa entender _promises_, já que em muitos casos você ainda vai interagir com elas diretamente. Mas ao conectá-las, funções `async` geralmente são mais agradáveis de escrever do que cadeias de chamadas `then`.
 
 {{id generator}}
 
@@ -374,7 +374,7 @@ Para a maioria dos códigos assíncronos, essa notação é mais conveniente do 
 
 {{index "async function"}}
 
-Essa capacidade das funções de serem pausadas e depois retomadas não é exclusiva das funções `async`. JavaScript também tem um recurso chamado funções _((geradoras))_. Elas são semelhantes, mas sem as promises.
+Essa capacidade das funções de serem pausadas e depois retomadas não é exclusiva das funções `async`. JavaScript também tem um recurso chamado funções _((geradoras))_. Elas são semelhantes, mas sem as _promises_.
 
 Quando você define uma função com `function*` (colocando um asterisco depois da palavra `function`), ela se torna um gerador. Quando você chama um gerador, ele retorna um ((iterador)), que já vimos em [Capítulo ?](object).
 
@@ -419,13 +419,13 @@ class Group {
 
 {{index [state, in iterator]}}
 
-Não há mais necessidade de criar um objeto para guardar o estado da iteração — geradores automaticamente salvam seu estado local toda vez que fazem um yield.
+Não há mais necessidade de criar um objeto para guardar o estado da iteração — geradores automaticamente salvam seu estado local toda vez que fazem um `yield`.
 
-Tais expressões `yield` podem ocorrer apenas diretamente na função geradora em si, e não em uma função interna que você defina dentro dela. O estado que um gerador salva ao executar um yield é apenas seu ambiente _local_ e a posição onde foi yieldado.
+Tais expressões `yield` podem ocorrer apenas diretamente na função geradora em si, e não em uma função interna que você defina dentro dela. O estado que um gerador salva ao executar um `yield` é apenas seu ambiente _local_ e a posição onde foi yieldado.
 
 {{index "await keyword"}}
 
-Uma função `async` é um tipo especial de gerador. Ela produz uma promise quando chamada, que é resolvida quando ela retorna (termina) e rejeitada quando lança uma exceção. Sempre que a função faz yield (await) de uma promise, o resultado dessa promise (valor ou exceção lançada) é o resultado da expressão `await`.
+Uma função `async` é um tipo especial de gerador. Ela produz uma _promise_ quando chamada, que é resolvida quando ela retorna (termina) e rejeitada quando lança uma exceção. Sempre que a função faz yield (await) de uma _promise_, o resultado dessa _promise_ (valor ou exceção lançada) é o resultado da expressão `await`.
 
 ## Um Projeto Artístico Corvid
 
@@ -439,7 +439,7 @@ Uma rápida pesquisa na internet encontra um manual do usuário desses dispositi
 
 Cada dispositivo numa rede recebe um _endereço IP_, que outros dispositivos podem usar para enviar mensagens. Falamos mais sobre isso em [Capítulo ?](browser). Carla percebe que seus próprios telefones recebem endereços como `10.0.0.20` ou `10.0.0.33`. Pode valer a pena tentar enviar mensagens para todos esses endereços e ver se algum deles responde à interface descrita no manual dos sinais.
 
-[Capítulo ?](http) mostra como fazer requisições reais em redes reais. Neste capítulo, usaremos uma função simplificada chamada `request` para comunicação de rede. Essa função leva dois argumentos — um endereço de rede e uma mensagem, que pode ser qualquer coisa que possa ser enviada como JSON — e retorna uma promise que resolve para uma resposta da máquina no endereço dado, ou rejeita se houver algum problema.
+[Capítulo ?](http) mostra como fazer requisições reais em redes reais. Neste capítulo, usaremos uma função simplificada chamada `request` para comunicação de rede. Essa função leva dois argumentos — um endereço de rede e uma mensagem, que pode ser qualquer coisa que possa ser enviada como JSON — e retorna uma _promise_ que resolve para uma resposta da máquina no endereço dado, ou rejeita se houver algum problema.
 
 Segundo o manual, você pode mudar o que é exibido num sinal SIG-5030 enviando uma mensagem com conteúdo como `{"command": "display", "data": [0, 0, 3, …]}`, onde `data` contém um número por ponto de LED, indicando seu brilho — 0 significa desligado, 3 significa brilho máximo. Cada sinal tem 50 luzes de largura e 30 de altura, então um comando de atualização deve enviar 1.500 números.
 
@@ -473,13 +473,13 @@ Agora isso abre possibilidades para todo tipo de travessura. Ela poderia mostrar
 
 Carla encontra um clipe de vídeo adequado, no qual um segundo e meio de filmagem pode ser repetido para criar um vídeo em loop mostrando o bater das asas de um corvo. Para caber nas nove telas (cada uma das quais pode mostrar 50×30 pixels), Carla corta e redimensiona os vídeos para obter uma série de imagens 150×90, 10 por segundo. Essas imagens são então cortadas em nove retângulos, e processadas para que as áreas escuras do vídeo (onde está o corvo) mostrem uma luz intensa, e as áreas claras (sem corvo) fiquem escuras, o que deve criar o efeito de um corvo âmbar voando contra um fundo preto.
 
-Ela configurou a variável `clipImages` para conter um array de frames, onde cada frame é representado por um array de nove conjuntos de pixels — um para cada tela — no formato que os displays esperam.
+Ela configurou a variável `clipImages` para conter um array de _frames_, onde cada _frame_ é representado por um array de nove conjuntos de pixels — um para cada tela — no formato que os _displays_ esperam.
 
-Para exibir um único frame do vídeo, Carla precisa enviar uma requisição para todas as telas ao mesmo tempo. Mas ela também precisa esperar o resultado dessas requisições, tanto para não começar a enviar o próximo frame antes do atual ter sido enviado corretamente quanto para perceber quando as requisições estão falhando.
+Para exibir um único _frame_ do vídeo, Carla precisa enviar uma requisição para todas as telas ao mesmo tempo. Mas ela também precisa esperar o resultado dessas requisições, tanto para não começar a enviar o próximo _frame_ antes do atual ter sido enviado corretamente quanto para perceber quando as requisições estão falhando.
 
 {{index "Função Promise.all"}}
 
-`Promise` tem um método estático `all` que pode ser usado para converter um array de promises em uma única promise que resolve para um array de resultados. Isso fornece uma maneira conveniente de fazer algumas ações assíncronas acontecerem em paralelo, esperar todas terminarem, e então fazer algo com seus resultados (ou pelo menos esperar para garantir que elas não falhem).
+`Promise` tem um método estático `all` que pode ser usado para converter um array de _promises_ em uma única _promise_ que resolve para um array de resultados. Isso fornece uma maneira conveniente de fazer algumas ações assíncronas acontecerem em paralelo, esperar todas terminarem, e então fazer algo com seus resultados (ou pelo menos esperar para garantir que elas não falhem).
 
 ```{includeCode: true}
 function displayFrame(frame) {
@@ -492,9 +492,9 @@ function displayFrame(frame) {
 }
 ```
 
-Isso mapeia sobre as imagens em `frame` (que é um array de arrays de dados para exibição) para criar um array de promises de requisição. Em seguida, retorna uma promise que combina todas elas.
+Isso mapeia sobre as imagens em `frame` (que é um array de arrays de dados para exibição) para criar um array de _promises_ de requisição. Em seguida, retorna uma _promise_ que combina todas elas.
 
-Para poder parar um vídeo em reprodução, o processo é envolvido em uma classe. Essa classe tem um método assíncrono `play` que retorna uma promise que é resolvida somente quando a reprodução for parada via o método `stop`.
+Para poder parar um vídeo em reprodução, o processo é envolvido em uma classe. Essa classe tem um método assíncrono `play` que retorna uma _promise_ que é resolvida somente quando a reprodução for parada via o método `stop`.
 
 ```{includeCode: true}
 function wait(time) {
@@ -522,7 +522,7 @@ class VideoPlayer {
   }
 }
 ```
-A função `wait` envolve `setTimeout` em uma promise que é resolvida após o número dado de milissegundos. Isso é útil para controlar a velocidade da reprodução.
+A função `wait` envolve `setTimeout` em uma _promise_ que é resolvida após o número dado de milissegundos. Isso é útil para controlar a velocidade da reprodução.
 
 ```{startCode: true}
 let video = new VideoPlayer(clipImages, 100);
@@ -538,15 +538,15 @@ Durante toda a semana em que a parede de telas fica em pé, todas as noites, qua
 
 {{index "asynchronous programming", scheduling, "event loop", timeline}}
 
-Um programa assíncrono começa executando seu script principal, que frequentemente configura callbacks para serem chamados depois. Esse script principal, assim como os callbacks, roda até o fim em uma única vez, sem interrupções. Mas entre eles, o programa pode ficar ocioso, esperando que algo aconteça.
+Um programa assíncrono começa executando seu script principal, que frequentemente configura _callbacks_ para serem chamados depois. Esse script principal, assim como os _callbacks_, roda até o fim em uma única vez, sem interrupções. Mas entre eles, o programa pode ficar ocioso, esperando que algo aconteça.
 
 {{index "setTimeout function"}}
 
-Então os callbacks não são chamados diretamente pelo código que os agendou. Se eu chamar `setTimeout` dentro de uma função, essa função já terá retornado quando o callback for chamado. E quando o callback retorna, o controle não volta para a função que o agendou.
+Então os _callbacks_ não são chamados diretamente pelo código que os agendou. Se eu chamar `setTimeout` dentro de uma função, essa função já terá retornado quando o _callback_ for chamado. E quando o _callback_ retorna, o controle não volta para a função que o agendou.
 
 {{index "Promise class", "catch keyword", "exception handling"}}
 
-O comportamento assíncrono ocorre em sua própria ((pilha de chamadas)) vazia. Essa é uma das razões pelas quais, sem promises, gerenciar exceções em código assíncrono é tão difícil. Já que cada callback começa com uma pilha quase vazia, seus manipuladores `catch` não estarão na pilha quando eles lançarem uma exceção.
+O comportamento assíncrono ocorre em sua própria ((pilha de chamadas)) vazia. Essa é uma das razões pelas quais, sem _promises_, gerenciar exceções em código assíncrono é tão difícil. Já que cada _callback_ começa com uma pilha quase vazia, seus manipuladores `catch` não estarão na pilha quando eles lançarem uma exceção.
 
 ```
 try {
@@ -578,7 +578,7 @@ console.log("Wasted time until", Date.now() - start);
 
 {{index "resolving (a promise)", "rejecting (a promise)", "Promise class"}}
 
-Promises sempre são resolvidas ou rejeitadas como um novo evento. Mesmo se uma promise já estiver resolvida, esperar por ela fará com que seu callback rode após o script atual terminar, ao invés de imediatamente.
+_Promises_ sempre são resolvidas ou rejeitadas como um novo evento. Mesmo se uma _promise_ já estiver resolvida, esperar por ela fará com que seu _callback_ rode após o script atual terminar, ao invés de imediatamente.
 
 ```
 Promise.resolve("Done").then(console.log);
@@ -615,7 +615,7 @@ A parte `async fileName =>` mostra como ((funções arrow)) também podem ser `a
 
 {{index "Promise.all function"}}
 
-O código não parece suspeito imediatamente... ele mapeia a função `async` arrow sobre o array de nomes, criando um array de promises, e então usa `Promise.all` para esperar todas elas antes de retornar a lista que constroem.
+O código não parece suspeito imediatamente... ele mapeia a função `async` arrow sobre o array de nomes, criando um array de _promises_, e então usa `Promise.all` para esperar todas elas antes de retornar a lista que constroem.
 
 Mas este programa está totalmente quebrado. Sempre vai retornar apenas uma única linha de saída, listando o arquivo que demorou mais para ser lido.
 
@@ -640,7 +640,7 @@ Mas entre o momento que a instrução começa a executar e o momento em que ela 
 
 {{index "side effect"}}
 
-Isso poderia ter sido facilmente evitado retornando as linhas das promises mapeadas e chamando `join` no resultado de `Promise.all`, em vez de construir a lista alterando uma ligação. Como de costume, calcular novos valores é menos propenso a erros do que modificar valores existentes.
+Isso poderia ter sido facilmente evitado retornando as linhas das _promises_ mapeadas e chamando `join` no resultado de `Promise.all`, em vez de construir a lista alterando uma ligação. Como de costume, calcular novos valores é menos propenso a erros do que modificar valores existentes.
 
 {{index "fileSizes function"}}
 
@@ -654,13 +654,13 @@ async function fileSizes(files) {
 }
 ```
 
-Erros como este são fáceis de cometer, especialmente ao usar `await`, e você deve estar ciente de onde ocorrem as lacunas no seu código. Uma vantagem da assíncronicidade _explícita_ do JavaScript (seja por callbacks, promises ou `await`) é que identificar essas lacunas é relativamente fácil.
+Erros como este são fáceis de cometer, especialmente ao usar `await`, e você deve estar ciente de onde ocorrem as lacunas no seu código. Uma vantagem da assíncronicidade _explícita_ do JavaScript (seja por _callbacks_, _promises_ ou `await`) é que identificar essas lacunas é relativamente fácil.
 
 ## Resumo
 
-A programação assíncrona possibilita expressar a espera por ações de longa duração sem travar o programa inteiro. Os ambientes JavaScript tipicamente implementam esse estilo de programação usando callbacks, funções que são chamadas quando as ações são completadas. Um event loop agenda esses callbacks para serem chamados quando apropriado, um após o outro, para que sua execução não se sobreponha.
+A programação assíncrona possibilita expressar a espera por ações de longa duração sem travar o programa inteiro. Os ambientes JavaScript tipicamente implementam esse estilo de programação usando _callbacks_, funções que são chamadas quando as ações são completadas. Um event loop agenda esses _callbacks_ para serem chamados quando apropriado, um após o outro, para que sua execução não se sobreponha.
 
-Programar assincronamente é facilitado por promises, objetos que representam ações que podem se completar no futuro, e funções `async`, que permitem escrever um programa assíncrono como se fosse síncrono.
+Programar assincronamente é facilitado por _promises_, objetos que representam ações que podem se completar no futuro, e funções `async`, que permitem escrever um programa assíncrono como se fosse síncrono.
 
 ## Exercícios
 
@@ -754,11 +754,11 @@ Se um dos arquivos listados na lista de arquivos tiver um erro de digitação, e
 
 {{index "real promises (exercise)", "then method", "textFile function", "Promise.all function"}}
 
-A abordagem mais direta para escrever essa função é usar uma cadeia de chamadas `then`. A primeira promise é produzida pela leitura da lista de arquivos de log. O primeiro callback pode dividir essa lista e mapear `textFile` sobre ela para obter um array de promises para passar a `Promise.all`. Ele pode retornar o objeto retornado por `Promise.all`, de modo que o que quer que ele retorne se torne o resultado do valor de retorno desse primeiro `then`.
+A abordagem mais direta para escrever essa função é usar uma cadeia de chamadas `then`. A primeira _promise_ é produzida pela leitura da lista de arquivos de log. O primeiro _callback_ pode dividir essa lista e mapear `textFile` sobre ela para obter um array de _promises_ para passar a `Promise.all`. Ele pode retornar o objeto retornado por `Promise.all`, de modo que o que quer que ele retorne se torne o resultado do valor de retorno desse primeiro `then`.
 
 {{index "asynchronous programming"}}
 
-Agora temos uma promise que retorna um array de arquivos de log. Podemos chamar `then` novamente nela, e colocar a lógica de contar timestamps ali. Algo assim:
+Agora temos uma _promise_ que retorna um array de arquivos de log. Podemos chamar `then` novamente nela, e colocar a lógica de contar timestamps ali. Algo assim:
 
 ```{test: no}
 function activityTable(day) {
@@ -787,11 +787,11 @@ function activityTable(day) {
 
 {{index "await keyword", scheduling}}
 
-Isso mostra que a forma como você estrutura suas promises pode ter um efeito real em como o trabalho é escalonado. Um loop simples com `await` dentro dele tornará o processo completamente linear—ele espera que cada arquivo carregue antes de continuar. `Promise.all` torna possível que múltiplas tarefas sejam trabalhadas conceitualmente ao mesmo tempo, permitindo que elas façam progresso enquanto os arquivos ainda estão sendo carregados. Isso pode ser mais rápido, mas também torna a ordem na qual as coisas acontecerão menos previsível. Neste caso, só vamos incrementar números em uma tabela, o que não é difícil fazer de forma segura. Para outros tipos de problemas, pode ser muito mais difícil.
+Isso mostra que a forma como você estrutura suas _promises_ pode ter um efeito real em como o trabalho é escalonado. Um loop simples com `await` dentro dele tornará o processo completamente linear—ele espera que cada arquivo carregue antes de continuar. `Promise.all` torna possível que múltiplas tarefas sejam trabalhadas conceitualmente ao mesmo tempo, permitindo que elas façam progresso enquanto os arquivos ainda estão sendo carregados. Isso pode ser mais rápido, mas também torna a ordem na qual as coisas acontecerão menos previsível. Neste caso, só vamos incrementar números em uma tabela, o que não é difícil fazer de forma segura. Para outros tipos de problemas, pode ser muito mais difícil.
 
 {{index "rejecting (a promise)", "then method"}}
 
-Quando um arquivo na lista não existe, a promise retornada por `textFile` será rejeitada. Como `Promise.all` rejeita se qualquer uma das promises que recebe falhar, o valor retornado do callback dado para o primeiro `then` também será uma promise rejeitada. Isso faz com que a promise retornada pelo `then` falhe, então o callback dado para o segundo `then` nem é chamado, e uma promise rejeitada é retornada da função.
+Quando um arquivo na lista não existe, a _promise_ retornada por `textFile` será rejeitada. Como `Promise.all` rejeita se qualquer uma das promises que recebe falhar, o valor retornado do _callback_ dado para o primeiro `then` também será uma _promise_ rejeitada. Isso faz com que a _promise_ retornada pelo `then` falhe, então o _callback_ dado para o segundo `then` nem é chamado, e uma _promise_ rejeitada é retornada da função.
 
 hint}}
 
@@ -801,11 +801,11 @@ hint}}
 
 {{index "Promise class", "Promise.all function", "building Promise.all (exercise)"}}
 
-Como vimos, dado um array de ((promise))s, `Promise.all` retorna uma promise que espera todas as promises no array terminarem. Depois, ela é resolvida com um array dos valores resultantes. Se uma promise no array falhar, a promise retornada por `all` também falha, repassando a razão da falha da promise que falhou.
+Como vimos, dado um array de _((promise))s_, `Promise.all` retorna uma _promise_ que espera todas as _promises_ no array terminarem. Depois, ela é resolvida com um array dos valores resultantes. Se uma promise no array falhar, a _promise_ retornada por `all` também falha, repassando a razão da falha da _promise_ que falhou.
 
 Implemente algo assim você mesmo como uma função normal chamada `Promise_all`.
 
-Lembre-se que depois que uma promise foi resolvida ou rejeitada, ela não pode ser resolvida ou rejeitada novamente, e chamadas futuras para as funções que resolvem ela são ignoradas. Isso pode simplificar a forma como você trata a falha da sua promise.
+Lembre-se que depois que uma _promise_ foi resolvida ou rejeitada, ela não pode ser resolvida ou rejeitada novamente, e chamadas futuras para as funções que resolvem ela são ignoradas. Isso pode simplificar a forma como você trata a falha da sua _promise_.
 
 {{if interactive
 
@@ -845,12 +845,12 @@ if}}
 
 {{index "Função Promise.all", "classe Promise", "método then", "construindo Promise.all (exercício)"}}
 
-A função passada para o construtor `Promise` terá que chamar `then` em cada uma das promises do array dado. Quando uma delas obtém sucesso, duas coisas precisam acontecer. O valor resultante precisa ser armazenado na posição correta de um array de resultados, e devemos verificar se essa era a última ((promise)) pendente e finalizar nossa própria promise se for o caso.
+A função passada para o construtor `Promise` terá que chamar `then` em cada uma das _promises_ do array dado. Quando uma delas obtém sucesso, duas coisas precisam acontecer. O valor resultante precisa ser armazenado na posição correta de um array de resultados, e devemos verificar se essa era a última ((_promise_)) pendente e finalizar nossa própria _promise_ se for o caso.
 
 {{index "variável contador"}}
 
-Esse último pode ser feito com um contador que é inicializado com o comprimento do array de entrada e do qual subtraímos 1 toda vez que uma promise obtém sucesso. Quando chega a 0, terminamos. Certifique-se de levar em conta a situação em que o array de entrada está vazio (e portanto nenhuma promise será resolvida).
+Esse último pode ser feito com um contador que é inicializado com o comprimento do array de entrada e do qual subtraímos 1 toda vez que uma _promise_ obtém sucesso. Quando chega a 0, terminamos. Certifique-se de levar em conta a situação em que o array de entrada está vazio (e portanto nenhuma _promise_ será resolvida).
 
-Lidar com falhas requer alguma reflexão, mas acaba sendo extremamente simples. Basta passar a função `reject` da promise envolvente para cada uma das promises no array como um manipulador `catch` ou como segundo argumento para `then` para que uma falha em qualquer uma delas acione a rejeição da promise principal.
+Lidar com falhas requer alguma reflexão, mas acaba sendo extremamente simples. Basta passar a função `reject` da _promise_ envolvente para cada uma das _promises_ no array como um manipulador `catch` ou como segundo argumento para `then` para que uma falha em qualquer uma delas acione a rejeição da _promise_ principal.
 
 hint}}

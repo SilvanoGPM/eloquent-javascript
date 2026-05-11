@@ -47,7 +47,7 @@ A estrutura de dados que o navegador usa para representar o documento segue esse
 
 {{index "propriedade documentElement", "propriedade head", "propriedade body", "html (HTML tag)", "body (HTML tag)", "head (HTML tag)"}}
 
-A variável global `document` nos dá acesso a esses objetos. Sua propriedade `documentElement` refere-se ao objeto que representa a tag `<html>`. Como todo documento HTML tem um head e um body, ele também possui propriedades `head` e `body` que apontam para esses elementos.
+A variável global `document` nos dá acesso a esses objetos. Sua propriedade `documentElement` refere-se ao objeto que representa a tag `<html>`. Como todo documento HTML tem um _head_ (cabeça) e um _body_ (corpo), ele também possui propriedades `head` e `body` que apontam para esses elementos.
 
 ## Árvores
 
@@ -161,7 +161,7 @@ Navegar por essas ((ligação))s entre pais, filhos e irmãos costuma ser útil.
 
 {{index "problema de busca", "atributo href", "método getElementsByTagName"}}
 
-Se quisermos obter o atributo `href` do link nesse documento, não queremos dizer algo como “pegue o segundo filho do sexto filho do body do documento”. Seria melhor poder dizer “pegue o primeiro link no documento”. E podemos.
+Se quisermos obter o atributo `href` do link nesse documento, não queremos dizer algo como “pegue o segundo filho do sexto filho do corpo do documento”. Seria melhor poder dizer “pegue o primeiro link no documento”. E podemos.
 
 ```{sandbox: "homepage"}
 let link = document.body.getElementsByTagName("a")[0];
