@@ -32,8 +32,10 @@ jobs:
             texlive-xetex \
             texlive-fonts-recommended \
             texlive-fonts-extra \
+            texlive-latex-recommended \
             texlive-latex-extra \
             texlive-lang-portuguese \
+            texlive-lang-arabic \
             texlive-science \
             fonts-inconsolata \
             fonts-arphic-uming
@@ -68,17 +70,25 @@ jobs:
           fc-cache -f ~/.fonts
           fc-list | grep -i cinzel
 
-      - name: Build book.pdf
-        run: make book.pdf
+      - name: Generate .tex sources
+        run: make tex
 
-      - name: Show xelatex log on failure
-        if: failure()
+      - name: Run xelatex (verbose, stop on first error)
         run: |
-          echo "=== fatal errors in pdf/book.log ==="
-          grep -B2 -A8 -E '^!|Emergency stop|Fatal error|cannot be found' pdf/book.log || true
-          echo
-          echo "=== pdf/book.log (last 300 lines) ==="
-          tail -n 300 pdf/book.log || true
+          cd pdf
+          xelatex -interaction=nonstopmode -halt-on-error book.tex || {
+            ec=$?
+            echo "::group::fatal errors in book.log"
+            grep -B2 -A10 -E '^!|Emergency stop|Fatal error|cannot be found' book.log || true
+            echo "::endgroup::"
+            echo "::group::book.log (last 200 lines)"
+            tail -n 200 book.log || true
+            echo "::endgroup::"
+            exit $ec
+          }
+
+      - name: Finish build (makeindex + reruns)
+        run: make book.pdf
 
       - name: Upload xelatex log on failure
         if: failure()
