@@ -501,13 +501,13 @@ if}}
 
 {{index "focus event", "blur event"}}
 
-O objeto ((window)) receberá eventos `"focus"` e `"blur"` quando o usuário mudar para ou a partir da aba ou janela do navegador em que o documento está exibido.
+O objeto ((`window`)) receberá eventos `"focus"` e `"blur"` quando o usuário mudar para ou a partir da aba ou janela do navegador em que o documento está exibido.
 
 ## Evento de carregamento
 
 {{index "script (HTML tag)", "load event"}}
 
-Quando uma página termina de carregar, o evento `"load"` é disparado no objeto window e no corpo do documento. Isso é frequentemente usado para agendar ações de ((inicialização)) que exigem que todo o ((documento)) tenha sido construído. Lembre-se de que o conteúdo das tags `<script>` é executado imediatamente quando a tag é encontrada. Isso pode ser cedo demais, por exemplo, quando o script precisa fazer algo com partes do documento que aparecem depois da tag `<script>`.
+Quando uma página termina de carregar, o evento `"load"` é disparado no objeto `window` e no corpo do documento. Isso é frequentemente usado para agendar ações de ((inicialização)) que exigem que todo o ((documento)) tenha sido construído. Lembre-se de que o conteúdo das tags `<script>` é executado imediatamente quando a tag é encontrada. Isso pode ser cedo demais, por exemplo, quando o script precisa fazer algo com partes do documento que aparecem depois da tag `<script>`.
 
 {{index "event propagation", "img (HTML tag)"}}
 
@@ -650,7 +650,7 @@ Quando um manipulador de evento é chamado, ele recebe um objeto de evento com i
 
 Pressionar uma tecla dispara eventos `"keydown"` e `"keyup"`. Pressionar um botão do mouse dispara `"mousedown"`, `"mouseup"` e `"click"`. Mover o mouse dispara `"mousemove"`. Interações em telas sensíveis ao toque resultam em `"touchstart"`, `"touchmove"` e `"touchend"`.
 
-A rolagem pode ser detectada com o evento `"scroll"`, e mudanças de foco com `"focus"` e `"blur"`. Quando o documento termina de carregar, um evento `"load"` é disparado no window.
+A rolagem pode ser detectada com o evento `"scroll"`, e mudanças de foco com `"focus"` e `"blur"`. Quando o documento termina de carregar, um evento `"load"` é disparado na janela (`window`).
 
 ## Exercícios
 
