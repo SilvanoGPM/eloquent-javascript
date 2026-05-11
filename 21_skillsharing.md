@@ -18,7 +18,7 @@ Neste capítulo final de projeto, nosso objetivo é configurar um ((site)) para 
 
 ## Design
 
-{{index "projeto de compartilhamento de habilidades", persistência}}
+{{index "projeto de compartilhamento de habilidades", "persistência"}}
 
 Há uma parte _((servidor))_ neste projeto, escrita para ((Node.js)), e uma parte _((cliente))_, escrita para o ((browser)). O servidor armazena os dados do sistema e os fornece ao cliente. Ele também serve os arquivos que implementam o sistema do lado do cliente.
 
@@ -28,7 +28,7 @@ O servidor mantém a lista de ((palestra))s propostas para o próximo encontro, 
 
 {{figure {url: "img/skillsharing.png", alt: "Captura de tela do site de compartilhamento de habilidades", width: "10cm"}}}
 
-{{index "visualização ao vivo", "experiência do usuário", "envio de dados", conexão}}
+{{index "visualização ao vivo", "experiência do usuário", "envio de dados", "conexão"}}
 
 A ((aplicação)) será configurada para mostrar uma visualização _ao vivo_ das palestras propostas atualmente e seus comentários. Sempre que alguém, em algum lugar, enviar uma nova palestra ou adicionar um comentário, todas as pessoas que tiverem a página aberta em seus browsers devem ver a mudança imediatamente. Isso traz um pequeno desafio—não há como um servidor web abrir uma conexão com um cliente, nem há uma boa maneira de saber quais clientes estão atualmente visualizando um determinado site.
 
@@ -38,7 +38,7 @@ Uma solução comum para esse problema é chamada _((long polling))_, que, por s
 
 ## Long polling
 
-{{index notificação, "long polling", rede, [browser, segurança]}}
+{{index "notificação", "long polling", rede, ["browser", "segurança"]}}
 
 Para poder notificar imediatamente um cliente de que algo mudou, precisamos de uma ((conexão)) com esse cliente. Como browsers normalmente não aceitam conexões e clientes frequentemente estão atrás de ((roteador))es que bloqueariam essas conexões de qualquer forma, fazer o servidor iniciar essa conexão não é prático.
 
@@ -66,7 +66,7 @@ Um servidor ocupado que utiliza long polling pode ter milhares de requisições 
 
 Antes de começarmos a projetar o servidor ou o cliente, vamos pensar no ponto onde eles se encontram: a interface ((HTTP)) pela qual se comunicam.
 
-{{index [caminho, URL], [método, HTTP]}}
+{{index [caminho, URL], ["método", HTTP]}}
 
 Usaremos ((JSON)) como formato do corpo das requisições e respostas. Como no servidor de arquivos do [Capítulo ?](node#file_server), tentaremos fazer bom uso dos métodos HTTP e dos ((header))s. A interface é centrada no caminho `/talks`. Caminhos que não começam com `/talks` serão usados para servir ((arquivo estático))s—o código HTML e JavaScript do sistema do lado do cliente.
 
@@ -85,7 +85,7 @@ Uma requisição `GET` para `/talks` retorna um documento JSON como este:
 
 Criar uma nova palestra é feito enviando uma requisição `PUT` para uma URL como `/talks/Unituning`, onde a parte após a segunda barra é o título da palestra. O corpo da requisição `PUT` deve conter um objeto ((JSON)) com as propriedades `presenter` e `summary`.
 
-{{index "função encodeURIComponent", [escape, "em URLs"], [espaço em branco, "em URLs"]}}
+{{index "função encodeURIComponent", [escape, "em URLs"], ["espaço" em branco, "em URLs"]}}
 
 Como títulos de palestras podem conter espaços e outros caracteres que normalmente não aparecem em uma URL, as strings de título devem ser codificadas com a função `encodeURIComponent` ao construir essa URL.
 
@@ -149,7 +149,7 @@ Content-Length: 295
 [...]
 ```
 
-{{index segurança}}
+{{index "segurança"}}
 
 O protocolo descrito aqui não faz nenhum ((controle de acesso)). Qualquer pessoa pode comentar, modificar palestras e até excluí-las. (Como a internet está cheia de ((vândalo))s, colocar um sistema desses online sem proteção adicional provavelmente não terminaria bem.)
 
@@ -161,7 +161,7 @@ Vamos começar construindo a parte do ((servidor)) do programa. O código nesta 
 
 ### Roteamento
 
-{{index "função createServer", [caminho, URL], [método, HTTP]}}
+{{index "função createServer", [caminho, URL], ["método", HTTP]}}
 
 Nosso servidor usará `createServer` do Node para iniciar um servidor HTTP. Na função que trata uma nova requisição, precisamos distinguir entre os vários tipos de requisições (determinados pelo método e pelo caminho) que suportamos. Isso pode ser feito com uma longa cadeia de `if`, mas há uma forma melhor.
 
@@ -171,7 +171,7 @@ Um _((roteador))_ é um componente que ajuda a encaminhar uma requisição para 
 
 Existem vários bons pacotes de roteador no ((NPM)), mas aqui vamos escrever um nós mesmos para ilustrar o princípio.
 
-{{index "palavra-chave import", "classe Router", módulo}}
+{{index "palavra-chave import", "classe Router", "módulo"}}
 
 Este é `router.mjs`, que mais tarde vamos `import`ar em nosso módulo do servidor:
 
@@ -307,7 +307,7 @@ router.add("DELETE", talkPath, async (server, title) => {
 
 O método `updated`, que definiremos [mais adiante](skillsharing#updated), notifica requisições de long polling em espera sobre a mudança.
 
-{{index validação, entrada, "método PUT"}}
+{{index "validação", "entrada", "método PUT"}}
 
 Um manipulador que precisa ler corpos de requisição é o manipulador `PUT`, usado para criar novas ((palestra))s. Ele precisa verificar se os dados fornecidos têm propriedades `presenter` e `summary`, que devem ser strings. Qualquer dado vindo de fora do sistema pode ser inválido, e não queremos corromper nosso modelo de dados interno nem causar um ((crash)) quando requisições ruins chegarem.
 
@@ -317,7 +317,7 @@ Se os dados parecerem válidos, o manipulador armazena um objeto representando a
 
 {{index "pacote node:stream/consumers", JSON, "stream legível"}}
 
-Para ler o corpo do stream da requisição, usaremos a função `json` de `"node:stream/consumers"`, que coleta os dados do stream e depois os interpreta como JSON. Há exports semelhantes chamados `text` (para ler como string) e `buffer` (para ler como dados binários) nesse pacote. Como `json` é um nome muito genérico, a importação o renomeia para `readJSON` para evitar confusão.
+Para ler o corpo do stream da requisição, usaremos a função `json` de `"node:stream/consumers"`, que coleta os dados do stream e depois os interpreta como JSON. Há exportações semelhantes chamados `text` (para ler como string) e `buffer` (para ler como dados binários) nesse pacote. Como `json` é um nome muito genérico, a importação o renomeia para `readJSON` para evitar confusão.
 
 ```{includeCode: ">code/skillsharing/skillsharing_server.mjs"}
 import {json as readJSON} from "node:stream/consumers";
@@ -731,7 +731,7 @@ class SkillShareApp {
 }
 ```
 
-{{index sincronização, "visualização ao vivo"}}
+{{index "sincronização", "visualização ao vivo"}}
 
 Quando as palestras mudam, esse componente redesenha todas elas. Isso é simples, mas também ineficiente. Voltaremos a isso nos exercícios.
 
@@ -770,7 +770,7 @@ Os exercícios a seguir envolvem modificar o sistema definido neste capítulo. P
 
 ### Persistência em disco
 
-{{index "perda de dados", persistência, [memória, persistência]}}
+{{index "perda de dados", "persistência", ["memória", "persistência"]}}
 
 O servidor de compartilhamento de habilidades mantém seus dados apenas em memória. Isso significa que, quando ele sofre um ((crash)) ou é reiniciado por qualquer motivo, todas as palestras e comentários são perdidos.
 
@@ -780,7 +780,7 @@ Estenda o servidor para que ele armazene os dados das palestras em disco e recar
 
 {{hint
 
-{{index "sistema de arquivos", "função writeFile", "método updated", persistência}}
+{{index "sistema de arquivos", "função writeFile", "método updated", "persistência"}}
 
 A solução mais simples que consigo imaginar é codificar todo o objeto `talks` como ((JSON)) e gravá-lo em um arquivo com `writeFile`. Já existe um método (`updated`) que é chamado sempre que os dados do servidor mudam. Ele pode ser estendido para gravar os novos dados em disco.
 
@@ -806,7 +806,7 @@ A melhor maneira de fazer isso provavelmente é transformar o componente de pale
 
 A parte difícil é que, quando uma lista modificada de palestras chega, precisamos reconciliar a lista existente de componentes DOM com as palestras da nova lista—removendo componentes cuja palestra foi excluída e atualizando componentes cuja palestra mudou.
 
-{{index sincronização, "visualização ao vivo"}}
+{{index "sincronização", "visualização ao vivo"}}
 
 Para fazer isso, pode ser útil manter uma estrutura de dados que armazene os componentes de palestra pelos títulos das palestras, para que você possa facilmente verificar se já existe um componente para uma determinada palestra. Você pode então percorrer o novo array de palestras e, para cada uma, sincronizar um componente existente ou criar um novo. Para excluir componentes de palestras removidas, você também terá que percorrer os componentes e verificar se as palestras correspondentes ainda existem.
 

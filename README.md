@@ -77,5 +77,5 @@ link your translation when it was done by actual people.
     - [X] Capítulo 17: Desenhando no Canvas
     - [X] Capítulo 18: HTTP e Formulários
     - [X] Capítulo 19: Projeto: Um Editor de Pixel Art
-    - [ ] Capítulo 20: Node.js
-    - [ ] Capítulo 21: Projeto: Site de Compartilhamento de Habilidades
+    - [X] Capítulo 20: Node.js
+    - [X] Capítulo 21: Projeto: Site de Compartilhamento de Habilidades
