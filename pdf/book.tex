@@ -49,7 +49,10 @@
 \newfontfamily{\cjkfont}{AR PL UMing TW MBE}
 \setTransitionsFor{MiscellaneousSymbolsAndPictographs}{\emojifont}{\normalfont}{}
 
-\newfontfamily{\cinzel}{Cinzel}
+\newfontfamily{\cinzel}{CinzelStatic}[
+  UprightFont={CinzelStatic-Bold},
+  BoldFont={CinzelStatic-Bold}
+]
 \setkomafont{disposition}{\bfseries\cinzel}
 \definecolor{silver-chalice}{HTML}{AAAAAA}
 \setkomafont{chapterprefix}{\small\color{silver-chalice}}

@@ -231,7 +231,11 @@ ${image ? `\\includegraphics[width=\\linewidth]{${image}}` : ''}
   },
 
   meta_hint_open() { return "" }, // FIXME filter out entirely
-  meta_hint_close() { return "" }
+  meta_hint_close() { return "" },
+  html_block(token) {
+    if (/^\s*<!--[\s\S]*-->\s*$/.test(token.content)) return ""
+    throw new Error("Unexpected html_block in LaTeX render: " + token.content)
+  }
 }
 
 function paraBreak(newlines) {
