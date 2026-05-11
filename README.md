@@ -56,7 +56,6 @@ I am not interested in machine translations. Please only ask me to
 link your translation when it was done by actual people.
 
 ## Revisões
-
     - [X] Introdução
     - [X] Capítulo 1: Valores, Tipos e Operadores
     - [X] Capítulo 2: Estrutura do Programa
@@ -70,7 +69,7 @@ link your translation when it was done by actual people.
     - [X] Capítulo 10: Módulos
     - [X] Capítulo 11: Programação Assíncrona
     - [X] Capítulo 12: Projeto: Uma Linguagem de Programação
-    - [X] Capítulo 13: JavaScript e o Browser
+    - [X] Capítulo 13: JavaScript e o Navegador
     - [X] Capítulo 14: O Modelo de Objeto de Documentos (DOM)
     - [X] Capítulo 15: Lidando com Eventos
     - [X] Capítulo 16: Projeto: Um Jogo de Plataforma

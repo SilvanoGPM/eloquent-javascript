@@ -44,7 +44,7 @@ O ((jogo)) consiste de um ((fundo)) estático, organizado como uma ((grade)), co
 
 {{index "tratamento de eventos", teclado, [DOM, "gráficos"]}}
 
-Usaremos o DOM do ((browser)) para exibir o jogo, e leremos a entrada do usuário tratando os eventos de tecla.
+Usaremos o DOM do ((navegador)) para exibir o jogo, e leremos a entrada do usuário tratando os eventos de tecla.
 
 {{index "retângulo", "fundo (CSS)", "posição (CSS)", "gráficos"}}
 
@@ -60,7 +60,7 @@ Em jogos e outros programas que devem animar ((gráficos)) e responder à ((entr
 
 {{index canvas, [DOM, "gráficos"]}}
 
-No [próximo capítulo](canvas), exploraremos outra tecnologia do ((browser)), a tag `<canvas>`, que fornece uma forma mais tradicional de desenhar gráficos, trabalhando em termos de formas e ((pixels)) em vez de elementos DOM.
+No [próximo capítulo](canvas), exploraremos outra tecnologia do ((navegador)), a tag `<canvas>`, que fornece uma forma mais tradicional de desenhar gráficos, trabalhando em termos de formas e ((pixels)) em vez de elementos DOM.
 
 ## Níveis
 
@@ -802,7 +802,7 @@ function runAnimation(frameFunc) {
 
 {{index time, discretization}}
 
-Eu defini um passo máximo do frame de 100 milissegundos (um décimo de segundo). Quando a aba ou janela do browser com nossa página está oculta, as chamadas de `requestAnimationFrame` são suspensas até que a aba ou janela sejam mostradas novamente. Nesse caso, a diferença entre `lastTime` e `time` será todo o tempo em que a página ficou oculta. Avançar o jogo tanto em um único passo pareceria estranho e poderia causar efeitos colaterais esquisitos, como o jogador atravessar o chão.
+Eu defini um passo máximo do frame de 100 milissegundos (um décimo de segundo). Quando a aba ou janela do navegador com nossa página está oculta, as chamadas de `requestAnimationFrame` são suspensas até que a aba ou janela sejam mostradas novamente. Nesse caso, a diferença entre `lastTime` e `time` será todo o tempo em que a página ficou oculta. Avançar o jogo tanto em um único passo pareceria estranho e poderia causar efeitos colaterais esquisitos, como o jogador atravessar o chão.
 
 A função também converte os passos de tempo em segundos, que são uma quantidade mais fácil de pensar do que milissegundos.
 

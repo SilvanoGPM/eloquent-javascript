@@ -87,7 +87,7 @@ A palavra-chave `import`, seguida por uma lista de nomes de ligações entre cha
 
 {{index [module, resolution], resolution}}
 
-A forma como esse nome de módulo é resolvido para um programa real varia conforme a plataforma. O browser os trata como endereços web, enquanto o Node.js os resolve como arquivos. Quando você executa um módulo, todos os outros módulos dos quais ele depende — e os módulos dos quais _estes_ dependem — são carregados, e as ligações exportadas são disponibilizadas aos módulos que os importam.
+A forma como esse nome de módulo é resolvido para um programa real varia conforme a plataforma. O navegador os trata como endereços web, enquanto o Node.js os resolve como arquivos. Quando você executa um módulo, todos os outros módulos dos quais ele depende — e os módulos dos quais _estes_ dependem — são carregados, e as ligações exportadas são disponibilizadas aos módulos que os importam.
 
 Declarações de import e export não podem aparecer dentro de funções, loops ou outros blocos. Elas são resolvidas imediatamente quando o módulo é carregado, independentemente de como o código dentro do módulo é executado. Por isso, devem aparecer apenas no corpo externo do módulo.
 
@@ -277,7 +277,7 @@ require.cache = Object.create(null);
 
 {{index [file, access]}}
 
-O JavaScript padrão não fornece uma função como `readFile`, mas diferentes ambientes JavaScript, como o browser e o Node.js, fornecem suas próprias maneiras de acessar arquivos. O exemplo apenas finge que `readFile` existe.
+O JavaScript padrão não fornece uma função como `readFile`, mas diferentes ambientes JavaScript, como o navegador e o Node.js, fornecem suas próprias maneiras de acessar arquivos. O exemplo apenas finge que `readFile` existe.
 
 Para evitar carregar o mesmo módulo várias vezes, `require` mantém um armazenamento (cache) de módulos já carregados. Quando chamado, ele primeiro verifica se o módulo solicitado já foi carregado e, se não, o carrega. Isso envolve ler o código do módulo, envolvê-lo em uma função e executá-lo.
 
@@ -293,7 +293,7 @@ A transição da comunidade JavaScript do estilo CommonJS para módulos ES foi l
 
 {{index compilation, "type checking"}}
 
-Muitos pacotes JavaScript não são tecnicamente escritos em JavaScript. Extensões de linguagem como TypeScript, o ((dialeto)) com verificação de tipos mencionado no [Capítulo ?](error#typing), são amplamente utilizadas. As pessoas também costumam usar novos recursos da linguagem planejados muito antes de eles serem adicionados às plataformas que realmente executam JavaScript. Para tornar isso possível, elas _compilam_ seu código, traduzindo-o de seu dialeto de JavaScript escolhido para JavaScript puro — ou até para uma versão mais antiga do JavaScript — para que os ((browsers)) possam executá-lo.
+Muitos pacotes JavaScript não são tecnicamente escritos em JavaScript. Extensões de linguagem como TypeScript, o ((dialeto)) com verificação de tipos mencionado no [Capítulo ?](error#typing), são amplamente utilizadas. As pessoas também costumam usar novos recursos da linguagem planejados muito antes de eles serem adicionados às plataformas que realmente executam JavaScript. Para tornar isso possível, elas _compilam_ seu código, traduzindo-o de seu dialeto de JavaScript escolhido para JavaScript puro — ou até para uma versão mais antiga do JavaScript — para que os ((navegadores)) possam executá-lo.
 
 {{index latency, performance, [file, access], [network, speed]}}
 
@@ -325,7 +325,7 @@ Isso pode significar seguir convenções existentes. Um bom exemplo é o pacote 
 
 {{index "side effect", "hard disk", composability}}
 
-Mesmo que não haja uma função padrão ou pacote amplamente utilizado para imitar, você pode manter seus módulos previsíveis usando ((estrutura de dados)) simples e fazendo uma única tarefa bem definida. Muitos dos módulos de leitura de arquivos INI no NPM fornecem uma função que lê diretamente esse tipo de arquivo do disco, por exemplo. Isso torna impossível usar esses módulos no browser, onde não temos acesso direto ao sistema de arquivos, e adiciona complexidade que seria melhor resolvida _compondo_ o módulo com alguma função de leitura de arquivos.
+Mesmo que não haja uma função padrão ou pacote amplamente utilizado para imitar, você pode manter seus módulos previsíveis usando ((estrutura de dados)) simples e fazendo uma única tarefa bem definida. Muitos dos módulos de leitura de arquivos INI no NPM fornecem uma função que lê diretamente esse tipo de arquivo do disco, por exemplo. Isso torna impossível usar esses módulos no navegador, onde não temos acesso direto ao sistema de arquivos, e adiciona complexidade que seria melhor resolvida _compondo_ o módulo com alguma função de leitura de arquivos.
 
 {{index "pure function"}}
 

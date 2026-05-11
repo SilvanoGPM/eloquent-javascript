@@ -14,13 +14,13 @@ quote}}
 
 {{index [browser, environment]}}
 
-O Hypertext Transfer Protocol, introduzido no [Capítulo ?](browser#web), é o mecanismo através do qual dados são solicitados e fornecidos na ((World Wide Web)). Este capítulo descreve o ((protocolo)) em mais detalhes e explica a forma como o JavaScript do browser tem acesso a ele.
+O Hypertext Transfer Protocol, introduzido no [Capítulo ?](browser#web), é o mecanismo através do qual dados são solicitados e fornecidos na ((World Wide Web)). Este capítulo descreve o ((protocolo)) em mais detalhes e explica a forma como o JavaScript do navegador tem acesso a ele.
 
 ## O protocolo
 
 {{index "IP address"}}
 
-Se você digitar _eloquentjavascript.net/18_http.html_ na ((barra de endereço)) do seu ((browser)), o ((browser)) primeiro procura o ((endereço)) do servidor associado a _eloquentjavascript.net_ e tenta abrir uma ((conexão)) ((TCP)) para ele na ((porta)) 80, a porta padrão para tráfego ((HTTP)). Se o ((servidor)) existir e aceitar a conexão, o browser pode enviar algo assim:
+Se você digitar _eloquentjavascript.net/18_http.html_ na ((barra de endereço)) do seu ((navegador)), o ((navegador)) primeiro procura o ((endereço)) do servidor associado a _eloquentjavascript.net_ e tenta abrir uma ((conexão)) ((TCP)) para ele na ((porta)) 80, a porta padrão para tráfego ((HTTP)). Se o ((servidor)) existir e aceitar a conexão, o navegador pode enviar algo assim:
 
 ```{lang: http}
 GET /18_http.html HTTP/1.1
@@ -40,7 +40,7 @@ Last-Modified: Fri, 13 Oct 2023 10:05:41 GMT
 ... o restante do documento
 ```
 
-O browser pega a parte da ((resposta)) após a linha em branco, seu _body_ (não confundir com a tag HTML `<body>`), e a exibe como um documento ((HTML)).
+O navegador pega a parte da ((resposta)) após a linha em branco, seu _body_ (não confundir com a tag HTML `<body>`), e a exibe como um documento ((HTML)).
 
 {{index HTTP}}
 
@@ -60,7 +60,7 @@ A parte após o nome do método é o caminho do _((recurso))_ ao qual a requisi�
 
 Após o caminho do recurso, a primeira linha da requisição menciona `HTTP/1.1` para indicar a ((versão)) do ((protocolo)) ((HTTP)) que está sendo usada.
 
-Na prática, muitos sites usam a versão 2 do HTTP, que suporta os mesmos conceitos da versão 1.1, mas é muito mais complicada para que possa ser mais rápida. Os browsers automaticamente alternam para a versão do protocolo apropriada ao conversar com um determinado servidor, e o resultado de uma requisição é o mesmo independentemente da versão usada. Como a versão 1.1 é mais simples e fácil de experimentar, usaremos ela para ilustrar o protocolo.
+Na prática, muitos sites usam a versão 2 do HTTP, que suporta os mesmos conceitos da versão 1.1, mas é muito mais complicada para que possa ser mais rápida. Os navegadores automaticamente alternam para a versão do protocolo apropriada ao conversar com um determinado servidor, e o resultado de uma requisição é o mesmo independentemente da versão usada. Como a versão 1.1 é mais simples e fácil de experimentar, usaremos ela para ilustrar o protocolo.
 
 {{index "status code"}}
 
@@ -89,21 +89,21 @@ Last-Modified: Fri, 13 Oct 2023 10:05:41 GMT
 
 Isso nos informa o tamanho e o tipo do documento da response. Neste caso, é um documento HTML de 87.320 bytes. Também nos informa quando esse documento foi modificado pela última vez.
 
-O client e o server são livres para decidir quais ((header))s incluir em seus ((request))s ou ((response))s. Mas alguns deles são necessários para que as coisas funcionem. Por exemplo, sem um header `Content-Type` na response, o browser não saberá como exibir o documento.
+O client e o server são livres para decidir quais ((header))s incluir em seus ((request))s ou ((response))s. Mas alguns deles são necessários para que as coisas funcionem. Por exemplo, sem um header `Content-Type` na response, o navegador não saberá como exibir o documento.
 
 {{index "GET method", "DELETE method", "PUT method", "POST method", "body (HTTP)"}}
 
 Após os headers, tanto requests quanto responses podem incluir uma linha em branco seguida de um body, que contém o documento real enviado. Requests `GET` e `DELETE` não enviam dados, mas requests `PUT` e `POST` enviam. Alguns tipos de response, como responses de erro, também não requerem body.
 
-## Browsers e HTTP
+## Navegadores e HTTP
 
 {{index HTTP, [file, resource]}}
 
-Como vimos, um ((browser)) fará um request quando inserirmos uma ((URL)) em sua ((barra de endereços)). Quando a página HTML resultante referencia outros arquivos, como ((image))s e arquivos JavaScript, ele também os buscará.
+Como vimos, um ((navegador)) fará um request quando inserirmos uma ((URL)) em sua ((barra de endereços)). Quando a página HTML resultante referencia outros arquivos, como ((image))s e arquivos JavaScript, ele também os buscará.
 
 {{index parallelism, "GET method"}}
 
-Um ((website)) moderadamente complicado pode facilmente incluir de 10 a 200 ((recurso))s. Para conseguir buscar esses rapidamente, browsers farão vários requests `GET` simultaneamente, ao invés de esperar pelas respostas uma a uma.
+Um ((website)) moderadamente complicado pode facilmente incluir de 10 a 200 ((recurso))s. Para conseguir buscar esses rapidamente, navegadores farão vários requests `GET` simultaneamente, ao invés de esperar pelas respostas uma a uma.
 
 Páginas HTML podem incluir _((formulário))s_, que permitem ao usuário preencher informações e enviá-las ao servidor. Este é um exemplo de um formulário:
 
@@ -117,9 +117,9 @@ Páginas HTML podem incluir _((formulário))s_, que permitem ao usuário preench
 
 {{index form, "method attribute", "GET method"}}
 
-Este código descreve um formulário com dois ((campo))s: um pequeno pedindo um nome e um maior para escrever uma mensagem. Quando você clica no ((botão)) Send, o formulário é _enviado_, significando que o conteúdo de seus campos é empacotado num request HTTP e o browser navega para o resultado desse request.
+Este código descreve um formulário com dois ((campo))s: um pequeno pedindo um nome e um maior para escrever uma mensagem. Quando você clica no ((botão)) Send, o formulário é _enviado_, significando que o conteúdo de seus campos é empacotado num request HTTP e o navegador navega para o resultado desse request.
 
-Quando o atributo `method` do elemento `<form>` é `GET` (ou omitido), a informação do form é adicionada ao fim da URL do `action` como uma _((query string))_. O browser pode fazer um request para esta URL:
+Quando o atributo `method` do elemento `<form>` é `GET` (ou omitido), a informação do form é adicionada ao fim da URL do `action` como uma _((query string))_. O navegador pode fazer um request para esta URL:
 
 ```{lang: null}
 GET /example/message.html?name=Jean&message=Yes%3F HTTP/1.1
@@ -152,7 +152,7 @@ Content-type: application/x-www-form-urlencoded
 name=Jean&message=Yes%3F
 ```
 
-Requests `GET` devem ser usados para requests que não tenham ((side effect))s mas que apenas solicitem informação. Requests que mudam algo no servidor, por exemplo criar uma nova conta ou postar uma mensagem, devem ser expressos com outros métodos, como `POST`. Software no lado do cliente, como um browser, sabe que não deve fazer requests `POST` cegamente, mas frequentemente fará implicitamente requests `GET` — para pré-buscar (*prefetch*) um recurso que acredita que o usuário logo precisará, por exemplo.
+Requests `GET` devem ser usados para requests que não tenham ((side effect))s mas que apenas solicitem informação. Requests que mudam algo no servidor, por exemplo criar uma nova conta ou postar uma mensagem, devem ser expressos com outros métodos, como `POST`. Software no lado do cliente, como um navegador, sabe que não deve fazer requests `POST` cegamente, mas frequentemente fará implicitamente requests `GET` — para pré-buscar (*prefetch*) um recurso que acredita que o usuário logo precisará, por exemplo.
 
 Voltaremos aos formulários e como interagir com eles a partir do JavaScript [mais adiante no capítulo](http#forms).
 
@@ -162,7 +162,7 @@ Voltaremos aos formulários e como interagir com eles a partir do JavaScript [ma
 
 {{index "fetch function", "Promise class", [interface, module]}}
 
-A interface pela qual o JavaScript do browser pode fazer requisições HTTP é chamada `fetch`.
+A interface pela qual o JavaScript do navegador pode fazer requisições HTTP é chamada `fetch`.
 
 ```{test: no}
 fetch("example/data.txt").then(response => {
@@ -224,7 +224,7 @@ fetch("example/data.txt", {headers: {Range: "bytes=8-19"}})
 // → the content
 ```
 
-O browser adicionará automaticamente alguns ((header))s de requisição, como "Host" e aqueles necessários para o servidor calcular o tamanho do corpo. Mas adicionar seus próprios headers é frequentemente útil para incluir coisas como informação de autenticação ou para informar ao servidor qual formato de arquivo você gostaria de receber.
+O navegador adicionará automaticamente alguns ((header))s de requisição, como "Host" e aqueles necessários para o servidor calcular o tamanho do corpo. Mas adicionar seus próprios headers é frequentemente útil para incluir coisas como informação de autenticação ou para informar ao servidor qual formato de arquivo você gostaria de receber.
 
 {{id http_sandbox}}
 
@@ -232,13 +232,13 @@ O browser adicionará automaticamente alguns ((header))s de requisição, como "
 
 {{index sandbox, [browser, security]}}
 
-Fazer requisições ((HTTP)) em scripts de páginas web novamente levanta preocupações sobre ((segurança)). A pessoa que controla o script pode não ter os mesmos interesses da pessoa cujo computador está rodando o script. Mais especificamente, se eu visito _themafia.org_, eu não quero que seus scripts possam fazer uma requisição para _mybank.com_, usando informações identificadoras do meu browser, com instruções para transferir todo o meu dinheiro.
+Fazer requisições ((HTTP)) em scripts de páginas web novamente levanta preocupações sobre ((segurança)). A pessoa que controla o script pode não ter os mesmos interesses da pessoa cujo computador está rodando o script. Mais especificamente, se eu visito _themafia.org_, eu não quero que seus scripts possam fazer uma requisição para _mybank.com_, usando informações identificadoras do meu navegador, com instruções para transferir todo o meu dinheiro.
 
-Por esse motivo, os browsers nos protegem proibindo scripts de fazer requisições HTTP para outros ((domínios)) (nomes como _themafia.org_ e _mybank.com_).
+Por esse motivo, os navegadores nos protegem proibindo scripts de fazer requisições HTTP para outros ((domínios)) (nomes como _themafia.org_ e _mybank.com_).
 
 {{index "Access-Control-Allow-Origin header", "cross-domain request"}}
 
-Esse pode ser um problema irritante ao construir sistemas que querem acessar vários domínios por razões legítimas. Felizmente, ((servidores)) podem incluir um ((header)) assim em sua ((response)) para indicar explicitamente ao browser que está tudo bem o pedido ser feito de outro domínio:
+Esse pode ser um problema irritante ao construir sistemas que querem acessar vários domínios por razões legítimas. Felizmente, ((servidores)) podem incluir um ((header)) assim em sua ((response)) para indicar explicitamente ao navegador que está tudo bem o pedido ser feito de outro domínio:
 
 ```{lang: null}
 Access-Control-Allow-Origin: *
@@ -248,7 +248,7 @@ Access-Control-Allow-Origin: *
 
 {{index client, HTTP, [interface, HTTP]}}
 
-Ao construir um sistema que requer ((comunicação)) entre um programa JavaScript rodando no ((browser)) (lado cliente) e um programa em um ((servidor)) (lado servidor), há várias maneiras de modelar essa comunicação.
+Ao construir um sistema que requer ((comunicação)) entre um programa JavaScript rodando no ((navegador)) (lado cliente) e um programa em um ((servidor)) (lado servidor), há várias maneiras de modelar essa comunicação.
 
 {{index [network, abstraction], abstraction}}
 
@@ -276,7 +276,7 @@ Se for importante que algo permaneça secreto, como a ((senha)) da sua conta de 
 
 {{indexsee "Secure HTTP", HTTPS, [browser, security]}}
 
-O protocolo seguro ((HTTP)), usado para ((URL))s que começam com _https://_, encapsula o tráfego HTTP de um jeito que dificulta sua leitura e modificação. Antes de trocar dados, o cliente verifica que o servidor é quem diz ser pedindo que ele prove que tem um ((certificado)) criptográfico emitido por uma autoridade certificadora que o browser reconhece. Depois, todos os dados trafegando pela ((conexão)) são criptografados de forma que deve impedir espionagem e adulteração.
+O protocolo seguro ((HTTP)), usado para ((URL))s que começam com _https://_, encapsula o tráfego HTTP de um jeito que dificulta sua leitura e modificação. Antes de trocar dados, o cliente verifica que o servidor é quem diz ser pedindo que ele prove que tem um ((certificado)) criptográfico emitido por uma autoridade certificadora que o navegador reconhece. Depois, todos os dados trafegando pela ((conexão)) são criptografados de forma que deve impedir espionagem e adulteração.
 
 Assim, quando funciona direito, ((HTTPS)) impede que outras pessoas se passem pelo site com o qual você quer se comunicar _e_ de bisbilhotar sua comunicação. Não é perfeito, e houve vários incidentes em que o HTTPS falhou por causa de certificados falsificados ou roubados e softwares com problemas, mas é _muito_ mais seguro que o HTTP simples.
 
@@ -401,11 +401,11 @@ Podemos controlar o ((foco)) via JavaScript com os métodos `focus` e `blur`. O 
 
 {{index "atributo autofocus"}}
 
-Para algumas páginas, espera-se que o usuário queira interagir com um campo de formulário imediatamente. JavaScript pode ser usado para ((focar)) esse campo quando o documento é carregado, mas o HTML também fornece o atributo `autofocus`, que produz o mesmo efeito enquanto deixa o browser saber o que estamos tentando alcançar. Isso dá ao browser a opção de desabilitar o comportamento quando não for apropriado, como quando o usuário colocou o foco em outra coisa.
+Para algumas páginas, espera-se que o usuário queira interagir com um campo de formulário imediatamente. JavaScript pode ser usado para ((focar)) esse campo quando o documento é carregado, mas o HTML também fornece o atributo `autofocus`, que produz o mesmo efeito enquanto deixa o navegador saber o que estamos tentando alcançar. Isso dá ao navegador a opção de desabilitar o comportamento quando não for apropriado, como quando o usuário colocou o foco em outra coisa.
 
 {{index "tecla tab", teclado, "atributo tabindex", "a (tag HTML)"}}
 
-Browsers permitem que o usuário mova o foco pelo documento pressionando [tab]{keyname} para ir para o próximo elemento focável, e [shift-tab]{keyname} para voltar ao elemento anterior. Por padrão, os elementos são visitados na ordem em que aparecem no documento. É possível usar o atributo `tabindex` para mudar essa ordem. O documento de exemplo a seguir vai permitir que o foco pule do campo de texto para o botão OK, ao invés de passar pelo link de ajuda primeiro:
+Navegadores permitem que o usuário mova o foco pelo documento pressionando [tab]{keyname} para ir para o próximo elemento focável, e [shift-tab]{keyname} para voltar ao elemento anterior. Por padrão, os elementos são visitados na ordem em que aparecem no documento. É possível usar o atributo `tabindex` para mudar essa ordem. O documento de exemplo a seguir vai permitir que o foco pule do campo de texto para o botão OK, ao invés de passar pelo link de ajuda primeiro:
 
 ```{lang: html, focus: true}
 <input type="text" tabindex=1> <a href=".">(help)</a>
@@ -427,7 +427,7 @@ Todos os ((campo))s de ((formulário)) podem ser _desabilitados_ através do seu
 <button disabled>I'm out</button>
 ```
 
-Campos desabilitados não podem ser ((focado))s ou alterados, e browsers os mostram com aparência cinza e apagada.
+Campos desabilitados não podem ser ((focado))s ou alterados, e navegadores os mostram com aparência cinza e apagada.
 
 {{if book
 
@@ -472,7 +472,7 @@ Um botão com o atributo `type` definido como `submit` fará, ao ser pressionado
 
 {{index "submit event", "event handling", "preventDefault method", "page reload", "GET method", "POST method"}}
 
-Enviar um ((formulário)) normalmente significa que o ((browser)) navega para a página indicada pelo atributo `action` do formulário, usando uma ((requisição)) `GET` ou `POST`. Mas antes disso acontecer, um evento `"submit"` é disparado. Você pode tratar esse evento com JavaScript e impedir esse comportamento padrão chamando `preventDefault` no objeto de evento.
+Enviar um ((formulário)) normalmente significa que o ((navegador)) navega para a página indicada pelo atributo `action` do formulário, usando uma ((requisição)) `GET` ou `POST`. Mas antes disso acontecer, um evento `"submit"` é disparado. Você pode tratar esse evento com JavaScript e impedir esse comportamento padrão chamando `preventDefault` no objeto de evento.
 
 ```{lang: html}
 <form>
@@ -603,7 +603,7 @@ Os ((colchetes)) na query CSS passada para `querySelectorAll` são usados para c
 
 {{index "select (HTML tag)", "multiple-choice", "option (HTML tag)"}}
 
-Campos select são conceitualmente similares aos botões de rádio—eles também permitem que o usuário escolha entre um conjunto de opções. Mas enquanto um botão de rádio coloca a disposição das opções sob nosso controle, a aparência de uma tag `<select>` é determinada pelo browser.
+Campos select são conceitualmente similares aos botões de rádio—eles também permitem que o usuário escolha entre um conjunto de opções. Mas enquanto um botão de rádio coloca a disposição das opções sob nosso controle, a aparência de uma tag `<select>` é determinada pelo navegador.
 
 {{index "multiple attribute", "drop-down menu"}}
 
@@ -647,7 +647,7 @@ Este exemplo extrai os valores selecionados de um campo select `multiple` e os u
 
 {{index file, "hard drive", "filesystem", security, "file field", "input (HTML tag)"}}
 
-Campos de arquivo foram originalmente criados como uma forma de ((upload)) de arquivos da máquina do usuário através de um formulário. Em browsers modernos, eles também fornecem uma forma de ler esses arquivos a partir de programas JavaScript. O campo atua como um tipo de guardião. O script não pode simplesmente começar a ler arquivos privados do computador do usuário, mas se o usuário selecionar um arquivo em tal campo, o browser interpreta essa ação como permissão para o script ler o arquivo.
+Campos de arquivo foram originalmente criados como uma forma de ((upload)) de arquivos da máquina do usuário através de um formulário. Em navegadores modernos, eles também fornecem uma forma de ler esses arquivos a partir de programas JavaScript. O campo atua como um tipo de guardião. O script não pode simplesmente começar a ler arquivos privados do computador do usuário, mas se o usuário selecionar um arquivo em tal campo, o navegador interpreta essa ação como permissão para o script ler o arquivo.
 
 Um campo de arquivo normalmente se parece com um botão com um rótulo como "escolher arquivo" ou "navegar", com informações sobre o arquivo escolhido ao lado.
 
@@ -724,7 +724,7 @@ Páginas simples de ((HTML)) com um pouco de JavaScript podem ser um ótimo form
 
 {{index persistence, [binding, "as state"], [browser, storage]}}
 
-Quando tal aplicação precisa lembrar algo entre sessões, você não pode usar ligações JavaScript — eles são descartados toda vez que a página é fechada. Você poderia configurar um servidor, conectá-lo à internet e fazer sua aplicação armazenar algo lá (vamos ver como fazer isso no [Capítulo ?](node)). Mas isso é muito trabalho extra e complexidade. Às vezes, basta apenas manter os dados no ((browser)).
+Quando tal aplicação precisa lembrar algo entre sessões, você não pode usar ligações JavaScript — eles são descartados toda vez que a página é fechada. Você poderia configurar um servidor, conectá-lo à internet e fazer sua aplicação armazenar algo lá (vamos ver como fazer isso no [Capítulo ?](node)). Mas isso é muito trabalho extra e complexidade. Às vezes, basta apenas manter os dados no ((navegador)).
 
 {{index "localStorage object", "setItem method", "getItem method", "removeItem method"}}
 
@@ -747,7 +747,7 @@ Sites com ((domínio))s diferentes possuem compartimentos de armazenamento difer
 
 {{index "localStorage object"}}
 
-Browsers impõem um limite no tamanho dos dados que um site pode armazenar no `localStorage`. Essa restrição, junto com o fato de que encher o armazenamento das pessoas com lixo não é muito lucrativo, impede que o recurso consuma muito espaço.
+Navegadores impõem um limite no tamanho dos dados que um site pode armazenar no `localStorage`. Essa restrição, junto com o fato de que encher o armazenamento das pessoas com lixo não é muito lucrativo, impede que o recurso consuma muito espaço.
 
 {{index "localStorage object", "note-taking example", "select (HTML tag)", "button (HTML tag)", "textarea (HTML tag)"}}
 
@@ -813,13 +813,13 @@ A sintaxe `...` no exemplo é usada para criar um novo objeto que é um clone do
 
 {{index "sessionStorage object", [browser, storage]}}
 
-Existe outro objeto, semelhante ao `localStorage`, chamado `sessionStorage`. A diferença entre os dois é que o conteúdo do `sessionStorage` é esquecido no final de cada _((sessão))_, o que para a maioria dos browsers significa sempre que o navegador é fechado.
+Existe outro objeto, semelhante ao `localStorage`, chamado `sessionStorage`. A diferença entre os dois é que o conteúdo do `sessionStorage` é esquecido no final de cada _((sessão))_, o que para a maioria dos navegadores significa sempre que o navegador é fechado.
 
 ## Resumo
 
 Neste capítulo, discutimos como o protocolo HTTP funciona. Um _cliente_ envia uma requisição, que contém um método (geralmente `GET`) e um caminho que identifica um recurso. O _servidor_ então decide o que fazer com a requisição e responde com um código de status e um corpo de resposta. Ambas as requisições e respostas podem conter cabeçalhos que fornecem informações adicionais.
 
-A interface pela qual o JavaScript do browser pode fazer requisições HTTP é chamada `fetch`. Fazer uma requisição é assim:
+A interface pela qual o JavaScript do navegador pode fazer requisições HTTP é chamada `fetch`. Fazer uma requisição é assim:
 
 ```
 fetch("/18_http.html").then(r => r.text()).then(text => {
@@ -827,15 +827,15 @@ fetch("/18_http.html").then(r => r.text()).then(text => {
 });
 ```
 
-Browsers fazem requisições `GET` para obter os recursos necessários para exibir uma página web. Uma página também pode conter formulários, que permitem que informações inseridas pelo usuário sejam enviadas como uma requisição para uma nova página quando o formulário é submetido.
+Navegadores fazem requisições `GET` para obter os recursos necessários para exibir uma página web. Uma página também pode conter formulários, que permitem que informações inseridas pelo usuário sejam enviadas como uma requisição para uma nova página quando o formulário é submetido.
 
 O HTML pode representar vários tipos de campos de formulário, como campos de texto, caixas de seleção, campos de múltipla escolha e seletor de arquivos. Esses campos podem ser inspecionados e manipulados com JavaScript. Eles disparam o evento `"change"` quando alterados, disparam o evento `"input"` quando texto é digitado e recebem eventos de teclado quando têm foco no teclado. Propriedades como `value` (para campos de texto e select) ou `checked` (para caixas de seleção e botões de rádio) são usadas para ler ou definir o conteúdo do campo.
 
-Quando um formulário é submetido, um evento `"submit"` é disparado nele. Um manipulador JavaScript pode chamar `preventDefault` nesse evento para desabilitar o comportamento padrão do browser. Elementos de campo de formulário também podem ocorrer fora de uma tag de formulário.
+Quando um formulário é submetido, um evento `"submit"` é disparado nele. Um manipulador JavaScript pode chamar `preventDefault` nesse evento para desabilitar o comportamento padrão do navegador. Elementos de campo de formulário também podem ocorrer fora de uma tag de formulário.
 
 Quando o usuário seleciona um arquivo do seu sistema local em um campo seletor de arquivos, a interface `FileReader` pode ser usada para acessar o conteúdo desse arquivo a partir de um programa JavaScript.
 
-Os objetos `localStorage` e `sessionStorage` podem ser usados para salvar informações de uma forma que persiste recarregamentos de página. O primeiro objeto salva os dados para sempre (ou até o usuário decidir limpá-los), e o segundo os salva até o browser ser fechado.
+Os objetos `localStorage` e `sessionStorage` podem ser usados para salvar informações de uma forma que persiste recarregamentos de página. O primeiro objeto salva os dados para sempre (ou até o usuário decidir limpá-los), e o segundo os salva até o navegador ser fechado.
 
 ## Exercícios
 

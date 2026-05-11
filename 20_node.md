@@ -14,13 +14,13 @@ quote}}
 
 {{index "command line"}}
 
-Até agora, usamos a linguagem JavaScript em um único ambiente: o browser. Este capítulo e o [próximo](skillsharing) vão introduzir brevemente o ((Node.js)), um programa que permite aplicar suas habilidades em JavaScript fora do browser. Com ele, você pode construir desde pequenas ferramentas de linha de comando até ((servidor))es HTTP que alimentam ((site))s dinâmicos.
+Até agora, usamos a linguagem JavaScript em um único ambiente: o navegador. Este capítulo e o [próximo](skillsharing) vão introduzir brevemente o ((Node.js)), um programa que permite aplicar suas habilidades em JavaScript fora do navegador. Com ele, você pode construir desde pequenas ferramentas de linha de comando até ((servidor))es HTTP que alimentam ((site))s dinâmicos.
 
 Esses capítulos têm como objetivo ensinar os principais conceitos usados pelo Node.js e dar informações suficientes para escrever programas úteis para ele. Eles não tentam ser um tratamento completo, nem mesmo aprofundado, da plataforma.
 
 {{if interactive
 
-Enquanto você podia executar o código dos capítulos anteriores diretamente nestas páginas, porque era JavaScript puro ou voltado para o browser, os exemplos deste capítulo são escritos para Node e frequentemente não vão funcionar no browser.
+Enquanto você podia executar o código dos capítulos anteriores diretamente nestas páginas, porque era JavaScript puro ou voltado para o navegador, os exemplos deste capítulo são escritos para Node e frequentemente não vão funcionar no navegador.
 
 if}}
 
@@ -38,7 +38,7 @@ Nesses programas, a programação assíncrona costuma ser útil. Ela permite que
 
 {{index "programming language", "Node.js", standard}}
 
-O Node foi inicialmente concebido com o objetivo de tornar a programação assíncrona fácil e conveniente. JavaScript se adapta bem a um sistema como o Node. É uma das poucas linguagens de programação que não possui uma forma embutida de fazer entrada e saída. Assim, JavaScript pôde se encaixar na abordagem um tanto excêntrica do Node para programação de rede e de sistema de arquivos sem acabar com duas interfaces inconsistentes. Em 2009, quando o Node estava sendo projetado, as pessoas já faziam programação baseada em callback no browser, então a ((comunidade)) da linguagem já estava acostumada com um estilo assíncrono.
+O Node foi inicialmente concebido com o objetivo de tornar a programação assíncrona fácil e conveniente. JavaScript se adapta bem a um sistema como o Node. É uma das poucas linguagens de programação que não possui uma forma embutida de fazer entrada e saída. Assim, JavaScript pôde se encaixar na abordagem um tanto excêntrica do Node para programação de rede e de sistema de arquivos sem acabar com duas interfaces inconsistentes. Em 2009, quando o Node estava sendo projetado, as pessoas já faziam programação baseada em callback no navegador, então a ((comunidade)) da linguagem já estava acostumada com um estilo assíncrono.
 
 ## O comando node
 
@@ -60,7 +60,7 @@ Hello world
 
 {{index "console.log"}}
 
-O método `console.log` no Node faz algo semelhante ao que faz no browser. Ele imprime um texto. Mas no Node, o texto vai para o fluxo de ((saída padrão)) do processo, em vez do ((console JavaScript)) do browser. Ao executar `node` pela linha de comando, isso significa que você vê os valores registrados no seu ((terminal)).
+O método `console.log` no Node faz algo semelhante ao que faz no navegador. Ele imprime um texto. Mas no Node, o texto vai para o fluxo de ((saída padrão)) do processo, em vez do ((console JavaScript)) do navegador. Ao executar `node` pela linha de comando, isso significa que você vê os valores registrados no seu ((terminal)).
 
 {{index "node program", "read-eval-print loop"}}
 
@@ -91,7 +91,7 @@ $ node showargv.js one --and two
 
 {{index [binding, global]}}
 
-Todas as ligações globais ((padrão)) do JavaScript, como `Array`, `Math` e `JSON`, também estão presentes no ambiente do Node. Funcionalidades relacionadas ao browser, como `document` ou `prompt`, não estão.
+Todas as ligações globais ((padrão)) do JavaScript, como `Array`, `Math` e `JSON`, também estão presentes no ambiente do Node. Funcionalidades relacionadas ao navegador, como `document` ou `prompt`, não estão.
 
 ## Módulos
 
@@ -326,13 +326,13 @@ console.log("Escutando! (porta 8000)");
 
 {{index port, localhost}}
 
-Se você executar esse script na sua máquina, pode apontar seu browser para [_http://localhost:8000/hello_](http://localhost:8000/hello) para fazer uma requisição ao seu servidor. Ele responderá com uma pequena página HTML.
+Se você executar esse script na sua máquina, pode apontar seu navegador para [_http://localhost:8000/hello_](http://localhost:8000/hello) para fazer uma requisição ao seu servidor. Ele responderá com uma pequena página HTML.
 
 {{index "createServer function", HTTP}}
 
 A função passada como argumento para `createServer` é chamada sempre que um cliente se conecta ao servidor. As ligações `request` e `response` são objetos que representam os dados de entrada e saída. O primeiro contém informações sobre a ((requisição)), como sua propriedade `url`, que indica a URL para a qual a requisição foi feita.
 
-Quando você abre essa página no browser, ele envia uma requisição para o seu próprio computador. Isso faz com que a função do servidor seja executada e envie uma resposta, que você então vê no browser.
+Quando você abre essa página no navegador, ele envia uma requisição para o seu próprio computador. Isso faz com que a função do servidor seja executada e envie uma resposta, que você então vê no navegador.
 
 {{index "200 (HTTP status code)", "Content-Type header", "writeHead method"}}
 
@@ -374,7 +374,7 @@ _Readable ((stream))s_ são um pouco mais complexos. O argumento `request` do ca
 
 {{index "on method", "addEventListener method"}}
 
-Objetos que emitem eventos no Node têm um método chamado `on`, semelhante ao método `addEventListener` no browser. Você fornece um nome de evento e uma função, e ele registra essa função para ser chamada sempre que o evento ocorrer.
+Objetos que emitem eventos no Node têm um método chamado `on`, semelhante ao método `addEventListener` no navegador. Você fornece um nome de evento e uma função, e ele registra essa função para ser chamada sempre que o evento ocorrer.
 
 {{index "createReadStream function", "data event", "end event", "readable stream"}}
 
@@ -471,7 +471,7 @@ Quando o valor de `body` é um ((stream)) legível, ele terá um método `pipe` 
 
 {{index [path, URL], "urlPath function", "URL class", parsing, [escaping, "in URLs"], "decodeURIComponent function", "startsWith method"}}
 
-Para descobrir qual caminho de arquivo corresponde a uma URL de requisição, a função `urlPath` usa a classe `URL` (também presente no browser) para fazer o parse. Esse construtor espera uma URL completa, então fornecemos um domínio fictício. Ele extrai o pathname, como `"/file.txt"`, decodifica para remover códigos de escape como `%20`, e resolve em relação ao diretório de trabalho.
+Para descobrir qual caminho de arquivo corresponde a uma URL de requisição, a função `urlPath` usa a classe `URL` (também presente no navegador) para fazer o parse. Esse construtor espera uma URL completa, então fornecemos um domínio fictício. Ele extrai o pathname, como `"/file.txt"`, decodifica para remover códigos de escape como `%20`, e resolve em relação ao diretório de trabalho.
 
 ```{includeCode: ">code/file_server.mjs"}
 import {resolve, sep} from "node:path";
@@ -638,7 +638,7 @@ A primeira requisição para `file.txt` falha pois o arquivo ainda não existe. 
 
 {{index "Node.js"}}
 
-Node é um sistema pequeno e agradável que nos permite rodar JavaScript fora do contexto do browser. Ele foi originalmente projetado para tarefas de rede, para atuar como um nó na rede, mas se adapta a todo tipo de tarefa de script. Se escrever JavaScript é algo que você gosta, automatizar tarefas com Node pode funcionar bem para você.
+Node é um sistema pequeno e agradável que nos permite rodar JavaScript fora do contexto do navegador. Ele foi originalmente projetado para tarefas de rede, para atuar como um nó na rede, mas se adapta a todo tipo de tarefa de script. Se escrever JavaScript é algo que você gosta, automatizar tarefas com Node pode funcionar bem para você.
 
 O NPM oferece pacotes para tudo que você pode imaginar (e para várias coisas que provavelmente você nunca imaginaria), e permite que você busque e instale esses pacotes com o programa `npm`. O Node vem com vários módulos internos, incluindo o módulo `node:fs` para trabalhar com o sistema de arquivos e o módulo `node:http` para rodar servidores HTTP.
 

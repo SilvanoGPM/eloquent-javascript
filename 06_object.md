@@ -461,7 +461,7 @@ Essa técnica é chamada de _polimorfismo_. Código polimórfico pode trabalhar 
 
 {{index "forEach method"}}
 
-Um exemplo de interface amplamente usada é a de ((objetos semelhantes a array)) que têm uma propriedade `length` contendo um número e propriedades numeradas para cada elemento. Tanto arrays quanto strings suportam essa interface, assim como vários outros objetos, alguns dos quais veremos mais adiante nos capítulos sobre o browser. Nossa implementação de `forEach` do [Capítulo ?](higher_order) funciona com qualquer coisa que forneça essa interface. Na verdade, `Array.prototype.forEach` também funciona.
+Um exemplo de interface amplamente usada é a de ((objetos semelhantes a array)) que têm uma propriedade `length` contendo um número e propriedades numeradas para cada elemento. Tanto arrays quanto strings suportam essa interface, assim como vários outros objetos, alguns dos quais veremos mais adiante nos capítulos sobre o navegador. Nossa implementação de `forEach` do [Capítulo ?](higher_order) funciona com qualquer coisa que forneça essa interface. Na verdade, `Array.prototype.forEach` também funciona.
 
 ```
 Array.prototype.forEach.call({

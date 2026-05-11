@@ -1,4 +1,4 @@
-# JavaScript e o Browser
+# JavaScript e o Navegador
 
 {{quote {author: "Tim Berners-Lee", title: "The World Wide Web: A Very Short Personal History", chapter: true}
 
@@ -10,11 +10,11 @@ quote}}
 
 {{figure {url: "img/chapter_picture_13.jpg", alt: "Ilustração mostrando uma central telefônica", chapter: "framed"}}}
 
-Os próximos capítulos deste livro irão discutir browsers. Sem ((browser))s, não haveria JavaScript—ou, se houvesse, ninguém jamais teria prestado atenção nele.
+Os próximos capítulos deste livro irão discutir navegadores. Sem ((navegadores)), não haveria JavaScript—ou, se houvesse, ninguém jamais teria prestado atenção nele.
 
 {{index decentralization, compatibility}}
 
-A tecnologia da web foi descentralizada desde o início, não apenas tecnicamente, mas também em termos da forma como evoluiu. Vários fornecedores de browser adicionaram novas funcionalidades de maneiras ad hoc e, às vezes, mal planejadas, que depois—às vezes—eram adotadas por outros e, por fim, estabelecidas em ((padrões)).
+A tecnologia da web foi descentralizada desde o início, não apenas tecnicamente, mas também em termos da forma como evoluiu. Vários fornecedores de navegadores adicionaram novas funcionalidades de maneiras ad hoc e, às vezes, mal planejadas, que depois—às vezes—eram adotadas por outros e, por fim, estabelecidas em ((padrões)).
 
 Isso é ao mesmo tempo uma bênção e uma maldição. Por um lado, é empoderador não ter uma parte central controlando um sistema, mas sim vê-lo sendo melhorado por várias partes trabalhando com pouca ((colaboração)) (ou, ocasionalmente, em hostilidade aberta). Por outro lado, a maneira desordenada com que a web foi desenvolvida significa que o sistema resultante não é exatamente um exemplo brilhante de ((consistência)) interna. Algumas partes são francamente confusas e mal projetadas.
 
@@ -64,7 +64,7 @@ Tal conexão funciona como um ((canal)) bidirecional pelo qual bits podem fluir�
 
 ## A Web
 
-A _((World Wide Web))_ (não confundir com a ((internet)) como um todo) é um conjunto de ((protocolos)) e formatos que nos permitem visitar páginas web em um browser. A palavra _Web_ refere-se ao fato de que essas páginas podem facilmente se ligar umas às outras, formando uma enorme ((malha)) pela qual os usuários podem navegar.
+A _((World Wide Web))_ (não confundir com a ((internet)) como um todo) é um conjunto de ((protocolos)) e formatos que nos permitem visitar páginas web em um navegador. A palavra _Web_ refere-se ao fato de que essas páginas podem facilmente se ligar umas às outras, formando uma enorme ((malha)) pela qual os usuários podem navegar.
 
 Para se tornar parte da web, tudo o que você precisa fazer é conectar uma máquina à ((internet)) e fazê-la escutar na porta 80 usando o protocolo ((HTTP)), para que outros computadores possam solicitar documentos a ela.
 
@@ -88,7 +88,7 @@ Máquinas conectadas à internet recebem um _((endereço IP))_, um número que p
 
 {{index browser}}
 
-Se você digitar essa URL na ((barra de endereços)) do seu browser, ele tentará recuperar e exibir o ((documento)) nessa URL. Primeiro, seu browser precisa descobrir a que endereço _eloquentjavascript.net_ se refere. Em seguida, usando o protocolo ((HTTP)), ele fará uma conexão com o servidor nesse endereço e solicitará o recurso _/13_browser.html_. Se tudo correr bem, o servidor envia de volta um documento, que então é exibido na sua tela.
+Se você digitar essa URL na ((barra de endereços)) do seu navegador, ele tentará recuperar e exibir o ((documento)) nessa URL. Primeiro, seu navegador precisa descobrir a que endereço _eloquentjavascript.net_ se refere. Em seguida, usando o protocolo ((HTTP)), ele fará uma conexão com o servidor nesse endereço e solicitará o recurso _/13_browser.html_. Se tudo correr bem, o servidor envia de volta um documento, que então é exibido na sua tela.
 
 ## HTML
 
@@ -118,7 +118,7 @@ Um documento HTML curto pode se parecer com isto:
 
 {{if book
 
-This is what such a document would look like in the browser:
+Assim é como tal documento se pareceria no navegador:
 
 {{figure {url: "img/home-page.png", alt: "Uma versão renderizada do exemplo de HTML da página inicial",width: "6.3cm"}}}
 
@@ -130,7 +130,7 @@ As tags, envolvidas por ((colchetes angulares)) (`<` e `>`, os símbolos de _men
 
 {{index doctype, version}}
 
-O documento começa com `<!doctype html>`, que informa ao browser para interpretar a página como HTML _moderno_, em oposição a estilos obsoletos usados no passado.
+O documento começa com `<!doctype html>`, que informa ao navegador para interpretar a página como HTML _moderno_, em oposição a estilos obsoletos usados no passado.
 
 {{index "head (HTML tag)", "body (HTML tag)", "title (HTML tag)", "h1 (HTML tag)", "p (HTML tag)"}}
 
@@ -154,7 +154,7 @@ Isso é análogo à forma como barras invertidas são usadas em strings JavaScri
 
 {{index "error tolerance", parsing}}
 
-O HTML é interpretado de uma forma surpreendentemente tolerante a erros. Quando tags que deveriam estar presentes estão ausentes, o browser as adiciona automaticamente. A forma como isso é feito foi padronizada, e você pode contar com todos os browsers modernos para fazê-lo da mesma maneira.
+O HTML é interpretado de uma forma surpreendentemente tolerante a erros. Quando tags que deveriam estar presentes estão ausentes, o navegador as adiciona automaticamente. A forma como isso é feito foi padronizada, e você pode contar com todos os navegadores modernos para fazê-lo da mesma maneira.
 
 O documento a seguir será tratado exatamente como o mostrado anteriormente:
 
@@ -172,13 +172,13 @@ O documento a seguir será tratado exatamente como o mostrado anteriormente:
 
 {{index "title (HTML tag)", "head (HTML tag)", "body (HTML tag)", "html (HTML tag)"}}
 
-As tags `<html>`, `<head>` e `<body>` desapareceram completamente. O browser sabe que `<meta>` e `<title>` pertencem ao head e que `<h1>` significa que o body começou. Além disso, não estou mais fechando explicitamente os parágrafos, já que abrir um novo parágrafo ou encerrar o documento os fechará implicitamente. As aspas ao redor dos valores dos atributos também desapareceram.
+As tags `<html>`, `<head>` e `<body>` desapareceram completamente. O navegador sabe que `<meta>` e `<title>` pertencem ao head e que `<h1>` significa que o body começou. Além disso, não estou mais fechando explicitamente os parágrafos, já que abrir um novo parágrafo ou encerrar o documento os fechará implicitamente. As aspas ao redor dos valores dos atributos também desapareceram.
 
 Este livro geralmente omitirá as tags `<html>`, `<head>` e `<body>` dos exemplos para mantê-los curtos e sem poluição visual. Ainda assim, _vou_ fechar as tags e incluir aspas ao redor dos atributos.
 
 {{index browser}}
 
-Também normalmente omitirei a declaração de ((doctype)) e `charset`. Não interprete isso como um incentivo para removê-los de documentos HTML. Browsers frequentemente fazem coisas absurdas quando você se esquece deles. Considere o doctype e os metadados `charset` como implicitamente presentes nos exemplos, mesmo quando não aparecem de fato no texto.
+Também normalmente omitirei a declaração de ((doctype)) e `charset`. Não interprete isso como um incentivo para removê-los de documentos HTML. Navegadores frequentemente fazem coisas absurdas quando você se esquece deles. Considere o doctype e os metadados `charset` como implicitamente presentes nos exemplos, mesmo quando não aparecem de fato no texto.
 
 {{id script_tag}}
 
@@ -195,7 +195,7 @@ No contexto deste livro, a tag HTML mais importante é `<script>`, que nos permi
 
 {{index "alert function", timeline}}
 
-Esse script será executado assim que sua tag `<script>` for encontrada enquanto o browser lê o HTML. Esta página exibirá uma caixa de diálogo ao ser aberta—a função `alert` se assemelha a `prompt`, no sentido de que abre uma pequena janela, mas apenas mostra uma mensagem sem solicitar entrada.
+Esse script será executado assim que sua tag `<script>` for encontrada enquanto o navegador lê o HTML. Esta página exibirá uma caixa de diálogo ao ser aberta—a função `alert` se assemelha a `prompt`, no sentido de que abre uma pequena janela, mas apenas mostra uma mensagem sem solicitar entrada.
 
 {{index "src attribute"}}
 
@@ -206,7 +206,7 @@ Incluir programas grandes diretamente em documentos HTML costuma ser impraticáv
 <script src="code/hello.js"></script>
 ```
 
-O arquivo _code/hello.js_ incluído aqui contém o mesmo programa—`alert("hello!")`. Quando uma página HTML referencia outras URLs como parte de si mesma, como um arquivo de imagem ou um script, os browsers irão buscá-los imediatamente e incluí-los na página.
+O arquivo _code/hello.js_ incluído aqui contém o mesmo programa—`alert("hello!")`. Quando uma página HTML referencia outras URLs como parte de si mesma, como um arquivo de imagem ou um script, os navegadores irão buscá-los imediatamente e incluí-los na página.
 
 {{index "script (HTML tag)", "closing tag"}}
 
@@ -214,7 +214,7 @@ Uma tag de script deve sempre ser fechada com `</script>`, mesmo que ela apenas 
 
 {{index "relative path", dependency}}
 
-Você pode carregar ((ES modules)) (veja o [Capítulo ?](modules#es)) no browser fornecendo à sua tag de script um atributo `type="module"`. Esses módulos podem depender de outros módulos usando ((URL))s relativas a si mesmos como nomes de módulo em declarações `import`.
+Você pode carregar ((ES modules)) (veja o [Capítulo ?](modules#es)) no navegador fornecendo à sua tag de script um atributo `type="module"`. Esses módulos podem depender de outros módulos usando ((URL))s relativas a si mesmos como nomes de módulo em declarações `import`.
 
 {{index "button (HTML tag)", "onclick attribute"}}
 
@@ -234,7 +234,7 @@ Observe que precisei usar aspas simples para a string no atributo `onclick`, por
 
 Executar programas baixados da ((internet)) é potencialmente perigoso. Você não sabe muito sobre as pessoas por trás da maioria dos sites que visita, e elas não necessariamente têm boas intenções. Executar programas de agentes maliciosos é como seu computador é infectado por ((vírus)), seus dados são roubados e suas contas são invadidas.
 
-Ainda assim, o atrativo da web é que você pode navegá-la sem necessariamente ((confiar)) em todas as páginas que visita. É por isso que os browsers limitam severamente o que um programa JavaScript pode fazer: ele não pode acessar arquivos no seu computador nem modificar nada que não esteja relacionado à página web na qual foi incorporado.
+Ainda assim, o atrativo da web é que você pode navegá-la sem necessariamente ((confiar)) em todas as páginas que visita. É por isso que os navegadores limitam severamente o que um programa JavaScript pode fazer: ele não pode acessar arquivos no seu computador nem modificar nada que não esteja relacionado à página web na qual foi incorporado.
 
 {{index isolation}}
 
@@ -244,24 +244,24 @@ A parte difícil do sandboxing é permitir que os programas tenham liberdade suf
 
 {{index leak, exploit, security}}
 
-De vez em quando, alguém descobre uma nova maneira de contornar as limitações de um ((browser)) e fazer algo prejudicial, variando de vazar pequenas informações privadas até assumir o controle completo da máquina em que o browser está rodando. Os desenvolvedores de browsers respondem corrigindo a falha, e tudo volta ao normal—até que o próximo problema seja descoberto e, esperamos, divulgado publicamente em vez de explorado secretamente por alguma agência governamental ou organização criminosa.
+De vez em quando, alguém descobre uma nova maneira de contornar as limitações de um ((navegador)) e fazer algo prejudicial, variando de vazar pequenas informações privadas até assumir o controle completo da máquina em que o navegador está rodando. Os desenvolvedores de navegadores respondem corrigindo a falha, e tudo volta ao normal—até que o próximo problema seja descoberto e, esperamos, divulgado publicamente em vez de explorado secretamente por alguma agência governamental ou organização criminosa.
 
-## Compatibilidade e as guerras dos browsers
+## Compatibilidade e as guerras dos navegadores
 
 {{index Microsoft, "World Wide Web"}}
 
-Nos estágios iniciais da web, um browser chamado ((Mosaic)) dominava o mercado. Após alguns anos, o equilíbrio mudou para o ((Netscape)), que, por sua vez, foi amplamente substituído pelo ((Internet Explorer)) da Microsoft. Em qualquer momento em que um único ((browser)) dominava, seu fornecedor se sentia no direito de inventar unilateralmente novos recursos para a web. Como a maioria dos usuários utilizava o browser mais popular, os ((site))s simplesmente começavam a usar esses recursos—sem se importar com os outros browsers.
+Nos estágios iniciais da web, um navegador chamado ((Mosaic)) dominava o mercado. Após alguns anos, o equilíbrio mudou para o ((Netscape)), que, por sua vez, foi amplamente substituído pelo ((Internet Explorer)) da Microsoft. Em qualquer momento em que um único ((navegador)) dominava, seu fornecedor se sentia no direito de inventar unilateralmente novos recursos para a web. Como a maioria dos usuários utilizava o navegador mais popular, os ((site))s simplesmente começavam a usar esses recursos—sem se importar com os outros navegadores.
 
-Essa foi a era sombria da ((compatibilidade)), frequentemente chamada de _((guerras dos browsers))_. Desenvolvedores web ficaram com não uma web unificada, mas duas ou três plataformas incompatíveis. Para piorar, os browsers em uso por volta de 2003 estavam todos cheios de ((bug))s, e, claro, os bugs eram diferentes para cada ((browser)). A vida era difícil para quem escrevia páginas web.
+Essa foi a era sombria da ((compatibilidade)), frequentemente chamada de _((guerras dos navegadores))_. Desenvolvedores web ficaram com não uma web unificada, mas duas ou três plataformas incompatíveis. Para piorar, os navegadores em uso por volta de 2003 estavam todos cheios de ((bug))s, e, claro, os bugs eram diferentes para cada ((navegador)). A vida era difícil para quem escrevia páginas web.
 
 {{index Apple, "Internet Explorer", Mozilla}}
 
-O Mozilla ((Firefox)), um projeto sem fins lucrativos derivado do ((Netscape)), desafiou a posição do Internet Explorer no final dos anos 2000. Como a ((Microsoft)) não estava particularmente interessada em se manter competitiva na época, o Firefox conquistou uma grande fatia do mercado. Por volta do mesmo período, o ((Google)) lançou seu browser ((Chrome)) e o browser ((Safari)) da Apple ganhou popularidade, levando a uma situação com quatro grandes participantes, em vez de apenas um.
+O Mozilla ((Firefox)), um projeto sem fins lucrativos derivado do ((Netscape)), desafiou a posição do Internet Explorer no final dos anos 2000. Como a ((Microsoft)) não estava particularmente interessada em se manter competitiva na época, o Firefox conquistou uma grande fatia do mercado. Por volta do mesmo período, o ((Google)) lançou seu navegador ((Chrome)) e o navegador ((Safari)) da Apple ganhou popularidade, levando a uma situação com quatro grandes participantes, em vez de apenas um.
 
 {{index compatibility}}
 
-Os novos participantes tinham uma postura mais séria em relação a ((padrões)) e melhores práticas de ((engenharia)), resultando em menos incompatibilidades e menos ((bug))s. A Microsoft, vendo sua participação de mercado despencar, mudou de postura e adotou essas práticas em seu browser Edge, que substituiu o Internet Explorer. Se você está começando a aprender desenvolvimento web hoje, considere-se com sorte. As versões mais recentes dos principais browsers se comportam de maneira bastante uniforme e têm relativamente poucos bugs.
+Os novos participantes tinham uma postura mais séria em relação a ((padrões)) e melhores práticas de ((engenharia)), resultando em menos incompatibilidades e menos ((bug))s. A Microsoft, vendo sua participação de mercado despencar, mudou de postura e adotou essas práticas em seu navegador Edge, que substituiu o Internet Explorer. Se você está começando a aprender desenvolvimento web hoje, considere-se com sorte. As versões mais recentes dos principais navegadores se comportam de maneira bastante uniforme e têm relativamente poucos bugs.
 
-Infelizmente, com a participação de mercado do Firefox ficando cada vez menor, e o Edge tendo se tornado apenas um invólucro em torno do núcleo do Chrome em 2018, essa uniformidade pode mais uma vez assumir a forma de um único fornecedor—o Google, desta vez—tendo controle suficiente sobre o mercado de browsers para impor sua visão de como a web deve ser ao resto do mundo.
+Infelizmente, com a participação de mercado do Firefox ficando cada vez menor, e o Edge tendo se tornado apenas um invólucro em torno do núcleo do Chrome em 2018, essa uniformidade pode mais uma vez assumir a forma de um único fornecedor—o Google, desta vez—tendo controle suficiente sobre o mercado de navegadores para impor sua visão de como a web deve ser ao resto do mundo.
 
 Por mais que valha, essa longa cadeia de eventos históricos e acidentes produziu a plataforma web que temos hoje. Nos próximos capítulos, vamos escrever programas para ela.

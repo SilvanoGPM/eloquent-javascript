@@ -53,7 +53,7 @@ Outra forma de descrever a diferença é que esperar ações terminarem é _impl
 
 Assincronicidade tem seus prós e contras. Facilita expressar programas que não cabem no modelo linear de controle, mas também pode tornar mais complicado expressar programas que seguem uma linha reta. Veremos algumas formas de reduzir essa dificuldade mais adiante no capítulo.
 
-Ambas as plataformas promissoras de programação em JavaScript—((browser))s e ((Node.js))—tornam operações que podem demorar um pouco assíncronas, em vez de confiar em ((thread))s. Como programar com threads é notoriamente difícil (entender o que um programa faz fica muito mais complicado quando ele está fazendo múltiplas coisas ao mesmo tempo), isso é geralmente considerado algo positivo.
+Ambas as plataformas promissoras de programação em JavaScript—((navegadores)) e ((Node.js))—tornam operações que podem demorar um pouco assíncronas, em vez de confiar em ((thread))s. Como programar com threads é notoriamente difícil (entender o que um programa faz fica muito mais complicado quando ele está fazendo múltiplas coisas ao mesmo tempo), isso é geralmente considerado algo positivo.
 
 ## Callbacks
 
@@ -63,7 +63,7 @@ Uma abordagem para ((programação assíncrona)) é fazer funções que precisam
 
 {{index "setTimeout function", waiting}}
 
-Como exemplo, a função `setTimeout`, disponível tanto no Node.js quanto em browsers, espera um número dado de milissegundos e então chama uma função.
+Como exemplo, a função `setTimeout`, disponível tanto no Node.js quanto em navegadores, espera um número dado de milissegundos e então chama uma função.
 
 ```{test: no}
 setTimeout(() => console.log("Tick"), 500);
@@ -83,7 +83,7 @@ readTextFile("shopping_list.txt", content => {
 // → Bananas
 ```
 
-A função `readTextFile` não faz parte do JavaScript padrão. Veremos como ler arquivos no browser e no Node.js em capítulos posteriores.
+A função `readTextFile` não faz parte do JavaScript padrão. Veremos como ler arquivos no navegador e no Node.js em capítulos posteriores.
 
 Realizar múltiplas ações assíncronas em sequência usando callbacks significa que você precisa continuar passando novas funções para lidar com a ((continuação)) do cálculo após as ações. Uma função assíncrona que compara dois arquivos e produz um booleano indicando se o conteúdo deles é igual pode ser assim:
 

@@ -20,7 +20,7 @@ Neste capítulo final de projeto, nosso objetivo é configurar um ((site)) para 
 
 {{index "projeto de compartilhamento de habilidades", "persistência"}}
 
-Há uma parte _((servidor))_ neste projeto, escrita para ((Node.js)), e uma parte _((cliente))_, escrita para o ((browser)). O servidor armazena os dados do sistema e os fornece ao cliente. Ele também serve os arquivos que implementam o sistema do lado do cliente.
+Há uma parte _((servidor))_ neste projeto, escrita para ((Node.js)), e uma parte _((cliente))_, escrita para o ((navegador)). O servidor armazena os dados do sistema e os fornece ao cliente. Ele também serve os arquivos que implementam o sistema do lado do cliente.
 
 {{index [HTTP, cliente]}}
 
@@ -30,7 +30,7 @@ O servidor mantém a lista de ((palestra))s propostas para o próximo encontro, 
 
 {{index "visualização ao vivo", "experiência do usuário", "envio de dados", "conexão"}}
 
-A ((aplicação)) será configurada para mostrar uma visualização _ao vivo_ das palestras propostas atualmente e seus comentários. Sempre que alguém, em algum lugar, enviar uma nova palestra ou adicionar um comentário, todas as pessoas que tiverem a página aberta em seus browsers devem ver a mudança imediatamente. Isso traz um pequeno desafio—não há como um servidor web abrir uma conexão com um cliente, nem há uma boa maneira de saber quais clientes estão atualmente visualizando um determinado site.
+A ((aplicação)) será configurada para mostrar uma visualização _ao vivo_ das palestras propostas atualmente e seus comentários. Sempre que alguém, em algum lugar, enviar uma nova palestra ou adicionar um comentário, todas as pessoas que tiverem a página aberta em seus navegadores devem ver a mudança imediatamente. Isso traz um pequeno desafio—não há como um servidor web abrir uma conexão com um cliente, nem há uma boa maneira de saber quais clientes estão atualmente visualizando um determinado site.
 
 {{index "Node.js"}}
 
@@ -40,7 +40,7 @@ Uma solução comum para esse problema é chamada _((long polling))_, que, por s
 
 {{index "notificação", "long polling", rede, ["browser", "segurança"]}}
 
-Para poder notificar imediatamente um cliente de que algo mudou, precisamos de uma ((conexão)) com esse cliente. Como browsers normalmente não aceitam conexões e clientes frequentemente estão atrás de ((roteador))es que bloqueariam essas conexões de qualquer forma, fazer o servidor iniciar essa conexão não é prático.
+Para poder notificar imediatamente um cliente de que algo mudou, precisamos de uma ((conexão)) com esse cliente. Como navegadores normalmente não aceitam conexões e clientes frequentemente estão atrás de ((roteador))es que bloqueariam essas conexões de qualquer forma, fazer o servidor iniciar essa conexão não é prático.
 
 {{index socket}}
 
@@ -50,7 +50,7 @@ Neste capítulo, usamos uma técnica mais simples, ((long polling)), em que os c
 
 {{index "visualização ao vivo"}}
 
-Desde que o cliente garanta que sempre haja uma requisição de polling aberta, ele receberá informações do servidor rapidamente assim que estiverem disponíveis. Por exemplo, se Fatma tem nossa aplicação de compartilhamento de habilidades aberta no browser, esse browser terá feito uma requisição por atualizações e estará aguardando uma resposta. Quando Iman envia uma palestra sobre Monociclo Radical em Declive, o servidor perceberá que Fatma está esperando por atualizações e enviará uma resposta contendo a nova palestra para a requisição pendente dela. O browser de Fatma receberá os dados e atualizará a tela para mostrar a palestra.
+Desde que o cliente garanta que sempre haja uma requisição de polling aberta, ele receberá informações do servidor rapidamente assim que estiverem disponíveis. Por exemplo, se Fatma tem nossa aplicação de compartilhamento de habilidades aberta no navegador, esse navegador terá feito uma requisição por atualizações e estará aguardando uma resposta. Quando Iman envia uma palestra sobre Monociclo Radical em Declive, o servidor perceberá que Fatma está esperando por atualizações e enviará uma resposta contendo a nova palestra para a requisição pendente dela. O navegador de Fatma receberá os dados e atualizará a tela para mostrar a palestra.
 
 {{index robustez, timeout}}
 
@@ -460,7 +460,7 @@ A parte do ((cliente)) do site consiste em três arquivos: uma pequena página H
 
 É uma convenção amplamente usada que servidores web tentem servir um arquivo chamado `index.html` quando uma requisição é feita diretamente para um caminho que corresponde a um diretório. O módulo de ((servidor de arquivos)) que usamos, `serve-static`, suporta essa convenção. Quando uma requisição é feita para o caminho `/`, o servidor procura o arquivo `./public/index.html` (`./public` sendo a raiz que fornecemos) e retorna esse arquivo, se encontrado.
 
-Assim, se quisermos que uma página apareça quando um browser acessar nosso servidor, devemos colocá-la em `public/index.html`. Este é nosso arquivo de índice:
+Assim, se quisermos que uma página apareça quando um navegador acessar nosso servidor, devemos colocá-la em `public/index.html`. Este é nosso arquivo de índice:
 
 ```{lang: "html", includeCode: ">code/skillsharing/public/index.html"}
 <!doctype html>
@@ -760,7 +760,7 @@ function runApp() {
 runApp();
 ```
 
-Se você executar o servidor e abrir duas janelas do browser em [_http://localhost:8000_](http://localhost:8000/) lado a lado, poderá ver que as ações realizadas em uma janela aparecem imediatamente na outra.
+Se você executar o servidor e abrir duas janelas do navegador em [_http://localhost:8000_](http://localhost:8000/) lado a lado, poderá ver que as ações realizadas em uma janela aparecem imediatamente na outra.
 
 ## Exercícios
 
@@ -794,7 +794,7 @@ hint}}
 
 {{index "reset do campo de comentário (exercício)", template, [estado, "da aplicação"]}}
 
-O redesenho completo das palestras funciona bem porque geralmente não dá para perceber a diferença entre um nó DOM e sua substituição idêntica. Mas há exceções. Se você começar a digitar algo no ((campo)) de comentário de uma palestra em uma janela do browser e então, em outra, adicionar um comentário a essa palestra, o campo na primeira janela será redesenhado, removendo tanto seu conteúdo quanto seu ((foco)).
+O redesenho completo das palestras funciona bem porque geralmente não dá para perceber a diferença entre um nó DOM e sua substituição idêntica. Mas há exceções. Se você começar a digitar algo no ((campo)) de comentário de uma palestra em uma janela do navegador e então, em outra, adicionar um comentário a essa palestra, o campo na primeira janela será redesenhado, removendo tanto seu conteúdo quanto seu ((foco)).
 
 Quando várias pessoas estão adicionando comentários ao mesmo tempo, isso pode ser irritante. Você consegue pensar em uma forma de resolver isso?
 

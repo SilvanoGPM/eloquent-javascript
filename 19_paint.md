@@ -48,7 +48,7 @@ Para evitar esse pesadelo por princípio, vamos ser rigorosos quanto ao _((fluxo
 
 {{index library, framework}}
 
-Na prática, cada ((componente)) é configurado de modo que, ao receber um novo estado, ele também notifica seus componentes filhos, na medida em que precisem ser atualizados. Configurar isso dá um pouco de trabalho. Tornar isso mais conveniente é o principal atrativo de muitas bibliotecas de programação para browser. Mas, para uma aplicação pequena como esta, podemos fazer sem essa infraestrutura.
+Na prática, cada ((componente)) é configurado de modo que, ao receber um novo estado, ele também notifica seus componentes filhos, na medida em que precisem ser atualizados. Configurar isso dá um pouco de trabalho. Tornar isso mais conveniente é o principal atrativo de muitas bibliotecas de programação para navegador. Mas, para uma aplicação pequena como esta, podemos fazer sem essa infraestrutura.
 
 {{index [state, transitions]}}
 
@@ -344,15 +344,15 @@ class ToolSelect {
 
 {{index "label (HTML tag)"}}
 
-Ao envolver o texto do rótulo e o campo em um elemento `<label>`, informamos ao browser que o rótulo pertence àquele campo, de modo que você pode, por exemplo, clicar no rótulo para focar o campo.
+Ao envolver o texto do rótulo e o campo em um elemento `<label>`, informamos ao navegador que o rótulo pertence àquele campo, de modo que você pode, por exemplo, clicar no rótulo para focar o campo.
 
 {{index "color field", "input (HTML tag)"}}
 
-Também precisamos poder alterar a cor, então vamos adicionar um controle para isso. Um elemento `<input>` do HTML com atributo `type` igual a `color` nos fornece um campo de formulário especializado para seleção de cores. O valor desse campo é sempre um código de cor CSS no formato `"#RRGGBB"` (componentes vermelho, verde e azul, dois dígitos por cor). O browser exibirá uma interface de ((seletor de cores)) quando o usuário interagir com ele.
+Também precisamos poder alterar a cor, então vamos adicionar um controle para isso. Um elemento `<input>` do HTML com atributo `type` igual a `color` nos fornece um campo de formulário especializado para seleção de cores. O valor desse campo é sempre um código de cor CSS no formato `"#RRGGBB"` (componentes vermelho, verde e azul, dois dígitos por cor). O navegador exibirá uma interface de ((seletor de cores)) quando o usuário interagir com ele.
 
 {{if book
 
-Dependendo do browser, o seletor de cores pode parecer assim:
+Dependendo do navegador, o seletor de cores pode parecer assim:
 
 {{figure {url: "img/color-field.png", alt: "Captura de tela de campo de cor", width: "6cm"}}}
 
@@ -530,11 +530,11 @@ O componente mantém controle da imagem atual para poder acessá-la ao salvar. P
 
 {{index "toDataURL method", "data URL"}}
 
-O método `toDataURL` em um elemento canvas cria uma URL que usa o esquema `data:`. Diferentemente de URLs `http:` e `https:`, URLs de dados contêm todo o recurso na própria URL. Elas geralmente são muito longas, mas nos permitem criar links funcionais para imagens arbitrárias, diretamente no browser.
+O método `toDataURL` em um elemento canvas cria uma URL que usa o esquema `data:`. Diferentemente de URLs `http:` e `https:`, URLs de dados contêm todo o recurso na própria URL. Elas geralmente são muito longas, mas nos permitem criar links funcionais para imagens arbitrárias, diretamente no navegador.
 
 {{index "a (HTML tag)", "download attribute"}}
 
-Para fazer o browser baixar a imagem, criamos um elemento de ((link)) que aponta para essa URL e possui um atributo `download`. Esses links, quando clicados, fazem o browser mostrar uma caixa de diálogo para salvar arquivo. Adicionamos o link ao documento, simulamos um clique nele e depois o removemos. Dá para fazer muita coisa com tecnologia de ((browser)), mas às vezes o jeito de fazer é meio estranho.
+Para fazer o navegador baixar a imagem, criamos um elemento de ((link)) que aponta para essa URL e possui um atributo `download`. Esses links, quando clicados, fazem o navegador mostrar uma caixa de diálogo para salvar arquivo. Adicionamos o link ao documento, simulamos um clique nele e depois o removemos. Dá para fazer muita coisa com tecnologia de ((navegador)), mas às vezes o jeito de fazer é meio estranho.
 
 {{index "LoadButton class", control, [file, image]}}
 
@@ -744,9 +744,9 @@ if}}
 
 ## Por que isso é tão difícil?
 
-A tecnologia de browser é incrível. Ela fornece um poderoso conjunto de blocos para construção de interfaces, formas de estilizá-los e manipulá-los, e ferramentas para inspecionar e depurar suas aplicações. O software que você escreve para o ((browser)) pode ser executado em quase todos os computadores e telefones do planeta.
+A tecnologia de navegador é incrível. Ela fornece um poderoso conjunto de blocos para construção de interfaces, formas de estilizá-los e manipulá-los, e ferramentas para inspecionar e depurar suas aplicações. O software que você escreve para o ((navegador)) pode ser executado em quase todos os computadores e telefones do planeta.
 
-Ao mesmo tempo, a tecnologia de browser é ridícula. Você precisa aprender um grande número de truques estranhos e fatos obscuros para dominá-la, e o modelo de programação padrão que ela oferece é tão problemático que a maioria dos programadores prefere cobri-lo com várias camadas de ((abstração)) em vez de lidar com ele diretamente.
+Ao mesmo tempo, a tecnologia de navegador é ridícula. Você precisa aprender um grande número de truques estranhos e fatos obscuros para dominá-la, e o modelo de programação padrão que ela oferece é tão problemático que a maioria dos programadores prefere cobri-lo com várias camadas de ((abstração)) em vez de lidar com ele diretamente.
 
 {{index standard, evolution}}
 
@@ -949,7 +949,7 @@ Este é um exercício mais avançado do que os três anteriores e exigirá que v
 
 {{index "draw function", "mousemove event", "touchmove event"}}
 
-Na maioria dos browsers, quando você seleciona a ((ferramenta)) `draw` e arrasta rapidamente pela imagem, você não obtém uma linha contínua. Em vez disso, aparecem pontos com espaços entre eles porque os eventos `"mousemove"` ou `"touchmove"` não são disparados com rapidez suficiente para atingir cada ((pixel)).
+Na maioria dos navegadores, quando você seleciona a ((ferramenta)) `draw` e arrasta rapidamente pela imagem, você não obtém uma linha contínua. Em vez disso, aparecem pontos com espaços entre eles porque os eventos `"mousemove"` ou `"touchmove"` não são disparados com rapidez suficiente para atingir cada ((pixel)).
 
 Melhore a ferramenta `draw` para que ela desenhe uma linha completa. Isso significa que você deve fazer a função manipuladora de movimento lembrar a posição anterior e conectá-la à atual.
 

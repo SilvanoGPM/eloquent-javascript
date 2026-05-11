@@ -39,13 +39,13 @@ Um mecanismo melhor é o sistema notificar ativamente o código quando um evento
 
 {{index "click event", "addEventListener method", "window object", [browser, window]}}
 
-A ligação `window` se refere a um objeto embutido fornecido pelo browser. Ele representa a janela do browser que contém o documento. Chamar seu método `addEventListener` registra o segundo argumento para ser chamado sempre que o evento descrito pelo primeiro argumento ocorrer.
+A ligação `window` se refere a um objeto embutido fornecido pelo navegador. Ele representa a janela do navegador que contém o documento. Chamar seu método `addEventListener` registra o segundo argumento para ser chamado sempre que o evento descrito pelo primeiro argumento ocorrer.
 
 ## Eventos e nós do DOM
 
 {{index "addEventListener method", "event handling", "window object", browser, [DOM, events]}}
 
-Cada handler de evento do browser é registrado em um contexto. No exemplo anterior, chamamos `addEventListener` no objeto `window` para registrar um handler para toda a janela. Esse método também pode ser encontrado em elementos do DOM e em alguns outros tipos de objetos. Listeners de eventos são chamados apenas quando o evento acontece no contexto do objeto no qual foram registrados.
+Cada handler de evento do navegador é registrado em um contexto. No exemplo anterior, chamamos `addEventListener` no objeto `window` para registrar um handler para toda a janela. Esse método também pode ser encontrado em elementos do DOM e em alguns outros tipos de objetos. Listeners de eventos são chamados apenas quando o evento acontece no contexto do objeto no qual foram registrados.
 
 ```{lang: html}
 <button>Clique em mim</button>
@@ -174,7 +174,7 @@ Também é possível usar a propriedade `target` para capturar um conjunto amplo
 
 {{index scrolling, "default behavior", "event handling"}}
 
-Muitos eventos têm uma ação padrão. Se você clicar em um ((link)), será levado ao destino do link. Se pressionar a seta para baixo, o browser rolará a página. Se clicar com o botão direito, verá um menu de contexto. E assim por diante.
+Muitos eventos têm uma ação padrão. Se você clicar em um ((link)), será levado ao destino do link. Se pressionar a seta para baixo, o navegador rolará a página. Se clicar com o botão direito, verá um menu de contexto. E assim por diante.
 
 {{index "preventDefault method"}}
 
@@ -199,13 +199,13 @@ Isso pode ser usado para implementar seus próprios atalhos de ((teclado)) ou ((
 
 Tente não fazer esse tipo de coisa sem um bom motivo. Será desagradável para quem usa sua página quando o comportamento esperado é quebrado.
 
-Dependendo do browser, alguns eventos não podem ser interceptados de forma alguma. No Chrome, por exemplo, o atalho de ((teclado)) para fechar a aba atual ([ctrl]{keyname}-W ou [command]{keyname}-W) não pode ser tratado com JavaScript.
+Dependendo do navegador, alguns eventos não podem ser interceptados de forma alguma. No Chrome, por exemplo, o atalho de ((teclado)) para fechar a aba atual ([ctrl]{keyname}-W ou [command]{keyname}-W) não pode ser tratado com JavaScript.
 
 ## Eventos de teclado
 
 {{index keyboard, "keydown event", "keyup event", "event handling"}}
 
-Quando uma tecla do teclado é pressionada, seu browser dispara um evento `"keydown"`. Quando ela é solta, você recebe um `"keyup"`.
+Quando uma tecla do teclado é pressionada, seu navegador dispara um evento `"keydown"`. Quando ela é solta, você recebe um `"keyup"`.
 
 ```{lang: html, focus: true}
 <p>Esta página fica violeta quando você segura a tecla V.</p>
@@ -362,13 +362,13 @@ Note que o handler `"mousemove"` é registrado no ((window)) inteiro. Mesmo se o
 
 Precisamos parar de redimensionar a barra quando o botão do mouse for solto. Para isso, podemos usar a propriedade `buttons` (note o plural), que informa sobre os botões atualmente pressionados. Quando é 0, nenhum botão está pressionado. Quando há botões pressionados, o valor da propriedade `buttons` é a soma dos códigos desses botões—o botão esquerdo tem código 1, o direito 2 e o do meio 4. Com os botões esquerdo e direito pressionados, por exemplo, o valor de `buttons` será 3.
 
-Note que a ordem desses códigos é diferente da usada por `button`, onde o botão do meio vinha antes do direito. Como mencionado, consistência não é um ponto forte da interface de programação do browser.
+Note que a ordem desses códigos é diferente da usada por `button`, onde o botão do meio vinha antes do direito. Como mencionado, consistência não é um ponto forte da interface de programação do navegador.
 
 ### Eventos de toque
 
 {{index touch, "mousedown event", "mouseup event", "click event"}}
 
-O estilo de browser gráfico que usamos foi projetado pensando em interfaces com mouse, numa época em que telas sensíveis ao toque eram raras. Para fazer a web “funcionar” nos primeiros celulares com touchscreen, os browsers desses dispositivos fingiam, até certo ponto, que eventos de toque eram eventos de mouse. Se você tocar na tela, receberá eventos `"mousedown"`, `"mouseup"` e `"click"`.
+O estilo de navegador gráfico que usamos foi projetado pensando em interfaces com mouse, numa época em que telas sensíveis ao toque eram raras. Para fazer a web “funcionar” nos primeiros celulares com touchscreen, os navegadores desses dispositivos fingiam, até certo ponto, que eventos de toque eram eventos de mouse. Se você tocar na tela, receberá eventos `"mousedown"`, `"mouseup"` e `"click"`.
 
 Mas essa ilusão não é muito robusta. Uma tela sensível ao toque não funciona como um mouse: não tem vários botões, você não pode acompanhar o dedo quando ele não está na tela (para simular `"mousemove"`), e permite múltiplos dedos ao mesmo tempo.
 
@@ -412,7 +412,7 @@ Você pode fazer algo como isto para mostrar círculos vermelhos ao redor de cad
 
 {{index "preventDefault method"}}
 
-Frequentemente você vai querer chamar `preventDefault` em handlers de eventos de toque para sobrescrever o comportamento padrão do browser (que pode incluir rolar a página ao deslizar) e evitar que eventos de mouse sejam disparados, para os quais você pode _também_ ter um handler.
+Frequentemente você vai querer chamar `preventDefault` em handlers de eventos de toque para sobrescrever o comportamento padrão do navegador (que pode incluir rolar a página ao deslizar) e evitar que eventos de mouse sejam disparados, para os quais você pode _também_ ter um handler.
 
 ## Eventos de rolagem
 
@@ -461,7 +461,7 @@ Chamar `preventDefault` em um evento de rolagem não impede que a rolagem aconte
 
 {{index "event handling", "focus event", "blur event"}}
 
-Quando um elemento ganha ((foco)), o browser dispara um evento `"focus"` nele. Quando ele perde o foco, o elemento recebe um evento `"blur"`.
+Quando um elemento ganha ((foco)), o navegador dispara um evento `"focus"` nele. Quando ele perde o foco, o elemento recebe um evento `"blur"`.
 
 {{index "event propagation"}}
 
@@ -501,7 +501,7 @@ if}}
 
 {{index "focus event", "blur event"}}
 
-O objeto ((window)) receberá eventos `"focus"` e `"blur"` quando o usuário mudar para ou a partir da aba ou janela do browser em que o documento está exibido.
+O objeto ((window)) receberá eventos `"focus"` e `"blur"` quando o usuário mudar para ou a partir da aba ou janela do navegador em que o documento está exibido.
 
 ## Evento de carregamento
 
@@ -515,7 +515,7 @@ Elementos como ((imagem))s e tags de script que carregam um arquivo externo tamb
 
 {{index "beforeunload event", "page reload", "preventDefault method"}}
 
-Quando você fecha a página ou navega para fora dela (por exemplo, seguindo um link), um evento `"beforeunload"` é disparado. O principal uso desse evento é evitar que o usuário perca trabalho acidentalmente ao fechar um documento. Se você impedir o comportamento padrão desse evento _e_ definir a propriedade `returnValue` do objeto de evento como uma string, o browser mostrará um diálogo perguntando se o usuário realmente quer sair da página. Esse diálogo pode incluir sua string, mas como alguns sites maliciosos tentam usar esses diálogos para confundir pessoas e fazê-las permanecer na página para ver anúncios suspeitos, a maioria dos browsers não exibe mais essa mensagem.
+Quando você fecha a página ou navega para fora dela (por exemplo, seguindo um link), um evento `"beforeunload"` é disparado. O principal uso desse evento é evitar que o usuário perca trabalho acidentalmente ao fechar um documento. Se você impedir o comportamento padrão desse evento _e_ definir a propriedade `returnValue` do objeto de evento como uma string, o navegador mostrará um diálogo perguntando se o usuário realmente quer sair da página. Esse diálogo pode incluir sua string, mas como alguns sites maliciosos tentam usar esses diálogos para confundir pessoas e fazê-las permanecer na página para ver anúncios suspeitos, a maioria dos navegadores não exibe mais essa mensagem.
 
 {{id timeline}}
 
@@ -523,11 +523,11 @@ Quando você fecha a página ou navega para fora dela (por exemplo, seguindo um 
 
 {{index "requestAnimationFrame function", "event handling", timeline, "script (HTML tag)"}}
 
-No contexto do loop de eventos, como discutido no [Capítulo ?](async), handlers de eventos do browser se comportam como outras notificações assíncronas. Eles são agendados quando o evento ocorre, mas precisam esperar que outros scripts em execução terminem antes de terem a chance de rodar.
+No contexto do loop de eventos, como discutido no [Capítulo ?](async), handlers de eventos do navegador se comportam como outras notificações assíncronas. Eles são agendados quando o evento ocorre, mas precisam esperar que outros scripts em execução terminem antes de terem a chance de rodar.
 
 O fato de que eventos só podem ser processados quando nada mais está em execução significa que, se o loop de eventos estiver ocupado com outro trabalho, qualquer interação com a página (que acontece por meio de eventos) será atrasada até que haja tempo para processá-la. Portanto, se você agendar trabalho demais, seja com handlers longos ou muitos handlers curtos, a página ficará lenta e difícil de usar.
 
-Para casos em que você _realmente_ quer fazer algo demorado em segundo plano sem travar a página, os browsers fornecem algo chamado _((web worker))s_. Um worker é um processo JavaScript que roda ao lado do script principal, em sua própria linha do tempo.
+Para casos em que você _realmente_ quer fazer algo demorado em segundo plano sem travar a página, os navegadores fornecem algo chamado _((web worker))s_. Um worker é um processo JavaScript que roda ao lado do script principal, em sua própria linha do tempo.
 
 Imagine que elevar um número ao quadrado é uma computação pesada e demorada que queremos realizar em uma ((thread)) separada. Poderíamos escrever um arquivo chamado `code/squareworker.js` que responde a mensagens calculando um quadrado e enviando uma resposta de volta.
 
@@ -646,7 +646,7 @@ Handlers de eventos tornam possível detectar e reagir a eventos que acontecem e
 
 Cada evento tem um tipo (`"keydown"`, `"focus"` e assim por diante) que o identifica. A maioria dos eventos é chamada em um elemento específico do DOM e depois se propaga para os ancestrais desse elemento, permitindo que handlers associados a esses elementos também os tratem.
 
-Quando um handler de evento é chamado, ele recebe um objeto de evento com informações adicionais sobre o evento. Esse objeto também tem métodos que nos permitem interromper a propagação (`stopPropagation`) e impedir o tratamento padrão do browser (`preventDefault`).
+Quando um handler de evento é chamado, ele recebe um objeto de evento com informações adicionais sobre o evento. Esse objeto também tem métodos que nos permitem interromper a propagação (`stopPropagation`) e impedir o tratamento padrão do navegador (`preventDefault`).
 
 Pressionar uma tecla dispara eventos `"keydown"` e `"keyup"`. Pressionar um botão do mouse dispara `"mousedown"`, `"mouseup"` e `"click"`. Mover o mouse dispara `"mousemove"`. Interações em telas sensíveis ao toque resultam em `"touchstart"`, `"touchmove"` e `"touchend"`.
 

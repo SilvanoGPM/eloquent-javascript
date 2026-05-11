@@ -845,7 +845,7 @@ if}}
 
 ## Escolhendo uma interface gráfica
 
-Quando você precisa gerar gráficos no browser, pode escolher entre HTML simples, ((SVG)) e ((canvas)). Não existe uma abordagem _melhor_ que funcione em todas as situações. Cada opção tem pontos fortes e fracos.
+Quando você precisa gerar gráficos no navegador, pode escolher entre HTML simples, ((SVG)) e ((canvas)). Não existe uma abordagem _melhor_ que funcione em todas as situações. Cada opção tem pontos fortes e fracos.
 
 {{index "quebra de texto"}}
 
@@ -871,7 +871,7 @@ Para aplicações pouco exigentes, realmente não faz muita diferença qual inte
 
 ## Resumo
 
-Neste capítulo discutimos técnicas para desenhar gráficos no browser, focando no elemento `<canvas>`.
+Neste capítulo discutimos técnicas para desenhar gráficos no navegador, focando no elemento `<canvas>`.
 
 Um nó canvas representa uma área em um documento que nosso programa pode desenhar. Esse desenho é feito por meio de um objeto de contexto de desenho, criado com o método `getContext`.
 

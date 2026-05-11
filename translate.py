@@ -51,7 +51,7 @@ Your task: translate a CHUNK of an Eloquent JavaScript Markdown chapter from Eng
    - Links: `[text](url)` — translate the display text but keep the URL unchanged
    - HTML tags
    - The closing `quote}}` tag
-3. **Technical terms** that are commonly kept in English in Brazilian Portuguese technical writing should NOT be translated. Examples: browser, callback, framework, software, hardware, runtime, script, debug, loop, string, array, etc.
+3. **Technical terms** that are commonly kept in English in Brazilian Portuguese technical writing should NOT be translated. Examples: callback, framework, software, hardware, runtime, script, debug, loop, string, array, etc.
 4. **Proper nouns** (people names, product names, language names like JavaScript, Node.js, ECMAScript, etc.) must NOT be translated.
 5. **Preserve ALL whitespace, blank lines, and line structure exactly.**
 6. Output the translated chunk — raw content only, no wrapping fences, no commentary.

@@ -250,7 +250,7 @@ Para uma visualização mais agradável da simulação, você pode usar a funç�
 runRobotAnimation(VillageState.random(), randomRobot);
 ```
 
-A forma como `runRobotAnimation` é implementada permanecerá um mistério por enquanto, mas depois de ler os [capítulos posteriores](dom) deste livro, que discutem a integração do JavaScript em browsers, você será capaz de imaginar como ela funciona.
+A forma como `runRobotAnimation` é implementada permanecerá um mistério por enquanto, mas depois de ler os [capítulos posteriores](dom) deste livro, que discutem a integração do JavaScript em navegadores, você será capaz de imaginar como ela funciona.
 
 if}}
 

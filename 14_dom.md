@@ -10,7 +10,7 @@ quote}}
 
 {{index desenho, parsing}}
 
-Quando você abre uma página web, seu browser recupera o texto ((HTML)) da página e o analisa, de forma muito parecida com como nosso parser do [Capítulo ?](language#parsing) analisava programas. O browser constrói um modelo da ((estrutura)) do documento e usa esse modelo para desenhar a página na tela.
+Quando você abre uma página web, seu navegador recupera o texto ((HTML)) da página e o analisa, de forma muito parecida com como nosso parser do [Capítulo ?](language#parsing) analisava programas. O navegador constrói um modelo da ((estrutura)) do documento e usa esse modelo para desenhar a página na tela.
 
 {{index "estrutura de dados viva"}}
 
@@ -43,7 +43,7 @@ Essa página tem a seguinte estrutura:
 
 {{indexsee "Document Object Model", DOM}}
 
-A estrutura de dados que o browser usa para representar o documento segue esse formato. Para cada caixa, existe um objeto com o qual podemos interagir para descobrir coisas como qual tag HTML ele representa e quais caixas e textos ele contém. Essa representação é chamada de _Document Object Model_, ou _((DOM))_.
+A estrutura de dados que o navegador usa para representar o documento segue esse formato. Para cada caixa, existe um objeto com o qual podemos interagir para descobrir coisas como qual tag HTML ele representa e quais caixas e textos ele contém. Essa representação é chamada de _Document Object Model_, ou _((DOM))_.
 
 {{index "propriedade documentElement", "propriedade head", "propriedade body", "html (HTML tag)", "body (HTML tag)", "head (HTML tag)"}}
 
@@ -53,7 +53,7 @@ A variável global `document` nos dá acesso a esses objetos. Sua propriedade `d
 
 {{index [aninhamento, "de objetos"]}}
 
-Lembre-se por um momento das ((árvore sintática))s do [Capítulo ?](language#parsing). Suas estruturas são surpreendentemente semelhantes à estrutura de um documento no browser. Cada _((nó))_ pode se referir a outros nós, chamados _filhos_, que por sua vez podem ter seus próprios filhos. Esse formato é típico de estruturas aninhadas, em que elementos podem conter subelementos semelhantes a eles mesmos.
+Lembre-se por um momento das ((árvore sintática))s do [Capítulo ?](language#parsing). Suas estruturas são surpreendentemente semelhantes à estrutura de um documento no navegador. Cada _((nó))_ pode se referir a outros nós, chamados _filhos_, que por sua vez podem ter seus próprios filhos. Esse formato é típico de estruturas aninhadas, em que elementos podem conter subelementos semelhantes a eles mesmos.
 
 {{index "propriedade documentElement", [DOM, "árvore"]}}
 
@@ -103,7 +103,7 @@ Também há problemas que são simplesmente causados por um design ruim. Por exe
 
 {{index biblioteca}}
 
-Mas essas falhas não são fatais. Como JavaScript nos permite criar nossas próprias ((abstração))s, é possível projetar maneiras melhores de expressar as operações que estamos realizando. Muitas bibliotecas voltadas para programação em browser vêm com ferramentas desse tipo.
+Mas essas falhas não são fatais. Como JavaScript nos permite criar nossas próprias ((abstração))s, é possível projetar maneiras melhores de expressar as operações que estamos realizando. Muitas bibliotecas voltadas para programação em navegador vêm com ferramentas desse tipo.
 
 ## Percorrendo a árvore
 
@@ -340,11 +340,11 @@ Você pode ter notado que diferentes tipos de elementos são organizados de mane
 
 {{index desenho}}
 
-Para qualquer documento, os browsers são capazes de calcular um layout, que dá a cada elemento um tamanho e uma posição com base em seu tipo e conteúdo. Esse layout é então usado para realmente desenhar o documento.
+Para qualquer documento, os navegadores são capazes de calcular um layout, que dá a cada elemento um tamanho e uma posição com base em seu tipo e conteúdo. Esse layout é então usado para realmente desenhar o documento.
 
 {{index "border (CSS)", "propriedade offsetWidth", "propriedade offsetHeight", "propriedade clientWidth", "propriedade clientHeight", "dimensões"}}
 
-O tamanho e a posição de um elemento podem ser acessados a partir do JavaScript. As propriedades `offsetWidth` e `offsetHeight` fornecem o espaço que o elemento ocupa em _((pixel))s_. Um pixel é a unidade básica de medida no browser. Tradicionalmente, corresponde ao menor ponto que a tela pode desenhar, mas em telas modernas, que conseguem desenhar pontos _muito_ pequenos, isso pode não ser mais o caso, e um pixel do browser pode abranger vários pontos físicos da tela.
+O tamanho e a posição de um elemento podem ser acessados a partir do JavaScript. As propriedades `offsetWidth` e `offsetHeight` fornecem o espaço que o elemento ocupa em _((pixel))s_. Um pixel é a unidade básica de medida no navegador. Tradicionalmente, corresponde ao menor ponto que a tela pode desenhar, mas em telas modernas, que conseguem desenhar pontos _muito_ pequenos, isso pode não ser mais o caso, e um pixel do navegador pode abranger vários pontos físicos da tela.
 
 Da mesma forma, `clientWidth` e `clientHeight` fornecem o tamanho do espaço _dentro_ do elemento, ignorando a largura da borda.
 
@@ -378,7 +378,7 @@ A maneira mais eficaz de encontrar a posição precisa de um elemento na tela é
 
 {{index "propriedade offsetHeight", "método getBoundingClientRect", desenho, "preguiça", performance, "eficiência"}}
 
-Organizar o layout de um documento pode dar bastante trabalho. Por questão de velocidade, os motores de browser não recalculam imediatamente o layout toda vez que você altera o documento, mas esperam o máximo possível antes de fazê-lo. Quando um programa JavaScript que alterou o documento termina de executar, o browser terá que calcular um novo layout para desenhar o documento atualizado na tela. Quando um programa _solicita_ a posição ou o tamanho de algo lendo propriedades como `offsetHeight` ou chamando `getBoundingClientRect`, fornecer essa informação também exige calcular o ((layout)).
+Organizar o layout de um documento pode dar bastante trabalho. Por questão de velocidade, os motores de navegador não recalculam imediatamente o layout toda vez que você altera o documento, mas esperam o máximo possível antes de fazê-lo. Quando um programa JavaScript que alterou o documento termina de executar, o navegador terá que calcular um novo layout para desenhar o documento atualizado na tela. Quando um programa _solicita_ a posição ou o tamanho de algo lendo propriedades como `offsetHeight` ou chamando `getBoundingClientRect`, fornecer essa informação também exige calcular o ((layout)).
 
 {{index "efeito colateral", "otimização", benchmark}}
 
@@ -538,7 +538,7 @@ A notação `p > a {…}` aplica os estilos dados a todas as tags `<a>` que são
 
 {{index complexidade, CSS, "linguagem específica de domínio", [DOM, consulta]}}
 
-Não usaremos muito folhas de estilo neste livro. Entendê-las é útil ao programar no browser, mas são complexas o suficiente para justificar um livro próprio. O principal motivo de eu ter introduzido a sintaxe de _((seletor))_—a notação usada em folhas de estilo para determinar a quais elementos um conjunto de estilos se aplica—é que podemos usar essa mesma mini-linguagem como uma forma eficaz de encontrar elementos do DOM.
+Não usaremos muito folhas de estilo neste livro. Entendê-las é útil ao programar no navegador, mas são complexas o suficiente para justificar um livro próprio. O principal motivo de eu ter introduzido a sintaxe de _((seletor))_—a notação usada em folhas de estilo para determinar a quais elementos um conjunto de estilos se aplica—é que podemos usar essa mesma mini-linguagem como uma forma eficaz de encontrar elementos do DOM.
 
 {{index "método querySelectorAll", "tipo NodeList"}}
 
@@ -622,11 +622,11 @@ Nossa imagem está centralizada na página e recebe `position: relative`. Vamos 
 
 {{id animationFrame}}
 
-O script usa `requestAnimationFrame` para agendar a execução da função `animate` sempre que o browser estiver pronto para redesenhar a tela. A própria função `animate` chama novamente `requestAnimationFrame` para agendar a próxima atualização. Quando a janela (ou aba) do browser está ativa, isso faz com que as atualizações ocorram cerca de 60 vezes por segundo, o que tende a produzir uma animação suave.
+O script usa `requestAnimationFrame` para agendar a execução da função `animate` sempre que o navegador estiver pronto para redesenhar a tela. A própria função `animate` chama novamente `requestAnimationFrame` para agendar a próxima atualização. Quando a janela (ou aba) do navegador está ativa, isso faz com que as atualizações ocorram cerca de 60 vezes por segundo, o que tende a produzir uma animação suave.
 
 {{index linha do tempo, bloqueio}}
 
-Se simplesmente atualizássemos o DOM em um loop, a página travaria e nada apareceria na tela. Browsers não atualizam a exibição enquanto um programa JavaScript está em execução, nem permitem interação com a página nesse período. É por isso que precisamos de `requestAnimationFrame`—ele informa ao browser que terminamos por agora, permitindo que ele atualize a tela e responda às ações do usuário.
+Se simplesmente atualizássemos o DOM em um loop, a página travaria e nada apareceria na tela. Navegadores não atualizam a exibição enquanto um programa JavaScript está em execução, nem permitem interação com a página nesse período. É por isso que precisamos de `requestAnimationFrame`—ele informa ao navegador que terminamos por agora, permitindo que ele atualize a tela e responda às ações do usuário.
 
 {{index "animação suave"}}
 
@@ -654,11 +654,11 @@ O código da animação do gato mantém um contador, `angle`, para o ângulo atu
 
 {{index "unidade (CSS)"}}
 
-Note que estilos geralmente precisam de _unidades_. Neste caso, precisamos adicionar `"px"` ao número para indicar ao browser que estamos usando ((pixel))s (em vez de centímetros, "ems" ou outras unidades). Isso é fácil de esquecer. Usar números sem unidade fará com que o estilo seja ignorado—exceto quando o número é 0, que sempre significa a mesma coisa, independentemente da unidade.
+Note que estilos geralmente precisam de _unidades_. Neste caso, precisamos adicionar `"px"` ao número para indicar ao navegador que estamos usando ((pixel))s (em vez de centímetros, "ems" ou outras unidades). Isso é fácil de esquecer. Usar números sem unidade fará com que o estilo seja ignorado—exceto quando o número é 0, que sempre significa a mesma coisa, independentemente da unidade.
 
 ## Resumo
 
-Programas JavaScript podem inspecionar e interferir no documento que o browser está exibindo por meio de uma estrutura de dados chamada DOM. Essa estrutura representa o modelo do documento no browser, e um programa JavaScript pode modificá-la para alterar o documento visível.
+Programas JavaScript podem inspecionar e interferir no documento que o navegador está exibindo por meio de uma estrutura de dados chamada DOM. Essa estrutura representa o modelo do documento no navegador, e um programa JavaScript pode modificá-la para alterar o documento visível.
 
 O DOM é organizado como uma árvore, onde os elementos são dispostos hierarquicamente de acordo com a estrutura do documento. Os objetos que representam elementos têm propriedades como `parentNode` e `childNodes`, que podem ser usadas para navegar por essa árvore.
 

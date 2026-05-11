@@ -160,7 +160,7 @@ A coleção de ligações e seus valores que existem em um dado momento é chama
 {{indexsee "calling (of functions)", [function, application]}}
 {{index output, function, [function, application], [browser, environment]}}
 
-Muitos dos valores fornecidos no ambiente padrão têm o tipo _((function))_. Uma função é uma parte do programa encapsulada em um valor. Esses valores podem ser _aplicados_ para executar o programa encapsulado. Por exemplo, em um ambiente de browser, a ligação `prompt` contém uma função que exibe uma pequena ((caixa de diálogo)) pedindo uma entrada do usuário. É usado assim:
+Muitos dos valores fornecidos no ambiente padrão têm o tipo _((function))_. Uma função é uma parte do programa encapsulada em um valor. Esses valores podem ser _aplicados_ para executar o programa encapsulado. Por exemplo, em um ambiente de navegador, a ligação `prompt` contém uma função que exibe uma pequena ((caixa de diálogo)) pedindo uma entrada do usuário. É usado assim:
 
 ```
 prompt("Enter passcode");
@@ -178,11 +178,11 @@ A função `prompt` não é muito usada na programação web moderna, principalm
 
 {{index "JavaScript console", "developer tools", "Node.js", "console.log", output, [browser, environment]}}
 
-Nos exemplos, usei `console.log` para exibir valores. A maioria dos sistemas JavaScript (incluindo todos os browsers modernos e o Node.js) fornece uma função `console.log` que escreve seus argumentos em _algum_ dispositivo de saída de texto. Nos browsers, a saída vai para o ((console JavaScript)). Essa parte da interface do browser fica oculta por padrão, mas a maioria dos browsers a abre quando você pressiona F12 ou, em um Mac, [command]{keyname}-[option]{keyname}-I. Se isso não funcionar, procure nos menus um item chamado Developer Tools ou similar.
+Nos exemplos, usei `console.log` para exibir valores. A maioria dos sistemas JavaScript (incluindo todos os navegadores modernos e o Node.js) fornece uma função `console.log` que escreve seus argumentos em _algum_ dispositivo de saída de texto. Nos navegadores, a saída vai para o ((console JavaScript)). Essa parte da interface do navegador fica oculta por padrão, mas a maioria dos navegadores a abre quando você pressiona F12 ou, em um Mac, [command]{keyname}-[option]{keyname}-I. Se isso não funcionar, procure nos menus um item chamado Developer Tools ou similar.
 
 {{if interactive
 
-Ao executar os exemplos (ou seu próprio código) nas páginas deste livro, a saída do `console.log` será mostrada após o exemplo, em vez de no console JavaScript do browser.
+Ao executar os exemplos (ou seu próprio código) nas páginas deste livro, a saída do `console.log` será mostrada após o exemplo, em vez de no console JavaScript do navegador.
 
 ```
 let x = 30;

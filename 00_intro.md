@@ -24,7 +24,7 @@ A maior parte da programação é feita com ((linguagem de programação))s. Uma
 
 {{index [JavaScript, "availability of"], "casual computing"}}
 
-Em certo momento, interfaces baseadas em linguagem, como os prompts do BASIC e do DOS das décadas de 1980 e 1990, eram o principal meio de interação com computadores. Para o uso cotidiano, elas foram em grande parte substituídas por interfaces visuais, que são mais fáceis de aprender, mas oferecem menos liberdade. Ainda assim, se você souber onde procurar, as linguagens continuam lá. Uma delas, _JavaScript_, está embutida em todo ((browser)) moderno—e, portanto, disponível em praticamente qualquer dispositivo.
+Em certo momento, interfaces baseadas em linguagem, como os prompts do BASIC e do DOS das décadas de 1980 e 1990, eram o principal meio de interação com computadores. Para o uso cotidiano, elas foram em grande parte substituídas por interfaces visuais, que são mais fáceis de aprender, mas oferecem menos liberdade. Ainda assim, se você souber onde procurar, as linguagens continuam lá. Uma delas, _JavaScript_, está embutida em todo ((navegador)) moderno—e, portanto, disponível em praticamente qualquer dispositivo.
 
 {{indexsee "web browser", browser}}
 
@@ -201,7 +201,7 @@ O fato de JavaScript estar evoluindo significa que os navegadores precisam acomp
 
 {{index [JavaScript, "uses of"]}}
 
-Os navegadores web não são as únicas plataformas em que JavaScript é usado. Alguns bancos de dados, como MongoDB e CouchDB, usam JavaScript como linguagem de script e consulta. Diversas plataformas para programação desktop e de servidor, especialmente o projeto ((Node.js)) (tema do [Capítulo ?](node)), fornecem um ambiente para programar JavaScript fora do browser.
+Os navegadores web não são as únicas plataformas em que JavaScript é usado. Alguns bancos de dados, como MongoDB e CouchDB, usam JavaScript como linguagem de script e consulta. Diversas plataformas para programação desktop e de servidor, especialmente o projeto ((Node.js)) (tema do [Capítulo ?](node)), fornecem um ambiente para programar JavaScript fora do navegador.
 
 ## Código, e o que fazer com ele
 
@@ -229,17 +229,17 @@ if}}
 
 {{index "developer tools", "JavaScript console"}}
 
-Executar os programas definidos neste livro fora do site requer algum cuidado. Muitos exemplos são independentes e devem funcionar em qualquer ambiente JavaScript. Mas o código em capítulos posteriores frequentemente é escrito para um ambiente específico (o browser ou Node.js) e só pode ser executado ali. Além disso, muitos capítulos definem programas maiores, e os trechos de código neles dependem uns dos outros ou de arquivos externos. O [sandbox](https://eloquentjavascript.net/code) no site fornece links para arquivos ZIP contendo todos os scripts e dados necessários para executar o código de um determinado capítulo.
+Executar os programas definidos neste livro fora do site requer algum cuidado. Muitos exemplos são independentes e devem funcionar em qualquer ambiente JavaScript. Mas o código em capítulos posteriores frequentemente é escrito para um ambiente específico (o navegador ou Node.js) e só pode ser executado ali. Além disso, muitos capítulos definem programas maiores, e os trechos de código neles dependem uns dos outros ou de arquivos externos. O [sandbox](https://eloquentjavascript.net/code) no site fornece links para arquivos ZIP contendo todos os scripts e dados necessários para executar o código de um determinado capítulo.
 
 ## Visão geral deste livro
 
-Este livro contém aproximadamente três partes. Os primeiros 12 capítulos discutem a linguagem JavaScript. Os sete capítulos seguintes tratam de ((browser))s e de como JavaScript é usado para programá-los. Por fim, dois capítulos são dedicados ao ((Node.js)), outro ambiente para programar em JavaScript. Há cinco _capítulos de projeto_ no livro que descrevem programas maiores de exemplo para dar uma ideia de programação real.
+Este livro contém aproximadamente três partes. Os primeiros 12 capítulos discutem a linguagem JavaScript. Os sete capítulos seguintes tratam de ((navegadores)) e de como JavaScript é usado para programá-los. Por fim, dois capítulos são dedicados ao ((Node.js)), outro ambiente para programar em JavaScript. Há cinco _capítulos de projeto_ no livro que descrevem programas maiores de exemplo para dar uma ideia de programação real.
 
 A parte da linguagem começa com quatro capítulos que introduzem a estrutura básica do JavaScript. Eles discutem [estruturas de controle](program_structure) (como o `while` que você viu nesta introdução), [funções](functions) (escrever seus próprios blocos de construção) e [estruturas de dados](data). Depois disso, você será capaz de escrever programas básicos. Em seguida, os Capítulos [?](higher_order) e [?](object) introduzem técnicas para usar funções e objetos para escrever código mais _abstrato_ e manter a complexidade sob controle.
 
 Após um [primeiro capítulo de projeto](robot), que constrói um robô de entrega simples, a parte da linguagem continua com capítulos sobre [tratamento de erros e correção de bugs](error), [expressões regulares](regexp) (uma ferramenta importante para trabalhar com texto), [modularidade](modules) (outra defesa contra a complexidade) e [programação assíncrona](async) (lidar com eventos que levam tempo). O [segundo capítulo de projeto](language), no qual implementamos uma linguagem de programação, conclui a primeira parte do livro.
 
-A segunda parte do livro, Capítulos [?](browser) até [?](paint), descreve as ferramentas às quais o JavaScript no browser tem acesso. Você aprenderá a exibir coisas na tela (Capítulos [?](dom) e [?](canvas)), responder à entrada do usuário ([Capítulo ?](event)) e se comunicar pela rede ([Capítulo ?](http)). Há novamente dois capítulos de projeto nessa parte: construir um [jogo de plataforma](game) e um [programa de pintura em pixels](paint).
+A segunda parte do livro, Capítulos [?](browser) até [?](paint), descreve as ferramentas às quais o JavaScript no navegador tem acesso. Você aprenderá a exibir coisas na tela (Capítulos [?](dom) e [?](canvas)), responder à entrada do usuário ([Capítulo ?](event)) e se comunicar pela rede ([Capítulo ?](http)). Há novamente dois capítulos de projeto nessa parte: construir um [jogo de plataforma](game) e um [programa de pintura em pixels](paint).
 
 [Capítulo ?](node) descreve o Node.js, e [Capítulo ?](skillsharing) constrói um pequeno site usando essa ferramenta.
 
