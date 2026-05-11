@@ -89,7 +89,7 @@ Last-Modified: Fri, 13 Oct 2023 10:05:41 GMT
 
 Isso nos informa o tamanho e o tipo do documento da resposta. Neste caso, é um documento HTML de 87.320 bytes. Também nos informa quando esse documento foi modificado pela última vez.
 
-O cliente e o server são livres para decidir quais ((header))s incluir em suas requisições ou ((resposta))s. Mas alguns deles são necessários para que as coisas funcionem. Por exemplo, sem um header `Content-Type` na resposta, o navegador não saberá como exibir o documento.
+O cliente (_client_) e o servidor (_server_) são livres para decidir quais ((header))s incluir em suas requisições ou ((resposta))s. Mas alguns deles são necessários para que as coisas funcionem. Por exemplo, sem um header `Content-Type` na resposta, o navegador não saberá como exibir o documento.
 
 {{index "GET method", "DELETE method", "PUT method", "POST method", "body (HTTP)"}}
 
