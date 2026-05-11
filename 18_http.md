@@ -77,7 +77,7 @@ Códigos de status que começam com 2 indicam que a requisição foi bem sucedid
 {{index HTTP}}
 
 {{id headers}}
-A primeira linha de um requisição ou response pode ser seguida por qualquer número de _((header))s_. Essas são linhas no formato `nome: valor` que especificam informações extras sobre o requisição ou response. Esses headers faziam parte do exemplo de ((response)):
+A primeira linha de um requisição ou resposta pode ser seguida por qualquer número de _((header))s_. Essas são linhas no formato `nome: valor` que especificam informações extras sobre a requisição ou resposta. Esses headers faziam parte do exemplo da ((resposta)):
 
 ```{lang: null}
 Content-Length: 87320
@@ -87,13 +87,13 @@ Last-Modified: Fri, 13 Oct 2023 10:05:41 GMT
 
 {{index "Content-Length header", "Content-Type header", "Last-Modified header"}}
 
-Isso nos informa o tamanho e o tipo do documento da response. Neste caso, é um documento HTML de 87.320 bytes. Também nos informa quando esse documento foi modificado pela última vez.
+Isso nos informa o tamanho e o tipo do documento da resposta. Neste caso, é um documento HTML de 87.320 bytes. Também nos informa quando esse documento foi modificado pela última vez.
 
-O client e o server são livres para decidir quais ((header))s incluir em suas requisições ou ((response))s. Mas alguns deles são necessários para que as coisas funcionem. Por exemplo, sem um header `Content-Type` na response, o navegador não saberá como exibir o documento.
+O client e o server são livres para decidir quais ((header))s incluir em suas requisições ou ((resposta))s. Mas alguns deles são necessários para que as coisas funcionem. Por exemplo, sem um header `Content-Type` na resposta, o navegador não saberá como exibir o documento.
 
 {{index "GET method", "DELETE method", "PUT method", "POST method", "body (HTTP)"}}
 
-Após os headers, tanto requisições quanto responses podem incluir uma linha em branco seguida de um body, que contém o documento real enviado. Requisições `GET` e `DELETE` não enviam dados, mas requisições `PUT` e `POST` enviam. Alguns tipos de response, como responses de erro, também não requerem body.
+Após os headers, tanto requisições quanto respostas podem incluir uma linha em branco seguida de um body, que contém o documento real enviado. Requisições `GET` e `DELETE` não enviam dados, mas requisições `PUT` e `POST` enviam. Alguns tipos de resposta, como respostas de erro, também não requerem body.
 
 ## Navegadores e HTTP
 
@@ -238,7 +238,7 @@ Por esse motivo, os navegadores nos protegem proibindo scripts de fazer requisi�
 
 {{index "Access-Control-Allow-Origin header", "cross-domain request"}}
 
-Esse pode ser um problema irritante ao construir sistemas que querem acessar vários domínios por razões legítimas. Felizmente, ((servidores)) podem incluir um ((header)) assim em sua ((response)) para indicar explicitamente ao navegador que está tudo bem o pedido ser feito de outro domínio:
+Esse pode ser um problema irritante ao construir sistemas que querem acessar vários domínios por razões legítimas. Felizmente, ((servidores)) podem incluir um ((header)) assim em sua ((resposta)) para indicar explicitamente ao navegador que está tudo bem o pedido ser feito de outro domínio:
 
 ```{lang: null}
 Access-Control-Allow-Origin: *
