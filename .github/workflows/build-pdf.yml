@@ -1,0 +1,78 @@
+name: Build book.pdf
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: "npm"
+
+      - name: Install npm dependencies
+        run: npm install
+
+      - name: Install system dependencies (TeX Live, Inkscape, fonttools)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            make \
+            inkscape \
+            python3-fonttools \
+            texlive-xetex \
+            texlive-fonts-recommended \
+            texlive-fonts-extra \
+            texlive-latex-extra \
+            texlive-lang-portuguese \
+            texlive-science \
+            fonts-inconsolata \
+            fonts-arphic-uming
+
+      - name: Install Cinzel font and generate static Bold instance
+        run: |
+          mkdir -p ~/.fonts/cinzel
+          curl -sL -o "$HOME/.fonts/cinzel/Cinzel[wght].ttf" \
+            "https://github.com/google/fonts/raw/main/ofl/cinzel/Cinzel%5Bwght%5D.ttf"
+          python3 - <<'EOF'
+          from fontTools.ttLib import TTFont
+          from fontTools.varLib.instancer import instantiateVariableFont
+          import os
+          src = os.path.expanduser('~/.fonts/cinzel/Cinzel[wght].ttf')
+          f = TTFont(src)
+          inst = instantiateVariableFont(f, {'wght': 700})
+          name = inst['name']
+          for r in list(name.names):
+              if r.nameID == 1:
+                  name.setName('CinzelStatic', 1, r.platformID, r.platEncID, r.langID)
+              elif r.nameID == 2:
+                  name.setName('Bold', 2, r.platformID, r.platEncID, r.langID)
+              elif r.nameID == 4:
+                  name.setName('CinzelStatic Bold', 4, r.platformID, r.platEncID, r.langID)
+              elif r.nameID == 6:
+                  name.setName('CinzelStatic-Bold', 6, r.platformID, r.platEncID, r.langID)
+              elif r.nameID in (16, 17):
+                  name.removeNames(r.nameID)
+          inst.save(os.path.expanduser('~/.fonts/cinzel/CinzelStatic-Bold.ttf'))
+          EOF
+          fc-cache -f ~/.fonts
+          fc-list | grep -i cinzel
+
+      - name: Build book.pdf
+        run: make book.pdf
+
+      - name: Upload book.pdf artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: book-pdf
+          path: book.pdf
+          if-no-files-found: error

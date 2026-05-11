@@ -1,6 +1,6 @@
 import {readdirSync, readFileSync} from "fs"
 
-process.stdout.write("# Exercise Hints\n\nThe hints below might help when you are stuck with one of the exercises in this book. They don't give away the entire solution, but rather try to help you find it yourself.\n\n");
+process.stdout.write("# Dicas dos Exercícios\n\nAs dicas abaixo podem ajudar quando você ficar travado em um dos exercícios deste livro. Elas não entregam a solução inteira, mas tentam ajudar você a encontrá-la por conta própria.\n\n");
 
 for (let name of readdirSync(".")) {
   if (!/^\d\d.*\.md$/.test(name)) continue
